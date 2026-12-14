@@ -9,6 +9,7 @@ from collections.abc import Iterable
 import numpy as np
 from shapely.geometry import MultiPolygon, Polygon, box
 from shapely.geometry.base import BaseGeometry
+from shapely.ops import unary_union
 
 from unmapped.clues.frame import Frame
 from unmapped.clues.style import ACCENT, INK, INK_SOFT, PAPER
@@ -28,7 +29,9 @@ def _polys(g: BaseGeometry) -> list[Polygon]:
     return [p for p in getattr(g, "geoms", []) if isinstance(p, Polygon)]
 
 
-def svg_path(frame: Frame, geom_local: BaseGeometry, tol_px: float = 0.6) -> str:
+def svg_path(
+    frame: Frame, geom_local: BaseGeometry, tol_px: float = 0.6, min_area_px: float = 0.0
+) -> str:
     """Geometry (frame metres) -> SVG path data in pixel space, clipped to the frame."""
     n = frame.size_px
     x0, y1 = frame.transform @ (0, 0)
@@ -38,6 +41,8 @@ def svg_path(frame: Frame, geom_local: BaseGeometry, tol_px: float = 0.6) -> str
     parts = []
     for p in _polys(g):
         for ring in [p.exterior, *p.interiors]:
+            if ring.envelope.area < min_area_px * frame.res_m**2:
+                continue  # invisible speck: skip it to keep the file small
             xs, ys = ring.coords.xy
             col, row = frame.to_px(xs, ys)
             pts = [f"{c:.1f} {r:.1f}" for c, r in zip(col, row, strict=True)]
@@ -82,14 +87,43 @@ def silhouette_svg(
 ) -> str:
     """Answer district (filled) among its neighbours. Sea is tinted; districts of other
     countries get a different fill, so the national border is visible without any label."""
+
+    same, other = list(same_country), list(other_country)
+    body = svg_path(frame, district_local, tol_px=0.4)
+    # Dense neighbourhoods (hundreds of small units) can bloat the SVG: coarsen the
+    # neighbours step by step until the clue fits the size budget.
+    for tol in SILHOUETTE_TOLERANCES:
+        svg = _silhouette(frame, body, same, other, tol)
+        if len(svg) <= SILHOUETTE_MAX_BYTES:
+            return svg
+    # Still too big: hundreds of tiny units. Keep national borders only (dissolve the
+    # other countries' units), then, if needed, dissolve the home country's units too.
+    other_d = [unary_union(other)] if other else []
+    svg = _silhouette(frame, body, same, other_d, SILHOUETTE_TOLERANCES[-1])
+    if len(svg) > SILHOUETTE_MAX_BYTES and same:
+        svg = _silhouette(frame, body, [unary_union(same)], other_d, SILHOUETTE_TOLERANCES[-1])
+    return svg
+
+
+SILHOUETTE_TOLERANCES = (1.0, 1.6, 2.5, 4.0)
+SILHOUETTE_MAX_BYTES = 60_000
+
+
+def _silhouette(
+    frame: Frame,
+    body: str,
+    same_country: list[BaseGeometry],
+    other_country: list[BaseGeometry],
+    tol: float,
+) -> str:
     n = frame.size_px
     soft, ink, accent = _hex(INK_SOFT), _hex(INK), _hex(ACCENT)
     land = _hex(tuple(int(c * 0.95) for c in PAPER))  # type: ignore[arg-type]
 
     def group(geoms: Iterable[BaseGeometry]) -> str:
-        return "".join(f'<path d="{d}"/>' for d in (svg_path(frame, g, 1.0) for g in geoms) if d)
+        paths = (svg_path(frame, g, tol, min_area_px=tol * 2) for g in geoms)
+        return "".join(f'<path d="{d}"/>' for d in paths if d)
 
-    body = svg_path(frame, district_local, tol_px=0.4)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n} {n}" width="{n}" height="{n}">'
         f'<rect width="{n}" height="{n}" fill="{_hex(SEA)}"/>'

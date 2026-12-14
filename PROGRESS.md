@@ -58,6 +58,8 @@ Phase 4/5 data build running; phases 6-9 code done; phase 10 docs drafted
 ## Next step (resume here)
 1. Clue build: `uv run unmapped clues --workers 8` runs in the background, logging to data/interim/logs/clues.log
    (count: `ls data/interim/clues | wc -l`, target ~2145). If the container restarted, re-run it: finished districts are skipped.
+1b. Districts rendered before the silhouette size fix (commit "fix(clues): cap silhouette size") may exceed 150 KB:
+   re-render those with force (see pipeline_steps._build_one with force=True) before export.
 2. Then: `uv run unmapped repair` → `uv run unmapped export` → `uv run unmapped leakcheck` → `uv run unmapped playtest`.
    (web/public/puzzles currently holds a PARTIAL DEV export: overwrite it.)
 3. Remove the `web/public/puzzles/` and `web/public/clues/` lines from .gitignore, prune unused clue assets
