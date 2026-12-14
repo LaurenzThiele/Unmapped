@@ -13,7 +13,7 @@ require('node:fs').mkdirSync(out, { recursive: true });
   await page.addInitScript(() => { if (!localStorage.getItem('unmapped')) localStorage.setItem('unmapped', JSON.stringify({ version: 2, tutorialSeen: true })); });
   let i = 0;
   const shot = async (name, full = false) => { await page.screenshot({ path: `${out}/${String(i++).padStart(2, '0')}-${name}.png`, fullPage: full }); };
-  await page.goto('http://localhost:4173/Unmapped/');
+  await page.goto('http://localhost:4173/Unmapped/?demo');
   await page.waitForTimeout(600);
   await shot('home');
   await page.click('.play-btn');
@@ -29,14 +29,29 @@ require('node:fs').mkdirSync(out, { recursive: true });
   await page.waitForSelector('.map-box[data-ready=true]');
   await page.waitForTimeout(800);
   const box = await page.locator('.map-box canvas').boundingBox();
-  // rotate the globe west towards North America
-  await page.mouse.move(box.x + box.width * 0.25, box.y + box.height * 0.45);
-  await page.mouse.down();
-  await page.mouse.move(box.x + box.width * 0.95, box.y + box.height * 0.6, { steps: 12 });
-  await page.mouse.up();
-  await page.waitForTimeout(1500);
+  // DEMO_TARGETS="lon,lat;lon,lat;..." gives one guess per round; the page is opened with
+  // ?demo, which exposes the map, so each target is projected to its exact pixel.
+  const targets = (process.env.DEMO_TARGETS ?? '12,22').split(';').map((t) => t.split(',').map(Number));
+  const aim = async (b, r) => {
+    const ll = targets[Math.min(r, targets.length - 1)];
+    for (let k = 0; k < 4; k++) {
+      const p = await page.evaluate((x) => window.demoMap.project(x), ll);
+      // clear of the edges, the attribution above and the thumbnail and button below
+      if (p.x > 40 && p.x < b.width - 40 && p.y > 70 && p.y < b.height - 140) return [b.x + p.x, b.y + p.y];
+      // drag the globe like a player would, moving the target towards the middle
+      const cx = b.x + b.width / 2, cy = b.y + b.height * 0.4;
+      const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+      const dx = clamp(b.x + p.x - cx, b.width * 0.4), dy = clamp(b.y + p.y - cy, b.height * 0.3);
+      await page.mouse.move(cx, cy);
+      await page.mouse.down();
+      await page.mouse.move(cx - dx, cy - dy, { steps: 10 });
+      await page.mouse.up();
+      await page.waitForTimeout(700);
+    }
+    throw new Error(`could not bring ${ll} into view`);
+  };
   await shot('map');
-  await page.mouse.click(box.x + box.width * 0.46, box.y + box.height * 0.42);
+  await page.mouse.click(...(await aim(box, 0)));
   await page.waitForTimeout(500);
   await shot('pin');
   await page.click('.map-confirm');
@@ -51,9 +66,9 @@ require('node:fs').mkdirSync(out, { recursive: true });
     await page.click('.actions .btn >> nth=0');
     await page.click('.actions .btn >> nth=0');
     await page.click('#tab-map');
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(1200); // let the zoom-out from the last result finish
     const b = await page.locator('.map-box canvas').boundingBox();
-    await page.mouse.click(b.x + b.width * (0.4 + r * 0.08), b.y + b.height * 0.5);
+    await page.mouse.click(...(await aim(b, r + 1)));
     await page.click('.map-confirm');
     await page.waitForTimeout(900);
   }

@@ -73,6 +73,10 @@ export class GameMap {
       renderWorldCopies: true,
     });
     this.map.addControl(new maplibregl.AttributionControl({ compact: true }), 'top-right');
+    // ?demo exposes the map so scripts/record-demo.cjs can aim guesses at exact coordinates.
+    if (new URLSearchParams(location.search).has('demo')) {
+      (window as unknown as { demoMap?: maplibregl.Map }).demoMap = this.map;
+    }
     this.map.touchZoomRotate.disableRotation();
     this.map.keyboard.disableRotation();
     this.ready = new Promise((resolve) =>
