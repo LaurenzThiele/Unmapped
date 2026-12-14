@@ -69,3 +69,22 @@ The originals are listed under "Optional upgrades" in the README.
 ## 2026-12-14 · D12 · Text clean-up of source names
 - **Decision:** repair UTF-8 read as Latin-1 ("RegiÃ³n" → "Región") and title-case all-caps names at export.
 - **Reason:** found in the Phase 5 review of round lists; affects a few CGAZ records.
+
+## 2026-12-14 · D13 · Repair prefers districts that are already rendered
+- **Decision:** when the schedule is rebuilt after an exclusion, districts whose clue set is already rendered and passes the weak-clue check get 1000× the draw weight; rendered but weak ones are dropped from the draw (`prefer_rendered` in `pipeline_steps.py`).
+- **Alternatives:** keep the plain random draw and let `repair` loop; pre-check OSM place counts for the whole pool before scheduling.
+- **Reason:** with a plain draw each rebuild picked about 1,000 new districts, roughly a third of them too thin, so three loops took four hours without settling. With the preference it settled in two loops. Final count: 510 districts excluded for weak clues.
+
+## 2026-12-14 · D14 · Place-name labels never contain a country name
+- **Decision:** `names_svg` skips any place whose name contains a country name (4+ letters, whole word, any Natural Earth language), using the same matcher as the leak check.
+- **Alternatives:** allow it and accept leak-check failures; drop the whole names clue for those districts.
+- **Reason:** the leak check found 145 such labels in 83 districts (towns called Lebanon, Peru, Granada, Island). Even when it names another country, it points at a country and could mislead or reveal.
+
+## 2026-12-14 · D15 · Leak check reads the puzzle payload as ciphertext
+- **Decision:** in puzzle files the encrypted field `p` must be strict base64 and is not searched for names; every other key and value is.
+- **Reason:** searching the base64 text flagged chance letter runs ("/IiDA/" read as "Iida"), 60 false hits. Requiring strict base64 guarantees nothing readable hides in the payload, which is the property the check exists for.
+
+## 2026-12-14 · D16 · Visual redesign "Legend"
+- **Decision:** each of the seven clues owns a land-cover-style colour used for its tab, chip and strip cell; the primary action is ink, not a brand accent. Bricolage Grotesque for display, Public Sans for text, both self-hosted (OFL). Process and screenshots in `design/`.
+- **Alternatives:** "Night pass" (dark, night-lights led) and "Survey sheet" (paper map sheet), in `design/moodboards.html`.
+- **Reason:** chosen by the owner. The clue colours turn the game's core mechanic (seven clues, each costing points) into the visual system, so the share grid, the tabs and the home legend all read the same way.
