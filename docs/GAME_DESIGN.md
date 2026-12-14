@@ -117,9 +117,9 @@ The Phase 8 bot playtest runs the same models over the real 365-day schedule to 
 
 ## 7. District pool, fame and tiers
 
-- Pool: geoBoundaries CGAZ ADM2 (ADM1 for countries without ADM2), keeping districts of **150–120,000 km²** with at least **5,000 people**, valid geometry, and a compact enough footprint for a clue image (multi-part districts spread over a bounding box much larger than their area are dropped).
+- Pool: geoBoundaries CGAZ ADM2 (ADM1 for countries without ADM2), keeping districts of **50–120,000 km²** with at least **5,000 people**, valid geometry, and a compact enough footprint for a clue image (multi-part districts spread over a bounding box much larger than their area are dropped).
 - **Fame** combines: the best Natural Earth populated place inside the district (scale rank, capital status, world city), log population, and how well known the country is (Natural Earth label rank and population). Wikipedia sitelinks were the brief's preferred signal but Wikidata was not reachable from the build environment (see `docs/DECISIONS.md`).
-- **Tiers**: fame quantiles, with tier 1 being the top 6 % (capitals, world cities), so that round 1 is genuinely easy.
+- **Tiers**: fame quantiles: tier 1 = top 2.5 % (capitals, world cities), 2 = next 9.5 %, 3 = next 23 %, 4 = next 30 %, 5 = the remaining 35 %. Round 1 additionally favours the most famous tier-1 districts, so the opener is genuinely easy.
 - **Distinctiveness**: each district gets a feature vector (12-month climate, elevation and relief, land-cover shares, night-light intensity) and is compared with its 10 most similar districts more than 1,500 km away. A large distance to those look-alikes means the clues point to one place.
 
 ## 8. Edge cases
@@ -127,7 +127,7 @@ The Phase 8 bot playtest runs the same models over the real 365-day schedule to 
 | Case | Handling |
 |---|---|
 | **Giant districts** (Siberian, Saharan, Australian ADM2s) | Excluded above 120,000 km²: they would be trivially hit and their clues are blurry. |
-| **Tiny districts** (city boroughs) | Excluded below 150 km²: 90 m terrain and 450 m night lights would be a few pixels. The 25 km full-score buffer also keeps small remaining districts fair. |
+| **Tiny districts** (city boroughs) | Excluded below 50 km²: 90 m terrain and 450 m night lights would be a few pixels. The 25 km full-score buffer also keeps small remaining districts fair. |
 | **Islands and multi-part districts** | Distance is to the nearest part. Clues show all parts. Districts whose parts spread over a bounding box > 40× their area are excluded. |
 | **Antimeridian** (Fiji, Chukotka, Aleutians) | Geometry is unwrapped to a continuous longitude range before computing centroids and projections; distances are great-circle; the web map draws the answer with wrapped coordinates. |
 | **Polar districts** | Local equal-area projections avoid Mercator distortion; the guessing map is a globe projection at low zoom. |

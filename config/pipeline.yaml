@@ -23,6 +23,7 @@ pool:
   # Known errors in the source boundaries (shapeID -> reason). Excluded from the pool.
   exclude_shape_ids:
     "50074027B20152914209721": "CGAZ polygon labelled Naro-Fominsky District covers central Moscow"
+    "1427508B80151114352270": "CGAZ polygon labelled Zanaga covers Brazzaville"
 schedule:
   days: 365
   practice_size: 320

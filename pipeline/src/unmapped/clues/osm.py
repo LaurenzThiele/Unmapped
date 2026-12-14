@@ -168,9 +168,7 @@ def fetch_osm(frame: Frame) -> OsmData:
 
 
 def _project(frame: Frame, g: BaseGeometry) -> BaseGeometry:
-    from shapely.ops import transform
-
-    from unmapped.geo import unwrap
+    from unmapped.geo import transform, unwrap
 
     ref = frame.lon0
     fwd = frame.project

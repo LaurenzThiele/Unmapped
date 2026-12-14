@@ -50,15 +50,15 @@ class Frame:
     def mask(self, supersample: int = 3) -> np.ndarray:
         """Anti-aliased district coverage (0..1) per pixel."""
         n = self.size_px * supersample
-        t = self.transform * Affine.scale(1 / supersample)
+        t = self.transform @ Affine.scale(1 / supersample)
         m = rasterize([(self.geom_local, 1)], out_shape=(n, n), transform=t, dtype="uint8")
         return m.reshape(self.size_px, supersample, self.size_px, supersample).mean(axis=(1, 3))
 
     def lonlat_bounds(self, margin: float = 0.02) -> tuple[float, float, float, float]:
         """Bounds of the frame in (possibly unwrapped, >180°) longitude/latitude."""
         inv = Transformer.from_crs(self.crs, "EPSG:4326", always_xy=True)
-        x0, y1 = self.transform * (0, 0)
-        x1, y0 = self.transform * (self.size_px, self.size_px)
+        x0, y1 = self.transform @ (0, 0)
+        x1, y0 = self.transform @ (self.size_px, self.size_px)
         xs = np.concatenate([np.linspace(x0, x1, 50)] * 2 + [np.full(50, x0), np.full(50, x1)])
         ys = np.concatenate(
             [np.full(50, y0), np.full(50, y1), np.linspace(y0, y1, 50), np.linspace(y0, y1, 50)]
@@ -75,7 +75,7 @@ class Frame:
 
     def to_px(self, x_m: np.ndarray, y_m: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         inv = ~self.transform
-        col, row = inv * (np.asarray(x_m), np.asarray(y_m))
+        col, row = inv @ (np.asarray(x_m), np.asarray(y_m))
         return np.asarray(col), np.asarray(row)
 
     def project(self, lon: np.ndarray, lat: np.ndarray) -> tuple[np.ndarray, np.ndarray]:

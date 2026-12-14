@@ -31,8 +31,8 @@ def _polys(g: BaseGeometry) -> list[Polygon]:
 def svg_path(frame: Frame, geom_local: BaseGeometry, tol_px: float = 0.6) -> str:
     """Geometry (frame metres) -> SVG path data in pixel space, clipped to the frame."""
     n = frame.size_px
-    x0, y1 = frame.transform * (0, 0)
-    x1, y0 = frame.transform * (n, n)
+    x0, y1 = frame.transform @ (0, 0)
+    x1, y0 = frame.transform @ (n, n)
     clip = box(x0, y0, x1, y1).buffer(frame.res_m * 4)
     g = geom_local.intersection(clip).simplify(frame.res_m * tol_px)
     parts = []

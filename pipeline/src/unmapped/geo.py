@@ -3,14 +3,20 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
+from typing import Any
 
 import numpy as np
 import shapely
 from pyproj import CRS, Transformer
 from shapely.geometry.base import BaseGeometry
-from shapely.ops import transform
 
 EQUAL_AREA = CRS.from_epsg(6933)  # WGS 84 / NSIDC EASE-Grid 2.0 Global (cylindrical equal-area)
+
+
+def transform(fn: Callable[..., Any], geom: BaseGeometry) -> BaseGeometry:
+    """Apply a vectorised ``fn(x, y) -> (x, y)`` to every coordinate of ``geom``."""
+    return shapely.transform(geom, fn, interleaved=False)
 
 
 def crosses_antimeridian(geom: BaseGeometry) -> bool:
@@ -23,7 +29,7 @@ def unwrap(geom: BaseGeometry) -> BaseGeometry:
     if not crosses_antimeridian(geom):
         return geom
 
-    def _shift(x: np.ndarray, y: np.ndarray, z: np.ndarray | None = None) -> tuple:
+    def _shift(x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         x = np.asarray(x)
         return (np.where(x < 0, x + 360, x), y)
 

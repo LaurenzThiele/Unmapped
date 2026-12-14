@@ -26,6 +26,7 @@ dependencies = [
   "pmtiles>=3.4",
   "mapbox-vector-tile>=2.1",
   "scipy>=1.14",
+  "tabulate>=0.10.0",
 ]
 
 [dependency-groups]

@@ -132,3 +132,119 @@ def run_leakcheck(uids: list[str] | None = None) -> bool:
     for p in rep.problems[:30]:
         log.error("leak: %s", p)
     return rep.ok
+
+
+SCHEDULE_PATH = paths.INTERIM / "schedule.parquet"
+PRACTICE_PATH = paths.INTERIM / "practice.parquet"
+
+
+def schedule_params() -> Any:
+    from unmapped.config import pipeline_config
+    from unmapped.schedule.build import ScheduleParams
+
+    cfg = pipeline_config()
+    return ScheduleParams(
+        days=cfg.schedule.days,
+        practice_size=cfg.schedule.practice_size,
+        country_gap_days=cfg.schedule.country_gap_days,
+        round_tiers={int(k): v for k, v in cfg.schedule.round_tiers.items()},
+        seed=cfg.seed,
+    )
+
+
+def pool_with_par() -> pd.DataFrame:
+    from unmapped.config import game_config
+    from unmapped.par.compute import add_par
+
+    pool = load_pool()
+    pool["par"] = add_par(pool, game_config())
+    bad_path = paths.INTERIM / "bad_clue_uids.json"
+    bad = set(json.loads(bad_path.read_text())) if bad_path.exists() else set()
+    pool["quality"] = (~pool["uid"].isin(bad)).astype(float)
+    return pool
+
+
+def make_schedule() -> tuple[pd.DataFrame, pd.DataFrame]:
+    from unmapped.schedule.build import build_schedule
+
+    pool = pool_with_par()
+    pool = pool[pool["quality"] > 0]
+    days, practice = build_schedule(pool, schedule_params())
+    days.to_parquet(SCHEDULE_PATH)
+    practice.to_parquet(PRACTICE_PATH)
+    log.info("schedule: %d day-rounds, %d practice districts", len(days), len(practice))
+    return days, practice
+
+
+def scheduled_uids() -> list[str]:
+    """All district uids that need clue assets: 365 days x 5 rounds plus the practice pool."""
+    days = pd.read_parquet(SCHEDULE_PATH)
+    practice = pd.read_parquet(PRACTICE_PATH)
+    return list(dict.fromkeys([*days["uid"].astype(str), *practice["uid"].astype(str)]))
+
+
+def build_scheduled_clues(workers: int, force: bool = False) -> dict[str, Any]:
+    """Phase 4: render clue sets for every scheduled and practice district."""
+    pool = load_pool()
+    uids = scheduled_uids()
+    rows = pool[pool["uid"].isin(uids)]
+    log.info("building clues for %d districts with %d workers", len(rows), workers)
+    res = build_clues(rows, workers=workers, force=force)
+    out = paths.QA_DIR / "clue_build_failures.json"
+    out.write_text(json.dumps(res["failed"], indent=2, sort_keys=True) + "\n")
+    return res
+
+
+BAD_PATH = paths.INTERIM / "bad_clue_uids.json"
+
+
+def find_bad_clues() -> dict[str, list[str]]:
+    """Scheduled districts whose clue set failed or is too thin to be fair."""
+    from unmapped.export.build import clue_problems, load_manifest
+
+    bad = {}
+    for uid in scheduled_uids():
+        probs = clue_problems(load_manifest(uid))
+        if probs:
+            bad[uid] = probs
+    return bad
+
+
+def repair_schedule(workers: int, max_loops: int = 6) -> int:
+    """Phase 4/5 loop: drop districts with weak clues, re-schedule, render the newcomers.
+
+    Returns the number of districts excluded overall. Raises if the loop does not settle.
+    """
+    for loop in range(1, max_loops + 1):
+        bad = find_bad_clues()
+        if not bad:
+            excluded = json.loads(BAD_PATH.read_text()) if BAD_PATH.exists() else {}
+            log.info("repair: schedule settled after %d loop(s)", loop)
+            return len(excluded)
+        known: dict[str, list[str]] = json.loads(BAD_PATH.read_text()) if BAD_PATH.exists() else {}
+        missing_only = {u for u, p in bad.items() if p == ["missing"]}
+        # A missing clue set is only a defect once rendering was attempted and failed.
+        failures_path = paths.QA_DIR / "clue_build_failures.json"
+        failed = set(json.loads(failures_path.read_text())) if failures_path.exists() else set()
+        to_render = missing_only - failed
+        new_bad = {u: p for u, p in bad.items() if u not in to_render}
+        known.update(new_bad)
+        BAD_PATH.write_text(json.dumps(known, indent=1, sort_keys=True) + "\n")
+        log.info(
+            "repair loop %d: %d weak/failed excluded, %d to render",
+            loop,
+            len(new_bad),
+            len(to_render),
+        )
+        if new_bad:
+            make_schedule()
+        build_scheduled_clues(workers)
+    raise RuntimeError(f"schedule did not settle after {max_loops} repair loops")
+
+
+def export_puzzles() -> dict[str, Any]:
+    from unmapped.export.build import export_all
+
+    days = pd.read_parquet(SCHEDULE_PATH)
+    practice = pd.read_parquet(PRACTICE_PATH)
+    return export_all(pool_with_par(), days, practice)

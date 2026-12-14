@@ -2,13 +2,13 @@
 
 | metric | value |
 |---|---|
-| playable_districts | 36251 |
+| playable_districts | 36250 |
 | countries | 180 |
 | adm1_fallback_districts | 118 |
-| by_tier | {1: 1812, 2: 4350, 3: 8338, 4: 10875, 5: 10876} |
-| by_continent | {'Africa': 4849, 'Asia': 10583, 'Europe': 7169, 'Latin America and the Caribbean': 10129, 'Northern America': 3003, 'Oceania': 518} |
-| median_area_km2 | 850.018892683829 |
-| median_population | 45291.4082685072 |
+| by_tier | {1: 906, 2: 3444, 3: 8337, 4: 10875, 5: 12688} |
+| by_continent | {'Africa': 4848, 'Asia': 10583, 'Europe': 7169, 'Latin America and the Caribbean': 10129, 'Northern America': 3003, 'Oceania': 518} |
+| median_area_km2 | 849.9339399492271 |
+| median_population | 45284.53037257028 |
 
 ## 25 most famous districts (tier 1 sample)
 

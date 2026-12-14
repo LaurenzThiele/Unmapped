@@ -46,6 +46,12 @@ class District:
     lon: float
     radius_km: float
     tier: int
+    # Optional override of the tier's error factor (e.g. tier x distinctiveness, see par).
+    difficulty: float | None = None
+
+    @property
+    def factor(self) -> float:
+        return self.difficulty if self.difficulty is not None else TIER_FACTOR[self.tier - 1]
 
 
 def _error_samples(
@@ -66,7 +72,7 @@ def expected_scores(
     profile: str, district: District, cfg: GameConfig, rng: np.random.Generator, n: int = 400
 ) -> NDArray[np.float64]:
     """Expected base score if the player stops after 1..7 clues."""
-    medians = np.array(PROFILE_MEDIAN_KM[profile]) * TIER_FACTOR[district.tier - 1]
+    medians = np.array(PROFILE_MEDIAN_KM[profile]) * district.factor
     out = np.empty(len(cfg.clue_caps))
     frac = np.vectorize(lambda d: distance_fraction(float(d), cfg))
     for k, (cap, med) in enumerate(zip(cfg.clue_caps, medians, strict=True)):
@@ -92,7 +98,7 @@ def play_round(
     logits = (exp - exp.max()) / CHOICE_TEMPERATURE
     p = np.exp(logits) / np.exp(logits).sum()
     k = int(rng.choice(len(exp), p=p))
-    medians = np.array(PROFILE_MEDIAN_KM[profile]) * TIER_FACTOR[district.tier - 1]
+    medians = np.array(PROFILE_MEDIAN_KM[profile]) * district.factor
     err = _error_samples(rng, float(medians[k]), 1)
     d = float(_distance_to_edge(rng, err, district.radius_km)[0])
     cap = cfg.clue_caps[k]

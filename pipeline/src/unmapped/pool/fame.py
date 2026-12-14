@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import difflib
+
 import geopandas as gpd
 import numpy as np
 import pandas as pd
@@ -23,16 +25,41 @@ def place_scores() -> gpd.GeoDataFrame:
             "place_pop": ne["POP_MAX"],
             "renown": score.astype(float),
             "is_capital": ne["ADM0CAP"].fillna(0) > 0,
+            "place_adm0": ne["ADM0_A3"],
+            "place_adm1": ne["ADM1NAME"],
         },
         geometry=ne.geometry,
         crs="EPSG:4326",
     )
 
 
+def _similar(a: object, b: object) -> float:
+    if not isinstance(a, str) or not isinstance(b, str):
+        return 0.0
+    a2, b2 = a.casefold(), b.casefold()
+    if a2 in b2 or b2 in a2:
+        return 1.0
+    return difflib.SequenceMatcher(None, a2, b2).ratio()
+
+
 def best_places(districts: gpd.GeoDataFrame) -> pd.DataFrame:
-    """Most renowned Natural Earth place inside each district (uid-indexed)."""
+    """Most renowned Natural Earth place inside each district (uid-indexed).
+
+    A place is credited only if it lies in the same country and its admin-1 name agrees
+    with the district's region (or the place name with the district name). This guards
+    against cross-border points (Monaco in Alpes-Maritimes) and mislabelled source
+    polygons, which would otherwise put a wrong "main town" on the card.
+    """
     places = place_scores()
-    j = gpd.sjoin(places, districts[["uid", "geometry"]], predicate="within")
+    cols = ["uid", "iso3", "name", "region", "geometry"]
+    j = gpd.sjoin(places, districts[cols], predicate="within")
+    known = set(districts["iso3"])
+    same_country = (j["place_adm0"] == j["iso3"]) | ~j["place_adm0"].isin(known)
+    agree = [
+        max(_similar(a1, reg), _similar(a1, nm), _similar(pl, nm)) >= 0.5
+        for a1, reg, nm, pl in zip(j["place_adm1"], j["region"], j["name"], j["place"], strict=True)
+    ]
+    j = j[same_country & pd.Series(agree, index=j.index)]
     j = j.sort_values("renown", ascending=False).drop_duplicates("uid")
     return j.set_index("uid")[["place", "place_wikidata", "place_pop", "renown", "is_capital"]]
 
@@ -47,8 +74,8 @@ def fame_score(df: pd.DataFrame) -> pd.Series:
     return (0.55 * place + 0.25 * pop + 0.20 * country).astype(float)
 
 
-def assign_tiers(fame: pd.Series, cuts: tuple[float, ...] = (0.05, 0.17, 0.40, 0.70)) -> pd.Series:
-    """Tier 1 = top 5 % by fame ... tier 5 = bottom 30 %."""
+def assign_tiers(fame: pd.Series, cuts: tuple[float, ...] = (0.025, 0.12, 0.35, 0.65)) -> pd.Series:
+    """Tier 1 = top 2.5 % by fame, 2 = next 9.5 %, 3 = next 23 %, 4 = next 30 %, 5 = rest."""
     rank = fame.rank(ascending=False, pct=True, method="first")
     tier = np.searchsorted(np.asarray(cuts, dtype=float), rank.to_numpy(dtype=float)) + 1
     return pd.Series(tier.astype("int8"), index=fame.index)

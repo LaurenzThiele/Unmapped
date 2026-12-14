@@ -73,6 +73,62 @@ def clue_slice(n: int = 20, seed: int = 3) -> None:
 
 
 @app.command()
+def clues(workers: int = 8, force: bool = False) -> None:
+    """Phase 4: render clue sets for all scheduled and practice districts."""
+    from unmapped.pipeline_steps import build_scheduled_clues
+
+    res = build_scheduled_clues(workers, force)
+    typer.echo(f"{len(res['ok'])} ok, {len(res['failed'])} failed")
+
+
+@app.command()
+def repair(workers: int = 8) -> None:
+    """Phase 4/5: exclude districts with weak clues, re-schedule and render until stable."""
+    from unmapped.pipeline_steps import repair_schedule
+
+    n = repair_schedule(workers)
+    typer.echo(f"schedule stable; {n} districts excluded for weak clues")
+
+
+@app.command("export")
+def export_cmd() -> None:
+    """Phase 5: write encoded day/practice puzzle files and index.json for the web client."""
+    from unmapped.pipeline_steps import export_puzzles
+
+    res = export_puzzles()
+    typer.echo(f"{res['days']} days, {res['practice_chunks']} practice chunks")
+
+
+@app.command("all")
+def run_all(workers: int = 8) -> None:
+    """Run the whole pipeline end to end (downloads are cached; takes a few hours cold)."""
+    from unmapped.boundaries.load import fetch
+    from unmapped.export.basemap import extract_basemap
+    from unmapped.features.globals import build_all
+    from unmapped.pipeline_steps import (
+        build_scheduled_clues,
+        export_puzzles,
+        make_schedule,
+        repair_schedule,
+        run_leakcheck,
+    )
+    from unmapped.pool.build import build_pool
+    from unmapped.pool.distinct import add_distinctiveness
+    from unmapped.pool.qa import pool_figures
+
+    fetch()
+    build_all()
+    pool_figures(add_distinctiveness(build_pool()))
+    make_schedule()
+    build_scheduled_clues(workers)
+    repair_schedule(workers)
+    export_puzzles()
+    extract_basemap(5)
+    if not run_leakcheck():
+        raise typer.Exit(1)
+
+
+@app.command()
 def basemap(max_zoom: int = 5) -> None:
     """Extract the low-zoom guessing-map basemap (PMTiles) into web/public/basemap/."""
     from unmapped.export.basemap import extract_basemap
@@ -90,6 +146,30 @@ def leakcheck() -> None:
     typer.echo("leak check: " + ("PASS" if ok else "FAIL (see docs/qa/leakcheck.md)"))
     if not ok:
         raise typer.Exit(1)
+
+
+@app.command()
+def schedule() -> None:
+    """Phase 5: 365-day schedule + practice pool from the pool (seeded, reproducible)."""
+    from unmapped.pipeline_steps import make_schedule
+
+    days, practice = make_schedule()
+    typer.echo(f"{days['day'].nunique()} days, {len(practice)} practice districts")
+
+
+@app.command()
+def playtest(seeds: int = 6) -> None:
+    """Phase 8: simulated players over the real schedule -> docs/qa/playtest.md."""
+    import pandas as pd
+
+    from unmapped.config import game_config
+    from unmapped.pipeline_steps import SCHEDULE_PATH, load_pool
+    from unmapped.sim.playtest import run_playtest, write_report
+
+    res = run_playtest(load_pool(), pd.read_parquet(SCHEDULE_PATH), game_config(), seeds)
+    write_report(res)
+    typer.echo(res.per_day.mean().round(0).to_string())
+    typer.echo(f"{len(res.outliers)} outlier days")
 
 
 @app.command("scoring-cases")
