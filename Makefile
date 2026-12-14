@@ -33,6 +33,9 @@ e2e: ## Playwright end-to-end tests (builds the site first)
 build: ## Production web build into web/dist
 	$(NPM) run build
 
+e2e: build ## Playwright end-to-end tests: a full day on phone + desktop
+	cd web && npx playwright test --trace off
+
 game-config: ## Export config/game.yaml for the web client and refresh scoring cases
 	$(PY) unmapped game-config
 	$(PY) unmapped scoring-cases
