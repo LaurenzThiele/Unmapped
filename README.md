@@ -13,6 +13,8 @@
 
 ![Playing a round of Unmapped](docs/media/demo.gif)
 
+<sub>The demo and screenshots use test districts that are not part of the daily schedule, so they spoil nothing.</sub>
+
 ```
 🌍 Unmapped #42 · 812/1000
 🟩🟩🟨🟥🟩
