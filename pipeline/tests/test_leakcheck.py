@@ -56,3 +56,15 @@ def test_plain_names_in_puzzles_and_bad_filenames(tmp_path: Path) -> None:
     rep = run(clues, [puzzle], set(), set(), {"Innsbruck"})
     assert not rep.ok
     assert any("opaque hash" in p for p in rep.problems)
+
+
+def test_puzzle_payload_must_be_ciphertext(tmp_path: Path) -> None:
+    ok = tmp_path / "2.json"
+    # a chance letter run inside base64 is not a readable name
+    ok.write_text('{"n": 2, "v": 1, "p": "XqoOx/IiDA/36PDd"}')
+    assert check_puzzle_text(ok, ["Iida"]) == []
+    plain = tmp_path / "3.json"
+    plain.write_text('{"n": 3, "v": 1, "p": "the answer is Iida"}')
+    probs = check_puzzle_text(plain, ["Iida"])
+    assert any("not base64" in p for p in probs)
+    assert any("Iida" in p for p in probs)

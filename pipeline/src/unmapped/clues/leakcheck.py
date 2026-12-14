@@ -11,12 +11,14 @@ Rules (docs/GAME_DESIGN.md §2):
 
 from __future__ import annotations
 
+import json
 import re
 import struct
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 ASSET_RE = re.compile(r"^[0-9a-f]{20}\.(svg|webp)$")
 ALLOWED_TEXT_RE = re.compile(r"^[\d\s.,:+\-−–°%ØΣ·JFMASOND]*(°C|mm|km)?[\d\s.,·ØΣ°%]*(mm|°C)?$")
@@ -96,9 +98,40 @@ def check_webp(path: Path) -> list[str]:
     return [f"{path.name}: metadata chunk {c}" for c in bad]
 
 
+PAYLOAD_KEY = "p"
+BASE64_RE = re.compile(r"[A-Za-z0-9+/]*={0,2}")
+
+
+def _readable_strings(obj: Any, out: list[str]) -> None:
+    if isinstance(obj, str):
+        out.append(obj)
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            out.append(str(k))
+            _readable_strings(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _readable_strings(v, out)
+
+
 def check_puzzle_text(path: Path, names: Iterable[str]) -> list[str]:
-    text = path.read_text(encoding="utf-8").casefold()
+    """No answer name may be readable in a puzzle file.
+
+    The encrypted payload under "p" must be strict base64: then it holds nothing readable,
+    and searching it for names would only find chance letter runs ("/IiDA/" is not Iida).
+    Every other key and string value is searched as plain text.
+    """
     found = []
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    readable: list[str] = []
+    if isinstance(doc, dict) and PAYLOAD_KEY in doc:
+        payload = doc[PAYLOAD_KEY]
+        if not isinstance(payload, str) or not BASE64_RE.fullmatch(payload):
+            found.append(f"{path.name}: payload is not base64 ciphertext")
+            readable.append(str(payload))
+        doc = {k: v for k, v in doc.items() if k != PAYLOAD_KEY}
+    _readable_strings(doc, readable)
+    text = "\n".join(readable).casefold()
     for n in names:
         c = n.casefold().strip()
         if len(c) >= 4 and re.search(rf"(?<![a-z]){re.escape(c)}(?![a-z])", text):
