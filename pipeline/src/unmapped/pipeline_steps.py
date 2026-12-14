@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from typing import Any
 
@@ -164,11 +165,30 @@ def pool_with_par() -> pd.DataFrame:
     return pool
 
 
+# Draw weight of an already-rendered, good district relative to an unrendered one.
+RENDERED_PREFERENCE = 1000.0
+
+
+def prefer_rendered(pool: pd.DataFrame, problems_of: Callable[[str], list[str]]) -> pd.DataFrame:
+    """Weight the draw toward districts whose clue set is already rendered and strong enough.
+
+    Without this, every re-schedule after an exclusion draws mostly unrendered districts,
+    about a third of which turn out too thin, and the repair loop never settles. Rendered
+    but weak districts are dropped; unrendered ones keep their weight.
+    """
+    pool = pool[pool["quality"] > 0].copy()
+    problems = pool["uid"].map(problems_of)
+    rendered_ok = problems.map(lambda p: not p)
+    rendered_weak = problems.map(lambda p: bool(p) and p != ["missing"])
+    pool.loc[rendered_ok, "quality"] = RENDERED_PREFERENCE
+    return pool[~rendered_weak]
+
+
 def make_schedule() -> tuple[pd.DataFrame, pd.DataFrame]:
+    from unmapped.export.build import clue_problems, load_manifest
     from unmapped.schedule.build import build_schedule
 
-    pool = pool_with_par()
-    pool = pool[pool["quality"] > 0]
+    pool = prefer_rendered(pool_with_par(), lambda u: clue_problems(load_manifest(u)))
     days, practice = build_schedule(pool, schedule_params())
     days.to_parquet(SCHEDULE_PATH)
     practice.to_parquet(PRACTICE_PATH)

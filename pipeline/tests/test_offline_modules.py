@@ -206,3 +206,14 @@ def test_svg_path_repairs_invalid_geometry() -> None:
     bowtie = Polygon([(-1000, -1000), (1000, 1000), (1000, -1000), (-1000, 1000)])  # frame metres
     assert not bowtie.is_valid
     assert svg_path(frame, bowtie).startswith("M")
+
+
+def test_prefer_rendered_weights_and_drops() -> None:
+    import pandas as pd
+
+    from unmapped.pipeline_steps import RENDERED_PREFERENCE, prefer_rendered
+
+    pool = pd.DataFrame({"uid": ["ok", "weak", "new", "excluded"], "quality": [1.0, 1.0, 1.0, 0.0]})
+    probs = {"ok": [], "weak": ["names"], "new": ["missing"], "excluded": []}
+    out = prefer_rendered(pool, probs.__getitem__).set_index("uid")["quality"]
+    assert out.to_dict() == {"ok": RENDERED_PREFERENCE, "new": 1.0}
