@@ -3,7 +3,7 @@
 Read this first on (re)start. Updated after every meaningful step.
 
 ## Current phase
-Phase 4 · All clue types, facts and scaling
+Phase 4/5 data build running; phases 6-9 code done; phase 10 docs drafted
 
 ## Phase status
 | Phase | Status |
@@ -12,13 +12,13 @@ Phase 4 · All clue types, facts and scaling
 | 1 Game design + simulation | done |
 | 2 District pool + features | done |
 | 3 Clue vertical slice | done (all 7 clue types already in the slice) |
-| 4 All clues, facts, scaling | in progress |
-| 5 Scheduler | pending |
-| 6 Web game core | pending |
-| 7 Meta features | pending |
-| 8 Art direction + polish | pending |
-| 9 Deployment | pending |
-| 10 Portfolio polish | pending |
+| 4 All clues, facts, scaling | in progress: full clue build running in background |
+| 5 Scheduler | code + tests done; export waits for the clue build |
+| 6 Web game core | done (e2e 10/10 on phone + desktop, with a partial dev export) |
+| 7 Meta features | done (stats, streak, archive, practice, discovered map, settings, tutorial, storage v2 + migrations) |
+| 8 Art direction + polish | done: Lighthouse 100x4, OG image, dark mode, bot playtest (docs/qa/playtest.md) |
+| 9 Deployment | workflows done (deploy, schedule-runway); Pages must be enabled manually |
+| 10 Portfolio polish | README + docs/PIPELINE.md drafted; placeholders __PYCOV__ etc. to fill |
 | 11 Final audit | pending |
 
 ## Phase 0 · acceptance criteria
@@ -55,5 +55,13 @@ Phase 4 · All clue types, facts and scaling
 ## Open issues
 - Data hosts blocked by the sandbox network; substitutions recorded in docs/DECISIONS.md D2.
 
-## Next step
-Phase 4/5: schedule (365 days + practice), build all clue sets in parallel, cards, export, leak check.
+## Next step (resume here)
+1. Clue build: `uv run unmapped clues --workers 8` runs in the background, logging to data/interim/logs/clues.log
+   (count: `ls data/interim/clues | wc -l`, target ~2145). If the container restarted, re-run it: finished districts are skipped.
+2. Then: `uv run unmapped repair` → `uv run unmapped export` → `uv run unmapped leakcheck` → `uv run unmapped playtest`.
+   (web/public/puzzles currently holds a PARTIAL DEV export: overwrite it.)
+3. Remove the `web/public/puzzles/` and `web/public/clues/` lines from .gitignore, prune unused clue assets
+   (export.build.prune_unused_assets), check size budget, commit data.
+4. Python coverage is 36% (network modules untested): add offline tests for facts/card, par, distinct, render, export.build.
+5. README: fill __PYCOV__, __WEBCOV__ (94), __NDIST__, __NCOUNTRY__, __NDAYS__; make docs/media/demo.gif + phone screenshots.
+6. Make CI green (e2e needs the committed data), then the Phase 11 audit (clean clone), tag v1.0.0, open the PR via gh api REST.

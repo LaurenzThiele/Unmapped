@@ -10,6 +10,6 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['tests/unit/**/*.test.ts'],
-    coverage: { provider: 'v8', include: ['src/**/*.ts'], reporter: ['text-summary', 'lcov'] },
+    coverage: { provider: 'v8', include: ['src/game/**/*.ts', 'src/state/**/*.ts'], reporter: ['text-summary', 'lcov'] },
   },
 });

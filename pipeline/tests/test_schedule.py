@@ -118,3 +118,11 @@ def test_impossible_raises() -> None:
     pool = synthetic_pool(n_countries=6, per_country=2)
     with pytest.raises(ScheduleError):
         build_schedule(pool, params(days=60))
+
+
+def test_extending_keeps_published_days() -> None:
+    """Raising `days` must not change days that are already published."""
+    pool = synthetic_pool()
+    short, _ = build_schedule(pool, params(days=30))
+    long, _ = build_schedule(pool, params(days=45))
+    pd.testing.assert_frame_equal(short, long[long["day"] <= 30].reset_index(drop=True))
