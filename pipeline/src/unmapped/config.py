@@ -56,6 +56,7 @@ class PoolConfig(BaseModel):
     min_population: float
     adm1_fallback: bool
     tiers: int
+    exclude_shape_ids: dict[str, str] = Field(default_factory=dict)
 
 
 class ScheduleConfig(BaseModel):
