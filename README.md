@@ -3,8 +3,8 @@
 [![CI](https://github.com/LaurenzThiele/Unmapped/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LaurenzThiele/Unmapped/actions/workflows/ci.yml)
 [![Deploy](https://github.com/LaurenzThiele/Unmapped/actions/workflows/deploy.yml/badge.svg)](https://github.com/LaurenzThiele/Unmapped/actions/workflows/deploy.yml)
 ![Lighthouse](https://img.shields.io/badge/Lighthouse-100%20%C2%B7%20100%20%C2%B7%20100%20%C2%B7%20100-3f8f5a)
-![Python coverage](https://img.shields.io/badge/python%20coverage-__PYCOV__%25-2e6b6b)
-![Web coverage](https://img.shields.io/badge/web%20logic%20coverage-__WEBCOV__%25-2e6b6b)
+![Python coverage](https://img.shields.io/badge/python%20coverage-64%25-2e6b6b)
+![Web coverage](https://img.shields.io/badge/web%20logic%20coverage-94%25-2e6b6b)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-1f2a2e)](LICENSE)
 
 **A daily geography detective game.** Five mystery districts a day, ordered from famous to obscure. There is no map of the place, only clues built from open geodata: a climate chart, a land-cover mosaic, terrain, night lights, roads, local place names and finally the shape. Reveal as few as you dare, tap the globe, and share a spoiler-free score.
@@ -22,7 +22,7 @@
 laurenzthiele.github.io/Unmapped
 ```
 
-Unmapped is also a GIS portfolio piece: every clue is rendered by a reproducible Python pipeline from global open datasets (≈ __NDIST__ districts in __NCOUNTRY__ countries, __NDAYS__ scheduled days), and the game is a static site with no backend, no login, no ads and no tracking.
+Unmapped is also a GIS portfolio piece: every clue is rendered by a reproducible Python pipeline from global open datasets (a pool of 36,250 second-level districts in 180 countries, of which 2,145 in 178 countries are rendered for 365 scheduled days and practice), and the game is a static site with no backend, no login, no ads and no tracking.
 
 ---
 
