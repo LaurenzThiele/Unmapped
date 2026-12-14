@@ -3,23 +3,23 @@
 Read this first on (re)start. Updated after every meaningful step.
 
 ## Current phase
-Phase 4/5 data build running; phases 6-9 code done; phase 10 docs drafted
+Phase 11 done: clean-clone audit passed, CI green, v1.0.0 tagged, PR open
 
 ## Phase status
 | Phase | Status |
 |---|---|
-| 0 Scaffolding | done (CI to verify on GitHub) |
+| 0 Scaffolding | done |
 | 1 Game design + simulation | done |
 | 2 District pool + features | done |
 | 3 Clue vertical slice | done (all 7 clue types already in the slice) |
-| 4 All clues, facts, scaling | in progress: full clue build running in background |
-| 5 Scheduler | code + tests done; export waits for the clue build |
-| 6 Web game core | done (e2e 10/10 on phone + desktop, with a partial dev export) |
+| 4 All clues, facts, scaling | done: 2,145 clue sets, 104 KB per district, leak check PASS |
+| 5 Scheduler | done: 365 days + 320 practice, repair settled (510 weak districts excluded) |
+| 6 Web game core | done (e2e 10/10 on phone + desktop with the real export) |
 | 7 Meta features | done (stats, streak, archive, practice, discovered map, settings, tutorial, storage v2 + migrations) |
-| 8 Art direction + polish | done: Lighthouse 100x4, OG image, dark mode, bot playtest (docs/qa/playtest.md) |
+| 8 Art direction + polish | done; redesigned ("Legend", design/), Lighthouse 100x4 after redesign |
 | 9 Deployment | workflows done (deploy, schedule-runway); Pages must be enabled manually |
-| 10 Portfolio polish | README + docs/PIPELINE.md drafted; placeholders __PYCOV__ etc. to fill |
-| 11 Final audit | pending |
+| 10 Portfolio polish | done: README numbers filled, demo GIF + phone shots re-recorded |
+| 11 Final audit | done: fresh clone 252 MB; lint, 86 py + 41 web tests, build, e2e 10/10 all pass; CI green |
 
 ## Phase 0 · acceptance criteria
 - [x] Folder structure (`pipeline/src/unmapped/*`, `config/`, `data/` gitignored, `web/`, `docs/`, `.github/workflows/`)
@@ -27,7 +27,7 @@ Phase 4/5 data build running; phases 6-9 code done; phase 10 docs drafted
 - [x] MIT licence, attribution page, README skeleton, decision log
 - [x] Vite + TS placeholder page, Vitest, Playwright smoke test (phone + desktop)
 - [x] `make lint test` passes locally
-- [ ] CI green on GitHub; deploy workflow ready
+- [x] CI green on GitHub; deploy workflow ready
 
 ## Phase 1 · acceptance criteria
 - [x] docs/GAME_DESIGN.md: rules, formulas, clue order/costs, ramp, share format, edge cases
@@ -56,14 +56,5 @@ Phase 4/5 data build running; phases 6-9 code done; phase 10 docs drafted
 - Data hosts blocked by the sandbox network; substitutions recorded in docs/DECISIONS.md D2.
 
 ## Next step (resume here)
-1. Clue build: `uv run unmapped clues --workers 8` runs in the background, logging to data/interim/logs/clues.log
-   (count: `ls data/interim/clues | wc -l`, target ~2145). If the container restarted, re-run it: finished districts are skipped.
-1b. Districts rendered before the silhouette size fix (commit "fix(clues): cap silhouette size") may exceed 150 KB:
-   re-render those with force (see pipeline_steps._build_one with force=True) before export.
-2. Then: `uv run unmapped repair` → `uv run unmapped export` → `uv run unmapped leakcheck` → `uv run unmapped playtest`.
-   (web/public/puzzles currently holds a PARTIAL DEV export: overwrite it.)
-3. Remove the `web/public/puzzles/` and `web/public/clues/` lines from .gitignore, prune unused clue assets
-   (export.build.prune_unused_assets), check size budget, commit data.
-4. Python coverage is 36% (network modules untested): add offline tests for facts/card, par, distinct, render, export.build.
-5. README: fill __PYCOV__, __WEBCOV__ (94), __NDIST__, __NCOUNTRY__, __NDAYS__; make docs/media/demo.gif + phone screenshots.
-6. Make CI green (e2e needs the committed data), then the Phase 11 audit (clean clone), tag v1.0.0, open the PR via gh api REST.
+Done. Remaining for the owner: enable GitHub Pages (Settings → Pages → Source: GitHub Actions) and merge the PR into main.
+Optional follow-up: re-render the vector clues with the redesign palette (design/review.md, known gaps).
