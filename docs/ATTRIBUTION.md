@@ -14,5 +14,7 @@ The source code is MIT-licensed. The game's data assets are derived from the fol
 | OpenStreetMap via Protomaps v4 PMTiles | Roads clue, local place names, guessing basemap | ODbL 1.0 | © OpenStreetMap contributors; Protomaps |
 | Natural Earth | Fame signal (populated places), country names | Public domain | Made with Natural Earth |
 | Noto Sans (Regular, Medium, Italic) glyph ranges from protomaps/basemaps-assets | Map labels | SIL Open Font License 1.1 | Google / Noto project; packaged by Protomaps |
+| Bricolage Grotesque (variable, latin + latin-ext) | Display type | SIL Open Font License 1.1 | The Bricolage Grotesque Project Authors (Atelier Triay); files via Fontsource, licence in `web/public/fonts/web/` |
+| Public Sans (variable, latin + latin-ext) | Text type | SIL Open Font License 1.1 | The Public Sans Project Authors (USWDS); files via Fontsource, licence in `web/public/fonts/web/` |
 
 OpenStreetMap data is © OpenStreetMap contributors and available under the Open Database Licence; the in-game map shows this attribution.

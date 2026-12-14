@@ -37,8 +37,8 @@ test('first visit shows the tutorial, then the home screen', async ({ page }) =>
   await page.goto('./');
   await expect(page.getByRole('dialog', { name: 'How to play' })).toBeVisible();
   await page.getByRole('button', { name: 'Let’s play' }).click();
-  await expect(page.locator('.hero-title')).toContainText('Unmapped');
-  await expect(page.locator('.folder-tab')).toHaveText('Case #2');
+  await expect(page.locator('.hero-title')).toContainText('No map.');
+  await expect(page.locator('.day-no')).toHaveText('#2');
   await page.reload();
   await expect(page.getByRole('dialog', { name: 'How to play' })).toHaveCount(0);
 });
@@ -93,7 +93,7 @@ test('a half-played puzzle resumes where it was left', async ({ page }) => {
   await page.locator('.actions .btn').first().click();
   await guessAt(page, 0.5, 0.5);
   await page.goto('./');
-  await expect(page.locator('.play-btn')).toContainText('Continue · round 2 of 5');
+  await expect(page.locator('.play-btn')).toContainText('Continue with round 2 of 5');
   await page.locator('.play-btn').click();
   await expect(page.locator('.round-label')).toHaveText('Round 2 of 5');
   await expect(page.locator('.cap')).toContainText('100');

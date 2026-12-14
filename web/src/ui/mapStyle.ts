@@ -15,31 +15,31 @@ export interface MapPalette {
 }
 
 export const LIGHT: MapPalette = {
-  ocean: '#c9dbdd',
-  land: '#f3efe6',
-  forest: '#dfe6d2',
-  grass: '#ebeadb',
-  barren: '#efe5d3',
-  ice: '#fbfbf8',
-  border: '#8a8174',
-  region: '#cfc7b8',
-  label: '#3d4a4e',
-  labelHalo: '#f3efe6',
-  city: '#5f6b6e',
+  ocean: '#d3e1ea',
+  land: '#f1f0e9',
+  forest: '#e1e8d7',
+  grass: '#eaece0',
+  barren: '#efebe0',
+  ice: '#fbfbf9',
+  border: '#8d918c',
+  region: '#d3d5cd',
+  label: '#3a4246',
+  labelHalo: '#f1f0e9',
+  city: '#5b6266',
 };
 
 export const DARK: MapPalette = {
-  ocean: '#0b161c',
-  land: '#2f4148',
-  forest: '#2b453d',
-  grass: '#334545',
-  barren: '#3d4244',
-  ice: '#4a5a60',
-  border: '#9fb1b6',
-  region: '#465a61',
-  label: '#d6dfe0',
-  labelHalo: '#1b282e',
-  city: '#a9b7ba',
+  ocean: '#0f1416',
+  land: '#272d30',
+  forest: '#25322a',
+  grass: '#2a3131',
+  barren: '#303437',
+  ice: '#3d4548',
+  border: '#8f989c',
+  region: '#3a4246',
+  label: '#d5dadb',
+  labelHalo: '#141819',
+  city: '#a3abaf',
 };
 
 const BASE = import.meta.env.BASE_URL;

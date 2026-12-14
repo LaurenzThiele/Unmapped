@@ -23,7 +23,7 @@ function header(ctx: Ctx): HTMLElement {
     h(
       'a',
       { class: 'brand', href: '#/', 'aria-label': 'Unmapped home' },
-      h('span', { class: 'brand-name' }, 'Un', h('span', { class: 'stamp' }, 'mapped')),
+      h('span', { class: 'brand-name' }, h('span', { class: 'un' }, 'Un'), 'mapped'),
       ctx.today >= 1 && ctx.today <= ctx.index.days ? h('span', { class: 'brand-no' }, `#${ctx.today}`) : null,
     ),
     btn(ICONS.help, 'How to play', () => showHelp(ctx)),
@@ -43,7 +43,7 @@ export async function startApp(app: HTMLElement): Promise<void> {
     const changed = root.dataset.theme !== (dark ? 'dark' : 'light');
     root.dataset.theme = dark ? 'dark' : 'light';
     root.dataset.palette = st.palette;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#172126' : '#f3efe6');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#141819' : '#f7f7f3');
     setSound(st.sound);
     if (changed) window.dispatchEvent(new Event('unmapped:theme'));
   };

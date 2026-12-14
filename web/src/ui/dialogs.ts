@@ -31,7 +31,7 @@ export function showHelp(ctx: Ctx, firstTime = false): void {
     h('p', {}, 'Guesses inside the district or within 25 km score the full maximum. Points fade smoothly with distance: about 97 % at 500 km, half at 2,500 km, almost nothing on the wrong continent.'),
     h('p', {}, `Rounds count ×${GAME.round_multipliers.join(', ×')}: the hard ones matter most. The best possible day is 1,000.`),
     h('p', {}, 'Each district has a ', h('b', {}, 'par'), ': the number of clues a strong player would probably use.'),
-    h('p', {}, `Share squares: ${square(90, pal)} 80+ · ${square(60, pal)} 50+ · ${square(30, pal)} 20+ · ${square(0, pal)} below 20 points (before multipliers).`),
+    h('p', {}, `Share squares, before multipliers: ${square(90, pal)} 80 or more, ${square(60, pal)} 50 or more, ${square(30, pal)} 20 or more, ${square(0, pal)} below 20.`),
     h('p', { class: 'fineprint' }, 'A new puzzle unlocks at your local midnight. No account, no ads, no tracking: your progress stays in this browser.'),
     firstTime
       ? h('button', { class: 'btn btn-primary btn-block', onclick: () => document.querySelector<HTMLDialogElement>('dialog.modal')?.close() }, 'Let’s play')
@@ -78,7 +78,7 @@ export function showStats(ctx: Ctx): void {
     h('h3', {}, 'Daily scores'),
     histo,
     s.played ? h('p', { class: 'fineprint' }, `On average you use ${s.avgClues.toFixed(1)} clues per round.`) : h('p', { class: 'fineprint' }, 'Finish a daily puzzle to start your stats.'),
-    h('p', { class: 'fineprint' }, `Practice games played: ${ctx.store.state.practice.played} · best ${ctx.store.state.practice.best}`),
+    h('p', { class: 'fineprint' }, `Practice games played: ${ctx.store.state.practice.played}. Best score: ${ctx.store.state.practice.best}.`),
   );
   openModal('Statistics', body);
 }

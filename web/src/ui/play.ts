@@ -17,6 +17,7 @@ import { shareText, square } from '../game/share';
 import { clear, countUp, h } from '../lib/dom';
 import type { GameRecord, Mode } from '../state/storage';
 import { CLUES } from './clues';
+import { miniStrip } from './home';
 import type { Ctx } from './context';
 import { showStats } from './dialogs';
 import { formatDistance, formatNumber, formatTemp, MONTHS } from './format';
@@ -25,6 +26,17 @@ import { play } from './sound';
 import { toast } from './toast';
 
 type Cleanup = () => void;
+
+const DIRECTIONS: Record<string, string> = {
+  N: 'north',
+  NE: 'north-east',
+  E: 'east',
+  SE: 'south-east',
+  S: 'south',
+  SW: 'south-west',
+  W: 'west',
+  NW: 'north-west',
+};
 
 function scoreClass(base: number): string {
   if (base >= 80) return 's-good';
@@ -58,7 +70,7 @@ function saveRecord(ctx: Ctx, g: GameRecord): void {
 
 export async function renderGame(root: HTMLElement, ctx: Ctx, mode: Mode, n: number | null): Promise<Cleanup> {
   clear(root);
-  root.append(h('div', { class: 'loading', role: 'status' }, 'Opening today’s case file…'));
+  root.append(h('div', { class: 'loading', role: 'status' }, 'Loading the puzzle…'));
   let puzzle: Puzzle;
   try {
     puzzle = await loadPuzzle(ctx, mode, n);
@@ -96,7 +108,7 @@ export async function renderGame(root: HTMLElement, ctx: Ctx, mode: Mode, n: num
   const capEl = h('span', { class: 'cap', 'aria-live': 'polite' });
   const roundbar = h('div', { class: 'roundbar' }, pips, roundLabel, roundMult, capEl);
   const tabClues = h('button', { role: 'tab', 'aria-selected': 'true', id: 'tab-clues' }, 'Clues');
-  const tabMap = h('button', { role: 'tab', 'aria-selected': 'false', id: 'tab-map' }, 'Map · guess');
+  const tabMap = h('button', { role: 'tab', 'aria-selected': 'false', id: 'tab-map' }, 'Map');
   const seg = h('div', { class: 'seg', role: 'tablist' }, tabClues, tabMap);
   const paneClues = h('section', { class: 'pane pane-clues', 'aria-label': 'Clues' });
   const mapBox = h('div', { class: 'map-box' });
@@ -126,6 +138,7 @@ export async function renderGame(root: HTMLElement, ctx: Ctx, mode: Mode, n: num
 
   let pending: LonLat | null = null;
   let viewing = 0;
+  let fresh = -1; // index of a clue revealed just now, for the fill animation
 
   const startRound = (): void => {
     const i = game.rounds.length;
@@ -172,7 +185,13 @@ export async function renderGame(root: HTMLElement, ctx: Ctx, mode: Mode, n: num
     const card = h(
       'div',
       { class: 'clue-card' },
-      h('div', { class: 'clue-head' }, h('h2', {}, meta.title), h('span', { class: 'clue-no' }, `clue ${viewing + 1}/${CLUES.length}`)),
+      h(
+        'div',
+        { class: 'clue-head' },
+        h('span', { class: `chip k${viewing + 1}`, 'aria-hidden': 'true' }),
+        h('h2', {}, meta.title),
+        h('span', { class: 'clue-no' }, `clue ${viewing + 1} of ${CLUES.length}`),
+      ),
       h('div', { class: 'clue-img-wrap' }, img),
       h('p', { class: 'clue-hint' }, meta.hint),
       meta.legend
@@ -182,13 +201,14 @@ export async function renderGame(root: HTMLElement, ctx: Ctx, mode: Mode, n: num
         ? h('div', { class: 'ramp' }, h('div', { class: 'ramp-bar', style: `background:${meta.ramp.gradient}` }), h('div', { class: 'ramp-ends' }, h('span', {}, meta.ramp.low), h('span', {}, meta.ramp.high)))
         : null,
     );
-    const tabs = h('div', { class: 'clue-tabs', 'aria-label': 'Revealed clues' });
+    const tabs = h('div', { class: 'clue-tabs strip', 'aria-label': 'Revealed clues' });
     CLUES.forEach((c, k) => {
       if (k < game.revealed) {
         const b = h(
           'button',
-          { class: 'clue-tab', 'aria-label': `Show clue ${k + 1}: ${c.title}`, 'aria-current': String(k === viewing) },
-          h('img', { src: clueUrl(round.clues[k]), alt: '', loading: 'lazy' }),
+          { class: `clue-tab cell on k${k + 1}${k === fresh ? ' fresh' : ''}`, 'aria-label': `Show clue ${k + 1}: ${c.title}`, 'aria-current': String(k === viewing) },
+          h('span', { class: 'full' }, c.title),
+          h('span', { class: 'short', 'aria-hidden': 'true' }, String(k + 1)),
         );
         b.addEventListener('click', () => {
           viewing = k;
@@ -196,21 +216,23 @@ export async function renderGame(root: HTMLElement, ctx: Ctx, mode: Mode, n: num
         });
         tabs.append(b);
       } else {
-        tabs.append(h('div', { class: 'clue-tab locked', 'aria-hidden': 'true' }, String(k + 1)));
+        tabs.append(h('div', { class: 'clue-tab cell locked', 'aria-hidden': 'true' }, `−${GAME.clue_caps[k - 1] - GAME.clue_caps[k]}`));
       }
     });
     const cost = nextClueCost(game);
     const revealBtn = h(
       'button',
       { class: 'btn btn-block', disabled: !canReveal(game) },
-      canReveal(game) ? [`Reveal ${CLUES[game.revealed].title.toLowerCase()} `, h('small', {}, `(−${cost} pts)`)] : 'All clues revealed',
+      canReveal(game) ? [`Reveal ${CLUES[game.revealed].title.toLowerCase()}`, h('small', {}, `−${cost}`, h('span', { class: 'pts-word' }, ' pts'))] : 'All clues revealed',
     );
     revealBtn.addEventListener('click', () => {
       game = reveal(game);
       viewing = game.revealed - 1;
+      fresh = viewing;
       saveRecord(ctx, game);
       play('reveal');
       renderClues(round);
+      fresh = -1;
     });
     const toMap = h('button', { class: 'btn btn-primary btn-block guess-btn' }, 'Guess on the map');
     toMap.addEventListener('click', () => setTab('map'));
@@ -256,7 +278,7 @@ export async function renderGame(root: HTMLElement, ctx: Ctx, mode: Mode, n: num
     const dir = compass(o.result.bearing);
     const badge = h('div', { class: `score-badge ${scoreClass(r.base)}`, 'aria-hidden': 'true' }, '0');
     countUp(badge, r.base, 700);
-    const line = o.result.inside ? 'Spot on: inside the district!' : `${formatDistance(r.km, units)} away ${dir.arrow}`;
+    const line = o.result.inside ? 'Spot on: inside the district' : `${formatDistance(r.km, units)} off: it lies ${DIRECTIONS[dir.label]} of your guess`;
     const par = round.par;
     const parText = r.clues === par ? 'right on par' : r.clues < par ? `${par - r.clues} under par` : `${r.clues - par} over par`;
     const last = i + 1 >= GAME.rounds;
@@ -284,10 +306,10 @@ export async function renderGame(root: HTMLElement, ctx: Ctx, mode: Mode, n: num
             'div',
             {},
             h('div', { class: 'result-line' }, line),
-            h('div', { class: 'result-sub' }, `${r.base} of max ${o.cap} pts × ${GAME.round_multipliers[i]} = ${r.points}`),
-            h('div', { class: 'result-sub' }, `${r.clues} clue${r.clues > 1 ? 's' : ''} · par ${par} (${parText})`),
+            h('div', { class: 'result-sub' }, `${r.base} of a possible ${o.cap}, ×${GAME.round_multipliers[i]} = ${r.points} points`),
           ),
         ),
+        h('div', { class: 'result-clues' }, miniStrip(r.clues), h('span', {}, `${r.clues} clue${r.clues > 1 ? 's' : ''}, par ${par}: ${parText}`)),
         placeCard(round, units),
         next,
       ),
@@ -317,7 +339,8 @@ export function placeCard(round: Round, units: 'km' | 'mi'): HTMLElement {
     'div',
     { class: 'place' },
     h('h3', { class: 'place-name' }, c.name),
-    h('p', { class: 'place-where' }, `${where} · ${c.level}`),
+    h('p', { class: 'place-where' }, where),
+    h('p', { class: 'place-level' }, c.level.charAt(0).toUpperCase() + c.level.slice(1)),
     h(
       'div',
       { class: 'facts' },
@@ -369,8 +392,13 @@ function renderSummary(root: HTMLElement, ctx: Ctx, puzzle: Puzzle, game: GameRe
       h(
         'div',
         { class: 'row' },
-        h('span', { class: 'row-sq', 'aria-hidden': 'true' }, square(r.base, palette)),
-        h('div', {}, h('div', { class: 'row-name' }, r.name), h('div', { class: 'row-sub' }, `${r.country} · ${r.km === 0 ? 'inside' : formatDistance(r.km, units)} · ${r.clues} clue${r.clues > 1 ? 's' : ''}`)),
+        h('span', { class: `row-sq ${scoreClass(r.base)}`, 'aria-hidden': 'true', title: square(r.base, palette) }),
+        h(
+          'div',
+          {},
+          h('div', { class: 'row-name' }, r.name),
+          h('div', { class: 'row-sub' }, h('span', {}, `${r.country}, ${r.km === 0 ? 'inside' : formatDistance(r.km, units)}`), miniStrip(r.clues)),
+        ),
         h('div', { class: 'row-pts' }, String(r.points), h('small', {}, `×${GAME.round_multipliers[i]}`)),
       ),
     ),

@@ -57,7 +57,7 @@ export function renderDiscovered(root: HTMLElement, ctx: Ctx): () => void {
   void gm.whenReady().then(() => {
     const m = gm.map;
     m.addSource('fog', { type: 'geojson', data: fogGeoJSON(found) });
-    m.addLayer({ id: 'fog', type: 'fill', source: 'fog', paint: { 'fill-color': isDark() ? '#000000' : '#1f2a2e', 'fill-opacity': isDark() ? 0.6 : 0.45 } });
+    m.addLayer({ id: 'fog', type: 'fill', source: 'fog', paint: { 'fill-color': isDark() ? '#000000' : '#15191b', 'fill-opacity': isDark() ? 0.6 : 0.45 } });
     const points: GeoJSON.FeatureCollection = {
       type: 'FeatureCollection',
       features: found.map((d) => ({ type: 'Feature', properties: { base: d.base, name: d.name }, geometry: { type: 'Point', coordinates: d.centre } })),
@@ -71,7 +71,7 @@ export function renderDiscovered(root: HTMLElement, ctx: Ctx): () => void {
         'circle-radius': 6,
         'circle-stroke-width': 2,
         'circle-stroke-color': '#fff',
-        'circle-color': ['step', ['get', 'base'], '#c8553d', 20, '#e07b39', 50, '#d9a92c', 80, '#3f8f5a'],
+        'circle-color': ['step', ['get', 'base'], '#c44034', 20, '#e08a3c', 50, '#e8c45a', 80, '#2e8a4a'],
       },
     });
     const latest = [...found].sort((a, b) => b.when.localeCompare(a.when))[0];

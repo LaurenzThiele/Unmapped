@@ -97,7 +97,7 @@ export class GameMap {
 
   private addOverlays(): void {
     const m = this.map;
-    const accent = '#c8553d';
+    const accent = '#c44034'; // the district is red, as in the shape clue
     m.addSource('answer', { type: 'geojson', data: EMPTY });
     m.addSource('miss', { type: 'geojson', data: EMPTY });
     m.addLayer({ id: 'answer-fill', type: 'fill', source: 'answer', paint: { 'fill-color': accent, 'fill-opacity': 0.35 } });
@@ -107,7 +107,7 @@ export class GameMap {
       type: 'line',
       source: 'miss',
       layout: { 'line-cap': 'round' },
-      paint: { 'line-color': isDark() ? '#f3efe6' : '#1f2a2e', 'line-width': 2, 'line-dasharray': [1, 2] },
+      paint: { 'line-color': isDark() ? '#eceee8' : '#15191b', 'line-width': 2, 'line-dasharray': [1, 2] },
     });
   }
 
