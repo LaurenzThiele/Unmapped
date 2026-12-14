@@ -23,3 +23,12 @@ The build sandbox only reaches GitHub, package registries, `*.amazonaws.com` and
 | Protomaps basemap build server | Low-zoom extract of the same Protomaps v4 PMTiles | ODbL | — |
 
 The originals are listed under "Optional upgrades" in the README.
+
+## 2026-12-14 · D3 · Scoring parameters
+- **Decision:** clue caps 100/95/89/81/71/59/45; distance fraction `2^-((max(0,d-25)/2500)^2)`.
+- **Alternatives:** the brief's 100→20 caps with exponential decay (half at ~1,000 km); the grid's lowest-loss point (half 3,000 km, power 2.5).
+- **Reason:** simulation showed the brief's values give experts < 450/1000; the lowest-loss point pays ≥ 88 % for anything within 1,500 km, which removes the reward for precision. See docs/GAME_DESIGN.md §6.
+
+## 2026-12-14 · D4 · GitHub Pages enablement
+- **Decision:** ship `.github/workflows/deploy.yml` (actions/deploy-pages) and document enabling Pages ("Settings → Pages → Source: GitHub Actions") as the one manual step.
+- **Reason:** the GitHub API path for Pages settings is not permitted from the build environment.

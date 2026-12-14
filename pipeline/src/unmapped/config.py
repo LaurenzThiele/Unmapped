@@ -17,6 +17,7 @@ CLUE_TYPES = ("climate", "landcover", "terrain", "lights", "roads", "names", "si
 class DistanceConfig(BaseModel):
     half_km: float = Field(gt=0)
     full_km: float = Field(ge=0)
+    power: float = Field(gt=0)
 
 
 class GameConfig(BaseModel):

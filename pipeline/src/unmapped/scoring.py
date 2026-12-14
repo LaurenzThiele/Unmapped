@@ -35,7 +35,7 @@ def initial_bearing_deg(lat1: float, lon1: float, lat2: float, lon2: float) -> f
 def distance_fraction(distance_km: float, cfg: GameConfig) -> float:
     """Share of the round cap earned for a guess ``distance_km`` from the district edge."""
     d = max(0.0, distance_km - cfg.distance.full_km)
-    return math.exp(-math.log(2) * d / cfg.distance.half_km)
+    return 2.0 ** (-((d / cfg.distance.half_km) ** cfg.distance.power))
 
 
 def round_cap(clues_revealed: int, cfg: GameConfig) -> int:

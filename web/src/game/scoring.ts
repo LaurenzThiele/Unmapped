@@ -28,7 +28,7 @@ export function initialBearingDeg(lat1: number, lon1: number, lat2: number, lon2
 
 export function distanceFraction(distanceKm: number, cfg: GameConfig): number {
   const d = Math.max(0, distanceKm - cfg.distance.full_km);
-  return Math.exp((-Math.LN2 * d) / cfg.distance.half_km);
+  return 2 ** -((d / cfg.distance.half_km) ** cfg.distance.power);
 }
 
 export function roundCap(cluesRevealed: number, cfg: GameConfig): number {

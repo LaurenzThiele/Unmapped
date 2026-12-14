@@ -7,347 +7,347 @@
  {
   "distance_km": 0,
   "clues": 2,
-  "score": 90
+  "score": 95
  },
  {
   "distance_km": 0,
   "clues": 3,
-  "score": 80
+  "score": 89
  },
  {
   "distance_km": 0,
   "clues": 4,
-  "score": 65
+  "score": 81
  },
  {
   "distance_km": 0,
   "clues": 5,
-  "score": 50
+  "score": 71
  },
  {
   "distance_km": 0,
   "clues": 6,
-  "score": 35
- },
- {
-  "distance_km": 0,
-  "clues": 7,
-  "score": 20
- },
- {
-  "distance_km": 10,
-  "clues": 1,
-  "score": 100
- },
- {
-  "distance_km": 10,
-  "clues": 2,
-  "score": 90
- },
- {
-  "distance_km": 10,
-  "clues": 3,
-  "score": 80
- },
- {
-  "distance_km": 10,
-  "clues": 4,
-  "score": 65
- },
- {
-  "distance_km": 10,
-  "clues": 5,
-  "score": 50
- },
- {
-  "distance_km": 10,
-  "clues": 6,
-  "score": 35
- },
- {
-  "distance_km": 10,
-  "clues": 7,
-  "score": 20
- },
- {
-  "distance_km": 25,
-  "clues": 1,
-  "score": 100
- },
- {
-  "distance_km": 25,
-  "clues": 2,
-  "score": 90
- },
- {
-  "distance_km": 25,
-  "clues": 3,
-  "score": 80
- },
- {
-  "distance_km": 25,
-  "clues": 4,
-  "score": 65
- },
- {
-  "distance_km": 25,
-  "clues": 5,
-  "score": 50
- },
- {
-  "distance_km": 25,
-  "clues": 6,
-  "score": 35
- },
- {
-  "distance_km": 25,
-  "clues": 7,
-  "score": 20
- },
- {
-  "distance_km": 26,
-  "clues": 1,
-  "score": 100
- },
- {
-  "distance_km": 26,
-  "clues": 2,
-  "score": 90
- },
- {
-  "distance_km": 26,
-  "clues": 3,
-  "score": 80
- },
- {
-  "distance_km": 26,
-  "clues": 4,
-  "score": 65
- },
- {
-  "distance_km": 26,
-  "clues": 5,
-  "score": 50
- },
- {
-  "distance_km": 26,
-  "clues": 6,
-  "score": 35
- },
- {
-  "distance_km": 26,
-  "clues": 7,
-  "score": 20
- },
- {
-  "distance_km": 100,
-  "clues": 1,
-  "score": 93
- },
- {
-  "distance_km": 100,
-  "clues": 2,
-  "score": 84
- },
- {
-  "distance_km": 100,
-  "clues": 3,
-  "score": 74
- },
- {
-  "distance_km": 100,
-  "clues": 4,
-  "score": 60
- },
- {
-  "distance_km": 100,
-  "clues": 5,
-  "score": 46
- },
- {
-  "distance_km": 100,
-  "clues": 6,
-  "score": 32
- },
- {
-  "distance_km": 100,
-  "clues": 7,
-  "score": 19
- },
- {
-  "distance_km": 333.3,
-  "clues": 1,
-  "score": 74
- },
- {
-  "distance_km": 333.3,
-  "clues": 2,
-  "score": 66
- },
- {
-  "distance_km": 333.3,
-  "clues": 3,
   "score": 59
  },
  {
+  "distance_km": 0,
+  "clues": 7,
+  "score": 45
+ },
+ {
+  "distance_km": 10,
+  "clues": 1,
+  "score": 100
+ },
+ {
+  "distance_km": 10,
+  "clues": 2,
+  "score": 95
+ },
+ {
+  "distance_km": 10,
+  "clues": 3,
+  "score": 89
+ },
+ {
+  "distance_km": 10,
+  "clues": 4,
+  "score": 81
+ },
+ {
+  "distance_km": 10,
+  "clues": 5,
+  "score": 71
+ },
+ {
+  "distance_km": 10,
+  "clues": 6,
+  "score": 59
+ },
+ {
+  "distance_km": 10,
+  "clues": 7,
+  "score": 45
+ },
+ {
+  "distance_km": 25,
+  "clues": 1,
+  "score": 100
+ },
+ {
+  "distance_km": 25,
+  "clues": 2,
+  "score": 95
+ },
+ {
+  "distance_km": 25,
+  "clues": 3,
+  "score": 89
+ },
+ {
+  "distance_km": 25,
+  "clues": 4,
+  "score": 81
+ },
+ {
+  "distance_km": 25,
+  "clues": 5,
+  "score": 71
+ },
+ {
+  "distance_km": 25,
+  "clues": 6,
+  "score": 59
+ },
+ {
+  "distance_km": 25,
+  "clues": 7,
+  "score": 45
+ },
+ {
+  "distance_km": 26,
+  "clues": 1,
+  "score": 100
+ },
+ {
+  "distance_km": 26,
+  "clues": 2,
+  "score": 95
+ },
+ {
+  "distance_km": 26,
+  "clues": 3,
+  "score": 89
+ },
+ {
+  "distance_km": 26,
+  "clues": 4,
+  "score": 81
+ },
+ {
+  "distance_km": 26,
+  "clues": 5,
+  "score": 71
+ },
+ {
+  "distance_km": 26,
+  "clues": 6,
+  "score": 59
+ },
+ {
+  "distance_km": 26,
+  "clues": 7,
+  "score": 45
+ },
+ {
+  "distance_km": 100,
+  "clues": 1,
+  "score": 100
+ },
+ {
+  "distance_km": 100,
+  "clues": 2,
+  "score": 95
+ },
+ {
+  "distance_km": 100,
+  "clues": 3,
+  "score": 89
+ },
+ {
+  "distance_km": 100,
+  "clues": 4,
+  "score": 81
+ },
+ {
+  "distance_km": 100,
+  "clues": 5,
+  "score": 71
+ },
+ {
+  "distance_km": 100,
+  "clues": 6,
+  "score": 59
+ },
+ {
+  "distance_km": 100,
+  "clues": 7,
+  "score": 45
+ },
+ {
+  "distance_km": 333.3,
+  "clues": 1,
+  "score": 99
+ },
+ {
+  "distance_km": 333.3,
+  "clues": 2,
+  "score": 94
+ },
+ {
+  "distance_km": 333.3,
+  "clues": 3,
+  "score": 88
+ },
+ {
   "distance_km": 333.3,
   "clues": 4,
-  "score": 48
+  "score": 80
  },
  {
   "distance_km": 333.3,
   "clues": 5,
-  "score": 37
+  "score": 70
  },
  {
   "distance_km": 333.3,
   "clues": 6,
-  "score": 26
+  "score": 58
  },
  {
   "distance_km": 333.3,
   "clues": 7,
-  "score": 15
+  "score": 45
  },
  {
   "distance_km": 500,
   "clues": 1,
-  "score": 62
+  "score": 98
  },
  {
   "distance_km": 500,
   "clues": 2,
-  "score": 56
+  "score": 93
  },
  {
   "distance_km": 500,
   "clues": 3,
-  "score": 50
+  "score": 87
  },
  {
   "distance_km": 500,
+  "clues": 4,
+  "score": 79
+ },
+ {
+  "distance_km": 500,
+  "clues": 5,
+  "score": 69
+ },
+ {
+  "distance_km": 500,
+  "clues": 6,
+  "score": 58
+ },
+ {
+  "distance_km": 500,
+  "clues": 7,
+  "score": 44
+ },
+ {
+  "distance_km": 1000,
+  "clues": 1,
+  "score": 90
+ },
+ {
+  "distance_km": 1000,
+  "clues": 2,
+  "score": 85
+ },
+ {
+  "distance_km": 1000,
+  "clues": 3,
+  "score": 80
+ },
+ {
+  "distance_km": 1000,
+  "clues": 4,
+  "score": 73
+ },
+ {
+  "distance_km": 1000,
+  "clues": 5,
+  "score": 64
+ },
+ {
+  "distance_km": 1000,
+  "clues": 6,
+  "score": 53
+ },
+ {
+  "distance_km": 1000,
+  "clues": 7,
+  "score": 40
+ },
+ {
+  "distance_km": 2500,
+  "clues": 1,
+  "score": 51
+ },
+ {
+  "distance_km": 2500,
+  "clues": 2,
+  "score": 48
+ },
+ {
+  "distance_km": 2500,
+  "clues": 3,
+  "score": 45
+ },
+ {
+  "distance_km": 2500,
   "clues": 4,
   "score": 41
  },
  {
-  "distance_km": 500,
+  "distance_km": 2500,
   "clues": 5,
-  "score": 31
+  "score": 36
  },
  {
-  "distance_km": 500,
+  "distance_km": 2500,
   "clues": 6,
-  "score": 22
- },
- {
-  "distance_km": 500,
-  "clues": 7,
-  "score": 12
- },
- {
-  "distance_km": 1000,
-  "clues": 1,
-  "score": 38
- },
- {
-  "distance_km": 1000,
-  "clues": 2,
-  "score": 34
- },
- {
-  "distance_km": 1000,
-  "clues": 3,
   "score": 30
  },
  {
-  "distance_km": 1000,
-  "clues": 4,
-  "score": 25
- },
- {
-  "distance_km": 1000,
-  "clues": 5,
-  "score": 19
- },
- {
-  "distance_km": 1000,
-  "clues": 6,
-  "score": 13
- },
- {
-  "distance_km": 1000,
+  "distance_km": 2500,
   "clues": 7,
-  "score": 8
+  "score": 23
  },
  {
-  "distance_km": 2500,
+  "distance_km": 5000,
   "clues": 1,
-  "score": 9
- },
- {
-  "distance_km": 2500,
-  "clues": 2,
-  "score": 8
- },
- {
-  "distance_km": 2500,
-  "clues": 3,
-  "score": 7
- },
- {
-  "distance_km": 2500,
-  "clues": 4,
   "score": 6
  },
  {
-  "distance_km": 2500,
-  "clues": 5,
-  "score": 4
- },
- {
-  "distance_km": 2500,
-  "clues": 6,
-  "score": 3
- },
- {
-  "distance_km": 2500,
-  "clues": 7,
-  "score": 2
- },
- {
-  "distance_km": 5000,
-  "clues": 1,
-  "score": 1
- },
- {
   "distance_km": 5000,
   "clues": 2,
-  "score": 1
+  "score": 6
  },
  {
   "distance_km": 5000,
   "clues": 3,
-  "score": 1
+  "score": 6
  },
  {
   "distance_km": 5000,
   "clues": 4,
-  "score": 0
+  "score": 5
  },
  {
   "distance_km": 5000,
   "clues": 5,
-  "score": 0
+  "score": 5
  },
  {
   "distance_km": 5000,
   "clues": 6,
-  "score": 0
+  "score": 4
  },
  {
   "distance_km": 5000,
   "clues": 7,
-  "score": 0
+  "score": 3
  },
  {
   "distance_km": 12000,

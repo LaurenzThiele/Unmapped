@@ -44,5 +44,25 @@ def export_scoring_cases() -> None:
     typer.echo(f"wrote {len(cases)} cases to {out.relative_to(paths.ROOT)}")
 
 
+@app.command()
+def simulate(seed: int = 7, days: int = 60) -> None:
+    """Phase 1: grid-search scoring parameters with simulated players."""
+    from unmapped.sim.tune import grid_search, plot_distributions, write_report
+
+    cfg = game_config()
+    results = grid_search(cfg, seed, days)
+    for r in results[:8]:
+        med = ", ".join(f"{k} {v:.0f}" for k, v in r.medians.items())
+        clu = ", ".join(f"{k} {v:.1f}" for k, v in r.mean_clues.items() if k != "random")
+        typer.echo(
+            f"{r.caps_name:7s} half={r.half_km:5.0f} p={r.power:3.1f} "
+            f"loss={r.loss:8.0f} | {med} | clues: {clu}"
+        )
+    paths.QA_DIR.mkdir(parents=True, exist_ok=True)
+    write_report(results, paths.QA_DIR / "simulation_grid.json")
+    plot_distributions(cfg, seed, paths.QA_DIR / "simulation_totals.png")
+    typer.echo("current config plotted to docs/qa/simulation_totals.png")
+
+
 if __name__ == "__main__":
     app()

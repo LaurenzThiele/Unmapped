@@ -13,10 +13,12 @@ clue_order:
   - names
   - silhouette
 # Maximum points for a round after revealing n clues (index 0 = only the free first clue).
-clue_caps: [100, 90, 80, 65, 50, 35, 20]
+clue_caps: [100, 95, 89, 81, 71, 59, 45]
 distance:
-  # score fraction = exp(-ln2 * d / half_km), d = great-circle km from district boundary
-  half_km: 700
+  # score fraction = 2 ^ -((d / half_km) ^ power), d = great-circle km beyond full_km
+  # from the district boundary. power > 1 gives a plateau near the answer.
+  half_km: 2500
+  power: 2.0
   # inside the district, or within this many km of the boundary, earns full points
   full_km: 25
 share_url: "laurenzthiele.github.io/Unmapped"

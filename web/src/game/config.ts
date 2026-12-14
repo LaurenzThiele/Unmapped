@@ -6,7 +6,7 @@ export interface GameConfig {
   round_multipliers: number[];
   clue_order: string[];
   clue_caps: number[];
-  distance: { half_km: number; full_km: number };
+  distance: { half_km: number; full_km: number; power: number };
   share_url: string;
 }
 
