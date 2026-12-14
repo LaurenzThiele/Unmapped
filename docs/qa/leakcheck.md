@@ -1,7 +1,152 @@
 # Leak check
 
-- assets checked: 140
-- puzzle files checked: 0
-- answer names searched: 56
-- result: PASS (0 problems)
+- assets checked: 39538
+- puzzle files checked: 374
+- answer names searched: 8783
+- result: FAIL (145 problems)
 
+- 01382811d63d70987f8e.svg: country name 'Cina' in place names
+- 06bda5cab16d4d291c1f.svg: country name 'Guatemala' in place names
+- 06d15fffc6cf249bd35d.svg: country name 'São Martinho' in place names
+- 075503ae2254ff001c2d.svg: country name 'México' in place names
+- 08888f7b4a4bbe242f73.svg: country name 'Peru' in place names
+- 0ae697529dd31a3a79e4.svg: country name 'São Martinho' in place names
+- 0d7c52c28d02fae5c291.svg: country name 'Makao' in place names
+- 0f70635e62ccca77b810.svg: country name 'Yaman' in place names
+- 0fc7e0453b95abed8bf6.svg: country name 'Congo' in place names
+- 119440dc3ed355658e4e.svg: country name 'Togo' in place names
+- 1fca7274f8702405d03c.svg: country name 'India' in place names
+- 21b4aa32dc7cb830ba1e.svg: country name 'Island' in place names
+- 21b4aa32dc7cb830ba1e.svg: country name 'Island' in place names
+- 2235c418efa112d87eef.svg: country name 'Siria' in place names
+- 22f94605e01edd89e825.svg: country name 'Granada' in place names
+- 24406b84bd3d312e94a5.svg: country name 'Kosowo' in place names
+- 295f3e76a4d5c5767aa4.svg: country name 'Salvador' in place names
+- 2a7eaec2dc7ae3a11e0b.svg: country name 'Lebanon' in place names
+- 2a7eaec2dc7ae3a11e0b.svg: country name 'Lebanon' in place names
+- 2e5e9982319aaefe326d.svg: country name 'Santa Lúcia' in place names
+- 3085db360d7d1e5612d0.svg: country name 'Curazao' in place names
+- 31062e3d04d680e33cf2.svg: country name 'Peru' in place names
+- 3a8bc23dc5750fbf4d65.svg: country name 'San Martín' in place names
+- 3d0780b34217286c7b8a.svg: country name 'Argentina' in place names
+- 3def41ae02b572a899be.svg: country name 'Santa Lucía' in place names
+- 3ecacf2a305275c6e58c.svg: country name 'Italia' in place names
+- 3fd95fac12cce3ab1091.svg: country name 'Dania' in place names
+- 4034f93dd90d1d543123.svg: country name 'Gâmbia' in place names
+- 45cef3b078c495a1c0cf.svg: country name 'Zambia' in place names
+- 46a7ccd1ad762da97674.svg: country name 'Бутан' in place names
+- 4cb070e577f6ab36bbbf.svg: country name 'Kongo' in place names
+- 518056ce164fd22a931b.svg: country name 'عراق' in place names
+- 518056ce164fd22a931b.svg: country name 'عمان' in place names
+- 5addc7158533be88e149.svg: country name 'China' in place names
+- 5eeb1208e2bc4f6b0edc.svg: country name 'São Martinho' in place names
+- 61a977fd059b85148738.svg: country name 'Island' in place names
+- 6491b7ecf6a515f73b5a.svg: country name 'Mali' in place names
+- 6f42af38d92f5406f94a.svg: country name 'Cuba' in place names
+- 7498db1ff5b205d6d3d1.svg: country name 'Francia' in place names
+- 7685399828e5d58c1dd8.svg: country name 'Granada' in place names
+- 7b0c0944d0f89aa936d0.svg: country name 'Lebanon' in place names
+- 7b59f46b48fec68c14e7.svg: country name 'Santa Lúcia' in place names
+- 801c1324c6d5996a6e46.svg: country name 'Мали' in place names
+- 847461de9d1f7011e1ac.svg: country name 'Luxembourg' in place names
+- 86601fb8d33a777f51fe.svg: country name 'Panamá' in place names
+- 87af2f202deaf4b97a85.svg: country name 'Benin' in place names
+- 8c9204ec93eb994c3178.svg: country name 'Cuba' in place names
+- 9424b4bad9e9fbd349d2.svg: country name 'Santa Lucía' in place names
+- 942e7a71639c1be140f7.svg: country name 'Argentina' in place names
+- 942e7a71639c1be140f7.svg: country name 'Argelia' in place names
+- 97c6ba6912b459845fec.svg: country name 'Djibouti' in place names
+- a1e3f899f2eb1c676d10.svg: country name 'Albania' in place names
+- a36c42e042f11dce9b45.svg: country name 'Perú' in place names
+- a57d0bf2b575f8cca7aa.svg: country name 'السودان' in place names
+- ac61b005f1dc8e1e1b41.svg: country name 'San Martín' in place names
+- af877a2a1fb2c3ca78c8.svg: country name 'Chile' in place names
+- b2e118f4a1b7239927de.svg: country name 'Grecia' in place names
+- b2e118f4a1b7239927de.svg: country name 'Macao' in place names
+- b3de543f4fdc4acbc3e1.svg: country name 'Cuba' in place names
+- b3f46e09d4f911a26cf5.svg: country name 'Dania' in place names
+- c3f3bb36c6c6cbe6615d.svg: country name 'Tonga' in place names
+- c9681d14f8ef58acd109.svg: country name 'Salvador' in place names
+- ca450cc01a2d4df94605.svg: country name 'Germania' in place names
+- cb53ed891b05b3c72e1c.svg: country name 'Uruguay' in place names
+- ce8f5192a9cb84f46389.svg: country name 'Bolivia' in place names
+- ceeade9339f97091cdf9.svg: country name 'Grecia' in place names
+- d01986c1934d4fe0bbcf.svg: country name 'Palestina' in place names
+- d29a8a06a8f6cf76288e.svg: country name 'El Salvador' in place names
+- d29a8a06a8f6cf76288e.svg: country name 'Salvador' in place names
+- d41ab42e728341681f0f.svg: country name 'Jordan' in place names
+- d41ab42e728341681f0f.svg: country name 'Jordan' in place names
+- d814c85fb6ca40a2b151.svg: country name 'Francia' in place names
+- da9500033f68e9523e07.svg: country name 'Líbano' in place names
+- ddc34afaa7f58dfac041.svg: country name 'Mali' in place names
+- de21762c907acb614b82.svg: country name 'Panama' in place names
+- e0a37e86c22040edac16.svg: country name 'Puerto Rico' in place names
+- e5cdb9455523c0232f08.svg: country name 'Moldova' in place names
+- e5cdb9455523c0232f08.svg: country name 'Island' in place names
+- e5cdb9455523c0232f08.svg: country name 'Island' in place names
+- e6d26992d273b6c74ab4.svg: country name 'Paraguai' in place names
+- e8b649497d1646a6ba3e.svg: country name 'Salvador' in place names
+- e91d48520678ff66d177.svg: country name 'Colombia' in place names
+- e9e7241e472db665d79a.svg: country name 'Chile' in place names
+- eb27490ec55c079f453c.svg: country name 'Bahamas' in place names
+- eb4e0061f60a7be19e08.svg: country name 'Jordan' in place names
+- f20440dab492ad260241.svg: country name 'Santa Lucía' in place names
+- f216494e6271e1a90b1c.svg: country name 'Kongo' in place names
+- f2c1133a7c6d79de1d33.svg: country name 'السودان' in place names
+- f4217ca1f5b6b760bd31.svg: country name 'Francia' in place names
+- f60ade39a984c4766d26.svg: country name 'Japan' in place names
+- f73a68784ba24c00700b.svg: country name 'Косово' in place names
+- ff8c6c64c1d3c297e265.svg: country name 'Liberia' in place names
+- 102.json: plain-text name 'Sibu'
+- 104.json: plain-text name 'Azna'
+- 117.json: plain-text name 'Balkh'
+- 12.json: plain-text name 'Hama'
+- 120.json: plain-text name 'Baku'
+- 127.json: plain-text name 'Kuta'
+- 128.json: plain-text name 'Duma'
+- 139.json: plain-text name 'Cook'
+- 142.json: plain-text name 'Boke'
+- 148.json: plain-text name 'Luau'
+- 156.json: plain-text name 'Loja'
+- 160.json: plain-text name 'Tara'
+- 164.json: plain-text name 'Mara'
+- 165.json: plain-text name 'Thar'
+- 170.json: plain-text name 'Abia'
+- 18.json: plain-text name 'Anar'
+- 19.json: plain-text name 'Lara'
+- 199.json: plain-text name 'Fria'
+- 20.json: plain-text name 'Canas'
+- 210.json: plain-text name 'Arar'
+- 220.json: plain-text name 'Yazd'
+- 230.json: plain-text name 'Eton'
+- 236.json: plain-text name 'Ahai'
+- 248.json: plain-text name 'Nong'
+- 252.json: plain-text name 'Fafi'
+- 260.json: plain-text name 'Jura'
+- 275.json: plain-text name 'Polk'
+- 283.json: plain-text name 'Gode'
+- 284.json: plain-text name 'Luau'
+- 291.json: plain-text name 'Tukh'
+- 306.json: plain-text name 'Nago'
+- 318.json: plain-text name 'Moyo'
+- 323.json: plain-text name 'Magu'
+- 346.json: plain-text name 'Fasa'
+- 360.json: plain-text name 'Labu'
+- 41.json: plain-text name 'Gbor'
+- 42.json: plain-text name 'Feni'
+- 42.json: plain-text name 'Chin'
+- 43.json: plain-text name 'Troy'
+- 47.json: plain-text name 'Puno'
+- 48.json: plain-text name 'Aleg'
+- 51.json: plain-text name 'Hita'
+- 68.json: plain-text name 'Ghor'
+- 7.json: plain-text name 'Labu'
+- 75.json: plain-text name 'Suai'
+- 78.json: plain-text name 'BEJA'
+- 87.json: plain-text name 'Tokat'
+- 90.json: plain-text name 'Oaxaca'
+- 97.json: plain-text name 'Mifi'
+- 5.json: plain-text name 'Kang'
+- 6.json: plain-text name 'Sari'
+- 6.json: plain-text name 'Davao'
+- 7.json: plain-text name 'Tolna'
