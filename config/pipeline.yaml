@@ -1,0 +1,37 @@
+# Pipeline configuration: data sources, pool filter, schedule. All URLs verified on 2026-12-14.
+seed: 20261214
+sources:
+  geoboundaries_cgaz: "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/CGAZ/geoBoundariesCGAZ_ADM{level}.gpkg"
+  geoboundaries_meta: "https://raw.githubusercontent.com/wmgeolab/geoBoundaries/main/releaseData/geoBoundariesOpen-meta.csv"
+  era5_climatology: "https://wbg-cckp.s3.amazonaws.com/data/era5-x0.25/{var}/era5-x0.25-historical/climatology-{var}-monthly-mean_era5-x0.25_era5-x0.25-historical_climatology_mean_1991-2020.nc"
+  gpw_population: "https://wbg-cckp.s3.amazonaws.com/data/pop-x0.25/popcount/gpw-v4-rev11-ssp245/timeseries-popcount-annual-mean_pop-x0.25_gpw-v4-rev11-ssp245_timeseries_mean_2010-2100.nc"
+  night_lights: "https://globalnightlight.s3.amazonaws.com/composites/j01_{ym}_ops/DNB_j01_{ym}01-{ym}{last}_global_ecm-slcorr_v10_ops.avg_rade9.tif"
+  night_lights_months: ["202401", "202403", "202404", "202409", "202410", "202411"]
+  copernicus_dem: "https://copernicus-dem-90m.s3.amazonaws.com/{name}/{name}.tif"
+  gedtm30: "https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/walkthru-earth/dem-terrain/GEDTM30/gedtm30.tif"
+  worldcover: "https://esa-worldcover.s3.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{tile}_Map.tif"
+  protomaps: "https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/protomaps/openstreetmap/v4.pmtiles"
+  natural_earth_places: "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson"
+  natural_earth_countries: "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson"
+pool:
+  min_area_km2: 150
+  max_area_km2: 120000
+  min_population: 5000
+  # countries whose ADM2 units are missing in CGAZ are filled with their ADM1 units
+  adm1_fallback: true
+  tiers: 5          # 1 = famous ... 5 = obscure
+schedule:
+  days: 365
+  practice_size: 320
+  country_gap_days: 14
+  # round r draws from these tiers (1-based round index -> allowed tiers)
+  round_tiers:
+    1: [1]
+    2: [1, 2]
+    3: [2, 3]
+    4: [3, 4]
+    5: [4, 5]
+clues:
+  image_px: 480
+  webp_quality: 72
+  max_kb_per_district: 120

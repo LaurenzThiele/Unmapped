@@ -1,0 +1,22 @@
+# Game rules. Single source of truth: the pipeline exports this to
+# web/src/generated/game-config.json (`make game-config`), and a test checks that
+# both stay in sync. Values were tuned in Phase 1 (see docs/GAME_DESIGN.md).
+launch_date: "2026-12-14"   # puzzle #1; puzzle number = days since launch + 1
+rounds: 5
+round_multipliers: [1, 1, 2, 3, 3]   # base 0-100 per round -> 1000 max
+clue_order:
+  - climate
+  - landcover
+  - terrain
+  - lights
+  - roads
+  - names
+  - silhouette
+# Maximum points for a round after revealing n clues (index 0 = only the free first clue).
+clue_caps: [100, 90, 80, 65, 50, 35, 20]
+distance:
+  # score fraction = exp(-ln2 * d / half_km), d = great-circle km from district boundary
+  half_km: 700
+  # inside the district, or within this many km of the boundary, earns full points
+  full_km: 25
+share_url: "laurenzthiele.github.io/Unmapped"
