@@ -907,21 +907,27 @@ dialog.modal[open] {
   margin-bottom: 8px;
 }
 .cap-table {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  border-collapse: collapse;
   text-align: center;
-  font-size: 0.8rem;
-  border: 1px solid var(--line);
+  font-size: 0.85rem;
+  margin: 8px 0 14px;
   border-radius: 10px;
   overflow: hidden;
-  margin: 8px 0 14px;
 }
-.cap-table div {
-  padding: 4px 0;
+.cap-table th,
+.cap-table td {
+  padding: 5px 0;
+  border: 1px solid var(--line);
 }
-.cap-table div:nth-child(-n + 7) {
+.cap-table tr:first-child {
   background: var(--paper-2);
   color: var(--ink-soft);
+}
+.cap-table th[scope='row'] {
+  text-align: left;
+  padding-left: 8px;
+  font-weight: 600;
 }
 
 /* ---------- archive / discovered ---------- */

@@ -3,7 +3,7 @@ import maplibregl from 'maplibre-gl';
 import { clear, h } from '../lib/dom';
 import type { Discovery } from '../state/storage';
 import type { Ctx } from './context';
-import { GameMap } from './map';
+import { GameMap, isDark } from './map';
 
 const REVEAL_KM = 450;
 
@@ -57,7 +57,7 @@ export function renderDiscovered(root: HTMLElement, ctx: Ctx): () => void {
   void gm.whenReady().then(() => {
     const m = gm.map;
     m.addSource('fog', { type: 'geojson', data: fogGeoJSON(found) });
-    m.addLayer({ id: 'fog', type: 'fill', source: 'fog', paint: { 'fill-color': '#1f2a2e', 'fill-opacity': 0.55 } });
+    m.addLayer({ id: 'fog', type: 'fill', source: 'fog', paint: { 'fill-color': isDark() ? '#000000' : '#1f2a2e', 'fill-opacity': isDark() ? 0.6 : 0.45 } });
     const points: GeoJSON.FeatureCollection = {
       type: 'FeatureCollection',
       features: found.map((d) => ({ type: 'Feature', properties: { base: d.base, name: d.name }, geometry: { type: 'Point', coordinates: d.centre } })),
@@ -74,6 +74,8 @@ export function renderDiscovered(root: HTMLElement, ctx: Ctx): () => void {
         'circle-color': ['step', ['get', 'base'], '#c8553d', 20, '#e07b39', 50, '#d9a92c', 80, '#3f8f5a'],
       },
     });
+    const latest = [...found].sort((a, b) => b.when.localeCompare(a.when))[0];
+    if (latest) m.jumpTo({ center: latest.centre });
     m.on('click', 'found', (e) => {
       const f = e.features?.[0];
       if (!f) return;

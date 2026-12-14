@@ -22,7 +22,12 @@ export function showHelp(ctx: Ctx, firstTime = false): void {
       h('li', {}, h('b', {}, 'Learn. '), 'See where it was, how far off you were, and a short card about the place.'),
     ),
     h('p', {}, h('b', {}, 'Maximum points by clues revealed:')),
-    h('div', { class: 'cap-table', role: 'table' }, ...caps.map((_, i) => h('div', {}, String(i + 1))), ...caps.map((c) => h('div', {}, String(c)))),
+    h(
+      'table',
+      { class: 'cap-table' },
+      h('tr', {}, h('th', { scope: 'row' }, 'Clues'), ...caps.map((_, i) => h('th', { scope: 'col' }, String(i + 1)))),
+      h('tr', {}, h('th', { scope: 'row' }, 'Max'), ...caps.map((c) => h('td', {}, String(c)))),
+    ),
     h('p', {}, 'Guesses inside the district or within 25 km score the full maximum. Points fade smoothly with distance: about 97 % at 500 km, half at 2,500 km, almost nothing on the wrong continent.'),
     h('p', {}, `Rounds count ×${GAME.round_multipliers.join(', ×')}: the hard ones matter most. The best possible day is 1,000.`),
     h('p', {}, 'Each district has a ', h('b', {}, 'par'), ': the number of clues a strong player would probably use.'),

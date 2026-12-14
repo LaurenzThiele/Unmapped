@@ -5,10 +5,8 @@ import { openStore } from '../state/storage';
 import { renderArchive } from './archive';
 import type { Ctx } from './context';
 import { showHelp, showSettings, showStats } from './dialogs';
-import { renderDiscovered } from './discovered';
 import { renderHome } from './home';
 import { ICONS } from './icons';
-import { renderGame } from './play';
 import { setSound } from './sound';
 
 type Cleanup = () => void;
@@ -88,17 +86,20 @@ export async function startApp(app: HTMLElement): Promise<void> {
     const [page, arg] = parts;
     const num = arg ? Number.parseInt(arg, 10) : NaN;
     window.scrollTo(0, 0);
+    // The map library is large: load it only for screens that show a map.
+    const needsMap = ['play', 'archive', 'practice', 'discovered'].includes(page ?? '') && !(page === 'archive' && !arg);
+    const { renderGame, renderDiscovered } = needsMap ? await import('./mapViews') : { renderGame: null, renderDiscovered: null };
     if (page === 'play' && ctx.today >= 1 && ctx.today <= index.days) {
       const n = Number.isFinite(num) && num >= 1 && num <= ctx.today ? num : ctx.today;
-      cleanup = await renderGame(main, ctx, 'daily', n);
+      cleanup = await renderGame!(main, ctx, 'daily', n);
     } else if (page === 'archive' && Number.isFinite(num) && num >= 1 && num < ctx.today && num <= index.days) {
-      cleanup = await renderGame(main, ctx, 'archive', num);
+      cleanup = await renderGame!(main, ctx, 'archive', num);
     } else if (page === 'archive') {
       cleanup = renderArchive(main, ctx);
     } else if (page === 'practice') {
-      cleanup = await renderGame(main, ctx, 'practice', null);
+      cleanup = await renderGame!(main, ctx, 'practice', null);
     } else if (page === 'discovered') {
-      cleanup = renderDiscovered(main, ctx);
+      cleanup = renderDiscovered!(main, ctx);
     } else {
       cleanup = renderHome(main, ctx);
     }

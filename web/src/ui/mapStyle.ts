@@ -29,14 +29,14 @@ export const LIGHT: MapPalette = {
 };
 
 export const DARK: MapPalette = {
-  ocean: '#0f1d24',
-  land: '#26343a',
-  forest: '#243a35',
-  grass: '#2b3a3a',
-  barren: '#33373a',
-  ice: '#3b4a50',
-  border: '#8fa1a6',
-  region: '#3a4b51',
+  ocean: '#0b161c',
+  land: '#2f4148',
+  forest: '#2b453d',
+  grass: '#334545',
+  barren: '#3d4244',
+  ice: '#4a5a60',
+  border: '#9fb1b6',
+  region: '#465a61',
   label: '#d6dfe0',
   labelHalo: '#1b282e',
   city: '#a9b7ba',

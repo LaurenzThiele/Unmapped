@@ -21,7 +21,7 @@ This document is the rule book. The numbers live in [`config/game.yaml`](../conf
 | 4 | **Night lights** | VIIRS radiance (6-month median), log-stretched | Settlement pattern and development level |
 | 5 | **Road network** | OSM roads (no labels) inside the district | Grid vs. organic layouts, density, highways |
 | 6 | **Place names** | The 3–6 largest OSM places, *local script only*, no translation, no country | Language and script, often the country |
-| 7 | **Silhouette** | District outline with its neighbouring districts outlined (no labels), plus a 100 km scale bar | Shape recognition, coast and neighbour pattern |
+| 7 | **Silhouette** | District outline with its neighbouring districts outlined (no labels), plus a scale bar | Shape recognition, coast and neighbour pattern |
 
 The clue order runs from the vaguest (a climate) to the most specific (the shape). Climate is free so that every player can start reasoning immediately.
 
@@ -135,4 +135,4 @@ The Phase 8 bot playtest runs the same models over the real 365-day schedule to 
 | **Duplicate names** | Answers carry a stable ID; the card shows "District, Region, Country". |
 | **Day changes during play** | The puzzle is fixed when the game starts; a finished day shows a countdown to the next one. |
 | **After the schedule ends** | The site shows the archive; an Action warns maintainers 60 days before. |
-| **Unplayable clue** (missing data, e.g. no OSM roads) | That clue shows a neutral "no data here" panel, still costs points, and the district is down-ranked when scheduling. |
+| **Thin clue sets** (few OSM roads or place names) | Such districts are excluded and the schedule rebuilt until every scheduled district has full clues (`unmapped repair`, docs/DECISIONS.md D7). |

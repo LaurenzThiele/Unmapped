@@ -1,6 +1,6 @@
 # Data attribution
 
-The source code is MIT-licensed. The game's data assets are derived from the following datasets. The in-game "Credits" panel shows the same list.
+The source code is MIT-licensed. The game's data assets are derived from the following datasets. The map attribution in the game links to OpenStreetMap and Protomaps; the home screen links here.
 
 | Dataset | Use in Unmapped | Licence | Attribution |
 |---|---|---|---|
@@ -13,3 +13,6 @@ The source code is MIT-licensed. The game's data assets are derived from the fol
 | ESA WorldCover 2021 v200 | Land-cover clue | CC BY 4.0 | © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium |
 | OpenStreetMap via Protomaps v4 PMTiles | Roads clue, local place names, guessing basemap | ODbL 1.0 | © OpenStreetMap contributors; Protomaps |
 | Natural Earth | Fame signal (populated places), country names | Public domain | Made with Natural Earth |
+| Noto Sans (Regular, Medium, Italic) glyph ranges from protomaps/basemaps-assets | Map labels | SIL Open Font License 1.1 | Google / Noto project; packaged by Protomaps |
+
+OpenStreetMap data is © OpenStreetMap contributors and available under the Open Database Licence; the in-game map shows this attribution.
