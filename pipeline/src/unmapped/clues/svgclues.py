@@ -13,6 +13,7 @@ from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 
 from unmapped.clues.frame import Frame
+from unmapped.clues.leakcheck import country_names_in
 from unmapped.clues.style import ACCENT, INK, INK_SOFT, PAPER
 
 FONT = "'Noto Sans','Noto Sans CJK SC',system-ui,-apple-system,'Segoe UI',sans-serif"
@@ -154,9 +155,17 @@ def _escape(s: str) -> str:
 
 
 def names_svg(
-    frame: Frame, places: list[dict[str, object]], max_labels: int = 6
+    frame: Frame,
+    places: list[dict[str, object]],
+    max_labels: int = 6,
+    banned: Iterable[str] = (),
 ) -> tuple[str, int]:
-    """District outline with dots and local-script labels; returns (svg, labels placed)."""
+    """District outline with dots and local-script labels; returns (svg, labels placed).
+
+    A place whose name contains a banned word (a country name in any language) is skipped,
+    since a town called "Lebanon" or "Peru" would point at the wrong answer or the right one.
+    """
+    banned = list(banned)
     n = frame.size_px
     ink, soft = _hex(INK), _hex(INK_SOFT)
     paper = _hex(PAPER)
@@ -168,7 +177,7 @@ def names_svg(
         if placed >= max_labels:
             break
         name = str(p["name"])
-        if len(name) > 32:
+        if len(name) > 32 or country_names_in(name, banned):
             continue
         pcol, prow = frame.to_px(np.asarray(p["x"]), np.asarray(p["y"]))
         cx, cy = float(pcol), float(prow)

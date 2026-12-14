@@ -6,6 +6,7 @@ import hashlib
 import json
 import logging
 import time
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +28,13 @@ log = logging.getLogger(__name__)
 
 MANIFEST_DIR = paths.INTERIM / "clues"
 ASSET_SALT = "unmapped-v1"
+
+
+@cache
+def _country_names() -> frozenset[str]:
+    from unmapped.pipeline_steps import country_name_variants
+
+    return frozenset(country_name_variants())
 
 
 def asset_name(uid: str, clue: str, ext: str) -> str:
@@ -112,7 +120,7 @@ def build_district(
     assets["roads"] = name
     stats["roads"] = {"segments": nroads, "zoom": data.zoom}
 
-    svg, placed = names_svg(frame, data.places)
+    svg, placed = names_svg(frame, data.places, banned=_country_names())
     name = asset_name(uid, "names", "svg")
     sizes["names"] = _write_svg(svg, out_dir / name)
     assets["names"] = name

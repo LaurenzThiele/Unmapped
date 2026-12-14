@@ -217,3 +217,13 @@ def test_prefer_rendered_weights_and_drops() -> None:
     probs = {"ok": [], "weak": ["names"], "new": ["missing"], "excluded": []}
     out = prefer_rendered(pool, probs.__getitem__).set_index("uid")["quality"]
     assert out.to_dict() == {"ok": RENDERED_PREFERENCE, "new": 1.0}
+
+
+def test_country_names_in_matches_whole_words_only() -> None:
+    from unmapped.clues.leakcheck import country_names_in
+
+    names = ["Peru", "Lebanon", "Chad", "Oman"]
+    assert country_names_in("New Lebanon", names) == ["Lebanon"]
+    assert country_names_in("Perugia", names) == []
+    assert country_names_in("Romania Street", ["Oman"]) == []
+    assert country_names_in("Chad", names) == ["Chad"]

@@ -59,15 +59,20 @@ def check_svg(path: Path, *, allow_names: bool, country_names: Iterable[str]) ->
             if t and not ALLOWED_TEXT_RE.match(t):
                 problems.append(f"{path.name}: unexpected text {t!r}")
     else:
-        lowered = [t.casefold() for t in texts]
-        for cname in country_names:
-            c = cname.casefold()
-            if len(c) < 4:
-                continue
-            for t in lowered:
-                if re.search(rf"(?<!\w){re.escape(c)}(?!\w)", t):
-                    problems.append(f"{path.name}: country name {cname!r} in place names")
+        for t in texts:
+            for cname in country_names_in(t, country_names):
+                problems.append(f"{path.name}: country name {cname!r} in place names")
     return problems
+
+
+def country_names_in(text: str, country_names: Iterable[str]) -> list[str]:
+    """Country names (4+ letters) that appear in text as whole words, case-insensitively."""
+    t = text.casefold()
+    return [
+        c
+        for c in country_names
+        if len(c) >= 4 and re.search(rf"(?<!\w){re.escape(c.casefold())}(?!\w)", t)
+    ]
 
 
 def webp_chunks(data: bytes) -> list[str]:

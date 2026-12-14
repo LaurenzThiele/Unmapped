@@ -263,8 +263,11 @@ def repair_schedule(workers: int, max_loops: int = 6) -> int:
 
 
 def export_puzzles() -> dict[str, Any]:
-    from unmapped.export.build import export_all
+    from unmapped.export.build import export_all, prune_unused_assets
 
     days = pd.read_parquet(SCHEDULE_PATH)
     practice = pd.read_parquet(PRACTICE_PATH)
-    return export_all(pool_with_par(), days, practice)
+    res = export_all(pool_with_par(), days, practice)
+    removed = prune_unused_assets(scheduled_uids())
+    log.info("export: pruned %d clue files no scheduled district uses", removed)
+    return res
