@@ -191,3 +191,18 @@ def test_blank_text(label: str) -> None:
     from unmapped.export.build import fix_text
 
     assert fix_text(label) is None
+
+
+def test_svg_path_repairs_invalid_geometry() -> None:
+    """A bow-tie polygon (invalid) must be repaired, not raise a GEOS TopologyException."""
+    from shapely.geometry import Polygon
+
+    from unmapped.clues.frame import Frame
+    from unmapped.clues.svgclues import svg_path
+
+    frame = Frame(
+        48.0, 11.0, 100, Polygon([(10.97, 47.98), (11.03, 47.98), (11.03, 48.02), (10.97, 48.02)])
+    )
+    bowtie = Polygon([(-1000, -1000), (1000, 1000), (1000, -1000), (-1000, 1000)])  # frame metres
+    assert not bowtie.is_valid
+    assert svg_path(frame, bowtie).startswith("M")

@@ -7,6 +7,7 @@ import unicodedata
 from collections.abc import Iterable
 
 import numpy as np
+import shapely
 from shapely.geometry import MultiPolygon, Polygon, box
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
@@ -37,6 +38,9 @@ def svg_path(
     x0, y1 = frame.transform @ (0, 0)
     x1, y0 = frame.transform @ (n, n)
     clip = box(x0, y0, x1, y1).buffer(frame.res_m * 4)
+    if not geom_local.is_valid:
+        # projecting a neighbour into the local frame can create self-touching rings
+        geom_local = shapely.make_valid(geom_local)
     g = geom_local.intersection(clip).simplify(frame.res_m * tol_px)
     parts = []
     for p in _polys(g):
