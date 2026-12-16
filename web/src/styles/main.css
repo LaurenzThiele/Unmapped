@@ -1516,3 +1516,7 @@ body {
   min-height: 40px;
   padding: 6px 12px;
 }
+.reset-btn.is-armed {
+  background: var(--bad);
+  color: var(--surface);
+}

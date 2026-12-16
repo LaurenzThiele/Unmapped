@@ -184,3 +184,18 @@ test('a trip saved before some of its clues were retired still shows all five st
   await expect(page.locator('.total-num')).toHaveText('8');
   expect(errors).toEqual([]);
 });
+
+test('reset all progress asks twice, then starts fresh', async ({ page }) => {
+  await page.clock.setFixedTime(DAY_TWO);
+  await page.addInitScript(seenTutorial);
+  await page.goto('./#/play');
+  await page.getByRole('button', { name: 'I don’t know' }).click();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('unmapped')!).daily[2].answers.length)).toBe(1);
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Reset all progress' }).click();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('unmapped')!).daily[2].answers.length)).toBe(1);
+  await page.getByRole('button', { name: 'Tap again to erase everything' }).click();
+  await page.waitForURL(/#\/$/);
+  await expect(page.locator('.play-btn')).toHaveText('Start today’s trip');
+});
