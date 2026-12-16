@@ -106,3 +106,8 @@ The originals are listed under "Optional upgrades" in the README.
 - **Decision:** text in clue drawings is shaped with HarfBuzz (harfbuzzjs) at build time and stored as SVG paths in `web/src/generated/outlines.json`; `npm run check-content` fails if it is stale.
 - **Alternatives:** web fonts for each script; relying on system fonts.
 - **Reason:** system fonts differ by device and some lack Khmer or Sinhala; shipping a dozen web fonts would cost several MB. The outlines are stored as relative paths: 272 KB raw, 39 KB gzipped for 172 texts. Where a script font lacks Latin letters or digits (Thai plates), those runs fall back to Noto Sans.
+
+## 2026-12-16 · D21 · Hybrid images, one medium per clue type
+- **Decision:** each clue type uses one medium for every clue of that type. Photos from Wikimedia Commons are planned for road signs, driving side and road lines; plates, scripts and bollards stay drawn. A type only switches to photos once every clue of that type has a photo with a checked licence; until then the whole type stays drawn.
+- **Alternatives:** choosing photo or drawing clue by clue (rejected by the owner as inconsistent); photos everywhere; drawings only.
+- **Reason:** mixing media within a type looks inconsistent, and the owner wants real pictures where they exist. Commons search (the API and file pages) still returns HTTP 429 from this network; direct file downloads from upload.wikimedia.org work, so photos can be added once file names and licences are known.
