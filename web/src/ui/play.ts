@@ -83,7 +83,6 @@ export function renderSummary(root: HTMLElement, ctx: Ctx, rec: DayRecord): void
           );
         }),
       ),
-      h('pre', { class: 'share-preview', 'aria-label': 'Share text' }, text),
       shareBtn,
       h('p', { class: 'fineprint' }, 'Next trip in ', countdown),
       devBar(ctx),

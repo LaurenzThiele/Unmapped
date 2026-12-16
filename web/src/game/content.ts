@@ -72,7 +72,10 @@ export interface Country {
 export interface Content {
   version: number;
   countries: Record<string, Country>;
+  /** clues in play */
   clues: Clue[];
+  /** clues taken out of play, kept so answers saved earlier can still be shown */
+  retired: (Clue & { retired: string })[];
 }
 
 export const CONTENT = raw as unknown as Content;
@@ -86,8 +89,9 @@ export const CLUE_TYPE_LABEL: Record<ClueType, string> = {
   bollard: 'Bollards',
 };
 
+/** Any clue by id, including retired ones (old saved answers may point at them). */
 export function clueById(id: string): Clue | undefined {
-  return CONTENT.clues.find((c) => c.id === id);
+  return CONTENT.clues.find((c) => c.id === id) ?? CONTENT.retired.find((c) => c.id === id);
 }
 
 export function country(code: string): Country {

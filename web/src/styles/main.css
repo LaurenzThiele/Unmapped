@@ -841,15 +841,6 @@ dialog.modal[open] {
   margin: 0;
   font-size: 1.15rem;
 }
-.share-preview {
-  white-space: pre-wrap;
-  font-family: var(--sans);
-  background: var(--raised);
-  border-radius: 14px;
-  padding: 14px 16px;
-  margin: 0;
-  font-size: 0.95rem;
-}
 .btn-icon svg {
   width: 18px;
   height: 18px;

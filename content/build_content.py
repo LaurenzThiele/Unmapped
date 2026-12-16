@@ -1960,13 +1960,16 @@ def build() -> dict:
     unknown = set(RETIRED) - {c["id"] for c in CLUES}
     if unknown:
         raise SystemExit(f"RETIRED names unknown clues: {sorted(unknown)}")
+    retired = []
     for c in CLUES:
-        if c["id"] in RETIRED:
-            continue
         c = {**c, "prompt": PROMPTS[c["type"]]}
-        clues.append(c)
+        if c["id"] in RETIRED:
+            # kept so answers saved before a clue was retired can still be shown
+            retired.append({**c, "retired": RETIRED[c["id"]]})
+        else:
+            clues.append(c)
     validate(countries, clues)
-    return {"version": 1, "countries": countries, "clues": clues}
+    return {"version": 1, "countries": countries, "clues": clues, "retired": retired}
 
 
 def validate(countries: dict, clues: list) -> None:
