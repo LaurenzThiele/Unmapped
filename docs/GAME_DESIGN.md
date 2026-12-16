@@ -19,7 +19,7 @@ nothing anyone could reuse. v2 is built around three rules:
 
 1. A clue card: one illustration (a plate, a sign, a road from above, a street sign in a
    script, a bollard) with a short prompt ("Whose plate is this?").
-2. A box to type the country, suggesting matches from all 236 countries and territories on
+2. A box to type the country, suggesting matches from all 232 inhabited countries and territories on
    the map (with aliases such as USA, UK, Holland), each with its flag.
 3. Two tries. After a wrong first guess it says so and leaves one more. "I don't know" ends
    the round. There are no hints.
