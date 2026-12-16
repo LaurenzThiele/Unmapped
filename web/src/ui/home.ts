@@ -1,9 +1,9 @@
 import { GAME, MAX_DAY_SCORE } from '../game/config';
-import { CONTENT } from '../game/content';
 import { dailyClues } from '../game/daily';
 import { formatCountdown, formatDate, msUntilLocalMidnight, puzzleDate } from '../game/dates';
 import { square } from '../game/share';
 import { clear, h } from '../lib/dom';
+import { allProgress } from '../state/passport';
 import { computeStats, dayTotal } from '../state/stats';
 import type { Ctx } from './context';
 import { road } from './road';
@@ -16,7 +16,7 @@ export function renderHome(root: HTMLElement, ctx: Ctx): () => void {
   const rec = st.daily[today];
   const pal = st.settings.palette;
   const stamps = Object.keys(st.stamps).length;
-  const countries = Object.keys(CONTENT.countries).length;
+  const countries = allProgress(st).filter((p) => p.total > 0).length;
   const page = h('div', { class: 'home page' });
 
   if (today < 1) {
