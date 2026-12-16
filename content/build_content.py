@@ -2113,6 +2113,56 @@ CLUES += [
 ]
 
 
+CLUES += [
+    # ================================================================ round 6: road markings and bollards
+    road("road-jp-tomare", "JP", 1,
+         {"side": "left", "centre": "white-dashed", "edge": "white-solid", "text": "止まれ"},
+         "Japan paints 止まれ (stop) on the road before junctions, and traffic keeps left.",
+         ["KR", "TW", "TH"],
+         "Korea paints Hangul words and drives on the right; Taiwan drives on the right too."),
+    road("road-kr-slow", "KR", 1,
+         {"side": "right", "centre": "yellow-double", "edge": "white-solid", "text": "천천히"},
+         "Korean roads have words like 천천히 (slowly) painted in the lane, and yellow centre "
+         "lines.",
+         ["JP", "TW", "CN"],
+         "Japan paints kanji and kana, and drives on the left."),
+    road("road-gb-araf", "GB", 2,
+         {"side": "left", "centre": "white-dashed", "edge": "white-solid", "text": "ARAF"},
+         "'ARAF' (slow) painted on the road is Welsh: Wales, in the UK.",
+         ["IE", "AU", "NZ"],
+         "Ireland paints 'GO MALL' in Irish-speaking areas."),
+    road("road-ie-gomall", "IE", 3,
+         {"side": "left", "centre": "white-dashed", "edge": "yellow-dashed", "text": "GO MALL"},
+         "'GO MALL' is Irish for slow; Ireland's edge lines are yellow and often broken.",
+         ["GB", "ZA", "AU"],
+         "Wales paints 'ARAF', with white edge lines."),
+    road("road-hk-lookright", "HK", 2,
+         {"side": "left", "centre": "white-dashed", "edge": "white-solid", "text": "望右\nLOOK RIGHT"},
+         "Hong Kong paints 'LOOK RIGHT' with 望右 in Chinese at crossings, and traffic keeps "
+         "left.",
+         ["SG", "MO", "GB"],
+         "Singapore and London paint 'LOOK RIGHT' in English only."),
+    road("road-us-xing", "US", 2,
+         {"side": "right", "centre": "yellow-double", "edge": "white-solid", "text": "PED\nXING"},
+         "'XING' (crossing) painted on the road, with a yellow centre line, is American.",
+         ["CA", "MX", "AU"],
+         "Canada and Mexico spell words out; Australia drives on the left."),
+    road("road-th-yut", "TH", 1,
+         {"side": "left", "centre": "yellow-dashed", "edge": "white-solid", "text": "หยุด"},
+         "Thai script painted on the road (หยุด, stop) with traffic keeping left: Thailand.",
+         ["LA", "KH", "MY"],
+         "Laos and Cambodia drive on the right; Malaysia paints Malay words."),
+    dict(id="bollard-de", type="bollard", country="DE", difficulty=2,
+         visual={"kind": "bollard", "body": "#f7f7f2", "cap": None, "shape": "slant",
+                 "bands": [{"top": 0.0, "height": 0.2, "color": "#15191b", "slant": True}],
+                 "reflectors": [{"shape": "rect", "color": "#f4f4ee", "y": 0.14}]},
+         tip="German bollards are white with a sloping top and a black band near the top that "
+             "holds a white reflector.",
+         confuse="Polish bollards have a red band instead of a black one.",
+         distractors=["PL", "NL", "DK"]),
+]
+
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"

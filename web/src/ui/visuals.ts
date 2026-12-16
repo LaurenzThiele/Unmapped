@@ -234,7 +234,13 @@ function road(v: Extract<Visual, { kind: 'road' }>): string {
   body += line(v.centre, cx);
   const upLane = v.side === 'left' ? cx - rw / 4 : cx + rw / 4;
   const downLane = v.side === 'left' ? cx + rw / 4 : cx - rw / 4;
-  if (v.text) body += text('sign', v.text, upLane, 236, 22, LINE.white, { maxW: rw / 2 - 24 });
+  if (v.text) {
+    // one or two lines ("\n"), read from the bottom of the picture like real road paint
+    const lines = v.text.split('\n');
+    lines.forEach((t, i) => {
+      body += text('sign', t, upLane, 236 - (lines.length - 1 - i) * 28, 22, LINE.white, { maxW: rw / 2 - 24 });
+    });
+  }
   if (v.cars) {
     // Traffic moving up the picture uses the lane on its own side.
     body += car(upLane, v.text ? 110 : 150, true, '#c44034') + car(downLane, 30, false, '#3e78b2');

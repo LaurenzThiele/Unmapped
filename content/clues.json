@@ -8231,6 +8231,195 @@
     "KE"
    ],
    "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "road-jp-tomare",
+   "type": "road",
+   "country": "JP",
+   "difficulty": 1,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "left",
+    "centre": "white-dashed",
+    "edge": "white-solid",
+    "text": "止まれ"
+   },
+   "tip": "Japan paints 止まれ (stop) on the road before junctions, and traffic keeps left.",
+   "confuse": "Korea paints Hangul words and drives on the right; Taiwan drives on the right too.",
+   "distractors": [
+    "KR",
+    "TW",
+    "TH"
+   ],
+   "prompt": "Which country has road lines like these?"
+  },
+  {
+   "id": "road-kr-slow",
+   "type": "road",
+   "country": "KR",
+   "difficulty": 1,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "right",
+    "centre": "yellow-double",
+    "edge": "white-solid",
+    "text": "천천히"
+   },
+   "tip": "Korean roads have words like 천천히 (slowly) painted in the lane, and yellow centre lines.",
+   "confuse": "Japan paints kanji and kana, and drives on the left.",
+   "distractors": [
+    "JP",
+    "TW",
+    "CN"
+   ],
+   "prompt": "Which country has road lines like these?"
+  },
+  {
+   "id": "road-gb-araf",
+   "type": "road",
+   "country": "GB",
+   "difficulty": 2,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "left",
+    "centre": "white-dashed",
+    "edge": "white-solid",
+    "text": "ARAF"
+   },
+   "tip": "'ARAF' (slow) painted on the road is Welsh: Wales, in the UK.",
+   "confuse": "Ireland paints 'GO MALL' in Irish-speaking areas.",
+   "distractors": [
+    "IE",
+    "AU",
+    "NZ"
+   ],
+   "prompt": "Which country has road lines like these?"
+  },
+  {
+   "id": "road-ie-gomall",
+   "type": "road",
+   "country": "IE",
+   "difficulty": 3,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "left",
+    "centre": "white-dashed",
+    "edge": "yellow-dashed",
+    "text": "GO MALL"
+   },
+   "tip": "'GO MALL' is Irish for slow; Ireland's edge lines are yellow and often broken.",
+   "confuse": "Wales paints 'ARAF', with white edge lines.",
+   "distractors": [
+    "GB",
+    "ZA",
+    "AU"
+   ],
+   "prompt": "Which country has road lines like these?"
+  },
+  {
+   "id": "road-hk-lookright",
+   "type": "road",
+   "country": "HK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "left",
+    "centre": "white-dashed",
+    "edge": "white-solid",
+    "text": "望右\nLOOK RIGHT"
+   },
+   "tip": "Hong Kong paints 'LOOK RIGHT' with 望右 in Chinese at crossings, and traffic keeps left.",
+   "confuse": "Singapore and London paint 'LOOK RIGHT' in English only.",
+   "distractors": [
+    "SG",
+    "MO",
+    "GB"
+   ],
+   "prompt": "Which country has road lines like these?"
+  },
+  {
+   "id": "road-us-xing",
+   "type": "road",
+   "country": "US",
+   "difficulty": 2,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "right",
+    "centre": "yellow-double",
+    "edge": "white-solid",
+    "text": "PED\nXING"
+   },
+   "tip": "'XING' (crossing) painted on the road, with a yellow centre line, is American.",
+   "confuse": "Canada and Mexico spell words out; Australia drives on the left.",
+   "distractors": [
+    "CA",
+    "MX",
+    "AU"
+   ],
+   "prompt": "Which country has road lines like these?"
+  },
+  {
+   "id": "road-th-yut",
+   "type": "road",
+   "country": "TH",
+   "difficulty": 1,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "left",
+    "centre": "yellow-dashed",
+    "edge": "white-solid",
+    "text": "หยุด"
+   },
+   "tip": "Thai script painted on the road (หยุด, stop) with traffic keeping left: Thailand.",
+   "confuse": "Laos and Cambodia drive on the right; Malaysia paints Malay words.",
+   "distractors": [
+    "LA",
+    "KH",
+    "MY"
+   ],
+   "prompt": "Which country has road lines like these?"
+  },
+  {
+   "id": "bollard-de",
+   "type": "bollard",
+   "country": "DE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "bollard",
+    "body": "#f7f7f2",
+    "cap": null,
+    "shape": "slant",
+    "bands": [
+     {
+      "top": 0.0,
+      "height": 0.2,
+      "color": "#15191b",
+      "slant": true
+     }
+    ],
+    "reflectors": [
+     {
+      "shape": "rect",
+      "color": "#f4f4ee",
+      "y": 0.14
+     }
+    ]
+   },
+   "tip": "German bollards are white with a sloping top and a black band near the top that holds a white reflector.",
+   "confuse": "Polish bollards have a red band instead of a black one.",
+   "distractors": [
+    "PL",
+    "NL",
+    "DK"
+   ],
+   "prompt": "Whose roadside bollard is this?"
   }
  ],
  "retired": [

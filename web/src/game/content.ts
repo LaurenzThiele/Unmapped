@@ -56,7 +56,7 @@ export type Visual =
       kerb?: [string, string];
       /** colour of the ground beside the road (grass by default) */
       ground?: string;
-      /** words painted on the road, in the lane of traffic coming towards the viewer */
+      /** words painted on the road, in the lane of traffic moving up the picture; "\n" stacks two lines */
       text?: string;
     }
   | {
