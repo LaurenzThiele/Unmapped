@@ -45,11 +45,40 @@ export type Visual =
   | {
       kind: 'road';
       side: 'left' | 'right';
-      centre: 'white-dashed' | 'yellow-dashed' | 'yellow-double';
-      edge: 'white-solid' | 'yellow-solid';
+      /** a line spec: "<white|yellow>-<style>" or "none"; see LineSpec */
+      centre: LineSpec;
+      /** both edge lines, unless edgeLeft / edgeRight say otherwise */
+      edge: LineSpec;
+      edgeLeft?: LineSpec;
+      edgeRight?: LineSpec;
       cars?: boolean;
+      /** painted kerb stones along both sides, two alternating colours */
+      kerb?: [string, string];
+      /** colour of the ground beside the road (grass by default) */
+      ground?: string;
+      /** words painted on the road, in the lane of traffic moving up the picture; "\n" stacks two lines */
+      text?: string;
     }
-  | { kind: 'bollard'; body: string; cap: string | null; bands: { top: number; height: number; color: string }[] };
+  | {
+      kind: 'bollard';
+      body: string;
+      cap: string | null;
+      /** top of the post: rounded (default), flat, slanted towards the road, or pointed */
+      shape?: 'round' | 'flat' | 'slant' | 'point';
+      /** top and height are fractions of the post's height; slant tilts the band like the top */
+      bands: { top: number; height: number; color: string; slant?: boolean }[];
+      /** reflectors; y is the centre as a fraction of the post's height */
+      reflectors?: { shape: 'rect' | 'circle' | 'dots' | 'stripe' | 'diamond'; color: string; y: number }[];
+    };
+
+/**
+ * Road line styles: dashed, short (short dashes, long gaps), long (long dashes, short gaps),
+ * solid, double (two solid), double-dashed, dashed-solid (dashed on the left as seen from
+ * the bottom of the picture, solid on the right), solid-dashed.
+ */
+export type LineSpec =
+  | 'none'
+  | `${'white' | 'yellow'}-${'dashed' | 'short' | 'long' | 'solid' | 'double' | 'double-dashed' | 'dashed-solid' | 'solid-dashed'}`;
 
 export interface Clue {
   id: string;
@@ -72,7 +101,10 @@ export interface Country {
 export interface Content {
   version: number;
   countries: Record<string, Country>;
+  /** clues in play */
   clues: Clue[];
+  /** clues taken out of play, kept so answers saved earlier can still be shown */
+  retired: (Clue & { retired: string })[];
 }
 
 export const CONTENT = raw as unknown as Content;
@@ -86,8 +118,9 @@ export const CLUE_TYPE_LABEL: Record<ClueType, string> = {
   bollard: 'Bollards',
 };
 
+/** Any clue by id, including retired ones (old saved answers may point at them). */
 export function clueById(id: string): Clue | undefined {
-  return CONTENT.clues.find((c) => c.id === id);
+  return CONTENT.clues.find((c) => c.id === id) ?? CONTENT.retired.find((c) => c.id === id);
 }
 
 export function country(code: string): Country {

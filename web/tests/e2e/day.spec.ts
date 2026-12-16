@@ -86,9 +86,8 @@ test('play a full day, reload, and share', async ({ page, browser, baseURL }, in
 
   await expect(page.locator('.summary')).toBeVisible();
   await expect(page.locator('.total-num')).toHaveText('3');
-  const preview = await page.locator('.share-preview').textContent();
-  expect(preview).toBe('Unmapped #2: 3/10\n🟩🟨🟥🟥🟥\nlaurenzthiele.github.io/Unmapped');
   await expect(page.locator('.row')).toHaveCount(5);
+  await expect(page.locator('.road .stop.done')).toHaveCount(5);
 
   await page.reload();
   await expect(page.locator('.summary')).toBeVisible();
@@ -99,7 +98,7 @@ test('play a full day, reload, and share', async ({ page, browser, baseURL }, in
     await page.goto('./#/play');
     await page.getByRole('button', { name: 'Share your trip' }).click();
     await expect(page.locator('.toast')).toContainText('copied');
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(preview);
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Unmapped #2: 3/10\n🟩🟨🟥🟥🟥\nlaurenzthiele.github.io/Unmapped');
   }
 
   await page.goto('./#/passport');
@@ -135,4 +134,68 @@ test('settings switch to dark mode and colour-blind squares', async ({ page }) =
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('button', { name: 'Colour-blind' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'colourblind');
+});
+
+test('dev tools skip to the next trip and back, only after ?dev', async ({ page }) => {
+  await page.clock.setFixedTime(DAY_TWO);
+  await page.addInitScript(seenTutorial);
+  await page.goto('./');
+  await expect(page.locator('.dev-bar')).toHaveCount(0);
+  await page.goto('./?dev#/');
+  await expect(page.locator('.day-no')).toHaveText('#2');
+  await page.getByRole('button', { name: 'Skip to next trip' }).click();
+  await expect(page.locator('.day-no')).toHaveText('#3');
+  await expect(page.locator('.dev-label')).toHaveText('Dev: 1 day ahead');
+  await page.getByRole('button', { name: 'Skip to next trip' }).click();
+  await expect(page.locator('.day-no')).toHaveText('#4');
+  await page.getByRole('button', { name: 'Back to today' }).click();
+  await expect(page.locator('.day-no')).toHaveText('#2');
+  await page.goto('./?dev=off#/');
+  await expect(page.locator('.dev-bar')).toHaveCount(0);
+});
+
+test('a trip saved before some of its clues were retired still shows all five stops', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.clock.setFixedTime(DAY_TWO);
+  const a = (clue: string, guesses: string[], correct: boolean, points: number) => ({ clue, guesses, correct, points });
+  const save = {
+    version: 4,
+    tutorialSeen: true,
+    daily: {
+      2: {
+        n: 2,
+        done: true,
+        first: null,
+        // drive-ie and sign-us-diamond are retired clues
+        answers: [a('drive-ie', ['IE'], true, 2), a('script-kr', ['KR'], true, 2), a('sign-us-diamond', ['CA', 'AU'], false, 0), a('script-th', ['TH'], true, 2), a('plate-nl', ['NL'], true, 2)],
+      },
+    },
+  };
+  await page.addInitScript((s) => {
+    if (!localStorage.getItem('unmapped')) localStorage.setItem('unmapped', JSON.stringify(s));
+  }, save);
+  await page.goto('./#/play');
+  await expect(page.locator('.row')).toHaveCount(5);
+  await expect(page.locator('.row').first()).toContainText('Ireland');
+  await expect(page.locator('.row').nth(2)).toContainText('United States');
+  await expect(page.locator('.road .stop.done')).toHaveCount(5);
+  await expect(page.locator('.road .stop.done').first()).toHaveAttribute('aria-label', /right/);
+  await expect(page.locator('.road .stop.done').nth(2)).toHaveAttribute('aria-label', /missed/);
+  await expect(page.locator('.total-num')).toHaveText('8');
+  expect(errors).toEqual([]);
+});
+
+test('reset all progress asks twice, then starts fresh', async ({ page }) => {
+  await page.clock.setFixedTime(DAY_TWO);
+  await page.addInitScript(seenTutorial);
+  await page.goto('./#/play');
+  await page.getByRole('button', { name: 'I don’t know' }).click();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('unmapped')!).daily[2].answers.length)).toBe(1);
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Reset all progress' }).click();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('unmapped')!).daily[2].answers.length)).toBe(1);
+  await page.getByRole('button', { name: 'Tap again to erase everything' }).click();
+  await page.waitForURL(/#\/$/);
+  await expect(page.locator('.play-btn')).toHaveText('Start today’s trip');
 });

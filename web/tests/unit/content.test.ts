@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CONTENT, plonkitUrl } from '../../src/game/content';
+import { CONTENT, clueById, plonkitUrl } from '../../src/game/content';
 import { renderVisual } from '../../src/ui/visuals';
 
 describe('clue content', () => {
@@ -32,5 +32,15 @@ describe('clue content', () => {
       const svg = renderVisual(c.visual, 'Clue');
       expect(svg.includes(CONTENT.countries[c.country].name), c.id).toBe(false);
     }
+  });
+});
+
+describe('retired clues', () => {
+  it('stay findable for old answers but never come back into play', () => {
+    expect(CONTENT.retired.length).toBeGreaterThan(0);
+    const r = CONTENT.retired[0];
+    expect(clueById(r.id)?.id).toBe(r.id);
+    const active = new Set(CONTENT.clues.map((c) => c.id));
+    for (const c of CONTENT.retired) expect(active.has(c.id)).toBe(false);
   });
 });

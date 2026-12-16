@@ -3,7 +3,7 @@ import { CLUE_TYPE_LABEL, type ClueType } from '../game/content';
 import { square } from '../game/share';
 import { h } from '../lib/dom';
 import { computeStats } from '../state/stats';
-import type { Settings } from '../state/storage';
+import { STORAGE_KEY, type Settings } from '../state/storage';
 import type { Ctx } from './context';
 import { openModal } from './modal';
 
@@ -106,6 +106,35 @@ export function showSettings(ctx: Ctx): void {
     row('Colours', 'Colour-blind friendly squares', choice(st.palette, [['standard', 'Standard'], ['colourblind', 'Colour-blind']], (v) => set('palette', v))),
     row('Sound', 'Soft sound effects', choice(st.sound ? 'on' : 'off', [['off', 'Off'], ['on', 'On']], (v) => set('sound', v === 'on'))),
     h('p', { class: 'fineprint' }, 'Settings and progress are stored only in this browser.'),
+    resetRow(),
   );
   openModal('Settings', body);
+}
+
+/** Erase everything this browser has saved and start again, after a second tap to confirm. */
+function resetRow(): HTMLElement {
+  const btn = h('button', { class: 'btn btn-ghost reset-btn', type: 'button' }, 'Reset all progress');
+  const note = h('small', { 'aria-live': 'polite' }, 'Trips, stats, passport stamps and settings. This cannot be undone.');
+  let armed = false;
+  btn.addEventListener('click', () => {
+    if (!armed) {
+      armed = true;
+      btn.textContent = 'Tap again to erase everything';
+      btn.classList.add('is-armed');
+      return;
+    }
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(`${STORAGE_KEY}:corrupt`);
+      // dev tools stay on, but go back to the real date
+      if (localStorage.getItem(`${STORAGE_KEY}:dev`)) localStorage.setItem(`${STORAGE_KEY}:dev`, JSON.stringify({ offset: 0 }));
+    } catch (err) {
+      console.warn('unmapped: could not reset saved progress', err);
+      note.textContent = 'Could not erase the saved progress: this browser blocks storage.';
+      return;
+    }
+    location.hash = '#/';
+    location.reload();
+  });
+  return h('div', { class: 'setting reset' }, h('div', {}, 'Start over', note), btn);
 }

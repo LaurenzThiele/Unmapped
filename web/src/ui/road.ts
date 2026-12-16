@@ -1,6 +1,6 @@
 /** The day as a road trip: five stops, a camper van at the current one, flags where you have been. */
 import { GAME } from '../game/config';
-import type { Clue } from '../game/content';
+import { clueById, type Clue } from '../game/content';
 import { h } from '../lib/dom';
 import type { Answer } from '../state/storage';
 import { flagImg } from './flag';
@@ -23,7 +23,8 @@ const VAN = `<svg viewBox="0 0 48 30" aria-hidden="true" focusable="false">
 export function road(answers: readonly Answer[], clues: readonly Clue[], current: number): HTMLElement {
   const stops = Array.from({ length: GAME.rounds }, (_, i) => {
     const a = answers[i];
-    const clue = clues[i];
+    // a played stop shows the clue saved with its answer, even if the content has changed since
+    const clue = a ? (clueById(a.clue) ?? clues[i]) : clues[i];
     let stop: HTMLElement;
     if (a && clue) {
       const cls = a.correct ? (a.guesses.length > 1 ? 's-second' : 's-good') : 's-bad';

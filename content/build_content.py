@@ -44,6 +44,10 @@ COUNTRIES = {
     "GL": ("Greenland", "North America"), "LU": ("Luxembourg", "Europe"),
     "MT": ("Malta", "Europe"), "PE": ("Peru", "South America"), "TN": ("Tunisia", "Africa"),
     "UG": ("Uganda", "Africa"), "NA": ("Namibia", "Africa"), "SZ": ("Eswatini", "Africa"),
+    "BO": ("Bolivia", "South America"), "ME": ("Montenegro", "Europe"),
+    "BY": ("Belarus", "Europe"), "CN": ("China", "Asia"), "HK": ("Hong Kong", "Asia"),
+    "MO": ("Macau", "Asia"), "SG": ("Singapore", "Asia"), "KG": ("Kyrgyzstan", "Asia"),
+    "TZ": ("Tanzania", "Africa"), "RW": ("Rwanda", "Africa"), "MG": ("Madagascar", "Africa"),
 }
 
 PROMPTS = {
@@ -1904,6 +1908,261 @@ CLUES += [
 ]
 
 
+CLUES += [
+    # ================================================================ round 5: new countries
+    # ---------------------------------------------------------------- Bolivia
+    script("script-bo-plurinacional", "BO", 2, ["Estado Plurinacional"],
+           "'Plurinacional' is part of Bolivia's official name (Estado Plurinacional) and shows "
+           "up on government signs.",
+           ["PE", "AR", "CL"],
+           "Peru and Chile call themselves a 'República'."),
+    script("script-bo-gam", "BO", 3, ["Gobierno Autónomo Municipal", "de Cochabamba"],
+           "Bolivian town councils call themselves 'Gobierno Autónomo Municipal' (GAM).",
+           ["PE", "AR", "CL"],
+           "Peru says 'Municipalidad'; Ecuador 'GAD Municipal'."),
+    script("script-bo-teleferico", "BO", 2, ["Mi Teleférico"],
+           "'Mi Teleférico' is the cable-car network that serves La Paz and El Alto.",
+           ["PE", "CO", "CL"],
+           "Medellín's cable cars are part of its Metro and are called 'Metrocable'."),
+    plate("plate-bo", "BO", 3, {"bg": "#ffffff", "text": "2345 KTR"},
+          "Bolivian plates: four digits then three letters, with no blue strip.",
+          ["PE", "CL", "ES"],
+          "Spanish plates have the same order but carry the EU strip with E."),
+    # ---------------------------------------------------------------- Montenegro
+    plate("plate-me", "ME", 2,
+          {"bg": "#ffffff", "text": "PG AB123", "left": {"color": EU, "label": "MNE"}},
+          "'MNE' in a blue strip without EU stars is Montenegro; PG is Podgorica.",
+          ["RS", "HR", "AL"],
+          "Serbia's strip says SRB, Albania's AL; Croatia's has EU stars."),
+    plate("plate-me-bd", "ME", 3,
+          {"bg": "#ffffff", "text": "BD CD456", "left": {"color": EU, "label": "MNE"}},
+          "Montenegrin plates start with a town code: BD is Budva, KO Kotor.",
+          ["RS", "HR", "AL"],
+          "Serbia's strip says SRB."),
+    script("script-me-prijestonica", "ME", 3, ["Prijestonica Cetinje"],
+           "Cetinje, Montenegro's old royal capital, is officially the 'Prijestonica'.",
+           ["RS", "HR", "AL"],
+           "Serbian signs would say 'Prestonica'."),
+    script("script-me-budva", "ME", 2, ["Opština Budva"],
+           "'Opština' (municipality) in Latin letters with a coastal town: Montenegro.",
+           ["HR", "RS", "AL"],
+           "Croatia writes 'Općina'."),
+    # ---------------------------------------------------------------- Belarus
+    script("script-by-welcome", "BY", 2, ["Сардэчна запрашаем"],
+           "Belarusian mixes і with ы and э, which no other Cyrillic language does. This means "
+           "welcome.",
+           ["RU", "UA", "KZ"],
+           "Russian has ы and э but no і; Ukrainian has і but no ы or э."),
+    script("script-by-kalinouski", "BY", 2, ["вуліца Каліноўскага"],
+           "The letter ў (short u) is only used in Belarusian.",
+           ["RU", "UA", "KZ"],
+           "Ukrainian writes 'вулиця', Russian 'улица'."),
+    script("script-by-praspekt", "BY", 3, ["праспект Незалежнасці"],
+           "Belarusian 'праспект' with і and ы or э in one name: Belarus.",
+           ["RU", "UA", "KZ"],
+           "Russian writes 'проспект Независимости'."),
+    plate("plate-by", "BY", 2, {"bg": "#ffffff", "text": "1234 AB-7"},
+          "Belarusian plates: four digits, two letters, then a dash and the region digit (7 is "
+          "Minsk city).",
+          ["RU", "UA", "KZ"],
+          "Russian plates have a separate region box on the right."),
+    # ---------------------------------------------------------------- China, Hong Kong, Macau
+    plate("plate-cn", "CN", 1,
+          {"bg": "#1d4fa0", "text": "京A·12345", "textColor": "#ffffff"},
+          "Chinese plates are blue with white characters, starting with a province character "
+          "(京 is Beijing).",
+          ["TW", "HK", "JP"],
+          "Taiwan's plates are white; Hong Kong's are yellow or white."),
+    plate("plate-cn-nev", "CN", 2,
+          {"bg": "#8fd18a", "text": "粤B·D12345", "textColor": "#15191b"},
+          "Green plates with a longer number are for electric cars in China (粤 is Guangdong).",
+          ["TW", "HK", "JP"],
+          "Taiwan's electric-car plates are white with a green border."),
+    script("script-cn-lu", "CN", 2, ["人民路", "Renmin Lu"],
+           "Mainland China writes road names in pinyin with 'Lu' (road); Renmin (people's) roads "
+           "are everywhere.",
+           ["TW", "HK", "JP"],
+           "Taiwan writes 'Rd.'; Hong Kong uses English names."),
+    sign("sign-cn-g4", "CN", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "G4", "size": 48}, {"text": "京港澳高速", "size": 34}]},
+         "China's national expressways are numbered G plus a number, on green signs.",
+         ["TW", "JP", "KR"],
+         "Taiwan's freeways are 國道 with a number."),
+    plate("plate-hk", "HK", 2, {"bg": YELLOW_PLATE, "text": "AB 1234"},
+          "Hong Kong rear plates are yellow: up to two letters and up to four digits, no strip.",
+          ["GB", "CN", "MO"],
+          "UK plates are two letters, two digits, then three letters."),
+    script("script-hk-queens", "HK", 2, ["皇后大道中", "Queen's Road Central"],
+           "Traditional Chinese with a British-style English name: Hong Kong.",
+           ["TW", "CN", "MO"],
+           "Macau pairs Chinese with Portuguese; Taiwan uses pinyin."),
+    script("script-hk-nathan", "HK", 2, ["彌敦道", "Nathan Road"],
+           "Hong Kong's roads are 'Road' and 道 in traditional characters, named after British "
+           "figures.",
+           ["TW", "CN", "MO"],
+           "Mainland China writes 'Lu' in pinyin."),
+    script("script-hk-mtr", "HK", 1, ["港鐵", "MTR"],
+           "The MTR is Hong Kong's metro; 港鐵 uses the traditional 鐵.",
+           ["TW", "CN", "MO"],
+           "Taipei's metro is MRT (捷運)."),
+    plate("plate-mo", "MO", 2, {"bg": "#1a1a1a", "text": "MA-12-34", "textColor": "#f2f2f2"},
+          "Macau plates are black with white characters: two letters and two pairs of digits.",
+          ["HK", "CN", "MY"],
+          "Malaysian black plates have no dashes."),
+    script("script-mo-almeida", "MO", 2, ["新馬路", "Avenida de Almeida Ribeiro"],
+           "Chinese with Portuguese on one sign: Macau.",
+           ["HK", "TW", "PT"],
+           "Hong Kong pairs Chinese with English."),
+    script("script-mo-senado", "MO", 2, ["議事亭前地", "Largo do Senado"],
+           "Portuguese 'Largo', 'Rua' and 'Travessa' over traditional Chinese: Macau.",
+           ["HK", "TW", "PT"],
+           "Portugal's signs have no Chinese."),
+    script("script-mo-cunha", "MO", 3, ["官也街", "Rua do Cunha"],
+           "A 'Rua' with Chinese characters: Macau's street signs are always bilingual.",
+           ["HK", "TW", "BR"],
+           "Brazil's signs are Portuguese only."),
+    # ---------------------------------------------------------------- Singapore
+    plate("plate-sg", "SG", 2, {"bg": "#1a1a1a", "text": "SBA 1234 A", "textColor": "#f2f2f2"},
+          "Singapore plates are black with white characters, start with S and end with a check "
+          "letter.",
+          ["MY", "HK", "ID"],
+          "Malaysian plates have no letter at the end."),
+    plate("plate-sg-2", "SG", 2, {"bg": "#1a1a1a", "text": "SKQ 5678 Z", "textColor": "#f2f2f2"},
+          "A check letter after the number: Singapore.",
+          ["MY", "HK", "ID"],
+          "Indonesian plates end with up to three letters, after a region letter."),
+    script("script-sg-blk", "SG", 2, ["Blk 123", "Ang Mo Kio Ave 3"],
+           "'Blk' (block) numbers on public housing estates are a Singapore address style.",
+           ["MY", "HK", "ID"],
+           "Malaysian addresses use 'Jalan' and 'Taman'."),
+    script("script-sg-pie", "SG", 2, ["PIE", "Pan-Island Expressway"],
+           "Singapore's expressways go by three-letter names: PIE (Pan-Island), AYE, CTE, ECP.",
+           ["MY", "HK", "ID"],
+           "Malaysian expressways are signed in Malay: 'Lebuhraya', with E-numbers."),
+    # ---------------------------------------------------------------- Kyrgyzstan
+    script("script-kg-kocho", "KG", 3, ["Токтогул көчөсү"],
+           "'Көчөсү' (street) is Kyrgyz: ө and ү, but none of Kazakh's қ, ғ or і.",
+           ["KZ", "MN", "RU"],
+           "Kazakh writes 'көшесі'."),
+    script("script-kg-welcome", "KG", 2, ["Кош келиңиздер"],
+           "'Кош келиңиздер' is Kyrgyz for welcome.",
+           ["KZ", "MN", "RU"],
+           "Kazakh says 'Қош келдіңіздер'."),
+    script("script-kg-shaary", "KG", 2, ["Ош шаары"],
+           "'Шаары' (city) is Kyrgyz; Kazakh writes 'қаласы'.",
+           ["KZ", "MN", "RU"],
+           "Mongolian writes 'хот'."),
+    script("script-kg-prospekt", "KG", 3, ["Чүй проспектиси"],
+           "Kyrgyz adds -си to borrowed words: 'проспектиси' (avenue).",
+           ["KZ", "MN", "RU"],
+           "Kazakh writes 'даңғылы'."),
+    # ---------------------------------------------------------------- Tanzania
+    plate("plate-tz", "TZ", 2, {"bg": YELLOW_PLATE, "text": "T 123 ABC"},
+          "Tanzanian rear plates are yellow and start with T.",
+          ["KE", "UG", "RW"],
+          "Kenyan plates start with K, Ugandan with U."),
+    plate("plate-tz-front", "TZ", 2, {"bg": "#ffffff", "text": "T 456 DEF"},
+          "Tanzanian front plates are white; the registration starts with T.",
+          ["KE", "UG", "RW"],
+          "Kenyan plates start with K."),
+    script("script-tz-mkoa", "TZ", 3, ["Mkoa wa Arusha"],
+           "'Mkoa' (region) is Tanzania's top administrative unit; Kenya has counties.",
+           ["KE", "UG", "RW"],
+           "Kenya writes 'County'."),
+    script("script-tz-halmashauri", "TZ", 3, ["Halmashauri ya Wilaya"],
+           "'Halmashauri ya Wilaya' (district council) signs are Tanzanian.",
+           ["KE", "UG", "RW"],
+           "Kenyan councils are county governments, signed in English."),
+    # ---------------------------------------------------------------- Rwanda
+    script("script-rw-kn", "RW", 2, ["KN 3 Rd"],
+           "Kigali's streets are numbered by area code: KN, KG or KK, then a number and Rd, Ave "
+           "or St.",
+           ["UG", "KE", "TZ"],
+           "Other East African cities name their streets."),
+    script("script-rw-kg", "RW", 2, ["KG 11 Ave"],
+           "A code like KG or KN before a street number: Kigali, Rwanda.",
+           ["UG", "KE", "TZ"],
+           "Nairobi and Kampala name their streets."),
+    script("script-rw-akarere", "RW", 3, ["Akarere ka Musanze"],
+           "'Akarere' (district) is Kinyarwanda.",
+           ["UG", "KE", "TZ"],
+           "Tanzania writes 'Wilaya'."),
+    script("script-rw-umurenge", "RW", 3, ["Umurenge wa Kimironko"],
+           "'Umurenge' (sector) is a Rwandan administrative unit.",
+           ["UG", "KE", "TZ"],
+           "Uganda's units are sub-counties and parishes."),
+    # ---------------------------------------------------------------- Madagascar
+    script("script-mg-tongasoa", "MG", 2, ["Tongasoa"],
+           "'Tongasoa' is Malagasy for welcome.",
+           ["SN", "TZ", "KE"],
+           "Swahili says 'Karibu'."),
+    script("script-mg-fokontany", "MG", 3, ["Fokontany Ambohimanarina"],
+           "A 'fokontany' is Madagascar's smallest local unit; names starting with Ambohi- "
+           "(hill) are typically Malagasy.",
+           ["SN", "TZ", "KE"],
+           "Swahili place names often start with Ki- or M-."),
+    script("script-mg-lalana", "MG", 3, ["Lalana Andrianampoinimerina"],
+           "'Lalana' (street) and very long names are Malagasy.",
+           ["SN", "TZ", "KE"],
+           "French-speaking West Africa writes 'Rue'."),
+    script("script-mg-kaominina", "MG", 3, ["Kaominina Antsirabe"],
+           "'Kaominina' (commune) is Malagasy; Antsirabe means 'place of much salt'.",
+           ["SN", "TZ", "KE"],
+           "Senegal's communes are signed in French."),
+]
+
+
+CLUES += [
+    # ================================================================ round 6: road markings and bollards
+    road("road-jp-tomare", "JP", 1,
+         {"side": "left", "centre": "white-dashed", "edge": "white-solid", "text": "止まれ"},
+         "Japan paints 止まれ (stop) on the road before junctions, and traffic keeps left.",
+         ["KR", "TW", "TH"],
+         "Korea paints Hangul words and drives on the right; Taiwan drives on the right too."),
+    road("road-kr-slow", "KR", 1,
+         {"side": "right", "centre": "yellow-double", "edge": "white-solid", "text": "천천히"},
+         "Korean roads have words like 천천히 (slowly) painted in the lane, and yellow centre "
+         "lines.",
+         ["JP", "TW", "CN"],
+         "Japan paints kanji and kana, and drives on the left."),
+    road("road-gb-araf", "GB", 2,
+         {"side": "left", "centre": "white-dashed", "edge": "white-solid", "text": "ARAF"},
+         "'ARAF' (slow) painted on the road is Welsh: Wales, in the UK.",
+         ["IE", "AU", "NZ"],
+         "Ireland paints 'GO MALL' in Irish-speaking areas."),
+    road("road-ie-gomall", "IE", 3,
+         {"side": "left", "centre": "white-dashed", "edge": "yellow-dashed", "text": "GO MALL"},
+         "'GO MALL' is Irish for slow; Ireland's edge lines are yellow and often broken.",
+         ["GB", "ZA", "AU"],
+         "Wales paints 'ARAF', with white edge lines."),
+    road("road-hk-lookright", "HK", 2,
+         {"side": "left", "centre": "white-dashed", "edge": "white-solid", "text": "望右\nLOOK RIGHT"},
+         "Hong Kong paints 'LOOK RIGHT' with 望右 in Chinese at crossings, and traffic keeps "
+         "left.",
+         ["SG", "MO", "GB"],
+         "Singapore and London paint 'LOOK RIGHT' in English only."),
+    road("road-us-xing", "US", 2,
+         {"side": "right", "centre": "yellow-double", "edge": "white-solid", "text": "PED\nXING"},
+         "'XING' (crossing) painted on the road, with a yellow centre line, is American.",
+         ["CA", "MX", "AU"],
+         "Canada and Mexico spell words out; Australia drives on the left."),
+    road("road-th-yut", "TH", 1,
+         {"side": "left", "centre": "yellow-dashed", "edge": "white-solid", "text": "หยุด"},
+         "Thai script painted on the road (หยุด, stop) with traffic keeping left: Thailand.",
+         ["LA", "KH", "MY"],
+         "Laos and Cambodia drive on the right; Malaysia paints Malay words."),
+    dict(id="bollard-de", type="bollard", country="DE", difficulty=2,
+         visual={"kind": "bollard", "body": "#f7f7f2", "cap": None, "shape": "slant",
+                 "bands": [{"top": 0.0, "height": 0.2, "color": "#15191b", "slant": True}],
+                 "reflectors": [{"shape": "rect", "color": "#f4f4ee", "y": 0.14}]},
+         tip="German bollards are white with a sloping top and a black band near the top that "
+             "holds a white reflector.",
+         confuse="Polish bollards have a red band instead of a black one.",
+         distractors=["PL", "NL", "DK"]),
+]
+
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"
@@ -1960,13 +2219,16 @@ def build() -> dict:
     unknown = set(RETIRED) - {c["id"] for c in CLUES}
     if unknown:
         raise SystemExit(f"RETIRED names unknown clues: {sorted(unknown)}")
+    retired = []
     for c in CLUES:
-        if c["id"] in RETIRED:
-            continue
         c = {**c, "prompt": PROMPTS[c["type"]]}
-        clues.append(c)
+        if c["id"] in RETIRED:
+            # kept so answers saved before a clue was retired can still be shown
+            retired.append({**c, "retired": RETIRED[c["id"]]})
+        else:
+            clues.append(c)
     validate(countries, clues)
-    return {"version": 1, "countries": countries, "clues": clues}
+    return {"version": 1, "countries": countries, "clues": clues, "retired": retired}
 
 
 def validate(countries: dict, clues: list) -> None:

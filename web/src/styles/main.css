@@ -841,15 +841,6 @@ dialog.modal[open] {
   margin: 0;
   font-size: 1.15rem;
 }
-.share-preview {
-  white-space: pre-wrap;
-  font-family: var(--sans);
-  background: var(--raised);
-  border-radius: 14px;
-  padding: 14px 16px;
-  margin: 0;
-  font-size: 0.95rem;
-}
 .btn-icon svg {
   width: 18px;
   height: 18px;
@@ -1505,4 +1496,27 @@ body {
     grid-template-columns: 1fr;
     margin-top: 132px;
   }
+}
+.dev-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 2px dashed var(--muted);
+  border-radius: var(--r-btn);
+}
+.dev-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: auto;
+}
+.dev-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+}
+.reset-btn.is-armed {
+  background: var(--bad);
+  color: var(--surface);
 }
