@@ -125,3 +125,8 @@ The originals are listed under "Optional upgrades" in the README.
 ## 2026-12-16 · D24 · Flags as images
 - **Decision:** flags are SVG images from flag-icons (MIT), one file per country in `web/public/flags/`, loaded only when shown.
 - **Reason:** flag emoji show as letters on Windows. The largest flag (Serbia) is about 50 KB gzipped; most are under 2 KB.
+
+## 2026-12-16 · D25 · Retire clues that fit two countries
+- **Decision:** with typed answers, a clue must point to one country from its picture alone. Clues whose picture is shared by another country, or whose text fits another country equally well (Swahili for Kenya and Tanzania, Portuguese words for Portugal and Brazil, Malay for Malaysia and Brunei), are kept out of the game in `RETIRED` with a reason each. The content build fails if one picture stands for two countries.
+- **Alternatives:** accepting several answers per clue; keeping options for those clues only.
+- **Reason:** both alternatives make the clue teach less. Retired clues stay in the source, so they can come back with a more specific picture (for example a Commons photo for driving side). 321 clues are active across 79 countries; Botswana and Eswatini have one each, because no further clue for them could be confirmed.

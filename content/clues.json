@@ -632,10 +632,11 @@
    "visual": {
     "kind": "script",
     "lines": [
-     "Центральный рынок"
+     "Центральный рынок",
+     "Новосибирск"
     ]
    },
-   "tip": "Russian uses the letters ы and э, which Ukrainian, Bulgarian and Serbian lack.",
+   "tip": "Russian uses the letters ы and э, which Ukrainian, Bulgarian and Serbian lack. Russian is also used in Belarus and Central Asia, so the place name matters: Novosibirsk is in Siberia.",
    "confuse": "Ukrainian has і, ї, є; Serbian has ј, ћ, ђ.",
    "distractors": [
     "UA",
@@ -672,7 +673,8 @@
    "visual": {
     "kind": "script",
     "lines": [
-     "Улица Јована Цвијића"
+     "Улица Јована Цвијића",
+     "Београд"
     ]
    },
    "tip": "Serbian Cyrillic has ј, ћ, ђ, љ, њ and џ. Serbia also writes in Latin letters (ć, č, đ). North Macedonia and Montenegro use ј too.",
@@ -1371,69 +1373,6 @@
    "prompt": "Whose licence plate is this?"
   },
   {
-   "id": "sign-pl-warning",
-   "type": "sign",
-   "country": "PL",
-   "difficulty": 2,
-   "visual": {
-    "kind": "sign",
-    "shape": "triangle",
-    "bg": "#ffd200",
-    "border": "#d1001f",
-    "symbol": "exclaim"
-   },
-   "tip": "Polish warning signs are yellow with a thin red border.",
-   "confuse": "Sweden, Finland and Iceland also use yellow warning triangles; most of Europe uses white.",
-   "distractors": [
-    "CZ",
-    "DE",
-    "NL"
-   ],
-   "prompt": "Where would you see this sign?"
-  },
-  {
-   "id": "sign-mx-alto",
-   "type": "sign",
-   "country": "MX",
-   "difficulty": 2,
-   "visual": {
-    "kind": "sign",
-    "shape": "octagon",
-    "bg": "#d1001f",
-    "border": "#ffffff",
-    "text": "ALTO"
-   },
-   "tip": "Mexico's stop signs say ALTO.",
-   "confuse": "Brazil and most of South America write PARE; Spain uses STOP.",
-   "distractors": [
-    "BR",
-    "ES",
-    "US"
-   ],
-   "prompt": "Where would you see this sign?"
-  },
-  {
-   "id": "sign-br-pare",
-   "type": "sign",
-   "country": "BR",
-   "difficulty": 2,
-   "visual": {
-    "kind": "sign",
-    "shape": "octagon",
-    "bg": "#d1001f",
-    "border": "#ffffff",
-    "text": "PARE"
-   },
-   "tip": "Brazil's stop signs say PARE (as do Argentina, Chile and Colombia).",
-   "confuse": "Mexico writes ALTO.",
-   "distractors": [
-    "MX",
-    "ES",
-    "US"
-   ],
-   "prompt": "Where would you see this sign?"
-  },
-  {
    "id": "sign-jp-stop",
    "type": "sign",
    "country": "JP",
@@ -1645,66 +1584,6 @@
    "prompt": "Which country's street sign is this?"
   },
   {
-   "id": "script-de",
-   "type": "script",
-   "country": "DE",
-   "difficulty": 1,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Hauptstraße"
-    ]
-   },
-   "tip": "The ß ('sharp s') is used in Germany and Austria. Switzerland writes 'ss' instead.",
-   "confuse": "Dutch streets end in -straat, Danish ones in -gade or -vej.",
-   "distractors": [
-    "CH",
-    "NL",
-    "DK"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
-   "id": "script-nl",
-   "type": "script",
-   "country": "NL",
-   "difficulty": 2,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Kerkstraat"
-    ]
-   },
-   "tip": "Dutch: -straat for street, and lots of double vowels (aa, ee, oo) and 'ij'. Flanders in Belgium writes Dutch too.",
-   "confuse": "German writes -straße, Danish -gade, Swedish -gatan.",
-   "distractors": [
-    "DE",
-    "DK",
-    "SE"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
-   "id": "script-fr",
-   "type": "script",
-   "country": "FR",
-   "difficulty": 1,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Rue de la Gare"
-    ]
-   },
-   "tip": "French: 'Rue', 'Place', 'Avenue' and accents like é and è. Also used in Belgium, Switzerland, Luxembourg and Quebec.",
-   "confuse": "Spanish streets are 'Calle', Italian 'Via', Portuguese 'Rua'.",
-   "distractors": [
-    "ES",
-    "IT",
-    "PT"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
    "id": "script-it",
    "type": "script",
    "country": "IT",
@@ -1720,46 +1599,6 @@
    "distractors": [
     "ES",
     "PT",
-    "RO"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
-   "id": "script-es",
-   "type": "script",
-   "country": "ES",
-   "difficulty": 1,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Calle de la Montaña"
-    ]
-   },
-   "tip": "Spanish: 'Calle' for street and the letter ñ.",
-   "confuse": "Portuguese uses 'Rua' and ã or ç instead of ñ.",
-   "distractors": [
-    "PT",
-    "IT",
-    "FR"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
-   "id": "script-es-ca",
-   "type": "script",
-   "country": "ES",
-   "difficulty": 3,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Carrer Major"
-    ]
-   },
-   "tip": "'Carrer' is Catalan for street: Catalonia, Valencia and the Balearics in Spain (and Andorra).",
-   "confuse": "Spanish says 'Calle', Portuguese 'Rua', Italian 'Via'.",
-   "distractors": [
-    "PT",
-    "IT",
     "RO"
    ],
    "prompt": "Which country's street sign is this?"
@@ -1781,46 +1620,6 @@
     "PT",
     "IT",
     "RO"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
-   "id": "script-pt",
-   "type": "script",
-   "country": "PT",
-   "difficulty": 1,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Rua do Comércio"
-    ]
-   },
-   "tip": "Portuguese: 'Rua' for street, with ç, ã and õ. Brazil writes Portuguese too.",
-   "confuse": "Spanish says 'Calle', French 'Rue'.",
-   "distractors": [
-    "ES",
-    "IT",
-    "FR"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
-   "id": "script-br",
-   "type": "script",
-   "country": "BR",
-   "difficulty": 1,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Rua São João"
-    ]
-   },
-   "tip": "'Rua' and 'São' are Portuguese: in South America that means Brazil.",
-   "confuse": "The rest of Latin America writes Spanish: 'Calle', 'San'.",
-   "distractors": [
-    "AR",
-    "CL",
-    "MX"
    ],
    "prompt": "Which country's street sign is this?"
   },
@@ -2763,27 +2562,6 @@
    "prompt": "Where would you see this sign?"
   },
   {
-   "id": "sign-my-berhenti",
-   "type": "sign",
-   "country": "MY",
-   "difficulty": 2,
-   "visual": {
-    "kind": "sign",
-    "shape": "octagon",
-    "bg": "#d1001f",
-    "border": "#ffffff",
-    "text": "BERHENTI"
-   },
-   "tip": "Malaysian stop signs say BERHENTI.",
-   "confuse": "Indonesia and the Philippines write STOP; Thailand หยุด.",
-   "distractors": [
-    "ID",
-    "TH",
-    "PH"
-   ],
-   "prompt": "Where would you see this sign?"
-  },
-  {
    "id": "sign-ie-yield",
    "type": "sign",
    "country": "IE",
@@ -2803,27 +2581,6 @@
     "GB",
     "AU",
     "NZ"
-   ],
-   "prompt": "Where would you see this sign?"
-  },
-  {
-   "id": "sign-au-diamond",
-   "type": "sign",
-   "country": "AU",
-   "difficulty": 2,
-   "visual": {
-    "kind": "sign",
-    "shape": "diamond",
-    "bg": "#ffd200",
-    "border": "#111111",
-    "symbol": "exclaim"
-   },
-   "tip": "Australia and New Zealand use yellow diamond warning signs.",
-   "confuse": "The UK, South Africa and India use red-bordered triangles.",
-   "distractors": [
-    "GB",
-    "ZA",
-    "IN"
    ],
    "prompt": "Where would you see this sign?"
   },
@@ -3448,26 +3205,6 @@
     "GH",
     "NG",
     "TN"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
-   "id": "script-sn-wolof",
-   "type": "script",
-   "country": "SN",
-   "difficulty": 2,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Dalal ak jàmm"
-    ]
-   },
-   "tip": "'Dalal ak jàmm' is Wolof for welcome: you see it on Senegalese welcome signs.",
-   "confuse": "Ghana's welcome word is 'Akwaaba'; Kenya's is 'Karibu'.",
-   "distractors": [
-    "GH",
-    "NG",
-    "KE"
    ],
    "prompt": "Which country's street sign is this?"
   },
@@ -4209,27 +3946,6 @@
    "prompt": "Which country's street sign is this?"
   },
   {
-   "id": "sign-tw-stop",
-   "type": "sign",
-   "country": "TW",
-   "difficulty": 2,
-   "visual": {
-    "kind": "sign",
-    "shape": "octagon",
-    "bg": "#d1001f",
-    "border": "#ffffff",
-    "text": "停"
-   },
-   "tip": "Taiwan's stop sign is an octagon with the single character 停.",
-   "confuse": "Japan's stop sign is an inverted triangle reading 止まれ.",
-   "distractors": [
-    "JP",
-    "KR",
-    "TH"
-   ],
-   "prompt": "Where would you see this sign?"
-  },
-  {
    "id": "script-tw-freeway",
    "type": "script",
    "country": "TW",
@@ -4435,26 +4151,6 @@
    "prompt": "Which country's street sign is this?"
   },
   {
-   "id": "script-gr-odos",
-   "type": "script",
-   "country": "GR",
-   "difficulty": 1,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Οδός Ερμού"
-    ]
-   },
-   "tip": "'Οδός' (odos) means street in Greek.",
-   "confuse": "Cyprus also writes Greek, but has yellow rear plates and drives on the left.",
-   "distractors": [
-    "BG",
-    "RU",
-    "MK"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
    "id": "sign-gr-blue",
    "type": "sign",
    "country": "GR",
@@ -4530,26 +4226,6 @@
    "prompt": "Whose licence plate is this?"
   },
   {
-   "id": "script-ro-strada",
-   "type": "script",
-   "country": "RO",
-   "difficulty": 2,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Strada Mihai Eminescu"
-    ]
-   },
-   "tip": "Romanian streets are 'Strada' (Str.) or 'Bulevardul'; Eminescu, the national poet, has one in every town.",
-   "confuse": "Italian streets are 'Via'; Hungarian ones 'utca'.",
-   "distractors": [
-    "IT",
-    "HU",
-    "AL"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
    "id": "plate-ro-cj",
    "type": "plate",
    "country": "RO",
@@ -4581,7 +4257,8 @@
    "visual": {
     "kind": "script",
     "lines": [
-     "Булевар ослобођења"
+     "Булевар ослобођења",
+     "Нови Сад"
     ]
    },
    "tip": "Serbian Cyrillic has ђ and ћ; of the other Cyrillic alphabets only Montenegrin shares them.",
@@ -4674,46 +4351,6 @@
     "MK",
     "HR",
     "TR"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
-   "id": "script-al-mirese",
-   "type": "script",
-   "country": "AL",
-   "difficulty": 2,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Mirë se vini"
-    ]
-   },
-   "tip": "'Mirë se vini' is Albanian for welcome.",
-   "confuse": "Croatian says 'Dobrodošli'; Romanian 'Bun venit'.",
-   "distractors": [
-    "MK",
-    "HR",
-    "RO"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
-   "id": "script-hr-ulica",
-   "type": "script",
-   "country": "HR",
-   "difficulty": 2,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Ulica Ivana Gundulića"
-    ]
-   },
-   "tip": "Croatian writes Latin letters with č, ć, đ, š and ž; 'Ulica' means street.",
-   "confuse": "Slovene has no ć or đ; Czech and Slovak streets are 'ulice' or 'ulica' with different accents.",
-   "distractors": [
-    "SI",
-    "SK",
-    "CZ"
    ],
    "prompt": "Which country's street sign is this?"
   },
@@ -4865,26 +4502,6 @@
     "HU"
    ],
    "prompt": "Whose licence plate is this?"
-  },
-  {
-   "id": "script-ch-strasse",
-   "type": "script",
-   "country": "CH",
-   "difficulty": 2,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Bahnhofstrasse"
-    ]
-   },
-   "tip": "Swiss German never uses ß: streets are '-strasse'.",
-   "confuse": "Germany and Austria write '-straße'.",
-   "distractors": [
-    "DE",
-    "AT",
-    "NL"
-   ],
-   "prompt": "Which country's street sign is this?"
   },
   {
    "id": "script-ch-romansh",
@@ -5658,26 +5275,6 @@
    "prompt": "Which country's street sign is this?"
   },
   {
-   "id": "script-ru-lenin",
-   "type": "script",
-   "country": "RU",
-   "difficulty": 1,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "улица Ленина"
-    ]
-   },
-   "tip": "Russian 'улица' (street); almost every Russian town still has a Lenin Street.",
-   "confuse": "Ukraine writes 'вулиця' and has renamed its Lenin streets.",
-   "distractors": [
-    "UA",
-    "BG",
-    "KZ"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
    "id": "script-ru-welcome",
    "type": "script",
    "country": "RU",
@@ -5685,10 +5282,11 @@
    "visual": {
     "kind": "script",
     "lines": [
-     "Добро пожаловать"
+     "Добро пожаловать",
+     "Республика Татарстан"
     ]
    },
-   "tip": "'Добро пожаловать' is Russian for welcome.",
+   "tip": "'Добро пожаловать' is Russian for welcome; Tatarstan is one of Russia's republics.",
    "confuse": "Ukrainian says 'Ласкаво просимо'; Bulgarian 'Добре дошли'.",
    "distractors": [
     "UA",
@@ -5808,26 +5406,6 @@
    "prompt": "Which country's street sign is this?"
   },
   {
-   "id": "script-pt-travessa",
-   "type": "script",
-   "country": "PT",
-   "difficulty": 2,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Travessa do Carmo"
-    ]
-   },
-   "tip": "Portuguese street words: 'Rua', 'Travessa' (lane), 'Largo' (small square).",
-   "confuse": "Spanish uses 'Calle' and 'Callejón'.",
-   "distractors": [
-    "ES",
-    "IT",
-    "FR"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
    "id": "script-es-galicia",
    "type": "script",
    "country": "ES",
@@ -5846,37 +5424,6 @@
     "FR"
    ],
    "prompt": "Which country's street sign is this?"
-  },
-  {
-   "id": "sign-fr-toutes",
-   "type": "sign",
-   "country": "FR",
-   "difficulty": 2,
-   "visual": {
-    "kind": "sign",
-    "shape": "rect",
-    "bg": "#1f7a45",
-    "border": "#ffffff",
-    "fg": "#ffffff",
-    "rows": [
-     {
-      "text": "Toutes",
-      "size": 36
-     },
-     {
-      "text": "directions",
-      "size": 36
-     }
-    ]
-   },
-   "tip": "'Toutes directions' (all directions) signs are typically French; green means a main road.",
-   "confuse": "Belgium also uses French, but its signs say 'Toutes directions' far less often.",
-   "distractors": [
-    "BE",
-    "IT",
-    "ES"
-   ],
-   "prompt": "Where would you see this sign?"
   },
   {
    "id": "sign-fr-rappel",
@@ -6073,27 +5620,6 @@
     "GB"
    ],
    "prompt": "Whose licence plate is this?"
-  },
-  {
-   "id": "script-ca-bienvenue",
-   "type": "script",
-   "country": "CA",
-   "difficulty": 1,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Bienvenue",
-     "Welcome"
-    ]
-   },
-   "tip": "French and English on one sign: Canada (federal sites and New Brunswick).",
-   "confuse": "France signs in French only; the US in English.",
-   "distractors": [
-    "FR",
-    "US",
-    "BE"
-   ],
-   "prompt": "Which country's street sign is this?"
   },
   {
    "id": "script-mx-colonia",
@@ -6673,26 +6199,6 @@
    "prompt": "Whose licence plate is this?"
   },
   {
-   "id": "script-fr-mairie",
-   "type": "script",
-   "country": "FR",
-   "difficulty": 1,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Mairie"
-    ]
-   },
-   "tip": "'Mairie' (town hall) signs are in every French village.",
-   "confuse": "Belgium says 'Maison communale'; Quebec 'Hôtel de ville'.",
-   "distractors": [
-    "BE",
-    "CA",
-    "LU"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
    "id": "script-pl-witamy",
    "type": "script",
    "country": "PL",
@@ -6773,26 +6279,6 @@
    "prompt": "Which country's street sign is this?"
   },
   {
-   "id": "script-ro-bunvenit",
-   "type": "script",
-   "country": "RO",
-   "difficulty": 1,
-   "visual": {
-    "kind": "script",
-    "lines": [
-     "Bun venit"
-    ]
-   },
-   "tip": "'Bun venit' is Romanian for welcome.",
-   "confuse": "Italian says 'Benvenuti'.",
-   "distractors": [
-    "IT",
-    "HU",
-    "AL"
-   ],
-   "prompt": "Which country's street sign is this?"
-  },
-  {
    "id": "script-cz-vitejte",
    "type": "script",
    "country": "CZ",
@@ -6849,6 +6335,943 @@
     "PH",
     "ID",
     "TH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-ru-2",
+   "type": "plate",
+   "country": "RU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "О777ОО",
+    "regionBox": {
+     "code": "199",
+     "suffix": "RUS"
+    }
+   },
+   "tip": "Russian plates end in a box with the region code and RUS; Moscow has several codes (77, 97, 99, 177, 199 and more).",
+   "confuse": "Kazakh plates put the region number at the end of the main text, without a box.",
+   "distractors": [
+    "UA",
+    "KZ",
+    "BG"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-ru-gibdd",
+   "type": "script",
+   "country": "RU",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "ГИБДД"
+    ]
+   },
+   "tip": "ГИБДД is Russia's traffic police; its name appears on roadside police posts.",
+   "confuse": "Ukraine's road police are 'Національна поліція'.",
+   "distractors": [
+    "UA",
+    "KZ",
+    "BG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ro-judet",
+   "type": "script",
+   "country": "RO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Județul Cluj"
+    ]
+   },
+   "tip": "'Județ' (county) is Romanian; Moldova, which also writes Romanian, has 'raion' districts instead.",
+   "confuse": "Hungarian counties are 'megye'.",
+   "distractors": [
+    "HU",
+    "IT",
+    "AL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-al-qarku",
+   "type": "script",
+   "country": "AL",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Qarku i Vlorës"
+    ]
+   },
+   "tip": "'Qarku' (county) is an Albanian unit; Kosovo, which also writes Albanian, has districts called 'rajoni'.",
+   "confuse": "North Macedonia's Albanian signs name municipalities ('Komuna').",
+   "distractors": [
+    "MK",
+    "HR",
+    "GR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-de-landkreis",
+   "type": "script",
+   "country": "DE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Landkreis Rosenheim"
+    ]
+   },
+   "tip": "'Landkreis' (rural district) is a German unit; Austria has 'Bezirk' instead.",
+   "confuse": "Switzerland is divided into cantons.",
+   "distractors": [
+    "AT",
+    "CH",
+    "NL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-nl-2",
+   "type": "plate",
+   "country": "NL",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#f6c400",
+    "text": "12-ABC-3",
+    "left": {
+     "color": "#0b3d91",
+     "label": "NL",
+     "eu": true
+    }
+   },
+   "tip": "Yellow plate with 'NL' in the EU strip: the Netherlands. Groups are split by dashes.",
+   "confuse": "Luxembourg's yellow plates have L in the strip.",
+   "distractors": [
+    "BE",
+    "LU",
+    "DE"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "sign-fr-d",
+   "type": "sign",
+   "country": "FR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffd200",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "D 906",
+      "size": 60
+     }
+    ]
+   },
+   "tip": "French departmental roads are numbered D, shown in black on a yellow panel.",
+   "confuse": "Spain numbers roads by region and Italy uses SP or SS.",
+   "distractors": [
+    "BE",
+    "ES",
+    "IT"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-fr-n",
+   "type": "sign",
+   "country": "FR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#c8102e",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "N 7",
+      "size": 64
+     }
+    ]
+   },
+   "tip": "French national roads are numbered N, shown in white on a red panel.",
+   "confuse": "Belgian N roads use a white number on blue or plain signs.",
+   "distractors": [
+    "BE",
+    "ES",
+    "IT"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-es-autovia",
+   "type": "sign",
+   "country": "ES",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1d4fa0",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "A-4",
+      "size": 44
+     },
+     {
+      "text": "Autovía del Sur",
+      "size": 30
+     }
+    ]
+   },
+   "tip": "'Autovía' is the Spanish word for a dual carriageway motorway; route numbers like A-4 use a dash.",
+   "confuse": "Portugal says 'Autoestrada'; Latin America 'Autopista'.",
+   "distractors": [
+    "PT",
+    "FR",
+    "IT"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "script-pt-portagem",
+   "type": "script",
+   "country": "PT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Portagem"
+    ]
+   },
+   "tip": "'Portagem' (toll) is the word in Portugal; Brazil says 'Pedágio'.",
+   "confuse": "Spain says 'Peaje'.",
+   "distractors": [
+    "ES",
+    "BR",
+    "IT"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pt-autoestrada",
+   "type": "script",
+   "country": "PT",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Autoestrada do Norte"
+    ]
+   },
+   "tip": "'Autoestrada' (motorway) is Portuguese from Portugal; Brazil says 'Rodovia'.",
+   "confuse": "Spain says 'Autovía' or 'Autopista'.",
+   "distractors": [
+    "ES",
+    "BR",
+    "IT"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-br-pedagio",
+   "type": "script",
+   "country": "BR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Pedágio"
+    ]
+   },
+   "tip": "'Pedágio' (toll) is Brazilian Portuguese; Portugal says 'Portagem'.",
+   "confuse": "Spanish-speaking neighbours say 'Peaje'.",
+   "distractors": [
+    "PT",
+    "AR",
+    "UY"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-br-prefeitura",
+   "type": "script",
+   "country": "BR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Prefeitura Municipal"
+    ]
+   },
+   "tip": "A 'Prefeitura' is a Brazilian town hall; Portugal has a 'Câmara Municipal'.",
+   "confuse": "Spanish-speaking countries have a 'Municipalidad' or 'Intendencia'.",
+   "distractors": [
+    "PT",
+    "AR",
+    "UY"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-br-rodovia",
+   "type": "script",
+   "country": "BR",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Rodovia BR-116"
+    ]
+   },
+   "tip": "Brazil's federal highways are 'BR-' plus a number; 'Rodovia' means highway.",
+   "confuse": "Portugal's motorways are A1, A2 and so on.",
+   "distractors": [
+    "PT",
+    "AR",
+    "UY"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "sign-gr-egnatia",
+   "type": "sign",
+   "country": "GR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1f7a45",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "Εγνατία Οδός",
+      "size": 34
+     },
+     {
+      "text": "Egnatia Odos",
+      "size": 28
+     }
+    ]
+   },
+   "tip": "Greek motorway signs are green, in Greek and Latin letters. Egnatia Odos crosses northern Greece.",
+   "confuse": "Cyprus writes Greek too, but its motorways are short and signed in blue.",
+   "distractors": [
+    "CY",
+    "BG",
+    "MK"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "script-hr-zupanija",
+   "type": "script",
+   "country": "HR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Splitsko-dalmatinska županija"
+    ]
+   },
+   "tip": "A 'županija' (county) is a Croatian unit; Bosnia and Herzegovina has cantons.",
+   "confuse": "Slovenia has no counties, only 'občina' municipalities.",
+   "distractors": [
+    "SI",
+    "RS",
+    "AL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ch-biel",
+   "type": "script",
+   "country": "CH",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Biel",
+     "Bienne"
+    ]
+   },
+   "tip": "German and French names for the same town: the Swiss language border.",
+   "confuse": "Belgium's bilingual signs pair French with Dutch.",
+   "distractors": [
+    "FR",
+    "DE",
+    "BE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ca-rang",
+   "type": "script",
+   "country": "CA",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "4e Rang"
+    ]
+   },
+   "tip": "'Rang' roads (1er Rang, 4e Rang) are the rural back roads of Quebec.",
+   "confuse": "France has no 'rang' roads.",
+   "distractors": [
+    "FR",
+    "BE",
+    "US"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-tw-sec4",
+   "type": "script",
+   "country": "TW",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "忠孝東路四段",
+     "Sec. 4, Zhongxiao E. Rd."
+    ]
+   },
+   "tip": "Numbered road sections (段, Sec.) with traditional characters are Taiwanese.",
+   "confuse": "Hong Kong also uses traditional characters, but not road sections.",
+   "distractors": [
+    "JP",
+    "KR",
+    "TH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-my-johor",
+   "type": "script",
+   "country": "MY",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Selamat Datang ke",
+     "Negeri Johor"
+    ]
+   },
+   "tip": "Malay 'Selamat datang ke' with the name of a Malaysian state (Johor).",
+   "confuse": "Indonesian says 'Selamat datang di'.",
+   "distractors": [
+    "ID",
+    "PH",
+    "TH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-za-spaza",
+   "type": "script",
+   "country": "ZA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Spaza Shop"
+    ]
+   },
+   "tip": "A 'spaza shop' is a small township shop: a South African word.",
+   "confuse": "Kenya would say 'duka'.",
+   "distractors": [
+    "NA",
+    "BW",
+    "KE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "sign-us-i95",
+   "type": "sign",
+   "country": "US",
+   "difficulty": 1,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1f7a45",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "I-95",
+      "size": 52
+     },
+     {
+      "text": "NORTH",
+      "size": 34
+     }
+    ]
+   },
+   "tip": "Interstate routes (I- plus a number) on green guide signs are American.",
+   "confuse": "Canadian motorways are numbered by province, such as Highway 401.",
+   "distractors": [
+    "CA",
+    "MX",
+    "AU"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-us-settled",
+   "type": "sign",
+   "country": "US",
+   "difficulty": 3,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "THICKLY",
+      "size": 40
+     },
+     {
+      "text": "SETTLED",
+      "size": 40
+     }
+    ]
+   },
+   "tip": "'Thickly settled' signs are a Massachusetts oddity, warning of a built-up area.",
+   "confuse": "Other countries mark built-up areas with a speed limit or a town sign.",
+   "distractors": [
+    "CA",
+    "GB",
+    "AU"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "plate-ke-front",
+   "type": "plate",
+   "country": "KE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "KDA 123A"
+   },
+   "tip": "Kenyan front plates are white; every registration starts with K.",
+   "confuse": "Ugandan registrations start with U.",
+   "distractors": [
+    "UG",
+    "NG",
+    "GH"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-ke-huduma",
+   "type": "script",
+   "country": "KE",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Huduma Centre"
+    ]
+   },
+   "tip": "Huduma Centres are Kenya's government service offices.",
+   "confuse": "Ugandan and Nigerian service offices use other names.",
+   "distractors": [
+    "UG",
+    "NG",
+    "GH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ke-harambee",
+   "type": "script",
+   "country": "KE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Harambee Avenue"
+    ]
+   },
+   "tip": "'Harambee' (pull together) is Kenya's national motto and a common street name.",
+   "confuse": "Uganda's motto is 'For God and my country'.",
+   "distractors": [
+    "UG",
+    "NG",
+    "GH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-na-wb",
+   "type": "plate",
+   "country": "NA",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "N 5678 WB"
+   },
+   "tip": "Namibian plates start with N and end with a town code (WB is Walvis Bay).",
+   "confuse": "Botswana plates start with B.",
+   "distractors": [
+    "BW",
+    "ZA",
+    "KE"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-na-swakop",
+   "type": "script",
+   "country": "NA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Swakopmund"
+    ]
+   },
+   "tip": "German town names like Swakopmund (with '-mund', mouth) are a Namibian legacy.",
+   "confuse": "South Africa's Dutch-origin names use -fontein or -dorp.",
+   "distractors": [
+    "BW",
+    "ZA",
+    "SZ"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ug-ssezibwa",
+   "type": "script",
+   "country": "UG",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Ssezibwa Falls"
+    ]
+   },
+   "tip": "Luganda names can start with a doubled letter (Ss-, Nn-): Uganda.",
+   "confuse": "Kenyan names never begin with a double consonant.",
+   "distractors": [
+    "KE",
+    "NG",
+    "GH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-au-bottle",
+   "type": "script",
+   "country": "AU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Bottle Shop"
+    ]
+   },
+   "tip": "A 'bottle shop' (bottle-o) sells alcohol in Australia; New Zealand says 'bottle store'.",
+   "confuse": "The UK says 'off-licence', the US 'liquor store'.",
+   "distractors": [
+    "NZ",
+    "GB",
+    "US"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "sign-au-kangaroos",
+   "type": "sign",
+   "country": "AU",
+   "difficulty": 1,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffd200",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "KANGAROOS",
+      "size": 34
+     },
+     {
+      "text": "NEXT 5 km",
+      "size": 34
+     }
+    ]
+   },
+   "tip": "Kangaroo warnings, with distances in km, belong to Australia.",
+   "confuse": "New Zealand has no kangaroos.",
+   "distractors": [
+    "NZ",
+    "ZA",
+    "US"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "script-bd-upazila",
+   "type": "script",
+   "country": "BD",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "উপজেলা পরিষদ"
+    ]
+   },
+   "tip": "An 'upazila' (উপজেলা) is a Bangladeshi sub-district; India's Bengali areas use blocks instead.",
+   "confuse": "Sinhala is round and has no line along the top.",
+   "distractors": [
+    "IN",
+    "LK",
+    "TH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cy-lefkosia",
+   "type": "script",
+   "country": "CY",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Λευκωσία",
+     "Lefkosia"
+    ]
+   },
+   "tip": "Greek with English, and Lefkosia (Nicosia) is the capital of Cyprus.",
+   "confuse": "Greek place names like Larisa or Patra mean Greece.",
+   "distractors": [
+    "GR",
+    "TR",
+    "BG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ie-gomall",
+   "type": "script",
+   "country": "IE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Go Mall",
+     "Slow"
+    ]
+   },
+   "tip": "'Go mall' is Irish for slow, written above the English.",
+   "confuse": "Welsh signs say 'Araf'.",
+   "distractors": [
+    "GB",
+    "IS",
+    "NZ"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-lk-pradeshiya",
+   "type": "script",
+   "country": "LK",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Pradeshiya Sabha"
+    ]
+   },
+   "tip": "A 'Pradeshiya Sabha' is a Sri Lankan local council.",
+   "confuse": "India has panchayats; Bangladesh upazilas.",
+   "distractors": [
+    "IN",
+    "BD",
+    "MY"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-lu-esch",
+   "type": "script",
+   "country": "LU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Esch-sur-Alzette",
+     "Esch-Uelzecht"
+    ]
+   },
+   "tip": "Luxembourg town signs give the Luxembourgish name under the official one.",
+   "confuse": "French town signs have one name in a red border.",
+   "distractors": [
+    "FR",
+    "BE",
+    "DE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mt-hal",
+   "type": "script",
+   "country": "MT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Ħal Lija"
+    ]
+   },
+   "tip": "Maltese village names often start with 'Ħal' and use ħ, ġ and ż.",
+   "confuse": "Italian has no ħ.",
+   "distractors": [
+    "IT",
+    "GR",
+    "HR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mx-cuota",
+   "type": "script",
+   "country": "MX",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Autopista de Cuota"
+    ]
+   },
+   "tip": "'Cuota' marks a toll motorway in Mexico; the free road is 'Libre'.",
+   "confuse": "Other Spanish-speaking countries say 'Peaje'.",
+   "distractors": [
+    "CO",
+    "AR",
+    "CL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mx-ayuntamiento",
+   "type": "script",
+   "country": "MX",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "H. Ayuntamiento"
+    ]
+   },
+   "tip": "'H.' (Honorable) before 'Ayuntamiento' is how Mexican town councils style themselves.",
+   "confuse": "Spain writes 'Ayuntamiento' without the H.",
+   "distractors": [
+    "ES",
+    "CO",
+    "AR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mx-ejido",
+   "type": "script",
+   "country": "MX",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Ejido San Pedro"
+    ]
+   },
+   "tip": "An 'ejido' is communal farmland in Mexico; many villages are named after theirs.",
+   "confuse": "Colombia's rural units are 'veredas'.",
+   "distractors": [
+    "CO",
+    "PE",
+    "AR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-nz-kiaora",
+   "type": "script",
+   "country": "NZ",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Kia ora"
+    ]
+   },
+   "tip": "'Kia ora' is the Māori greeting used all over New Zealand.",
+   "confuse": "Australia has no common Indigenous greeting on signs.",
+   "distractors": [
+    "AU",
+    "GB",
+    "IE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-my-lebuhraya",
+   "type": "script",
+   "country": "MY",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Lebuhraya Utara-Selatan"
+    ]
+   },
+   "tip": "'Lebuhraya' means expressway in Malay; the Utara-Selatan (North-South) Expressway runs the length of Peninsular Malaysia.",
+   "confuse": "Indonesian calls a toll road 'jalan tol', not 'lebuhraya'.",
+   "distractors": [
+    "ID",
+    "PH",
+    "TH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sn-touba",
+   "type": "script",
+   "country": "SN",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Touba 45 km"
+    ]
+   },
+   "tip": "Touba is Senegal's holy city, home of the Mouride brotherhood; road signs point to it from across the country.",
+   "confuse": "French-language signs are used across West Africa: the place name is what gives Senegal away.",
+   "distractors": [
+    "GH",
+    "NG",
+    "TN"
    ],
    "prompt": "Which country's street sign is this?"
   }
