@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unmapped: mood boards</title>
+<!-- Google Fonts are used on this board only, for preview. The game self-hosts its fonts and makes no third-party requests. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --board:#e9e9e6; --ink:#1b1d1f; --muted:#5d6266; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--board); color:var(--ink); font:16px/1.5 "Public Sans", system-ui, sans-serif; }
+  .wrap { max-width:1240px; margin:0 auto; padding:48px 24px 96px; }
+  header.top h1 { font:700 40px/1.1 "Public Sans", sans-serif; margin:0 0 8px; letter-spacing:-0.01em; }
+  header.top p { max-width:68ch; color:var(--muted); margin:0 0 8px; }
+  nav.jump { display:flex; gap:12px; flex-wrap:wrap; margin:20px 0 0; }
+  nav.jump a { color:var(--ink); background:#fff; border-radius:999px; padding:6px 14px; text-decoration:none; font-weight:600; font-size:14px; }
+  section.dir { margin-top:72px; background:#fff; border-radius:20px; overflow:hidden; }
+  .dir-head { padding:32px 32px 8px; display:grid; grid-template-columns: 1fr 1fr; gap:32px; }
+  .dir-head h2 { font-size:30px; line-height:1.1; margin:0 0 6px; }
+  .dir-head .idea { font-size:19px; margin:0 0 14px; max-width:40ch; }
+  .kw { display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none; }
+  .kw li { background:#f0f0ee; border-radius:6px; padding:2px 10px; font-size:14px; }
+  .notes dt { font-weight:700; margin-top:10px; }
+  .notes dd { margin:2px 0 0; color:#33383c; }
+  .swatches { display:grid; grid-template-columns: 6fr 3fr 1fr; height:84px; border-radius:12px; overflow:hidden; margin:12px 0 8px; }
+  .swatches div { display:flex; align-items:flex-end; padding:8px; font:500 12px "IBM Plex Mono", monospace; }
+  .swlist { list-style:none; padding:0; margin:0; font-size:14px; }
+  .swlist li { display:grid; grid-template-columns: 18px 84px 1fr; gap:8px; align-items:start; margin:4px 0; }
+  .swlist i { width:16px; height:16px; border-radius:4px; display:block; margin-top:3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .swlist code { font:12px "IBM Plex Mono", monospace; color:var(--muted); margin-top:2px; }
+  .stage { padding:24px 32px 32px; display:grid; grid-template-columns: 390px 1fr; gap:24px; align-items:start; }
+  .stage .label { font-size:13px; color:var(--muted); margin:0 0 6px; }
+  .phone { width:390px; height:780px; border-radius:28px; overflow:hidden; position:relative; box-shadow: 0 0 0 8px #1b1d1f; margin:8px; }
+  .desk { border-radius:14px; overflow:hidden; position:relative; min-height:520px; box-shadow: 0 0 0 1px rgba(0,0,0,.1); }
+  .spec { padding:0 32px 32px; display:grid; grid-template-columns: 1fr 1fr; gap:24px; }
+  .spec .box { border-radius:14px; padding:24px; }
+  .risk { margin:0 32px 32px; padding:16px 20px; border-left:4px solid #b3261e; background:#fbf3f2; border-radius:0 10px 10px 0; }
+  .risk strong { display:block; }
+  table.cmp { width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden; margin-top:24px; font-size:15px; }
+  table.cmp th, table.cmp td { text-align:left; vertical-align:top; padding:12px 14px; border-bottom:1px solid #e6e6e2; }
+  table.cmp thead th { background:#f4f4f1; }
+  @media (max-width: 1000px) { .dir-head, .stage, .spec { grid-template-columns: 1fr; } .phone { margin:8px auto; } }
+
+  /* ---------- A: Night pass ---------- */
+  .A { --bg:#0f1624; --surface:#172238; --raise:#1f2d48; --text:#ebe6d6; --muted:#9aa3b5; --sodium:#ec9632; --hot:#fff3c4; --line:#2a3958;
+       background:var(--bg); color:var(--text); font-family:"IBM Plex Mono", monospace; }
+  .A .disp { font-family:"Archivo", sans-serif; font-stretch:112%; font-weight:800; letter-spacing:-0.02em; }
+  .A .body { font-family:"Archivo", sans-serif; font-stretch:100%; font-weight:400; }
+  .A .rail { position:absolute; left:0; right:0; top:0; display:flex; justify-content:space-between; padding:16px 18px; font-size:12px; color:var(--muted); z-index:2; }
+  .A .rail b { color:var(--text); font-weight:500; }
+  .A .hero-img { position:absolute; inset:0; }
+  .A .hero-copy { position:absolute; left:18px; right:18px; bottom:22px; z-index:2; }
+  .A h3.disp { font-size:46px; line-height:.95; margin:0 0 10px; }
+  .A .coords { font-size:14px; color:var(--sodium); margin:0 0 14px; }
+  .A .cta { display:block; width:100%; text-align:center; background:var(--sodium); color:#1a1205; font:600 17px "Archivo", sans-serif; padding:15px; border-radius:10px; border:0; }
+  .A .sub { display:flex; gap:8px; margin-top:8px; }
+  .A .sub span { flex:1; text-align:center; border:1px solid var(--line); border-radius:10px; padding:11px 0; font:500 14px "Archivo", sans-serif; color:var(--text); }
+  .A .ticks { position:absolute; top:44px; bottom:0; width:18px; z-index:2; }
+
+  /* ---------- B: Survey sheet ---------- */
+  .B { --paper:#f3f4ee; --sheet:#fbfbf7; --ink:#202523; --muted:#5f665f; --contour:#9a5b32; --water:#3e78b2; --forest:#cfdcc4; --magenta:#b0157f;
+       background:var(--paper); color:var(--ink); font-family:"Barlow", sans-serif; }
+  .B .disp { font-family:"Barlow Condensed", sans-serif; font-weight:700; letter-spacing:-0.005em; }
+  .B .collar { position:absolute; inset:12px; border:1.5px solid var(--ink); }
+  .B .collar::after { content:""; position:absolute; inset:6px; border:.75px solid var(--ink); }
+  .B .tick { position:absolute; font:500 10px "Barlow Condensed", sans-serif; color:var(--muted); }
+  .B .marg { position:absolute; left:26px; right:26px; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; padding:0 4px; }
+  .B h3.disp { font-size:52px; line-height:.92; margin:0; }
+  .B .cta { display:block; text-align:center; background:var(--magenta); color:#fff; font:600 17px "Barlow", sans-serif; padding:15px; border-radius:6px; }
+  .B .sub { display:flex; gap:8px; margin-top:8px; }
+  .B .sub span { background:var(--paper); flex:1; text-align:center; border:1.5px solid var(--ink); border-radius:6px; padding:10px 0; font:600 14px "Barlow", sans-serif; }
+  .B .legend { display:grid; grid-template-columns: 22px 1fr; gap:4px 8px; font-size:13px; align-items:center; }
+
+  /* ---------- C: Legend ---------- */
+  .C { --bg:#f7f7f3; --ink:#15191b; --muted:#5b6266; --tree:#2e6e40; --crop:#e8c45a; --built:#c44034; --water:#3e78b2; --wet:#54a096; --bare:#d6c4a0; --shrub:#96a050;
+       background:var(--bg); color:var(--ink); font-family:"Public Sans", sans-serif; }
+  .C .disp { font-family:"Bricolage Grotesque", sans-serif; font-weight:800; letter-spacing:-0.03em; font-variation-settings:"opsz" 96; }
+  .C h3.disp { font-size:58px; line-height:.9; margin:0; }
+  .C .cta { display:block; text-align:center; background:var(--ink); color:#fff; font:600 17px "Public Sans", sans-serif; padding:15px; border-radius:14px; }
+  .C .sub { display:flex; gap:8px; margin-top:8px; }
+  .C .sub span { flex:1; text-align:center; background:#ebebe5; border-radius:12px; padding:11px 0; font:600 14px "Public Sans", sans-serif; }
+  .C .mosaic { display:grid; grid-template-columns: repeat(7, 1fr); gap:4px; }
+  .C .mosaic div { aspect-ratio:1; border-radius:6px; }
+  .C .key { display:grid; grid-template-columns: repeat(7,1fr); gap:4px; font-size:11px; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Unmapped: three directions</h1>
+  <p>Each direction starts from a different idea about the game. All three use the real copy, the real clue order and the real numbers (caps 100 → 45, multipliers ×1 ×1 ×2 ×3 ×3, best day 1,000). Clue imagery on this board is drawn by script as a stand-in for the real renders.</p>
+  <p>Shared constraint: the climate, roads and place-name clue SVGs currently bake in the paper colour <code>#f3efe6</code> and ink <code>#1f2a2e</code>. Raster clues (land cover, terrain, night lights) are transparent. Any direction that moves away from cream either frames those SVGs as "printed cards" or re-renders them. The vector clues are fast to re-render; the rasters don't need it.</p>
+  <nav class="jump"><a href="#a">A · Night pass</a><a href="#b">B · Survey sheet</a><a href="#c">C · Legend</a><a href="#cmp">Compare</a></nav>
+</header>
+
+<!-- ======================= A ======================= -->
+<section class="dir" id="a">
+  <div class="dir-head">
+    <div>
+      <p class="label" style="color:#5d6266;margin:0">Direction A</p>
+      <h2>Night pass</h2>
+      <p class="idea">You are reading a downlink from a satellite passing over a place it won't name. The app is the console; the clue is the picture.</p>
+      <ul class="kw"><li>nocturnal</li><li>instrument</li><li>sodium light</li><li>telemetry</li><li>quiet</li><li>exact</li></ul>
+      <dl class="notes">
+        <dt>Layout signature</dt><dd>The current clue fills the screen edge to edge. The UI is a thin telemetry rail around it: day number, round, max points, and a coordinate readout that stays as dashes until you guess. No card around the clue.</dd>
+        <dt>Imagery and texture</dt><dd>The clues themselves, shown large on the night base. One texture: a faint scan-line grain on the clue frame only.</dd>
+        <dt>Motion</dt><dd>One orchestrated moment: each newly revealed clue arrives as a single scan line sweeping top to bottom (400 ms). Everything else is still. Turned off under reduced motion.</dd>
+      </dl>
+    </div>
+    <div>
+      <div class="swatches"><div style="background:#0f1624;color:#9aa3b5">#0f1624 night</div><div style="background:#172238;color:#9aa3b5">#172238 pass</div><div style="background:#ec9632;color:#1a1205">#ec9632</div></div>
+      <ul class="swlist">
+        <li><i style="background:#0f1624"></i><code>#0f1624</code><span>Base, 60%. The darkest stop of the game's own night-lights ramp (<code>NIGHT</code>, 11 16 28), lifted so it is not black.</span></li>
+        <li><i style="background:#172238"></i><code>#172238</code><span>Surfaces, 30%. Between the ramp's first and second stops (24 36 74): the blue of unlit countryside.</span></li>
+        <li><i style="background:#ec9632"></i><code>#ec9632</code><span>Accent, 10%. The ramp's 0.6 stop: sodium street-lamp orange. Play button and the guess pin only.</span></li>
+        <li><i style="background:#fff3c4"></i><code>#fff3c4</code><span>Highlight. The ramp's brightest end, for the score number.</span></li>
+        <li><i style="background:#ebe6d6"></i><code>#ebe6d6</code><span>Text. Warm white, 13:1 on base.</span></li>
+      </ul>
+      <p style="font-size:14px;color:#5d6266;margin-top:10px">Light theme = "day pass": the same layout on #eef1f4 with the night clue still dark, like a dark slide on a light table.</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div>
+      <p class="label">Home, 390 px</p>
+      <div class="phone A" id="a-phone">
+        <svg class="hero-img" id="a-lights" viewBox="0 0 390 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="rail"><span><b>#1</b> 14 Dec 2026</span><span>next in <b>12:24:14</b></span></div>
+        <div class="hero-copy">
+          <p class="coords">—°— N &nbsp; —°— E</p>
+          <h3 class="disp">Five places.<br>No map.</h3>
+          <p class="body" style="margin:0 0 18px;color:#c9c6bb;font-size:17px;max-width:30ch">Read the clues and find each one on the globe. Famous first, obscure last.</p>
+          <span class="cta">Play today's puzzle</span>
+          <div class="sub"><span>Practice</span><span>Archive</span><span>Discovered</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="label">Play, 1440 px (scaled): clue full height on the left, globe on the right, telemetry rail on top</p>
+      <div class="desk A" style="height:560px">
+        <div class="rail" style="position:relative;border-bottom:1px solid #2a3958"><span><b>Unmapped</b> &nbsp;#1</span><span>Round <b>3</b> / 5 &nbsp; ×2</span><span>clue <b>3</b> / 7 &nbsp; max <b>89</b></span><span>—°— N &nbsp; —°— E</span></div>
+        <div style="display:grid;grid-template-columns: 1fr 1fr;height:512px">
+          <div style="position:relative;border-right:1px solid #2a3958">
+            <svg id="a-terrain" viewBox="0 0 480 480" style="width:100%;height:100%" aria-hidden="true"></svg>
+            <div style="position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:end">
+              <span class="disp" style="font-size:26px;background:#0f1624;padding:0 6px">Terrain</span>
+              <span style="border:1px solid #ec9632;color:#ec9632;border-radius:8px;padding:8px 12px;font-size:12px;white-space:nowrap;background:#0f1624">Reveal night lights (−8 pts)</span>
+            </div>
+          </div>
+          <div style="position:relative;background:radial-gradient(circle at 50% 50%, #1d2b47 0 38%, #0f1624 38.5%)">
+            <svg viewBox="0 0 400 400" style="position:absolute;inset:0;margin:auto;width:76%;height:76%" aria-hidden="true">
+              <circle cx="200" cy="200" r="150" fill="#16233d" stroke="#2a3958"/>
+              <path d="M120 120 q30 -20 60 0 t50 30 q10 30 -20 50 t-40 40 q-30 10 -45 -20 t-5 -100z" fill="#22314f"/>
+              <path d="M230 230 q30 -10 50 10 t10 50 q-20 20 -50 0 t-10 -60z" fill="#22314f"/>
+              <circle cx="246" cy="176" r="7" fill="#ec9632"/><circle cx="246" cy="176" r="16" fill="none" stroke="#ec9632" stroke-opacity=".5"/>
+            </svg>
+            <span style="position:absolute;right:16px;bottom:16px;background:#ec9632;color:#1a1205;border-radius:10px;padding:11px 18px;font:600 15px Archivo,sans-serif">Confirm guess</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="spec">
+    <div class="box A">
+      <p style="color:#9aa3b5;font-size:12px;margin:0 0 6px">Archivo Expanded 800 / Archivo 400 / IBM Plex Mono 400</p>
+      <p class="disp" style="font-size:56px;line-height:.95;margin:0">Where on Earth?</p>
+      <p class="body" style="font-size:18px;margin:12px 0">Guesses inside the district or within 25 km score the full maximum. Points fade smoothly with distance: about 97 % at 500 km, half at 2,500 km.</p>
+      <p style="margin:0;font-size:14px;color:#ec9632">clue 4/7 &nbsp; max 81 &nbsp; ×3</p>
+    </div>
+    <div class="box A">
+      <p style="color:#9aa3b5;font-size:12px;margin:0 0 10px">Secondary: round result</p>
+      <div style="display:flex;align-items:baseline;gap:14px">
+        <span class="disp" style="font-size:72px;color:#fff3c4;line-height:1">53</span>
+        <span class="body" style="font-size:17px">of 81 &nbsp;·&nbsp; 2,000 km south-west</span>
+      </div>
+      <p class="disp" style="font-size:30px;margin:14px 0 2px">Sangamon</p>
+      <p class="body" style="margin:0;color:#9aa3b5">Illinois, United States of America</p>
+      <dl style="display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0 0;font-size:14px">
+        <dt style="color:#9aa3b5">people</dt><dd style="margin:0">~210,000</dd>
+        <dt style="color:#9aa3b5">area</dt><dd style="margin:0">2,300 km²</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="risk"><strong>Risk</strong>It can slide into a generic "space dashboard" (dark navy plus orange is also a sci-fi default). Dark-first also fights the climate, roads and names clues, which are light vector images today and would need re-rendering in night colours or a light card that breaks the full-bleed idea. Light mode is a second design, not a toggle.</div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="dir" id="b">
+  <div class="dir-head">
+    <div>
+      <p class="label" style="color:#5d6266;margin:0">Direction B</p>
+      <h2>Survey sheet</h2>
+      <p class="idea">Each day is one sheet in a map series, and the district is the blank in the middle that you have to survey from the margins.</p>
+      <ul class="kw"><li>cartographic</li><li>sheet collar</li><li>graticule</li><li>overprint</li><li>legend</li><li>series</li></ul>
+      <dl class="notes">
+        <dt>Layout signature</dt><dd>A double-ruled sheet border (the collar) frames every screen, with graticule ticks on the edges and the marginal information where a printed map puts it: sheet number and date bottom left, the legend of revealed clues in the right margin. The clue sits in the "map face".</dd>
+        <dt>Imagery and texture</dt><dd>Contour lines around the edges of the sheet, fading out before the centre, so the unknown district is literally the unmapped blank. No paper grain.</dd>
+        <dt>Motion</dt><dd>Quiet. The score is the only animated number. The result drops an overprint stamp of the district outline onto the sheet (200 ms).</dd>
+      </dl>
+    </div>
+    <div>
+      <div class="swatches"><div style="background:#f3f4ee;color:#5f665f">#f3f4ee sheet</div><div style="background:#cfdcc4;color:#202523">#cfdcc4</div><div style="background:#b0157f;color:#fff">#b0157f</div></div>
+      <ul class="swlist">
+        <li><i style="background:#f3f4ee"></i><code>#f3f4ee</code><span>Base, 60%. Cool map stock, greener and greyer than today's cream, so it reads as a printed sheet, not a menu.</span></li>
+        <li><i style="background:#cfdcc4"></i><code>#cfdcc4</code><span>Secondary, 30%: woodland tint for panels and the globe's land. From the game's grassland/tree classes, washed out.</span></li>
+        <li><i style="background:#9a5b32"></i><code>#9a5b32</code><span>Contour brown, from the hypsometric 2,000 m stop (166 124 92), deepened for text contrast. Lines and the wordmark's "Un".</span></li>
+        <li><i style="background:#3e78b2"></i><code>#3e78b2</code><span>Water blue: the land-cover water class, unchanged. Links and the answer pin.</span></li>
+        <li><i style="background:#b0157f"></i><code>#b0157f</code><span>Accent, 10%. Overprint magenta, the colour survey sheets use for grids and revisions. Play, confirm, your guess. 6.3:1 with white.</span></li>
+      </ul>
+      <p style="font-size:14px;color:#5d6266;margin-top:10px">Dark theme = the sheet under a red-free map lamp: #171b19 base, contours at 40%, magenta lifted to #e05bb6.</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div>
+      <p class="label">Home, 390 px</p>
+      <div class="phone B">
+        <svg id="b-contours" viewBox="0 0 390 780" style="position:absolute;inset:0" aria-hidden="true"></svg>
+        <div class="collar"></div>
+        <span class="tick" style="top:16px;left:70px">20°E</span><span class="tick" style="top:16px;left:190px">30°E</span><span class="tick" style="top:16px;left:310px">40°E</span>
+        <span class="tick" style="top:200px;left:18px">10°N</span><span class="tick" style="top:420px;left:18px">0°</span>
+        <div style="position:absolute;left:40px;right:40px;top:150px;text-align:left;background:#f3f4ee;box-shadow:0 0 24px 18px #f3f4ee">
+          <h3 class="disp"><span style="color:#9a5b32">Un</span>mapped</h3>
+          <p style="font-size:17px;margin:10px 0 0;max-width:28ch">Five mystery places a day. No map, only clues. Where on Earth are you?</p>
+        </div>
+        <div style="position:absolute;left:40px;right:40px;bottom:96px">
+          <span class="cta">Play sheet 1</span>
+          <div class="sub"><span>Practice</span><span>Archive</span></div>
+          <div class="sub"><span>Your discovered world</span></div>
+        </div>
+        <div class="marg" style="bottom:30px"><span>Sheet 1 &nbsp; 14 Dec 2026</span><span>Next sheet in 12:24:14</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="label">Play, 1440 px (scaled): map face with clue, globe, and the legend in the margin</p>
+      <div class="desk B" style="height:560px">
+        <div class="collar"></div>
+        <div style="position:absolute;inset:28px 28px 44px;display:grid;grid-template-columns: 1fr 1.2fr 180px;gap:20px">
+          <div style="background:#fbfbf7;border:1px solid #c9cdc2;position:relative">
+            <svg id="b-roads" viewBox="0 0 480 480" style="width:100%;height:100%" aria-hidden="true"></svg>
+            <span class="disp" style="position:absolute;left:12px;top:8px;font-size:26px">Roads</span>
+          </div>
+          <div style="background:#dfe8ef;border:1px solid #c9cdc2;position:relative;overflow:hidden">
+            <svg viewBox="0 0 400 400" style="width:100%;height:100%" aria-hidden="true">
+              <circle cx="200" cy="200" r="170" fill="#cfdeea"/>
+              <path d="M110 110 q40 -30 80 0 t60 40 q10 40 -30 60 t-50 50 q-40 10 -55 -25 t-5 -125z" fill="#cfdcc4" stroke="#9a5b32" stroke-width=".8"/>
+              <path d="M240 240 q30 -10 55 12 t10 55 q-20 20 -55 0 t-10 -67z" fill="#cfdcc4" stroke="#9a5b32" stroke-width=".8"/>
+              <path d="M200 30 v340 M30 200 h340" stroke="#b0157f" stroke-width=".6" stroke-opacity=".5"/>
+              <circle cx="170" cy="160" r="6" fill="#b0157f"/>
+            </svg>
+            <span style="position:absolute;right:12px;bottom:12px;background:#b0157f;color:#fff;border-radius:6px;padding:10px 16px;font:600 15px Barlow,sans-serif">Confirm guess</span>
+          </div>
+          <div>
+            <p class="disp" style="font-size:20px;margin:0 0 8px">Legend</p>
+            <div class="legend">
+              <i style="width:22px;height:14px;background:#3e78b2;display:block"></i><span>Climate ✓</span>
+              <i style="width:22px;height:14px;background:#cfdcc4;display:block"></i><span>Land cover ✓</span>
+              <i style="width:22px;height:14px;background:#9a5b32;display:block"></i><span>Terrain ✓</span>
+              <i style="width:22px;height:14px;background:#1b1d1f;display:block"></i><span>Night lights ✓</span>
+              <i style="width:22px;height:2px;background:#202523;display:block"></i><span><b>Roads</b></span>
+              <i style="width:22px;height:14px;border:1px dashed #9a9;display:block"></i><span style="color:#888">Place names</span>
+              <i style="width:22px;height:14px;border:1px dashed #9a9;display:block"></i><span style="color:#888">Shape</span>
+            </div>
+            <p style="font-size:13px;margin:16px 0 0">Max now <b>71</b>.<br>Next clue costs 12.</p>
+          </div>
+        </div>
+        <div class="marg" style="bottom:26px"><span>Unmapped &nbsp; Sheet 1, round 3 of 5 (×2)</span><span>Scale varies: see each clue</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="spec">
+    <div class="box B" style="position:relative">
+      <p style="color:#5f665f;font-size:12px;margin:0 0 6px">Barlow Condensed 700 / Barlow 400–600. Barlow is drawn from California highway signs, which fits a game about roads and places.</p>
+      <p class="disp" style="font-size:60px;line-height:.92;margin:0">Where on Earth are you?</p>
+      <p style="font-size:18px;margin:12px 0">Each district has a par: the number of clues a strong player would probably use.</p>
+      <p style="margin:0;font-size:14px;color:#9a5b32">Clues 1 2 3 4 5 6 7 &nbsp; Max 100 95 89 81 71 59 45</p>
+    </div>
+    <div class="box B">
+      <p style="color:#5f665f;font-size:12px;margin:0 0 10px">Secondary: round result</p>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center">
+        <svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="40" fill="none" stroke="#b0157f" stroke-width="3"/><text x="45" y="56" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="34" fill="#b0157f">53</text></svg>
+        <div><p class="disp" style="font-size:32px;margin:0;line-height:1">Sangamon</p><p style="margin:2px 0 0;color:#5f665f">Illinois, United States of America</p></div>
+      </div>
+      <p style="margin:14px 0 0">2,000 km south-west of your guess. 53 of a possible 81.</p>
+      <p style="margin:4px 0 0;color:#5f665f">4 clues, par 3.</p>
+    </div>
+  </div>
+  <div class="risk"><strong>Risk</strong>The collar and ticks cost space on a 390 px phone, where the map and clue already compete. The ticks must never show the answer's real coordinates (decorative ticks only, or the globe's live graticule). It can tip into "vintage map" nostalgia if the paper gets warmer or a texture creeps in. Barlow Condensed at small sizes needs care.</div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="dir" id="c">
+  <div class="dir-head">
+    <div>
+      <p class="label" style="color:#5d6266;margin:0">Direction C</p>
+      <h2>Legend</h2>
+      <p class="idea">The whole game is classification, so the land-cover legend becomes the interface: each of the seven clues owns one class colour.</p>
+      <ul class="kw"><li>classified</li><li>pixel</li><li>bright</li><li>flat</li><li>systematic</li><li>playful</li></ul>
+      <dl class="notes">
+        <dt>Layout signature</dt><dd>A seven-cell legend strip (one cell per clue) is the spine of the game. It is the progress bar on the play screen, the share card and the day summary, and on the home screen it grows into a mosaic of past days.</dd>
+        <dt>Imagery and texture</dt><dd>Square pixels at the WorldCover grid scale. The home mosaic is made of your own days, so it fills up as you play. No other texture.</dd>
+        <dt>Motion</dt><dd>One moment: revealing a clue fills its legend cell with colour, then the clue flips in from that cell (250 ms).</dd>
+      </dl>
+    </div>
+    <div>
+      <div class="swatches"><div style="background:#f7f7f3;color:#5b6266">#f7f7f3</div><div style="background:#15191b;color:#f7f7f3">#15191b</div><div style="background:linear-gradient(90deg,#3e78b2 0 14%,#2e6e40 14% 28%,#96a050 28% 42%,#15191b 42% 56%,#c44034 56% 70%,#e8c45a 70% 84%,#54a096 84%);color:#fff"></div></div>
+      <ul class="swlist">
+        <li><i style="background:#f7f7f3"></i><code>#f7f7f3</code><span>Base, 60%. Near-white, slightly warm so clue images don't look clinical.</span></li>
+        <li><i style="background:#15191b"></i><code>#15191b</code><span>Ink, 30%: text, primary buttons, globe outlines. The action colour is ink, not a hue.</span></li>
+        <li><i style="background:#3e78b2"></i><code>#3e78b2</code><span>Climate: water class.</span></li>
+        <li><i style="background:#2e6e40"></i><code>#2e6e40</code><span>Land cover: tree class.</span></li>
+        <li><i style="background:#96a050"></i><code>#96a050</code><span>Terrain: shrubland class.</span></li>
+        <li><i style="background:#15191b"></i><code>#15191b</code><span>Night lights: the night itself.</span></li>
+        <li><i style="background:#c44034"></i><code>#c44034</code><span>Roads: built-up class.</span></li>
+        <li><i style="background:#e8c45a"></i><code>#e8c45a</code><span>Place names: cropland class.</span></li>
+        <li><i style="background:#54a096"></i><code>#54a096</code><span>Shape: wetland class.</span></li>
+      </ul>
+      <p style="font-size:14px;color:#5d6266;margin-top:10px">All seven come straight from <code>LANDCOVER_RGB</code> in the pipeline's style module. Dark theme keeps the cells and darkens the base to #15191b.</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div>
+      <p class="label">Home, 390 px</p>
+      <div class="phone C">
+        <div style="padding:22px 20px 0">
+          <p style="margin:0;font-size:14px;color:#5b6266">#1 &nbsp; 14 Dec 2026</p>
+          <h3 class="disp" style="margin-top:28px">Five places.<br>Seven clues.<br>No map.</h3>
+          <p style="font-size:17px;margin:14px 0 22px;max-width:30ch">Read the evidence, tap the globe. Every clue you open lowers what the round is worth.</p>
+          <div class="key" style="margin-bottom:4px"><span>clim.</span><span>cover</span><span>terr.</span><span>night</span><span>roads</span><span>names</span><span>shape</span></div>
+          <div class="mosaic" id="c-mosaic"></div>
+          <p style="font-size:13px;color:#5b6266;margin:8px 0 20px">Your last five days, one row each. Coloured cells are the clues you opened.</p>
+          <span class="cta">Play today's puzzle</span>
+          <div class="sub"><span>Practice</span><span>Archive</span><span>World</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="label">Play, 1440 px (scaled): legend strip as the round's progress, clue left, globe right</p>
+      <div class="desk C" style="height:560px;padding:20px 24px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="disp" style="font-size:24px">Unmapped</span>
+          <span style="font-size:14px">Round 3 of 5 &nbsp;×2 &nbsp; <b>max 89</b></span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0">
+          <div style="height:40px;border-radius:8px;background:#3e78b2;color:#fff;font:600 13px Public Sans;padding:10px">Climate</div>
+          <div style="height:40px;border-radius:8px;background:#2e6e40;color:#fff;font:600 13px Public Sans;padding:10px">Land cover</div>
+          <div style="height:40px;border-radius:8px;background:#96a050;color:#15191b;font:600 13px Public Sans;padding:10px;box-shadow:0 0 0 3px #f7f7f3,0 0 0 5px #15191b">Terrain</div>
+          <div style="height:40px;border-radius:8px;background:#ebebe5;color:#5b6266;font:500 13px Public Sans;padding:10px">−8</div>
+          <div style="height:40px;border-radius:8px;background:#ebebe5;color:#5b6266;font:500 13px Public Sans;padding:10px">−10</div>
+          <div style="height:40px;border-radius:8px;background:#ebebe5;color:#5b6266;font:500 13px Public Sans;padding:10px">−12</div>
+          <div style="height:40px;border-radius:8px;background:#ebebe5;color:#5b6266;font:500 13px Public Sans;padding:10px">−14</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:20px;height:420px">
+          <div style="background:#fff;border-radius:16px;overflow:hidden"><svg id="c-terrain" viewBox="0 0 480 480" style="width:100%;height:100%" aria-hidden="true"></svg></div>
+          <div style="background:#e6edf1;border-radius:16px;position:relative;overflow:hidden">
+            <svg viewBox="0 0 400 400" style="width:100%;height:100%" aria-hidden="true">
+              <circle cx="200" cy="200" r="170" fill="#d4e2ec"/>
+              <path d="M110 110 q40 -30 80 0 t60 40 q10 40 -30 60 t-50 50 q-40 10 -55 -25 t-5 -125z" fill="#f1efe6" stroke="#15191b" stroke-width=".8"/>
+              <path d="M240 240 q30 -10 55 12 t10 55 q-20 20 -55 0 t-10 -67z" fill="#f1efe6" stroke="#15191b" stroke-width=".8"/>
+              <circle cx="170" cy="160" r="7" fill="#15191b"/><circle cx="170" cy="160" r="3" fill="#fff"/>
+            </svg>
+            <span style="position:absolute;right:14px;bottom:14px;background:#15191b;color:#fff;border-radius:12px;padding:11px 18px;font:600 15px Public Sans">Confirm guess</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="spec">
+    <div class="box C">
+      <p style="color:#5b6266;font-size:12px;margin:0 0 6px">Bricolage Grotesque 800 (optical size 96) / Public Sans 400–600</p>
+      <p class="disp" style="font-size:60px;line-height:.9;margin:0">Where on Earth are you?</p>
+      <p style="font-size:18px;margin:12px 0">Rounds count ×1, ×1, ×2, ×3, ×3: the hard ones matter most. The best possible day is 1,000.</p>
+    </div>
+    <div class="box C">
+      <p style="color:#5b6266;font-size:12px;margin:0 0 10px">Secondary: day summary and share card</p>
+      <p class="disp" style="font-size:64px;margin:0;line-height:1">612</p>
+      <p style="margin:0 0 12px;color:#5b6266">example total, of 1,000</p>
+      <div id="c-share" style="display:grid;gap:4px"></div>
+      <p style="font-size:13px;color:#5b6266;margin:10px 0 0">Each row a round, each cell a clue opened. This would replace today's share string, which has one score square per round.</p>
+    </div>
+  </div>
+  <div class="risk"><strong>Risk</strong>Seven colours on one screen can look like a children's app or a Wordle clone with more squares. The class colours sit next to the clue images, which use the same colours with different meanings (red = built-up in land cover, but "roads" in the chrome), and that could confuse. The share-grid idea is the category's own tell; it has to earn its place by carrying real information.</div>
+</section>
+
+<!-- ======================= Compare ======================= -->
+<section id="cmp" style="margin-top:72px">
+  <h2 style="font-size:30px;margin:0">Side by side</h2>
+  <table class="cmp">
+    <thead><tr><th></th><th>A · Night pass</th><th>B · Survey sheet</th><th>C · Legend</th></tr></thead>
+    <tbody>
+      <tr><th>Comes from</th><td>The night-lights clue and its colour ramp</td><td>Printed topographic map series: collar, graticule, legend</td><td>The ESA WorldCover legend used by the land-cover clue</td></tr>
+      <tr><th>First impression</th><td>Dramatic, atmospheric, a little serious</td><td>Precise, crafted, for map people</td><td>Bright, friendly, systematic</td></tr>
+      <tr><th>Stands apart from category</th><td>Medium: dark plus orange is close to GeoGuessr's mood</td><td>High: nobody in the category uses map-sheet conventions</td><td>Medium: a squares grid is Wordle's own language</td></tr>
+      <tr><th>Phone fit (390 px)</th><td>Best: full-bleed clue, thin rail</td><td>Hardest: collar costs about 24 px a side</td><td>Good: strip is compact</td></tr>
+      <tr><th>Clue images</th><td>Rasters glow; light vector clues need night re-render</td><td>All clues fit as-is (they are already map-like on paper); a cooler paper re-render is optional</td><td>All fit; colour meaning overlaps with land cover</td></tr>
+      <tr><th>Portfolio signal (GIS)</th><td>Remote sensing</td><td>Cartography</td><td>Data classification</td></tr>
+      <tr><th>Build effort</th><td>High: two themes are really two designs, vector clue re-render</td><td>Medium: tokens, collar component, globe restyle</td><td>Medium: tokens, strip component, share redesign</td></tr>
+      <tr><th>Biggest risk</th><td>Generic sci-fi dashboard</td><td>Cramped on phones, nostalgia</td><td>Toy-like, colour-meaning clash</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:20px;max-width:70ch">My lean: <b>B, Survey sheet</b>. It is the most specific to Unmapped: the name itself is a cartographic word, the existing clue renders already look like map extracts, and it is the only direction nobody else in the category could wear. A's single scan-line reveal could be borrowed into B as its one moment of motion.</p>
+</section>
+</div>
+
+<script>
+// Seeded stand-in imagery (not real clue data).
+function rng(seed){ let s=seed>>>0; return ()=>((s=Math.imul(s^s>>>15, 1|s)+0x6D2B79F5|0, ((s^s>>>7)>>>0)%100000)/100000); }
+const NS='http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); parent&&parent.appendChild(e); return e; }
+
+// A: night lights, clusters of sodium dots on night blue
+(function(){
+  const s=document.getElementById('a-lights'); const r=rng(7);
+  el('rect',{width:390,height:780,fill:'#0f1624'},s);
+  const towns=[[120,210,60],[270,150,30],[230,330,90],[90,420,25],[300,470,40],[180,560,20]];
+  for(const [cx,cy,n] of towns){
+    for(let i=0;i<n*4;i++){ const a=r()*6.283, d=Math.pow(r(),1.8)*n*.9;
+      const x=cx+Math.cos(a)*d, y=cy+Math.sin(a)*d*.8, k=1-d/(n*.9);
+      el('rect',{x:x.toFixed(1),y:y.toFixed(1),width:3,height:3,fill: k>.75?'#fff3c4':k>.45?'#ec9632':'#7a4a30', opacity:(.35+k*.65).toFixed(2)},s); }
+  }
+  for(let i=0;i<220;i++) el('rect',{x:(r()*390).toFixed(0),y:(r()*600).toFixed(0),width:2,height:2,fill:'#18244a',opacity:.8},s);
+  const g=el('linearGradient',{id:'fadeA',x1:0,y1:0,x2:0,y2:1},el('defs',{},s));
+  el('stop',{offset:'.45','stop-color':'#0f1624','stop-opacity':0},g); el('stop',{offset:'.8','stop-color':'#0f1624','stop-opacity':1},g);
+  el('rect',{width:390,height:780,fill:'url(#fadeA)'},s);
+})();
+
+// shaded terrain stand-in
+function terrain(id, colours, bg){
+  const s=document.getElementById(id); const r=rng(11);
+  el('rect',{width:480,height:480,fill:bg},s);
+  for(let k=0;k<14;k++){
+    const cx=240+Math.sin(k*1.7)*120, cy=220+Math.cos(k*1.3)*110, rad=200-k*13;
+    let d=''; for(let t=0;t<=48;t++){ const a=t/48*6.283; const w=rad*(1+.18*Math.sin(a*3+k)+.08*Math.sin(a*7)); d+=(t?'L':'M')+(cx+Math.cos(a)*w).toFixed(1)+' '+(cy+Math.sin(a)*w*.85).toFixed(1); }
+    el('path',{d:d+'Z',fill:colours[Math.min(colours.length-1,Math.floor(k/14*colours.length))],opacity:.9},s);
+  }
+  el('path',{d:'M90 300 L150 220 L230 240 L300 170 L390 210 L410 320 L330 400 L210 390 L130 380Z',fill:'none',stroke:bg==='#0f1624'?'#ebe6d6':'#15191b','stroke-width':2.2},s);
+}
+terrain('a-terrain',['#1a2742','#24365a','#3a4c72','#5a6a8e','#8a93ad','#c8cbd6'],'#0f1624');
+terrain('c-terrain',['#80a070','#a8ba7c','#d6cc92','#c8a470','#a67c5c','#968c86','#e2e0de'],'#ffffff');
+
+// B: contour lines around the sheet edge, blank centre
+(function(){
+  const s=document.getElementById('b-contours');
+  for(let k=0;k<13;k++){
+    let d=''; const inset=14+k*9;
+    for(let t=0;t<=80;t++){ const a=t/80*6.283; const rx=195-inset+12*Math.sin(a*5+k*.4), ry=390-inset+14*Math.cos(a*4+k*.3);
+      d+=(t?'L':'M')+(195+Math.cos(a)*rx).toFixed(1)+' '+(390+Math.sin(a)*ry).toFixed(1); }
+    el('path',{d:d+'Z',fill:'none',stroke:'#9a5b32','stroke-width':k%5===0?1.1:.5,opacity:(.6-k*.04).toFixed(2)},s);
+  }
+})();
+// B: roads stand-in
+(function(){
+  const s=document.getElementById('b-roads'); const r=rng(3);
+  for(let i=0;i<46;i++){ const x=r()*480,y=r()*480; let d=`M${x.toFixed(0)} ${y.toFixed(0)}`; let px=x,py=y;
+    for(let j=0;j<5;j++){ px+= (r()-.5)*120; py+=(r()-.5)*120; d+=` L${px.toFixed(0)} ${py.toFixed(0)}`; }
+    el('path',{d,fill:'none',stroke:'#202523','stroke-width':(r()*.9+.3).toFixed(2),opacity:.75},s); }
+  el('path',{d:'M20 380 C 140 330, 220 300, 470 120',fill:'none',stroke:'#b0157f','stroke-width':2.4},s);
+  el('path',{d:'M70 300 L150 200 L240 220 L320 140 L420 190 L430 320 L340 410 L200 400 L110 390Z',fill:'none',stroke:'#202523','stroke-width':2.2},s);
+})();
+
+// C: mosaic of past days + share grid (illustrative layout, example values)
+(function(){
+  const cols=['#3e78b2','#2e6e40','#96a050','#15191b','#c44034','#e8c45a','#54a096'];
+  const m=document.getElementById('c-mosaic'); const used=[3,2,5,4,7];
+  for(let d=0;d<5;d++) for(let c=0;c<7;c++){ const e=document.createElement('div');
+    e.style.background = c<used[d] ? cols[c] : '#e4e4de'; m.appendChild(e); }
+  const sh=document.getElementById('c-share'); const rounds=[2,3,3,5,6];
+  for(const n of rounds){ const row=document.createElement('div'); row.style.cssText='display:grid;grid-template-columns:repeat(7,22px);gap:4px';
+    for(let c=0;c<7;c++){ const e=document.createElement('div'); e.style.cssText=`height:22px;border-radius:4px;background:${c<n?cols[c]:'#e4e4de'}`; row.appendChild(e);} sh.appendChild(row); }
+})();
+</script>
+</body>
+</html>

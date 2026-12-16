@@ -1,0 +1,557 @@
+[
+ {
+  "caps_name": "lenient",
+  "half_km": 3000,
+  "full_km": 25,
+  "power": 2.5,
+  "medians": {
+   "beginner": 422.0,
+   "naive": 544.5,
+   "expert": 775.5,
+   "random": 37.5
+  },
+  "p10_p90": {
+   "beginner": [
+    295.4,
+    569.0
+   ],
+   "naive": [
+    389.8,
+    664.3000000000001
+   ],
+   "expert": [
+    608.8,
+    859.2
+   ],
+   "random": [
+    0.0,
+    201.30000000000013
+   ]
+  },
+  "mean_clues": {
+   "beginner": 4.6,
+   "naive": 4.215,
+   "expert": 2.775,
+   "random": 1.0
+  },
+  "loss": 1324.5
+ },
+ {
+  "caps_name": "lenient",
+  "half_km": 3000,
+  "full_km": 25,
+  "power": 2.0,
+  "medians": {
+   "beginner": 417.0,
+   "naive": 524.0,
+   "expert": 757.5,
+   "random": 53.5
+  },
+  "p10_p90": {
+   "beginner": [
+    288.4,
+    539.3000000000001
+   ],
+   "naive": [
+    390.0,
+    640.4000000000001
+   ],
+   "expert": [
+    606.9,
+    842.2
+   ],
+   "random": [
+    1.0,
+    209.9000000000001
+   ]
+  },
+  "mean_clues": {
+   "beginner": 4.541666666666667,
+   "naive": 4.18,
+   "expert": 2.82,
+   "random": 1.0
+  },
+  "loss": 3391.25
+ },
+ {
+  "caps_name": "balanced",
+  "half_km": 3000,
+  "full_km": 25,
+  "power": 2.5,
+  "medians": {
+   "beginner": 386.5,
+   "naive": 509.5,
+   "expert": 767.5,
+   "random": 37.5
+  },
+  "p10_p90": {
+   "beginner": [
+    261.4,
+    533.6
+   ],
+   "naive": [
+    369.8,
+    639.4000000000001
+   ],
+   "expert": [
+    587.9,
+    848.1
+   ],
+   "random": [
+    0.0,
+    201.30000000000013
+   ]
+  },
+  "mean_clues": {
+   "beginner": 4.258333333333334,
+   "naive": 3.9383333333333335,
+   "expert": 2.5949999999999998,
+   "random": 1.0
+  },
+  "loss": 3788.75
+ },
+ {
+  "caps_name": "lenient",
+  "half_km": 2500,
+  "full_km": 25,
+  "power": 2.5,
+  "medians": {
+   "beginner": 400.0,
+   "naive": 521.0,
+   "expert": 749.5,
+   "random": 13.5
+  },
+  "p10_p90": {
+   "beginner": [
+    277.1,
+    518.4000000000001
+   ],
+   "naive": [
+    365.5,
+    617.6
+   ],
+   "expert": [
+    576.8,
+    829.1
+   ],
+   "random": [
+    0.0,
+    152.60000000000005
+   ]
+  },
+  "mean_clues": {
+   "beginner": 5.025,
+   "naive": 4.6016666666666675,
+   "expert": 3.0716666666666668,
+   "random": 1.0
+  },
+  "loss": 4071.25
+ },
+ {
+  "caps_name": "balanced",
+  "half_km": 3000,
+  "full_km": 25,
+  "power": 2.0,
+  "medians": {
+   "beginner": 384.5,
+   "naive": 498.0,
+   "expert": 755.5,
+   "random": 53.5
+  },
+  "p10_p90": {
+   "beginner": [
+    255.0,
+    513.2
+   ],
+   "naive": [
+    362.8,
+    626.4000000000001
+   ],
+   "expert": [
+    589.8,
+    830.5
+   ],
+   "random": [
+    1.0,
+    209.9000000000001
+   ]
+  },
+  "mean_clues": {
+   "beginner": 4.178333333333334,
+   "naive": 3.898333333333334,
+   "expert": 2.6333333333333333,
+   "random": 1.0
+  },
+  "loss": 6064.5
+ },
+ {
+  "caps_name": "lenient",
+  "half_km": 3000,
+  "full_km": 25,
+  "power": 1.5,
+  "medians": {
+   "beginner": 407.0,
+   "naive": 508.5,
+   "expert": 735.5,
+   "random": 73.5
+  },
+  "p10_p90": {
+   "beginner": [
+    284.8,
+    514.7
+   ],
+   "naive": [
+    395.0,
+    622.0000000000001
+   ],
+   "expert": [
+    591.5,
+    808.2
+   ],
+   "random": [
+    14.8,
+    209.60000000000014
+   ]
+  },
+  "mean_clues": {
+   "beginner": 4.36,
+   "naive": 4.101666666666667,
+   "expert": 2.89,
+   "random": 1.0
+  },
+  "loss": 6861.5
+ },
+ {
+  "caps_name": "lenient",
+  "half_km": 2250,
+  "full_km": 25,
+  "power": 2.5,
+  "medians": {
+   "beginner": 380.5,
+   "naive": 503.0,
+   "expert": 733.0,
+   "random": 6.0
+  },
+  "p10_p90": {
+   "beginner": [
+    254.8,
+    494.6
+   ],
+   "naive": [
+    349.0,
+    592.1
+   ],
+   "expert": [
+    574.7,
+    814.4000000000001
+   ],
+   "random": [
+    0.0,
+    123.60000000000005
+   ]
+  },
+  "mean_clues": {
+   "beginner": 5.238333333333333,
+   "naive": 4.8149999999999995,
+   "expert": 3.248333333333333,
+   "random": 1.0
+  },
+  "loss": 8118.25
+ },
+ {
+  "caps_name": "lenient",
+  "half_km": 2500,
+  "full_km": 25,
+  "power": 2.0,
+  "medians": {
+   "beginner": 389.5,
+   "naive": 493.5,
+   "expert": 732.5,
+   "random": 27.0
+  },
+  "p10_p90": {
+   "beginner": [
+    275.4,
+    501.80000000000007
+   ],
+   "naive": [
+    365.8,
+    611.4000000000001
+   ],
+   "expert": [
+    567.9,
+    810.0
+   ],
+   "random": [
+    0.0,
+    159.3
+   ]
+  },
+  "mean_clues": {
+   "beginner": 4.948333333333333,
+   "naive": 4.546666666666666,
+   "expert": 3.1116666666666664,
+   "random": 1.0
+  },
+  "loss": 9088.75
+ },
+ {
+  "caps_name": "gentle",
+  "half_km": 3000,
+  "full_km": 25,
+  "power": 2.5,
+  "medians": {
+   "beginner": 351.0,
+   "naive": 473.5,
+   "expert": 756.5,
+   "random": 37.5
+  },
+  "p10_p90": {
+   "beginner": [
+    233.8,
+    498.9000000000001
+   ],
+   "naive": [
+    319.9,
+    611.1
+   ],
+   "expert": [
+    560.7,
+    834.6
+   ],
+   "random": [
+    0.0,
+    201.30000000000013
+   ]
+  },
+  "mean_clues": {
+   "beginner": 3.8366666666666664,
+   "naive": 3.5566666666666666,
+   "expert": 2.3699999999999997,
+   "random": 1.0
+  },
+  "loss": 11775.5
+ },
+ {
+  "caps_name": "lenient",
+  "half_km": 2250,
+  "full_km": 25,
+  "power": 2.0,
+  "medians": {
+   "beginner": 372.5,
+   "naive": 486.0,
+   "expert": 713.0,
+   "random": 17.0
+  },
+  "p10_p90": {
+   "beginner": [
+    261.0,
+    489.70000000000005
+   ],
+   "naive": [
+    352.8,
+    581.5
+   ],
+   "expert": [
+    561.9,
+    789.3000000000001
+   ],
+   "random": [
+    0.0,
+    131.60000000000005
+   ]
+  },
+  "mean_clues": {
+   "beginner": 5.166666666666667,
+   "naive": 4.768333333333333,
+   "expert": 3.2850000000000006,
+   "random": 1.0
+  },
+  "loss": 13801.25
+ },
+ {
+  "caps_name": "balanced",
+  "half_km": 2500,
+  "full_km": 25,
+  "power": 2.5,
+  "medians": {
+   "beginner": 356.0,
+   "naive": 471.0,
+   "expert": 728.5,
+   "random": 13.5
+  },
+  "p10_p90": {
+   "beginner": [
+    220.9,
+    481.0
+   ],
+   "naive": [
+    328.7,
+    593.0
+   ],
+   "expert": [
+    544.5,
+    824.2
+   ],
+   "random": [
+    0.0,
+    152.60000000000005
+   ]
+  },
+  "mean_clues": {
+   "beginner": 4.7,
+   "naive": 4.316666666666666,
+   "expert": 2.8516666666666666,
+   "random": 1.0
+  },
+  "loss": 14969.25
+ },
+ {
+  "caps_name": "balanced",
+  "half_km": 3000,
+  "full_km": 25,
+  "power": 1.5,
+  "medians": {
+   "beginner": 370.5,
+   "naive": 469.5,
+   "expert": 723.0,
+   "random": 73.5
+  },
+  "p10_p90": {
+   "beginner": [
+    257.8,
+    500.3
+   ],
+   "naive": [
+    370.9,
+    608.2
+   ],
+   "expert": [
+    570.9,
+    801.0
+   ],
+   "random": [
+    14.8,
+    209.60000000000014
+   ]
+  },
+  "mean_clues": {
+   "beginner": 3.9933333333333336,
+   "naive": 3.7800000000000002,
+   "expert": 2.6666666666666665,
+   "random": 1.0
+  },
+  "loss": 14989.5
+ },
+ {
+  "caps_name": "gentle",
+  "half_km": 3000,
+  "full_km": 25,
+  "power": 2.0,
+  "medians": {
+   "beginner": 347.5,
+   "naive": 465.0,
+   "expert": 733.5,
+   "random": 53.5
+  },
+  "p10_p90": {
+   "beginner": [
+    226.7,
+    490.1
+   ],
+   "naive": [
+    325.9,
+    597.1000000000001
+   ],
+   "expert": [
+    554.5,
+    822.1
+   ],
+   "random": [
+    1.0,
+    209.9000000000001
+   ]
+  },
+  "mean_clues": {
+   "beginner": 3.7216666666666667,
+   "naive": 3.493333333333333,
+   "expert": 2.3899999999999997,
+   "random": 1.0
+  },
+  "loss": 16203.5
+ },
+ {
+  "caps_name": "lenient",
+  "half_km": 2500,
+  "full_km": 25,
+  "power": 1.5,
+  "medians": {
+   "beginner": 379.0,
+   "naive": 477.5,
+   "expert": 703.5,
+   "random": 52.0
+  },
+  "p10_p90": {
+   "beginner": [
+    255.9,
+    478.1
+   ],
+   "naive": [
+    361.8,
+    582.5
+   ],
+   "expert": [
+    556.7,
+    777.4000000000001
+   ],
+   "random": [
+    5.0,
+    175.3
+   ]
+  },
+  "mean_clues": {
+   "beginner": 4.743333333333334,
+   "naive": 4.4350000000000005,
+   "expert": 3.1616666666666666,
+   "random": 1.0
+  },
+  "loss": 16559.5
+ },
+ {
+  "caps_name": "lenient",
+  "half_km": 2000,
+  "full_km": 25,
+  "power": 2.5,
+  "medians": {
+   "beginner": 353.5,
+   "naive": 465.5,
+   "expert": 708.0,
+   "random": 0.0
+  },
+  "p10_p90": {
+   "beginner": [
+    235.9,
+    473.50000000000006
+   ],
+   "naive": [
+    321.8,
+    575.4000000000001
+   ],
+   "expert": [
+    557.9,
+    801.2
+   ],
+   "random": [
+    0.0,
+    92.30000000000003
+   ]
+  },
+  "mean_clues": {
+   "beginner": 5.431666666666667,
+   "naive": 5.071666666666667,
+   "expert": 3.4366666666666665,
+   "random": 1.0
+  },
+  "loss": 19556.5
+ }
+]

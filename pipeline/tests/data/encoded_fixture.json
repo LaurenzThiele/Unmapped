@@ -1,0 +1,18 @@
+{
+ "label": "d7",
+ "payload": {
+  "rounds": [
+   {
+    "card": {
+     "name": "Zürich",
+     "country": "Switzerland"
+    },
+    "x": [
+     1.5,
+     -2
+    ]
+   }
+  ]
+ },
+ "blob": "qX2RwgFKpTjxi6EK1nNIORpbYNSSdp2GcqT42DEGx6u7PIuPWAaiJKbfjgONMhNpLQ4z28p9jod26KbYFulZofBluJxaEe1m4eyHLIk="
+}

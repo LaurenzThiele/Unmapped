@@ -1,0 +1,90 @@
+# Decision log
+
+Each entry: date, decision, alternatives considered, reason. Newest last.
+
+## 2026-12-14 · D1 · Work branch
+- **Decision:** Develop on `build/v1` as the brief asks; the session's own branch `claude/hopeful-dirac-r5rzhd` is kept in sync with it. `main` is created with a single bootstrap commit so the final pull request has a base.
+- **Alternatives:** commit everything straight to `main`.
+- **Reason:** The repository was empty, so a PR needs a base branch; history stays reviewable.
+
+## 2026-12-14 · D2 · Network-restricted build environment → data source substitutions
+The build sandbox only reaches GitHub, package registries, `*.amazonaws.com` and `*.googleapis.com`. Blocked: geoboundaries.org API, WorldClim (ucdavis.edu), GHSL (jrc.ec.europa.eu), EOG (mines.edu), Overpass, Geofabrik, Wikidata, Wikipedia, Natural Earth CDN, Protomaps build server.
+
+| Brief asks for | Used instead | Licence | Why |
+|---|---|---|---|
+| geoBoundaries ADM2 via API | geoBoundaries **CGAZ** ADM0/1/2 GeoPackages via `media.githubusercontent.com` (the project's own GitHub LFS release) | CC BY 4.0 | Same data, harmonised disputed areas, one file instead of 200 |
+| WorldClim 2.1 monthly | **ERA5** 0.25° monthly climatology 1991–2020 (tas, pr) from the World Bank Climate Change Knowledge Portal bucket `wbg-cckp` | CC BY 4.0 (CCKP), ERA5 under the Copernicus licence | WorldClim host blocked; ERA5 is a reanalysis with global land and sea coverage |
+| GHSL population grid | **GPW v4 rev11** population count (0.25°, 2020, SSP2 harmonised) from the same `wbg-cckp` bucket | CC BY 4.0 | GHSL host blocked; 0.25° is coarse, so population is shown rounded and labelled "about" |
+| VIIRS annual VNL (EOG) | **VIIRS DNB monthly composites** (NOAA-20, stray-light corrected) from the World Bank *Light Every Night* bucket `globalnightlight`; the clue uses the per-pixel median of 6 months (2024) to suppress fires and clouds | CC BY 4.0 | EOG needs a login and is blocked |
+| OSM via Overpass / Geofabrik | **Protomaps v4 OpenStreetMap PMTiles** on Source Cooperative (S3), read tile-by-tile with HTTP range requests | ODbL (© OpenStreetMap contributors) | Overpass/Geofabrik blocked; vector tiles already carry roads and places with local-script `name` |
+| Wikidata/Wikipedia sitelinks (fame) | **Natural Earth** populated places (`scalerank`, capitals, `pop_max`) + GPW population + OSM place ranks | Public domain / ODbL | Wikidata blocked. Card links go to Wikipedia via Wikidata IDs where known, else a Wikipedia search URL |
+| Copernicus DEM GLO-90 | Copernicus DEM GLO-90 on AWS (as asked); **GEDTM30** (OpenGeoHub, Source Cooperative) for the global coarse feature layer and as fallback where GLO-90 tiles are missing | Copernicus DEM licence / CC BY 4.0 | One global COG with overviews makes a world-wide terrain feature layer cheap |
+| ESA WorldCover | ESA WorldCover 2021 v200 on AWS (as asked), read from COG overviews | CC BY 4.0 | — |
+| Protomaps basemap build server | Low-zoom extract of the same Protomaps v4 PMTiles | ODbL | — |
+
+The originals are listed under "Optional upgrades" in the README.
+
+## 2026-12-14 · D3 · Scoring parameters
+- **Decision:** clue caps 100/95/89/81/71/59/45; distance fraction `2^-((max(0,d-25)/2500)^2)`.
+- **Alternatives:** the brief's 100→20 caps with exponential decay (half at ~1,000 km); the grid's lowest-loss point (half 3,000 km, power 2.5).
+- **Reason:** simulation showed the brief's values give experts < 450/1000; the lowest-loss point pays ≥ 88 % for anything within 1,500 km, which removes the reward for precision. See docs/GAME_DESIGN.md §6.
+
+## 2026-12-14 · D4 · GitHub Pages enablement
+- **Decision:** ship `.github/workflows/deploy.yml` (actions/deploy-pages) and document enabling Pages ("Settings → Pages → Source: GitHub Actions") as the one manual step.
+- **Reason:** the GitHub API path for Pages settings is not permitted from the build environment.
+
+## 2026-12-14 · D5 · Fame tiers and an easy opener
+- **Decision:** tiers from fame-rank cuts at 2.5 %, 12 %, 35 % and 65 % (tier 1 = the top 2.5 %: capitals and world cities); round 1 draws tier 1 with an extra weight of `exp(6 · fame)`.
+- **Alternatives:** equal quintiles (tier 1 = top 20 %); no boost.
+- **Reason:** with quintiles, round 1 served places like "Kudus, Central Java", which are not easy for most players. The opener should be a household name (Rome, Santiago, Cape Town), so new players get a foothold.
+
+## 2026-12-14 · D6 · Source label errors in CGAZ
+- **Decision:** a reviewed `exclude_shape_ids` list in `config/pipeline.yaml` (two entries: polygons labelled "Naro-Fominsky District" and "Zanaga" that actually cover central Moscow and Brazzaville). Also, a Natural Earth place only counts towards a district's fame and card if its country matches and its admin-1 name or place name agrees with the district's names.
+- **Alternatives:** trust CGAZ labels; drop CGAZ for per-country geoBoundaries files (API blocked).
+- **Reason:** found by checking where each capital falls. The name check also stops cross-border credits such as Monaco being counted for Alpes-Maritimes.
+
+## 2026-12-14 · D7 · Weak clue sets are rescheduled, not shown
+- **Decision:** a district whose rendered clues are too thin (fewer than 2 place names or fewer than 5 road segments in OSM) is excluded and the schedule rebuilt (`unmapped repair`, loops until stable).
+- **Alternatives:** the "no data here" panel from the first design draft.
+- **Reason:** an empty clue still costs points, which feels unfair; with 36,000 playable districts there is no need to serve one.
+
+## 2026-12-14 · D8 · Web stack
+- **Decision:** vanilla TypeScript + Vite, MapLibre GL 5 in globe projection, a self-hosted Protomaps PMTiles basemap (zoom 0–5, 15 MB) and self-hosted glyphs; the map bundle is lazy-loaded.
+- **Alternatives:** React/Svelte; Leaflet with raster tiles; a third-party tile API.
+- **Reason:** the UI is small, so a framework would add more weight than it saves. A globe avoids Mercator's polar distortion for guessing. Self-hosting keeps the "no tracking" promise: the game makes no third-party requests.
+
+## 2026-12-14 · D9 · Fact cards are templated from data
+- **Decision:** "About this place" cards are built from the pipeline's own numbers (Köppen class from the ERA5 climatology, elevation range, land-cover shares, night-light percentile, population, area) with fixed sentence templates, plus links to Wikipedia and OpenStreetMap.
+- **Alternatives:** Wikipedia extracts (blocked); generated prose.
+- **Reason:** every statement can be traced to a dataset; no invented facts.
+
+## 2026-12-14 · D10 · Practice and archive
+- **Decision:** practice uses a separate pool of 320 districts in 8 encoded chunks; a game picks 5 that follow the daily tier ramp and avoids recently seen ones. Archive games replay past days and are stored separately, so they never touch streaks or daily stats.
+- **Reason:** practice must never spoil a future daily puzzle.
+
+## 2026-12-14 · D11 · Client state
+- **Decision:** one localStorage key with an explicit schema version and forward migrations (`web/src/state/storage.ts`). Corrupt data is backed up and the game starts fresh, and a newer-than-known version is opened read-only.
+- **Reason:** players keep their streak across releases, and an old tab after an update cannot clobber newer data.
+
+## 2026-12-14 · D12 · Text clean-up of source names
+- **Decision:** repair UTF-8 read as Latin-1 ("RegiÃ³n" → "Región") and title-case all-caps names at export.
+- **Reason:** found in the Phase 5 review of round lists; affects a few CGAZ records.
+
+## 2026-12-14 · D13 · Repair prefers districts that are already rendered
+- **Decision:** when the schedule is rebuilt after an exclusion, districts whose clue set is already rendered and passes the weak-clue check get 1000× the draw weight; rendered but weak ones are dropped from the draw (`prefer_rendered` in `pipeline_steps.py`).
+- **Alternatives:** keep the plain random draw and let `repair` loop; pre-check OSM place counts for the whole pool before scheduling.
+- **Reason:** with a plain draw each rebuild picked about 1,000 new districts, roughly a third of them too thin, so three loops took four hours without settling. With the preference it settled in two loops. Final count: 510 districts excluded for weak clues.
+
+## 2026-12-14 · D14 · Place-name labels never contain a country name
+- **Decision:** `names_svg` skips any place whose name contains a country name (4+ letters, whole word, any Natural Earth language), using the same matcher as the leak check.
+- **Alternatives:** allow it and accept leak-check failures; drop the whole names clue for those districts.
+- **Reason:** the leak check found 145 such labels in 83 districts (towns called Lebanon, Peru, Granada, Island). Even when it names another country, it points at a country and could mislead or reveal.
+
+## 2026-12-14 · D15 · Leak check reads the puzzle payload as ciphertext
+- **Decision:** in puzzle files the encrypted field `p` must be strict base64 and is not searched for names; every other key and value is.
+- **Reason:** searching the base64 text flagged chance letter runs ("/IiDA/" read as "Iida"), 60 false hits. Requiring strict base64 guarantees nothing readable hides in the payload, which is the property the check exists for.
+
+## 2026-12-14 · D16 · Visual redesign "Legend"
+- **Decision:** each of the seven clues owns a land-cover-style colour used for its tab, chip and strip cell; the primary action is ink, not a brand accent. Bricolage Grotesque for display, Public Sans for text, both self-hosted (OFL). Process and screenshots in `design/`.
+- **Alternatives:** "Night pass" (dark, night-lights led) and "Survey sheet" (paper map sheet), in `design/moodboards.html`.
+- **Reason:** chosen by the owner. The clue colours turn the game's core mechanic (seven clues, each costing points) into the visual system, so the share grid, the tabs and the home legend all read the same way.
