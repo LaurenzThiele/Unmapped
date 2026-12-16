@@ -17,8 +17,10 @@ describe('practice picker', () => {
     const st = emptyState();
     st.book['script-kr'] = { seen: 1, correct: 0, last: 'd1', due: true };
     let hits = 0;
-    for (let i = 0; i < 2000; i++) if (pickPractice(st, 'all', `s${i}`).id === 'script-kr') hits++;
-    const uniform = 2000 / CONTENT.clues.length;
+    // enough draws that chance cannot decide the result: a missed clue weighs 5, an unseen one 3
+    const draws = 20000;
+    for (let i = 0; i < draws; i++) if (pickPractice(st, 'all', `s${i}`).id === 'script-kr') hits++;
+    const uniform = draws / CONTENT.clues.length;
     expect(hits).toBeGreaterThan(uniform * 1.3);
   });
 });
