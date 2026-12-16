@@ -41,6 +41,11 @@
    "continent": "Europe",
    "plonkit": "bulgaria"
   },
+  "BO": {
+   "name": "Bolivia",
+   "continent": "South America",
+   "plonkit": "bolivia"
+  },
   "BR": {
    "name": "Brazil",
    "continent": "South America",
@@ -56,6 +61,11 @@
    "continent": "Africa",
    "plonkit": "botswana"
   },
+  "BY": {
+   "name": "Belarus",
+   "continent": "Europe",
+   "plonkit": "belarus"
+  },
   "CA": {
    "name": "Canada",
    "continent": "North America",
@@ -70,6 +80,11 @@
    "name": "Chile",
    "continent": "South America",
    "plonkit": "chile"
+  },
+  "CN": {
+   "name": "China",
+   "continent": "Asia",
+   "plonkit": "china"
   },
   "CO": {
    "name": "Colombia",
@@ -141,6 +156,11 @@
    "continent": "Europe",
    "plonkit": "greece"
   },
+  "HK": {
+   "name": "Hong Kong",
+   "continent": "Asia",
+   "plonkit": "hong-kong"
+  },
   "HR": {
    "name": "Croatia",
    "continent": "Europe",
@@ -196,6 +216,11 @@
    "continent": "Africa",
    "plonkit": "kenya"
   },
+  "KG": {
+   "name": "Kyrgyzstan",
+   "continent": "Asia",
+   "plonkit": "kyrgyzstan"
+  },
   "KH": {
    "name": "Cambodia",
    "continent": "Asia",
@@ -236,6 +261,16 @@
    "continent": "Europe",
    "plonkit": "latvia"
   },
+  "ME": {
+   "name": "Montenegro",
+   "continent": "Europe",
+   "plonkit": "montenegro"
+  },
+  "MG": {
+   "name": "Madagascar",
+   "continent": "Africa",
+   "plonkit": "madagascar"
+  },
   "MK": {
    "name": "North Macedonia",
    "continent": "Europe",
@@ -245,6 +280,11 @@
    "name": "Mongolia",
    "continent": "Asia",
    "plonkit": "mongolia"
+  },
+  "MO": {
+   "name": "Macau",
+   "continent": "Asia",
+   "plonkit": "macau"
   },
   "MT": {
    "name": "Malta",
@@ -321,10 +361,20 @@
    "continent": "Europe",
    "plonkit": "russia"
   },
+  "RW": {
+   "name": "Rwanda",
+   "continent": "Africa",
+   "plonkit": "rwanda"
+  },
   "SE": {
    "name": "Sweden",
    "continent": "Europe",
    "plonkit": "sweden"
+  },
+  "SG": {
+   "name": "Singapore",
+   "continent": "Asia",
+   "plonkit": "singapore"
   },
   "SI": {
    "name": "Slovenia",
@@ -365,6 +415,11 @@
    "name": "Taiwan",
    "continent": "Asia",
    "plonkit": "taiwan"
+  },
+  "TZ": {
+   "name": "Tanzania",
+   "continent": "Africa",
+   "plonkit": "tanzania"
   },
   "UA": {
    "name": "Ukraine",
@@ -7272,6 +7327,908 @@
     "GH",
     "NG",
     "TN"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bo-plurinacional",
+   "type": "script",
+   "country": "BO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Estado Plurinacional"
+    ]
+   },
+   "tip": "'Plurinacional' is part of Bolivia's official name (Estado Plurinacional) and shows up on government signs.",
+   "confuse": "Peru and Chile call themselves a 'República'.",
+   "distractors": [
+    "PE",
+    "AR",
+    "CL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bo-gam",
+   "type": "script",
+   "country": "BO",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Gobierno Autónomo Municipal",
+     "de Cochabamba"
+    ]
+   },
+   "tip": "Bolivian town councils call themselves 'Gobierno Autónomo Municipal' (GAM).",
+   "confuse": "Peru says 'Municipalidad'; Ecuador 'GAD Municipal'.",
+   "distractors": [
+    "PE",
+    "AR",
+    "CL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bo-teleferico",
+   "type": "script",
+   "country": "BO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Mi Teleférico"
+    ]
+   },
+   "tip": "'Mi Teleférico' is the cable-car network that serves La Paz and El Alto.",
+   "confuse": "Medellín's cable cars are part of its Metro and are called 'Metrocable'.",
+   "distractors": [
+    "PE",
+    "CO",
+    "CL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-bo",
+   "type": "plate",
+   "country": "BO",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "2345 KTR"
+   },
+   "tip": "Bolivian plates: four digits then three letters, with no blue strip.",
+   "confuse": "Spanish plates have the same order but carry the EU strip with E.",
+   "distractors": [
+    "PE",
+    "CL",
+    "ES"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-me",
+   "type": "plate",
+   "country": "ME",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "PG AB123",
+    "left": {
+     "color": "#0b3d91",
+     "label": "MNE"
+    }
+   },
+   "tip": "'MNE' in a blue strip without EU stars is Montenegro; PG is Podgorica.",
+   "confuse": "Serbia's strip says SRB, Albania's AL; Croatia's has EU stars.",
+   "distractors": [
+    "RS",
+    "HR",
+    "AL"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-me-bd",
+   "type": "plate",
+   "country": "ME",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "BD CD456",
+    "left": {
+     "color": "#0b3d91",
+     "label": "MNE"
+    }
+   },
+   "tip": "Montenegrin plates start with a town code: BD is Budva, KO Kotor.",
+   "confuse": "Serbia's strip says SRB.",
+   "distractors": [
+    "RS",
+    "HR",
+    "AL"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-me-prijestonica",
+   "type": "script",
+   "country": "ME",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Prijestonica Cetinje"
+    ]
+   },
+   "tip": "Cetinje, Montenegro's old royal capital, is officially the 'Prijestonica'.",
+   "confuse": "Serbian signs would say 'Prestonica'.",
+   "distractors": [
+    "RS",
+    "HR",
+    "AL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-me-budva",
+   "type": "script",
+   "country": "ME",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Opština Budva"
+    ]
+   },
+   "tip": "'Opština' (municipality) in Latin letters with a coastal town: Montenegro.",
+   "confuse": "Croatia writes 'Općina'.",
+   "distractors": [
+    "HR",
+    "RS",
+    "AL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-by-welcome",
+   "type": "script",
+   "country": "BY",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Сардэчна запрашаем"
+    ]
+   },
+   "tip": "Belarusian mixes і with ы and э, which no other Cyrillic language does. This means welcome.",
+   "confuse": "Russian has ы and э but no і; Ukrainian has і but no ы or э.",
+   "distractors": [
+    "RU",
+    "UA",
+    "KZ"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-by-kalinouski",
+   "type": "script",
+   "country": "BY",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "вуліца Каліноўскага"
+    ]
+   },
+   "tip": "The letter ў (short u) is only used in Belarusian.",
+   "confuse": "Ukrainian writes 'вулиця', Russian 'улица'.",
+   "distractors": [
+    "RU",
+    "UA",
+    "KZ"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-by-praspekt",
+   "type": "script",
+   "country": "BY",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "праспект Незалежнасці"
+    ]
+   },
+   "tip": "Belarusian 'праспект' with і and ы or э in one name: Belarus.",
+   "confuse": "Russian writes 'проспект Независимости'.",
+   "distractors": [
+    "RU",
+    "UA",
+    "KZ"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-by",
+   "type": "plate",
+   "country": "BY",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "1234 AB-7"
+   },
+   "tip": "Belarusian plates: four digits, two letters, then a dash and the region digit (7 is Minsk city).",
+   "confuse": "Russian plates have a separate region box on the right.",
+   "distractors": [
+    "RU",
+    "UA",
+    "KZ"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-cn",
+   "type": "plate",
+   "country": "CN",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#1d4fa0",
+    "text": "京A·12345",
+    "textColor": "#ffffff"
+   },
+   "tip": "Chinese plates are blue with white characters, starting with a province character (京 is Beijing).",
+   "confuse": "Taiwan's plates are white; Hong Kong's are yellow or white.",
+   "distractors": [
+    "TW",
+    "HK",
+    "JP"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-cn-nev",
+   "type": "plate",
+   "country": "CN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#8fd18a",
+    "text": "粤B·D12345",
+    "textColor": "#15191b"
+   },
+   "tip": "Green plates with a longer number are for electric cars in China (粤 is Guangdong).",
+   "confuse": "Taiwan's electric-car plates are white with a green border.",
+   "distractors": [
+    "TW",
+    "HK",
+    "JP"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-cn-lu",
+   "type": "script",
+   "country": "CN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "人民路",
+     "Renmin Lu"
+    ]
+   },
+   "tip": "Mainland China writes road names in pinyin with 'Lu' (road); Renmin (people's) roads are everywhere.",
+   "confuse": "Taiwan writes 'Rd.'; Hong Kong uses English names.",
+   "distractors": [
+    "TW",
+    "HK",
+    "JP"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "sign-cn-g4",
+   "type": "sign",
+   "country": "CN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1f7a45",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "G4",
+      "size": 48
+     },
+     {
+      "text": "京港澳高速",
+      "size": 34
+     }
+    ]
+   },
+   "tip": "China's national expressways are numbered G plus a number, on green signs.",
+   "confuse": "Taiwan's freeways are 國道 with a number.",
+   "distractors": [
+    "TW",
+    "JP",
+    "KR"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "plate-hk",
+   "type": "plate",
+   "country": "HK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#f6c400",
+    "text": "AB 1234"
+   },
+   "tip": "Hong Kong rear plates are yellow: up to two letters and up to four digits, no strip.",
+   "confuse": "UK plates are two letters, two digits, then three letters.",
+   "distractors": [
+    "GB",
+    "CN",
+    "MO"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-hk-queens",
+   "type": "script",
+   "country": "HK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "皇后大道中",
+     "Queen's Road Central"
+    ]
+   },
+   "tip": "Traditional Chinese with a British-style English name: Hong Kong.",
+   "confuse": "Macau pairs Chinese with Portuguese; Taiwan uses pinyin.",
+   "distractors": [
+    "TW",
+    "CN",
+    "MO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-hk-nathan",
+   "type": "script",
+   "country": "HK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "彌敦道",
+     "Nathan Road"
+    ]
+   },
+   "tip": "Hong Kong's roads are 'Road' and 道 in traditional characters, named after British figures.",
+   "confuse": "Mainland China writes 'Lu' in pinyin.",
+   "distractors": [
+    "TW",
+    "CN",
+    "MO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-hk-mtr",
+   "type": "script",
+   "country": "HK",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "港鐵",
+     "MTR"
+    ]
+   },
+   "tip": "The MTR is Hong Kong's metro; 港鐵 uses the traditional 鐵.",
+   "confuse": "Taipei's metro is MRT (捷運).",
+   "distractors": [
+    "TW",
+    "CN",
+    "MO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-mo",
+   "type": "plate",
+   "country": "MO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#1a1a1a",
+    "text": "MA-12-34",
+    "textColor": "#f2f2f2"
+   },
+   "tip": "Macau plates are black with white characters: two letters and two pairs of digits.",
+   "confuse": "Malaysian black plates have no dashes.",
+   "distractors": [
+    "HK",
+    "CN",
+    "MY"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-mo-almeida",
+   "type": "script",
+   "country": "MO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "新馬路",
+     "Avenida de Almeida Ribeiro"
+    ]
+   },
+   "tip": "Chinese with Portuguese on one sign: Macau.",
+   "confuse": "Hong Kong pairs Chinese with English.",
+   "distractors": [
+    "HK",
+    "TW",
+    "PT"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mo-senado",
+   "type": "script",
+   "country": "MO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "議事亭前地",
+     "Largo do Senado"
+    ]
+   },
+   "tip": "Portuguese 'Largo', 'Rua' and 'Travessa' over traditional Chinese: Macau.",
+   "confuse": "Portugal's signs have no Chinese.",
+   "distractors": [
+    "HK",
+    "TW",
+    "PT"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mo-cunha",
+   "type": "script",
+   "country": "MO",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "官也街",
+     "Rua do Cunha"
+    ]
+   },
+   "tip": "A 'Rua' with Chinese characters: Macau's street signs are always bilingual.",
+   "confuse": "Brazil's signs are Portuguese only.",
+   "distractors": [
+    "HK",
+    "TW",
+    "BR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-sg",
+   "type": "plate",
+   "country": "SG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#1a1a1a",
+    "text": "SBA 1234 A",
+    "textColor": "#f2f2f2"
+   },
+   "tip": "Singapore plates are black with white characters, start with S and end with a check letter.",
+   "confuse": "Malaysian plates have no letter at the end.",
+   "distractors": [
+    "MY",
+    "HK",
+    "ID"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-sg-2",
+   "type": "plate",
+   "country": "SG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#1a1a1a",
+    "text": "SKQ 5678 Z",
+    "textColor": "#f2f2f2"
+   },
+   "tip": "A check letter after the number: Singapore.",
+   "confuse": "Indonesian plates end with up to three letters, after a region letter.",
+   "distractors": [
+    "MY",
+    "HK",
+    "ID"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-sg-blk",
+   "type": "script",
+   "country": "SG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Blk 123",
+     "Ang Mo Kio Ave 3"
+    ]
+   },
+   "tip": "'Blk' (block) numbers on public housing estates are a Singapore address style.",
+   "confuse": "Malaysian addresses use 'Jalan' and 'Taman'.",
+   "distractors": [
+    "MY",
+    "HK",
+    "ID"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sg-pie",
+   "type": "script",
+   "country": "SG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "PIE",
+     "Pan-Island Expressway"
+    ]
+   },
+   "tip": "Singapore's expressways go by three-letter names: PIE (Pan-Island), AYE, CTE, ECP.",
+   "confuse": "Malaysian expressways are signed in Malay: 'Lebuhraya', with E-numbers.",
+   "distractors": [
+    "MY",
+    "HK",
+    "ID"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-kg-kocho",
+   "type": "script",
+   "country": "KG",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Токтогул көчөсү"
+    ]
+   },
+   "tip": "'Көчөсү' (street) is Kyrgyz: ө and ү, but none of Kazakh's қ, ғ or і.",
+   "confuse": "Kazakh writes 'көшесі'.",
+   "distractors": [
+    "KZ",
+    "MN",
+    "RU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-kg-welcome",
+   "type": "script",
+   "country": "KG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Кош келиңиздер"
+    ]
+   },
+   "tip": "'Кош келиңиздер' is Kyrgyz for welcome.",
+   "confuse": "Kazakh says 'Қош келдіңіздер'.",
+   "distractors": [
+    "KZ",
+    "MN",
+    "RU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-kg-shaary",
+   "type": "script",
+   "country": "KG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Ош шаары"
+    ]
+   },
+   "tip": "'Шаары' (city) is Kyrgyz; Kazakh writes 'қаласы'.",
+   "confuse": "Mongolian writes 'хот'.",
+   "distractors": [
+    "KZ",
+    "MN",
+    "RU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-kg-prospekt",
+   "type": "script",
+   "country": "KG",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Чүй проспектиси"
+    ]
+   },
+   "tip": "Kyrgyz adds -си to borrowed words: 'проспектиси' (avenue).",
+   "confuse": "Kazakh writes 'даңғылы'.",
+   "distractors": [
+    "KZ",
+    "MN",
+    "RU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-tz",
+   "type": "plate",
+   "country": "TZ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#f6c400",
+    "text": "T 123 ABC"
+   },
+   "tip": "Tanzanian rear plates are yellow and start with T.",
+   "confuse": "Kenyan plates start with K, Ugandan with U.",
+   "distractors": [
+    "KE",
+    "UG",
+    "RW"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-tz-front",
+   "type": "plate",
+   "country": "TZ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "T 456 DEF"
+   },
+   "tip": "Tanzanian front plates are white; the registration starts with T.",
+   "confuse": "Kenyan plates start with K.",
+   "distractors": [
+    "KE",
+    "UG",
+    "RW"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-tz-mkoa",
+   "type": "script",
+   "country": "TZ",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Mkoa wa Arusha"
+    ]
+   },
+   "tip": "'Mkoa' (region) is Tanzania's top administrative unit; Kenya has counties.",
+   "confuse": "Kenya writes 'County'.",
+   "distractors": [
+    "KE",
+    "UG",
+    "RW"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-tz-halmashauri",
+   "type": "script",
+   "country": "TZ",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Halmashauri ya Wilaya"
+    ]
+   },
+   "tip": "'Halmashauri ya Wilaya' (district council) signs are Tanzanian.",
+   "confuse": "Kenyan councils are county governments, signed in English.",
+   "distractors": [
+    "KE",
+    "UG",
+    "RW"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-rw-kn",
+   "type": "script",
+   "country": "RW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "KN 3 Rd"
+    ]
+   },
+   "tip": "Kigali's streets are numbered by area code: KN, KG or KK, then a number and Rd, Ave or St.",
+   "confuse": "Other East African cities name their streets.",
+   "distractors": [
+    "UG",
+    "KE",
+    "TZ"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-rw-kg",
+   "type": "script",
+   "country": "RW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "KG 11 Ave"
+    ]
+   },
+   "tip": "A code like KG or KN before a street number: Kigali, Rwanda.",
+   "confuse": "Nairobi and Kampala name their streets.",
+   "distractors": [
+    "UG",
+    "KE",
+    "TZ"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-rw-akarere",
+   "type": "script",
+   "country": "RW",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Akarere ka Musanze"
+    ]
+   },
+   "tip": "'Akarere' (district) is Kinyarwanda.",
+   "confuse": "Tanzania writes 'Wilaya'.",
+   "distractors": [
+    "UG",
+    "KE",
+    "TZ"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-rw-umurenge",
+   "type": "script",
+   "country": "RW",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Umurenge wa Kimironko"
+    ]
+   },
+   "tip": "'Umurenge' (sector) is a Rwandan administrative unit.",
+   "confuse": "Uganda's units are sub-counties and parishes.",
+   "distractors": [
+    "UG",
+    "KE",
+    "TZ"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mg-tongasoa",
+   "type": "script",
+   "country": "MG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Tongasoa"
+    ]
+   },
+   "tip": "'Tongasoa' is Malagasy for welcome.",
+   "confuse": "Swahili says 'Karibu'.",
+   "distractors": [
+    "SN",
+    "TZ",
+    "KE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mg-fokontany",
+   "type": "script",
+   "country": "MG",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Fokontany Ambohimanarina"
+    ]
+   },
+   "tip": "A 'fokontany' is Madagascar's smallest local unit; names starting with Ambohi- (hill) are typically Malagasy.",
+   "confuse": "Swahili place names often start with Ki- or M-.",
+   "distractors": [
+    "SN",
+    "TZ",
+    "KE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mg-lalana",
+   "type": "script",
+   "country": "MG",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Lalana Andrianampoinimerina"
+    ]
+   },
+   "tip": "'Lalana' (street) and very long names are Malagasy.",
+   "confuse": "French-speaking West Africa writes 'Rue'.",
+   "distractors": [
+    "SN",
+    "TZ",
+    "KE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mg-kaominina",
+   "type": "script",
+   "country": "MG",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Kaominina Antsirabe"
+    ]
+   },
+   "tip": "'Kaominina' (commune) is Malagasy; Antsirabe means 'place of much salt'.",
+   "confuse": "Senegal's communes are signed in French.",
+   "distractors": [
+    "SN",
+    "TZ",
+    "KE"
    ],
    "prompt": "Which country's street sign is this?"
   }
