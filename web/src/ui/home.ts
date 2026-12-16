@@ -6,6 +6,7 @@ import { clear, h } from '../lib/dom';
 import { allProgress } from '../state/passport';
 import { computeStats, dayTotal } from '../state/stats';
 import type { Ctx } from './context';
+import { devBar } from './dev';
 import { road } from './road';
 
 export function renderHome(root: HTMLElement, ctx: Ctx): () => void {
@@ -42,6 +43,7 @@ export function renderHome(root: HTMLElement, ctx: Ctx): () => void {
         road(rec?.answers ?? [], dailyClues(today), rec?.done ? GAME.rounds : (rec?.answers.length ?? 0)),
         h('a', { class: 'btn btn-primary btn-block play-btn', href: '#/play' }, label),
         h('p', { class: 'fineprint' }, 'Next trip in ', countdown),
+        devBar(ctx),
       ),
     );
   }

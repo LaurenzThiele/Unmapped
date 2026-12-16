@@ -5,6 +5,7 @@ import type { Ctx } from './context';
 import { showHelp, showSettings, showStats } from './dialogs';
 import { renderHome } from './home';
 import { renderPlay } from './play';
+import { dayOffset, initDev } from './dev';
 import { renderPassport } from './passport';
 import { renderPractice } from './practice';
 import { awardStamps, isoDay } from '../state/passport';
@@ -37,6 +38,7 @@ function header(ctx: Ctx): HTMLElement {
 }
 
 export function startApp(app: HTMLElement): void {
+  initDev();
   const store = openStore();
   // stamps already earned in the clue book (after an update that added them) are awarded now
   if (!store.readOnly && awardStamps(store.state, isoDay(new Date())).length) store.save();
@@ -57,7 +59,7 @@ export function startApp(app: HTMLElement): void {
 
   const ctx: Ctx = {
     store,
-    today: puzzleNumber(new Date()),
+    today: puzzleNumber(new Date()) + dayOffset(),
     applySettings,
     navigate: (hash) => {
       if (location.hash === hash) route();
@@ -73,7 +75,7 @@ export function startApp(app: HTMLElement): void {
   const route = (): void => {
     cleanup();
     cleanup = () => undefined;
-    ctx.today = puzzleNumber(new Date());
+    ctx.today = puzzleNumber(new Date()) + dayOffset();
     const fresh = header(ctx);
     headerEl.replaceWith(fresh);
     headerEl = fresh;

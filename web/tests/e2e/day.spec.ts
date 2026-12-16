@@ -136,3 +136,21 @@ test('settings switch to dark mode and colour-blind squares', async ({ page }) =
   await page.getByRole('button', { name: 'Colour-blind' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'colourblind');
 });
+
+test('dev tools skip to the next trip and back, only after ?dev', async ({ page }) => {
+  await page.clock.setFixedTime(DAY_TWO);
+  await page.addInitScript(seenTutorial);
+  await page.goto('./');
+  await expect(page.locator('.dev-bar')).toHaveCount(0);
+  await page.goto('./?dev#/');
+  await expect(page.locator('.day-no')).toHaveText('#2');
+  await page.getByRole('button', { name: 'Skip to next trip' }).click();
+  await expect(page.locator('.day-no')).toHaveText('#3');
+  await expect(page.locator('.dev-label')).toHaveText('Dev: 1 day ahead');
+  await page.getByRole('button', { name: 'Skip to next trip' }).click();
+  await expect(page.locator('.day-no')).toHaveText('#4');
+  await page.getByRole('button', { name: 'Back to today' }).click();
+  await expect(page.locator('.day-no')).toHaveText('#2');
+  await page.goto('./?dev=off#/');
+  await expect(page.locator('.dev-bar')).toHaveCount(0);
+});

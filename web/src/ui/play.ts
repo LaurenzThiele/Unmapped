@@ -10,6 +10,7 @@ import { awardStamps, isoDay } from '../state/passport';
 import { recordInBook, type DayRecord } from '../state/storage';
 import { dayTotal } from '../state/stats';
 import type { Ctx } from './context';
+import { devBar } from './dev';
 import { flagImg } from './flag';
 import { ICONS } from './icons';
 import { road } from './road';
@@ -85,6 +86,7 @@ export function renderSummary(root: HTMLElement, ctx: Ctx, rec: DayRecord): void
       h('pre', { class: 'share-preview', 'aria-label': 'Share text' }, text),
       shareBtn,
       h('p', { class: 'fineprint' }, 'Next trip in ', countdown),
+      devBar(ctx),
       h('div', { class: 'home-links' }, h('a', { class: 'btn btn-ghost', href: '#/practice' }, 'Keep practising'), h('a', { class: 'btn btn-ghost', href: '#/passport' }, 'Your passport')),
     ),
   );

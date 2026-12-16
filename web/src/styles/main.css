@@ -1506,3 +1506,22 @@ body {
     margin-top: 132px;
   }
 }
+.dev-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 2px dashed var(--muted);
+  border-radius: var(--r-btn);
+}
+.dev-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: auto;
+}
+.dev-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+}
