@@ -4,7 +4,7 @@
  * so every script looks the same on every device.
  */
 import outlines from '../generated/outlines.json';
-import type { PlateStrip, Visual } from '../game/content';
+import type { LineSpec, PlateStrip, Visual } from '../game/content';
 
 const OUTLINES = outlines as Record<string, { d: string; w: number }>;
 export const VIEW = { w: 400, h: 260 };
@@ -189,22 +189,55 @@ function car(x: number, y: number, up: boolean, color: string): string {
   );
 }
 
+/** One painted line, centred on x, in the given style. */
+function line(spec: LineSpec, x: number): string {
+  if (spec === 'none') return '';
+  const [col, ...rest] = spec.split('-');
+  const style = rest.join('-');
+  const fill = LINE[col];
+  const solid = (cx: number): string => `<rect x="${cx - 3}" y="0" width="6" height="${VIEW.h}" fill="${fill}"/>`;
+  const dashes = (cx: number, dash: number, gap: number): string => {
+    let out = '';
+    for (let y = -10; y < VIEW.h; y += dash + gap) out += `<rect x="${cx - 3}" y="${y}" width="6" height="${dash}" fill="${fill}"/>`;
+    return out;
+  };
+  switch (style) {
+    case 'solid':
+      return solid(x);
+    case 'short':
+      return dashes(x, 14, 34);
+    case 'long':
+      return dashes(x, 60, 14);
+    case 'double':
+      return solid(x - 6) + solid(x + 6);
+    case 'double-dashed':
+      return dashes(x - 6, 30, 22) + dashes(x + 6, 30, 22);
+    case 'dashed-solid':
+      return dashes(x - 6, 30, 22) + solid(x + 6);
+    case 'solid-dashed':
+      return solid(x - 6) + dashes(x + 6, 30, 22);
+    default:
+      return dashes(x, 30, 22);
+  }
+}
+
 function road(v: Extract<Visual, { kind: 'road' }>): string {
   const cx = VIEW.w / 2, rw = 220, x0 = cx - rw / 2, x1 = cx + rw / 2;
-  let body = `<rect width="${VIEW.w}" height="${VIEW.h}" fill="#b9c39a"/><rect x="${x0 - 10}" y="0" width="${rw + 20}" height="${VIEW.h}" fill="#6f7466"/><rect x="${x0}" y="0" width="${rw}" height="${VIEW.h}" fill="#474c50"/>`;
-  const [edgeCol] = v.edge.split('-');
-  body += `<rect x="${x0 + 6}" y="0" width="6" height="${VIEW.h}" fill="${LINE[edgeCol]}"/><rect x="${x1 - 12}" y="0" width="6" height="${VIEW.h}" fill="${LINE[edgeCol]}"/>`;
-  const [cCol, cStyle] = v.centre.split('-');
-  if (cStyle === 'double') {
-    body += `<rect x="${cx - 8}" y="0" width="5" height="${VIEW.h}" fill="${LINE[cCol]}"/><rect x="${cx + 3}" y="0" width="5" height="${VIEW.h}" fill="${LINE[cCol]}"/>`;
-  } else {
-    for (let y = -10; y < VIEW.h; y += 52) body += `<rect x="${cx - 3}" y="${y}" width="6" height="30" fill="${LINE[cCol]}"/>`;
+  let body = `<rect width="${VIEW.w}" height="${VIEW.h}" fill="${v.ground ?? '#b9c39a'}"/><rect x="${x0 - 12}" y="0" width="${rw + 24}" height="${VIEW.h}" fill="#6f7466"/><rect x="${x0}" y="0" width="${rw}" height="${VIEW.h}" fill="#474c50"/>`;
+  if (v.kerb) {
+    for (let i = 0, y = 0; y < VIEW.h; i++, y += 22) {
+      const c = v.kerb[i % 2];
+      body += `<rect x="${x0 - 12}" y="${y}" width="12" height="22" fill="${c}"/><rect x="${x1}" y="${y}" width="12" height="22" fill="${c}"/>`;
+    }
   }
+  body += line(v.edgeLeft ?? v.edge, x0 + 10) + line(v.edgeRight ?? v.edge, x1 - 10);
+  body += line(v.centre, cx);
+  const upLane = v.side === 'left' ? cx - rw / 4 : cx + rw / 4;
+  const downLane = v.side === 'left' ? cx + rw / 4 : cx - rw / 4;
+  if (v.text) body += text('sign', v.text, upLane, 236, 22, LINE.white, { maxW: rw / 2 - 24 });
   if (v.cars) {
     // Traffic moving up the picture uses the lane on its own side.
-    const upLane = v.side === 'left' ? cx - rw / 4 : cx + rw / 4;
-    const downLane = v.side === 'left' ? cx + rw / 4 : cx - rw / 4;
-    body += car(upLane, 150, true, '#c44034') + car(downLane, 30, false, '#3e78b2');
+    body += car(upLane, v.text ? 110 : 150, true, '#c44034') + car(downLane, 30, false, '#3e78b2');
   }
   return body;
 }
@@ -222,13 +255,37 @@ function script(v: Extract<Visual, { kind: 'script' }>): string {
 
 function bollard(v: Extract<Visual, { kind: 'bollard' }>): string {
   const cx = VIEW.w / 2, w = 54, top = 40, bottom = 236, h = bottom - top;
+  const l = cx - w / 2, r = cx + w / 2;
+  const shape = v.shape ?? 'round';
+  // the outline of the post; "slant" drops towards the left (the road side)
+  const outline =
+    shape === 'flat'
+      ? `M${l},${bottom}V${top}H${r}V${bottom}`
+      : shape === 'slant'
+        ? `M${l},${bottom}V${top + 22}L${r},${top}V${bottom}`
+        : shape === 'point'
+          ? `M${l},${bottom}V${top + 18}L${cx},${top}L${r},${top + 18}V${bottom}`
+          : `M${l},${bottom}V${top + 12}Q${l},${top} ${cx},${top}Q${r},${top} ${r},${top + 12}V${bottom}`;
+  const tilt = shape === 'slant' ? 22 : 0;
+  const band = (y: number, height: number, slant: boolean | undefined, fill: string): string => {
+    const d = slant ? tilt || 14 : 0;
+    return `<path d="M${l},${y + d}L${r},${y}V${y + height}L${l},${y + height + d}Z" fill="${fill}"/>`;
+  };
   let body = `<rect y="${bottom - 6}" width="${VIEW.w}" height="${VIEW.h - bottom + 6}" fill="#b9c39a"/>`;
-  body += `<clipPath id="bol"><path d="M${cx - w / 2},${bottom}V${top + 12}Q${cx - w / 2},${top} ${cx},${top}Q${cx + w / 2},${top} ${cx + w / 2},${top + 12}V${bottom}Z"/></clipPath>`;
-  body += `<g clip-path="url(#bol)"><rect x="${cx - w / 2}" y="${top}" width="${w}" height="${h}" fill="${v.body}"/>`;
-  if (v.cap) body += `<rect x="${cx - w / 2}" y="${top}" width="${w}" height="${h * 0.1}" fill="${v.cap}"/>`;
-  for (const b of v.bands) body += `<rect x="${cx - w / 2}" y="${top + h * b.top}" width="${w}" height="${h * b.height}" fill="${b.color}"/>`;
+  body += `<clipPath id="bol"><path d="${outline}Z"/></clipPath>`;
+  body += `<g clip-path="url(#bol)"><rect x="${l}" y="${top}" width="${w}" height="${h}" fill="${v.body}"/>`;
+  if (v.cap) body += band(top - 2, h * 0.1 + 2 + tilt, false, v.cap);
+  for (const b of v.bands) body += band(top + h * b.top, h * b.height, b.slant, b.color);
+  for (const rf of v.reflectors ?? []) {
+    const y = top + h * rf.y;
+    if (rf.shape === 'rect') body += `<rect x="${cx - 9}" y="${y - 16}" width="18" height="32" rx="2" fill="${rf.color}"/>`;
+    else if (rf.shape === 'circle') body += `<circle cx="${cx}" cy="${y}" r="10" fill="${rf.color}"/>`;
+    else if (rf.shape === 'dots') body += `<circle cx="${cx}" cy="${y - 12}" r="6" fill="${rf.color}"/><circle cx="${cx}" cy="${y + 12}" r="6" fill="${rf.color}"/>`;
+    else if (rf.shape === 'stripe') body += `<rect x="${cx - 4}" y="${y - 26}" width="8" height="52" rx="2" fill="${rf.color}"/>`;
+    else if (rf.shape === 'diamond') body += `<path d="M${cx},${y - 14}L${cx + 11},${y}L${cx},${y + 14}L${cx - 11},${y}Z" fill="${rf.color}"/>`;
+  }
   body += `<rect x="${cx + w / 6}" y="${top}" width="${w / 3}" height="${h}" fill="#000" opacity="0.08"/></g>`;
-  body += `<path d="M${cx - w / 2},${bottom}V${top + 12}Q${cx - w / 2},${top} ${cx},${top}Q${cx + w / 2},${top} ${cx + w / 2},${top + 12}V${bottom}" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
+  body += `<path d="${outline}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
   return body;
 }
 
