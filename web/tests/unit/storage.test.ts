@@ -1,107 +1,90 @@
 import { describe, expect, it } from 'vitest';
+import { CURRENT_VERSION, emptyState, migrate, openStore, recordInBook, STORAGE_KEY } from '../../src/state/storage';
 import { computeStats, streaks } from '../../src/state/stats';
-import { CURRENT_VERSION, emptyState, migrate, openStore, STORAGE_KEY, type GameRecord } from '../../src/state/storage';
 
-class MemStorage implements Storage {
-  private m = new Map<string, string>();
-  get length(): number {
-    return this.m.size;
-  }
-  clear(): void {
-    this.m.clear();
-  }
-  getItem(k: string): string | null {
-    return this.m.get(k) ?? null;
-  }
-  key(i: number): string | null {
-    return [...this.m.keys()][i] ?? null;
-  }
-  removeItem(k: string): void {
-    this.m.delete(k);
-  }
-  setItem(k: string, v: string): void {
-    this.m.set(k, v);
-  }
+function memory(init: Record<string, string> = {}): Storage {
+  const m = new Map(Object.entries(init));
+  return {
+    get length() {
+      return m.size;
+    },
+    clear: () => m.clear(),
+    getItem: (k) => m.get(k) ?? null,
+    key: (i) => [...m.keys()][i] ?? null,
+    removeItem: (k) => void m.delete(k),
+    setItem: (k, v) => void m.set(k, String(v)),
+  };
 }
 
-const game = (n: number, total: number, clues = 2): GameRecord => ({
-  mode: 'daily',
-  n,
-  rounds: Array.from({ length: 5 }, (_, i) => ({ id: `r${n}-${i}`, clues, guess: [0, 0], km: 1, base: 50, points: 50, centre: [n, i], name: 'A', country: 'B' })),
-  revealed: 1,
-  done: true,
-  total,
-  startedAt: '2026-12-14T10:00:00.000Z',
-});
-
 describe('storage', () => {
-  it('starts empty and persists', () => {
-    const mem = new MemStorage();
-    const a = openStore(mem);
-    expect(a.state.version).toBe(CURRENT_VERSION);
-    a.state.daily[1] = game(1, 500);
-    a.save();
-    const b = openStore(mem);
-    expect(b.state.daily[1].total).toBe(500);
+  it('starts empty', () => {
+    const s = openStore(memory());
+    expect(s.state).toEqual(emptyState());
+    expect(s.readOnly).toBe(false);
   });
-
-  it('migrates v1 (miles flag, no discovered map) to the current version', () => {
-    const v1 = { version: 1, settings: { sound: true, theme: 'dark', palette: 'standard', miles: true }, daily: { 3: game(3, 700) }, archive: {}, practice: { played: 2, best: 400, seen: [], current: null }, tutorialSeen: true };
+  it('migrates a v1 district-game save to v3, keeping settings only', () => {
+    const v1 = { version: 1, settings: { theme: 'dark', sound: true, miles: true, palette: 'colourblind' }, daily: { 3: { total: 400 } }, tutorialSeen: true };
     const s = migrate(v1);
     expect(s.version).toBe(CURRENT_VERSION);
-    expect(s.settings.units).toBe('mi');
-    expect('miles' in s.settings).toBe(false);
-    expect(s.settings.sound).toBe(true);
-    expect(Object.keys(s.discovered)).toHaveLength(5);
-    expect(s.daily[3].total).toBe(700);
+    expect(s.settings).toEqual({ theme: 'dark', sound: true, palette: 'colourblind' });
+    expect(s.daily).toEqual({});
+    expect(s.tutorialSeen).toBe(false); // the new game gets its tutorial
   });
-
-  it('runs custom migration chains in order and fails loudly on gaps', () => {
-    const steps = { 1: (x: { version: number; log?: string[] }) => ({ ...x, version: 2, log: ['1to2'] }), 2: (x: { version: number; log: string[] }) => ({ ...x, version: 3, log: [...x.log, '2to3'] }) };
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const out = migrate({ version: 1 }, steps as any, 3) as unknown as { log: string[] };
-    expect(out.log).toEqual(['1to2', '2to3']);
-    expect(() => migrate({ version: 1 }, {}, 2)).toThrow(/no migration/);
+  it('migrates v2 to v3', () => {
+    const s = migrate({ version: 2, settings: { theme: 'light', units: 'mi' }, discovered: { x: 1 } });
+    expect(s.settings.theme).toBe('light');
+    expect((s as unknown as Record<string, unknown>).discovered).toBeUndefined();
   });
-
-  it('survives corrupt JSON and keeps a backup', () => {
-    const mem = new MemStorage();
-    mem.setItem(STORAGE_KEY, '{not json');
+  it('keeps corrupt saves aside and starts fresh', () => {
+    const mem = memory({ [STORAGE_KEY]: '{oops' });
     const s = openStore(mem);
     expect(s.state).toEqual(emptyState());
-    expect(mem.getItem(`${STORAGE_KEY}:corrupt`)).toBe('{not json');
+    expect(mem.getItem(`${STORAGE_KEY}:corrupt`)).toBe('{oops');
   });
-
-  it('never overwrites data from a newer version', () => {
-    const mem = new MemStorage();
-    mem.setItem(STORAGE_KEY, JSON.stringify({ version: CURRENT_VERSION + 1, daily: {} }));
+  it('opens a newer save read-only', () => {
+    const mem = memory({ [STORAGE_KEY]: JSON.stringify({ version: 99, settings: {} }) });
     const s = openStore(mem);
     expect(s.readOnly).toBe(true);
     s.save();
-    expect(JSON.parse(mem.getItem(STORAGE_KEY) as string).version).toBe(CURRENT_VERSION + 1);
+    expect(JSON.parse(mem.getItem(STORAGE_KEY)!).version).toBe(99);
+  });
+  it('round-trips through save', () => {
+    const mem = memory();
+    const s = openStore(mem);
+    s.state.settings.sound = true;
+    s.save();
+    expect(openStore(mem).state.settings.sound).toBe(true);
+  });
+});
+
+describe('clue book', () => {
+  it('counts answers and marks misses for review', () => {
+    const st = emptyState();
+    recordInBook(st, { clue: 'script-kr', pick: 'JP', hint: false, correct: false, points: 0 }, 'd1');
+    expect(st.book['script-kr']).toEqual({ seen: 1, correct: 0, last: 'd1', due: true });
+    recordInBook(st, { clue: 'script-kr', pick: 'KR', hint: false, correct: true, points: 2 }, 'p4');
+    expect(st.book['script-kr']).toEqual({ seen: 2, correct: 1, last: 'p4', due: false });
   });
 });
 
 describe('stats', () => {
-  it('streak counts consecutive days ending today or yesterday', () => {
-    expect(streaks([1, 2, 3], 3)).toEqual({ streak: 3, maxStreak: 3 });
-    expect(streaks([1, 2, 3], 4)).toEqual({ streak: 3, maxStreak: 3 });
-    expect(streaks([1, 2, 3], 5)).toEqual({ streak: 0, maxStreak: 3 });
-    expect(streaks([1, 2, 4, 5, 6, 9], 9)).toEqual({ streak: 1, maxStreak: 3 });
-    expect(streaks([], 1)).toEqual({ streak: 0, maxStreak: 0 });
+  it('counts streaks that survive until midnight', () => {
+    expect(streaks([1, 2, 3, 5, 6], 7)).toEqual({ streak: 2, maxStreak: 3 });
+    expect(streaks([1, 2, 3, 5, 6], 6)).toEqual({ streak: 2, maxStreak: 3 });
+    expect(streaks([1, 2], 5)).toEqual({ streak: 0, maxStreak: 2 });
   });
-  it('computes averages and the histogram', () => {
-    const s = emptyState();
-    s.daily[1] = game(1, 1000, 1);
-    s.daily[2] = game(2, 450, 3);
-    s.daily[3] = { ...game(3, 300), done: false };
-    const st = computeStats(s, 2);
-    expect(st.played).toBe(2);
-    expect(st.average).toBe(725);
-    expect(st.best).toBe(1000);
-    expect(st.histogram[9]).toBe(1);
-    expect(st.histogram[4]).toBe(1);
-    expect(st.avgClues).toBe(2);
-    expect(st.streak).toBe(2);
+  it('summarises finished days and accuracy by clue type', () => {
+    const st = emptyState();
+    const a = (clue: string, correct: boolean, hint: boolean, p: number) => ({ clue, pick: 'XX', correct, hint, points: p });
+    st.daily[1] = { n: 1, done: true, hintFor: null, answers: [a('script-kr', true, false, 2), a('plate-nl', true, true, 1), a('script-th', false, false, 0), a('script-jp', true, false, 2), a('sign-us-diamond', true, false, 2)] };
+    st.daily[2] = { n: 2, done: false, hintFor: null, answers: [] };
+    for (const x of st.daily[1].answers) recordInBook(st, x, 'd1');
+    const s = computeStats(st, 2);
+    expect(s.played).toBe(1);
+    expect(s.best).toBe(7);
+    expect(s.histogram[7]).toBe(1);
+    expect(s.streak).toBe(1);
+    expect(s.byType.script).toEqual({ seen: 3, correct: 2 });
+    expect(s.byType.plate).toEqual({ seen: 1, correct: 1 });
   });
 });

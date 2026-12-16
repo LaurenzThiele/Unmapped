@@ -349,41 +349,51 @@ CLUES = [
     sign("sign-il-stop", "IL", 3,
          {"shape": "octagon", "bg": "#d1001f", "border": "#ffffff", "symbol": "hand"},
          "Israel's stop sign shows a white hand instead of a word.",
-         ["JO", "AE", "TR"]),
+         ["JO", "AE", "TR"],
+         "Arabic-speaking neighbours write the word for stop on the octagon; Israel uses only the hand."),
     # ---------------------------------------------------------------- driving side
     drive("drive-gb", "GB", 1,
           "The UK and Ireland drive on the left; the rest of Europe drives on the right.",
-          ["FR", "DE", "ES"]),
+          ["FR", "DE", "ES"],
+          "Ireland drives on the left too, as do Malta and Cyprus; everywhere else in Europe is right."),
     drive("drive-ie", "IE", 1,
           "Ireland drives on the left, like the UK.",
-          ["FR", "ES", "BE"]),
+          ["FR", "ES", "BE"],
+          "The UK drives on the left too: Ireland has bilingual Irish-English signs and white rear plates."),
     drive("drive-jp", "JP", 1,
           "Japan drives on the left; South Korea and Taiwan drive on the right.",
-          ["KR", "TW", "PH"]),
+          ["KR", "TW", "PH"],
+          "Thailand, Malaysia and Indonesia also drive on the left; Japan is the only one with kanji and kana."),
     drive("drive-th", "TH", 2,
           "Thailand drives on the left; its neighbours Cambodia and Laos drive on the right.",
-          ["KH", "LA", "VN"]),
+          ["KH", "LA", "VN"],
+          "Malaysia and Indonesia also drive on the left; Thai script on signs settles it."),
     drive("drive-id", "ID", 2,
           "Indonesia and Malaysia drive on the left; the Philippines drives on the right.",
-          ["PH", "VN", "KH"]),
+          ["PH", "VN", "KH"],
+          "Malaysia, Thailand and East Timor also drive on the left; the Philippines and Vietnam do not."),
     drive("drive-ke", "KE", 2,
           "Kenya (and most of East and southern Africa) drives on the left; West Africa drives "
           "on the right.",
-          ["NG", "GH", "SN"]),
+          ["NG", "GH", "SN"],
+          "Uganda and Tanzania also drive on the left; Ethiopia, Rwanda and Burundi drive on the right."),
     drive("drive-za", "ZA", 1,
           "South Africa drives on the left.",
-          ["NG", "GH", "BR"]),
+          ["NG", "GH", "BR"],
+          "Its neighbours Namibia, Botswana, Zimbabwe, Mozambique, Eswatini and Lesotho drive on the left too."),
     # ---------------------------------------------------------------- road lines
     road("road-no", "NO", 2,
          {"side": "right", "centre": "yellow-dashed", "edge": "white-solid"},
          "Norway has a yellow centre line and white edge lines. Finland does too; Sweden's "
          "centre lines are white.",
-         ["SE", "DK", "DE"]),
+         ["SE", "DK", "DE"],
+         "Sweden, Denmark and Germany use white centre lines."),
     road("road-za", "ZA", 2,
          {"side": "left", "centre": "white-dashed", "edge": "yellow-solid"},
          "South Africa has yellow edge lines and a white centre line (as do Botswana, Eswatini "
          "and Lesotho).",
-         ["AU", "GB", "NZ"]),
+         ["AU", "GB", "NZ"],
+         "Australia, the UK and New Zealand also drive on the left, but their edge lines are white."),
     road("road-us", "US", 1,
          {"side": "right", "centre": "yellow-double", "edge": "white-solid"},
          "The US uses a yellow centre line (often doubled) with white edge lines, like most "
@@ -395,7 +405,8 @@ CLUES = [
          visual={"kind": "bollard", "body": "#f7f7f2", "cap": None,
                  "bands": [{"top": 0.14, "height": 0.12, "color": "#d1001f"}]},
          tip="Polish bollards are white with a red band that wraps all the way around.",
-         confuse="", distractors=["CZ", "DE", "SK"]),
+         confuse="Czech, Slovak and German bollards are also white, but their band is black.",
+         distractors=["CZ", "DE", "SK"]),
 ]
 
 
@@ -409,7 +420,31 @@ def build() -> dict:
     for c in CLUES:
         c = {**c, "prompt": PROMPTS[c["type"]]}
         clues.append(c)
+    validate(countries, clues)
     return {"version": 1, "countries": countries, "clues": clues}
+
+
+def validate(countries: dict, clues: list) -> None:
+    """Refuse to write content with a hole in it: the game trusts this file."""
+    problems = []
+    ids = [c["id"] for c in clues]
+    problems += [f"duplicate id {i}" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    for c in clues:
+        where = c["id"]
+        for code in [c["country"], *c["distractors"]]:
+            if code not in countries:
+                problems.append(f"{where}: unknown country {code}")
+        if len(set(c["distractors"])) != 3 or c["country"] in c["distractors"]:
+            problems.append(f"{where}: needs three distinct wrong options")
+        if not countries.get(c["country"], {}).get("plonkit"):
+            problems.append(f"{where}: answer has no Plonk It guide")
+        if c["difficulty"] not in (1, 2, 3):
+            problems.append(f"{where}: difficulty must be 1-3")
+        for field in ("tip", "confuse", "prompt"):
+            if not c.get(field, "").strip():
+                problems.append(f"{where}: empty {field}")
+    if problems:
+        raise SystemExit("content problems:\n  " + "\n  ".join(problems))
 
 
 if __name__ == "__main__":

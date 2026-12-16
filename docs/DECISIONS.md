@@ -88,3 +88,21 @@ The originals are listed under "Optional upgrades" in the README.
 - **Decision:** each of the seven clues owns a land-cover-style colour used for its tab, chip and strip cell; the primary action is ink, not a brand accent. Bricolage Grotesque for display, Public Sans for text, both self-hosted (OFL). Process and screenshots in `design/`.
 - **Alternatives:** "Night pass" (dark, night-lights led) and "Survey sheet" (paper map sheet), in `design/moodboards.html`.
 - **Reason:** chosen by the owner. The clue colours turn the game's core mechanic (seven clues, each costing points) into the visual system, so the share grid, the tabs and the home legend all read the same way.
+
+## 2026-12-16 · D17 · Version 2: a GeoGuessr clue trainer
+- **Decision:** replace the district game with a daily "spot the clue" game: one roadside clue per round, four country options, a tip card after every answer. Rebuilt in the same repository; the pipeline and its data are removed, v1 stays in history.
+- **Reason:** owner feedback on v1: it worked but was too hard and not fun ("no one knows this"). GeoGuessr clues are learnable, and each round now teaches one thing.
+
+## 2026-12-16 · D18 · Plonk It: links only, tips written for Unmapped
+- **Decision:** do not collect Plonk It guide content. Link each answer country to its guide; write all tips ourselves, keeping only what we are sure of.
+- **Reason:** plonkit.net's robots.txt disallows AI crawlers (ClaudeBot, anthropic-ai), sets `ai-train=no`, and reserves rights under the EU DSM Directive Art. 4. Its images are mostly Street View captures. One guide page fetched during exploration was deleted.
+
+## 2026-12-16 · D19 · Drawn clues instead of Wikimedia Commons photos (for now)
+- **Decision:** clues are parametric SVG drawings (plates, signs, street-name signs, road lines, bollards) instead of Commons photos.
+- **Alternatives:** Commons photos, the owner's first choice.
+- **Reason:** a probe of Commons found good coverage for road signs but thin or no categories for plates, bollards and road markings, and the API returned HTTP 429 from this network for most requests. Drawings show exactly the feature being taught and nothing that gives the answer away. Commons photos can still be added later for clue types it covers well.
+
+## 2026-12-16 · D20 · Text outlined at build time
+- **Decision:** text in clue drawings is shaped with HarfBuzz (harfbuzzjs) at build time and stored as SVG paths in `web/src/generated/outlines.json`; `npm run check-content` fails if it is stale.
+- **Alternatives:** web fonts for each script; relying on system fonts.
+- **Reason:** system fonts differ by device and some lack Khmer or Sinhala; shipping a dozen web fonts would cost several MB. The outlines are 190 KB raw, 76 KB gzipped.

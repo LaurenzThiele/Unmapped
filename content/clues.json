@@ -1465,7 +1465,7 @@
     "symbol": "hand"
    },
    "tip": "Israel's stop sign shows a white hand instead of a word.",
-   "confuse": "",
+   "confuse": "Arabic-speaking neighbours write the word for stop on the octagon; Israel uses only the hand.",
    "distractors": [
     "JO",
     "AE",
@@ -1486,7 +1486,7 @@
     "cars": true
    },
    "tip": "The UK and Ireland drive on the left; the rest of Europe drives on the right.",
-   "confuse": "",
+   "confuse": "Ireland drives on the left too, as do Malta and Cyprus; everywhere else in Europe is right.",
    "distractors": [
     "FR",
     "DE",
@@ -1507,7 +1507,7 @@
     "cars": true
    },
    "tip": "Ireland drives on the left, like the UK.",
-   "confuse": "",
+   "confuse": "The UK drives on the left too: Ireland has bilingual Irish-English signs and white rear plates.",
    "distractors": [
     "FR",
     "ES",
@@ -1528,7 +1528,7 @@
     "cars": true
    },
    "tip": "Japan drives on the left; South Korea and Taiwan drive on the right.",
-   "confuse": "",
+   "confuse": "Thailand, Malaysia and Indonesia also drive on the left; Japan is the only one with kanji and kana.",
    "distractors": [
     "KR",
     "TW",
@@ -1549,7 +1549,7 @@
     "cars": true
    },
    "tip": "Thailand drives on the left; its neighbours Cambodia and Laos drive on the right.",
-   "confuse": "",
+   "confuse": "Malaysia and Indonesia also drive on the left; Thai script on signs settles it.",
    "distractors": [
     "KH",
     "LA",
@@ -1570,7 +1570,7 @@
     "cars": true
    },
    "tip": "Indonesia and Malaysia drive on the left; the Philippines drives on the right.",
-   "confuse": "",
+   "confuse": "Malaysia, Thailand and East Timor also drive on the left; the Philippines and Vietnam do not.",
    "distractors": [
     "PH",
     "VN",
@@ -1591,7 +1591,7 @@
     "cars": true
    },
    "tip": "Kenya (and most of East and southern Africa) drives on the left; West Africa drives on the right.",
-   "confuse": "",
+   "confuse": "Uganda and Tanzania also drive on the left; Ethiopia, Rwanda and Burundi drive on the right.",
    "distractors": [
     "NG",
     "GH",
@@ -1612,7 +1612,7 @@
     "cars": true
    },
    "tip": "South Africa drives on the left.",
-   "confuse": "",
+   "confuse": "Its neighbours Namibia, Botswana, Zimbabwe, Mozambique, Eswatini and Lesotho drive on the left too.",
    "distractors": [
     "NG",
     "GH",
@@ -1633,7 +1633,7 @@
     "edge": "white-solid"
    },
    "tip": "Norway has a yellow centre line and white edge lines. Finland does too; Sweden's centre lines are white.",
-   "confuse": "",
+   "confuse": "Sweden, Denmark and Germany use white centre lines.",
    "distractors": [
     "SE",
     "DK",
@@ -1654,7 +1654,7 @@
     "edge": "yellow-solid"
    },
    "tip": "South Africa has yellow edge lines and a white centre line (as do Botswana, Eswatini and Lesotho).",
-   "confuse": "",
+   "confuse": "Australia, the UK and New Zealand also drive on the left, but their edge lines are white.",
    "distractors": [
     "AU",
     "GB",
@@ -1701,7 +1701,7 @@
     ]
    },
    "tip": "Polish bollards are white with a red band that wraps all the way around.",
-   "confuse": "",
+   "confuse": "Czech, Slovak and German bollards are also white, but their band is black.",
    "distractors": [
     "CZ",
     "DE",

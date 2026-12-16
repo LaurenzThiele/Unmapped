@@ -58,3 +58,18 @@ Phase 11 done: clean-clone audit passed, CI green, v1.0.0 tagged, PR open
 ## Next step (resume here)
 Done. Remaining for the owner: enable GitHub Pages (Settings → Pages → Source: GitHub Actions) and merge the PR into main.
 Optional follow-up: re-render the vector clues with the redesign palette (design/review.md, known gaps).
+
+---
+
+# Version 2 · GeoGuessr clue trainer (2026-12-16)
+
+- [x] Design doc (docs/GAME_DESIGN.md), owner choices: spot-the-clue rounds, rebuild in this repo
+- [x] Content: 65 clues for 46 countries (scripts, plates, signs, driving side, road lines, a bollard), validated at build
+- [x] Renderers: plates, signs, street-name signs, road lines, bollards; HarfBuzz outlines for 11 font families
+- [x] UI: daily rounds with hint, tip card with regional map and Plonk It link, summary and share, practice with type filter and review weighting, clue book, stats by clue type
+- [x] Tests: 33 unit tests, 8 Playwright runs (phone and desktop)
+- [ ] More content: target ~150 clues (bollards, utility poles, more plates and road lines)
+- [ ] Optional: Commons photos for road signs
+
+## Next step (resume here)
+Owner review of the v2 build on the branch; then expand the content.
