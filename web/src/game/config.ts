@@ -1,13 +1,11 @@
-import raw from '../generated/game-config.json';
+/** Fixed game settings. Puzzle #1 is the launch date (local calendar). */
+export const GAME = {
+  launch_date: '2026-12-16',
+  rounds: 5,
+  /** difficulty of each daily round, easy to hard */
+  ramp: [1, 1, 2, 2, 3] as const,
+  points: { correct: 2, hint: 1, wrong: 0 },
+  share_url: 'laurenzthiele.github.io/Unmapped',
+};
 
-export interface GameConfig {
-  launch_date: string;
-  rounds: number;
-  round_multipliers: number[];
-  clue_order: string[];
-  clue_caps: number[];
-  distance: { half_km: number; full_km: number; power: number };
-  share_url: string;
-}
-
-export const GAME: GameConfig = raw as GameConfig;
+export const MAX_DAY_SCORE = GAME.rounds * GAME.points.correct;
