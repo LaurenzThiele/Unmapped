@@ -27,6 +27,9 @@ export const FONTS = {
   bengali: `${NOTO}/NotoSansBengali/hinted/ttf/NotoSansBengali-Bold.ttf`,
   devanagari: `${NOTO}/NotoSansDevanagari/hinted/ttf/NotoSansDevanagari-Bold.ttf`,
   hebrew: `${NOTO}/NotoSansHebrew/hinted/ttf/NotoSansHebrew-Bold.ttf`,
+  lao: `${NOTO}/NotoSansLao/hinted/ttf/NotoSansLao-Bold.ttf`,
+  tibetan: `${NOTO}/NotoSerifTibetan/hinted/ttf/NotoSerifTibetan-Bold.ttf`,
+  arabic: `${NOTO}/NotoSansArabic/hinted/ttf/NotoSansArabic-Bold.ttf`,
   jp: `${CJK}/JP/NotoSansJP-Bold.otf`,
   kr: `${CJK}/KR/NotoSansKR-Bold.otf`,
   tc: `${CJK}/TC/NotoSansTC-Bold.otf`,
@@ -39,6 +42,9 @@ const RANGES = [
   [/[ঀ-৿]/, 'bengali'],
   [/[ऀ-ॿ]/, 'devanagari'],
   [/[֐-׿]/, 'hebrew'],
+  [/[\u0E80-\u0EFF]/, 'lao'],
+  [/[\u0F00-\u0FFF]/, 'tibetan'],
+  [/[\u0600-\u06FF]/, 'arabic'],
   [/[가-힯ᄀ-ᇿ]/, 'kr'],
   [/[぀-ヿ]/, 'jp'],
 ];
@@ -56,7 +62,11 @@ export function textsOf(clue) {
   const out = [];
   const add = (role, t) => t && out.push([role, String(t), clue.country]);
   if (v.kind === 'script') v.lines.forEach((l) => add('sign', l));
-  if (v.kind === 'sign') add('sign', v.text);
+  if (v.kind === 'sign') {
+    add('sign', v.text);
+    add('sign', v.text2);
+    (v.rows ?? []).forEach((r) => add('sign', r.text));
+  }
   if (v.kind === 'plate') {
     add('plate', v.text);
     add('plate', v.header);
@@ -94,8 +104,57 @@ async function hbFont(name) {
   return fonts.get(name);
 }
 
-/** Shape ``text`` and return one SVG path (1/1000 em units, y down) plus its advance width. */
-export async function outline(text, fontName) {
+/**
+ * Rewrites an absolute path (M, L, Q, C, Z with integer coordinates) with relative commands:
+ * the numbers get much shorter, which roughly halves the file.
+ */
+export function relativePath(d) {
+  let out = '';
+  let cx = 0, cy = 0, sx = 0, sy = 0;
+  for (const [, cmd, args] of d.matchAll(/([MLQCZ])([^MLQCZ]*)/g)) {
+    if (cmd === 'Z') {
+      out += 'z';
+      cx = sx;
+      cy = sy;
+      continue;
+    }
+    const n = args.match(/-?\d+/g).map(Number);
+    const rel = [];
+    for (let i = 0; i < n.length; i += 2) rel.push(n[i] - cx, n[i + 1] - cy);
+    out += cmd.toLowerCase() + rel.join(' ').replace(/ -/g, '-');
+    cx = n[n.length - 2];
+    cy = n[n.length - 1];
+    if (cmd === 'M') {
+      sx = cx;
+      sy = cy;
+    }
+  }
+  return out;
+}
+
+/**
+ * Shape ``text`` and return one SVG path (1/1000 em units, y down) plus its advance width.
+ * Script fonts can lack Latin letters and digits (Noto Sans Thai has no "1234"): if shaping
+ * leaves missing glyphs, Latin runs are shaped with ``fallback`` instead.
+ */
+export async function outline(text, fontName, fallback = 'latin') {
+  const whole = await shapeRun(text, fontName, 0);
+  if (!whole.missing || fontName === fallback) {
+    if (!whole.d) throw new Error(`no outlines for ${JSON.stringify(text)} in ${fontName}`);
+    return { d: relativePath(whole.d), w: whole.w };
+  }
+  let pen = 0;
+  let d = '';
+  for (const [run] of text.matchAll(/[0-9A-Za-z.,:\- ]+|[^0-9A-Za-z.,:\- ]+/g)) {
+    const r = await shapeRun(run, /[0-9A-Za-z]/.test(run) ? fallback : fontName, pen);
+    if (r.missing) throw new Error(`missing glyphs for ${JSON.stringify(run)} in ${fontName}/${fallback}`);
+    d += r.d;
+    pen += r.w;
+  }
+  return { d: relativePath(d), w: pen };
+}
+
+async function shapeRun(text, fontName, startPx) {
   const { font, upem } = await hbFont(fontName);
   const s = 1000 / upem;
   const buffer = new hb.Buffer();
@@ -104,9 +163,11 @@ export async function outline(text, fontName) {
   hb.shape(font, buffer);
   const infos = buffer.getGlyphInfos();
   const pos = buffer.getGlyphPositions();
-  let pen = 0;
+  let pen = startPx / s;
+  let missing = false;
   const parts = [];
   for (const [i, g] of infos.entries()) {
+    if (g.codepoint === 0) missing = true;
     const p = pos[i];
     const ox = pen + p.xOffset;
     const oy = p.yOffset;
@@ -126,9 +187,7 @@ export async function outline(text, fontName) {
     pen += p.xAdvance;
   }
   buffer.destroy?.();
-  const d = parts.join('');
-  if (!d) throw new Error(`no outlines for ${JSON.stringify(text)} in ${fontName}`);
-  return { d, w: Math.round(pen * s) };
+  return { d: parts.join(''), w: Math.round(pen * s) - startPx, missing };
 }
 
 async function main() {
@@ -139,7 +198,7 @@ async function main() {
     for (const [role, text, country] of textsOf(clue)) {
       const key = `${role}|${text}`;
       if (result[key]) continue;
-      result[key] = await outline(text, fontFor(text, role, country));
+      result[key] = await outline(text, fontFor(text, role, country), role === 'plate' ? 'plate' : 'latin');
     }
   }
   const sorted = Object.fromEntries(Object.entries(result).sort(([a], [b]) => a.localeCompare(b)));

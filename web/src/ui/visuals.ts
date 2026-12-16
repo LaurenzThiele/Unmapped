@@ -48,6 +48,8 @@ function stripFlag(kind: PlateStrip['flag'], x: number, y: number, w: number, h:
   if (kind === 'ua') return `<rect x="${x}" y="${y}" width="${w}" height="${h / 2}" fill="#0057b8"/><rect x="${x}" y="${y + h / 2}" width="${w}" height="${h / 2}" fill="#ffd700"/>`;
   if (kind === 'il')
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y + h * 0.15}" width="${w}" height="${h * 0.12}" fill="#0038b8"/><rect x="${x}" y="${y + h * 0.73}" width="${w}" height="${h * 0.12}" fill="#0038b8"/>`;
+  if (kind === 'no')
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ba0c2f"/><rect x="${x + w * 0.27}" y="${y}" width="${w * 0.25}" height="${h}" fill="#fff"/><rect x="${x}" y="${y + h * 0.37}" width="${w}" height="${h * 0.26}" fill="#fff"/><rect x="${x + w * 0.33}" y="${y}" width="${w * 0.13}" height="${h}" fill="#00205b"/><rect x="${x}" y="${y + h * 0.43}" width="${w}" height="${h * 0.14}" fill="#00205b"/>`;
   return '';
 }
 
@@ -76,7 +78,8 @@ function plate(v: Extract<Visual, { kind: 'plate' }>): string {
     );
   }
   const W = 350, H = v.top ? 96 : 80, x = (VIEW.w - W) / 2, y = (VIEW.h - H) / 2;
-  let body = `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="8" fill="${v.bg}" stroke="${INK}" stroke-width="3"/>`;
+  let body = `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="8" fill="${v.bg}"/>`;
+  if (v.bars) body += `<rect x="${x + 2}" y="${y + 4}" width="${W - 4}" height="5" fill="${v.bars}"/><rect x="${x + 2}" y="${y + H - 9}" width="${W - 4}" height="5" fill="${v.bars}"/>`;
   let tx0 = x + 10, tx1 = x + W - 10;
   const top = v.top ? 20 : 0;
   if (v.top) {
@@ -101,6 +104,8 @@ function plate(v: Extract<Visual, { kind: 'plate' }>): string {
   }
   const mid = (tx0 + tx1) / 2;
   body += text('plate', v.text, mid, y + top + (H - top) / 2 + 22, 62, fg, { maxW: tx1 - tx0 - 8 });
+  // the outline goes last so strips sit inside it
+  body += `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="8" fill="none" stroke="${v.frame ?? INK}" stroke-width="${v.frame ? 5 : 3}"/>`;
   return body;
 }
 
@@ -140,9 +145,20 @@ function sign(v: Extract<Visual, { kind: 'sign' }>): string {
     body += signSymbol(v.symbol, cx, cy + 14, 1, INK);
   } else if (v.shape === 'inverted-triangle') {
     const cy = 100;
-    body += `<polygon points="${polygon(3, cx, cy, 104, Math.PI / 2)}" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/>`;
-    body += `<polygon points="${polygon(3, cx, cy, 88, Math.PI / 2)}" fill="${v.bg}" stroke="${v.bg}" stroke-width="8" stroke-linejoin="round"/>`;
-    if (v.text) body += text('sign', v.text, cx, cy - 8, 40, '#fff', { maxW: 120 });
+    body += `<polygon points="${polygon(3, cx, cy, 104, Math.PI / 2)}" fill="${v.border}" stroke="${v.border}" stroke-width="14" stroke-linejoin="round"/>`;
+    body += `<polygon points="${polygon(3, cx, cy, v.text2 ? 76 : 88, Math.PI / 2)}" fill="${v.bg}" stroke="${v.bg}" stroke-width="8" stroke-linejoin="round"/>`;
+    if (v.text) body += text('sign', v.text, cx, cy - (v.text2 ? 12 : 8), v.text2 ? 26 : 40, v.fg ?? '#fff', { maxW: v.text2 ? 104 : 120 });
+    if (v.text2) body += text('sign', v.text2, cx, cy + 16, 22, v.fg ?? '#fff', { maxW: 64 });
+  } else if (v.shape === 'rect') {
+    const rows = v.rows ?? [];
+    const W = 196, H = 40 + rows.reduce((t, r) => t + r.size * 1.1, 0), x = cx - W / 2, y = Math.max(8, 122 - H / 2);
+    body += `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="10" fill="${v.bg}"/>`;
+    body += `<rect x="${x + 6}" y="${y + 6}" width="${W - 12}" height="${H - 12}" rx="6" fill="none" stroke="${v.border}" stroke-width="4"/>`;
+    let by = y + 20;
+    for (const r of rows) {
+      by += r.size * 1.1;
+      body += text('sign', r.text, cx, by - r.size * 0.22, r.size, v.fg ?? INK, { maxW: W - 36 });
+    }
   } else if (v.shape === 'diamond') {
     const cy = 116;
     body += `<polygon points="${polygon(4, cx, cy, 106, 0)}" fill="${v.bg}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;

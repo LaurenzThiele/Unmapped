@@ -105,4 +105,4 @@ The originals are listed under "Optional upgrades" in the README.
 ## 2026-12-16 · D20 · Text outlined at build time
 - **Decision:** text in clue drawings is shaped with HarfBuzz (harfbuzzjs) at build time and stored as SVG paths in `web/src/generated/outlines.json`; `npm run check-content` fails if it is stale.
 - **Alternatives:** web fonts for each script; relying on system fonts.
-- **Reason:** system fonts differ by device and some lack Khmer or Sinhala; shipping a dozen web fonts would cost several MB. The outlines are 190 KB raw, 76 KB gzipped.
+- **Reason:** system fonts differ by device and some lack Khmer or Sinhala; shipping a dozen web fonts would cost several MB. The outlines are stored as relative paths: 272 KB raw, 39 KB gzipped for 172 texts. Where a script font lacks Latin letters or digits (Thai plates), those runs fall back to Noto Sans.

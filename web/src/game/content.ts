@@ -6,7 +6,7 @@ export interface PlateStrip {
   color: string;
   label?: string;
   eu?: boolean;
-  flag?: 'ua' | 'il';
+  flag?: 'ua' | 'il' | 'no';
 }
 
 export type Visual =
@@ -23,13 +23,23 @@ export type Visual =
       kana?: string;
       shape?: 'long' | 'short';
       regionBox?: { code: string; suffix: string };
+      /** outline colour (Denmark's red frame); black by default */
+      frame?: string;
+      /** thin bars along the top and bottom edge (Austria's red-white-red) */
+      bars?: string;
     }
   | {
       kind: 'sign';
-      shape: 'triangle' | 'diamond' | 'octagon' | 'inverted-triangle';
+      shape: 'triangle' | 'diamond' | 'octagon' | 'inverted-triangle' | 'rect';
       bg: string;
       border: string;
       text?: string;
+      /** a second, smaller line under text (inverted triangle) */
+      text2?: string;
+      /** text colour where the shape does not imply one */
+      fg?: string;
+      /** rect signs: lines of text, top to bottom */
+      rows?: { text: string; size: number }[];
       symbol?: 'exclaim' | 'curve' | 'hand';
     }
   | {
