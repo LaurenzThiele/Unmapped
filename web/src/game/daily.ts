@@ -37,17 +37,8 @@ export function dailyClues(n: number, clues: readonly Clue[] = CONTENT.clues): C
   return picked;
 }
 
-/** The four answer options for a clue, in a stable order for this puzzle. */
-export function options(clue: Clue, seed: string): string[] {
-  return shuffle([clue.country, ...clue.distractors], rng(`${seed}:${clue.id}:options`));
-}
-
-/** The two options a hint removes: always wrong ones, stable for this puzzle. */
-export function hintRemoves(clue: Clue, seed: string): string[] {
-  return shuffle(clue.distractors, rng(`${seed}:${clue.id}:hint`)).slice(0, 2);
-}
-
-export function points(correct: boolean, hint: boolean): number {
+/** Points for an answer: 2 on the first guess, 1 on the second, 0 for a miss. */
+export function points(correct: boolean, guesses: number): number {
   if (!correct) return GAME.points.wrong;
-  return hint ? GAME.points.hint : GAME.points.correct;
+  return guesses > 1 ? GAME.points.second : GAME.points.first;
 }

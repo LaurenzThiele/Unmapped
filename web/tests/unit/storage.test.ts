@@ -22,7 +22,7 @@ describe('storage', () => {
     expect(s.state).toEqual(emptyState());
     expect(s.readOnly).toBe(false);
   });
-  it('migrates a v1 district-game save to v3, keeping settings only', () => {
+  it('migrates a v1 district-game save to the current version, keeping settings only', () => {
     const v1 = { version: 1, settings: { theme: 'dark', sound: true, miles: true, palette: 'colourblind' }, daily: { 3: { total: 400 } }, tutorialSeen: true };
     const s = migrate(v1);
     expect(s.version).toBe(CURRENT_VERSION);
@@ -34,6 +34,24 @@ describe('storage', () => {
     const s = migrate({ version: 2, settings: { theme: 'light', units: 'mi' }, discovered: { x: 1 } });
     expect(s.settings.theme).toBe('light');
     expect((s as unknown as Record<string, unknown>).discovered).toBeUndefined();
+  });
+  it('migrates v3 answers to guesses, keeping points and squares', () => {
+    const v3 = {
+      version: 3,
+      settings: { theme: 'dark', sound: false, palette: 'standard' },
+      daily: { 4: { n: 4, done: true, hintFor: null, answers: [{ clue: 'a', pick: 'DK', hint: false, correct: true, points: 2 }, { clue: 'b', pick: 'SE', hint: true, correct: true, points: 1 }, { clue: 'c', pick: 'NO', hint: true, correct: false, points: 0 }] } },
+      practice: { played: 3, correct: 2 },
+      book: { a: { seen: 1, correct: 1, last: 'd4', due: false } },
+      tutorialSeen: true,
+    };
+    const s = migrate(v3);
+    expect(s.version).toBe(4);
+    const d = s.daily[4];
+    expect(d.first).toBeNull();
+    expect(d.answers.map((x) => [x.guesses.length, x.correct, x.points])).toEqual([[1, true, 2], [2, true, 1], [1, false, 0]]);
+    expect(s.stamps).toEqual({});
+    expect(s.book).toEqual(v3.book);
+    expect(s.tutorialSeen).toBe(true);
   });
   it('keeps corrupt saves aside and starts fresh', () => {
     const mem = memory({ [STORAGE_KEY]: '{oops' });
@@ -60,9 +78,9 @@ describe('storage', () => {
 describe('clue book', () => {
   it('counts answers and marks misses for review', () => {
     const st = emptyState();
-    recordInBook(st, { clue: 'script-kr', pick: 'JP', hint: false, correct: false, points: 0 }, 'd1');
+    recordInBook(st, { clue: 'script-kr', guesses: ['JP', 'CN'], correct: false, points: 0 }, 'd1');
     expect(st.book['script-kr']).toEqual({ seen: 1, correct: 0, last: 'd1', due: true });
-    recordInBook(st, { clue: 'script-kr', pick: 'KR', hint: false, correct: true, points: 2 }, 'p4');
+    recordInBook(st, { clue: 'script-kr', guesses: ['KR'], correct: true, points: 2 }, 'p4');
     expect(st.book['script-kr']).toEqual({ seen: 2, correct: 1, last: 'p4', due: false });
   });
 });
@@ -75,9 +93,9 @@ describe('stats', () => {
   });
   it('summarises finished days and accuracy by clue type', () => {
     const st = emptyState();
-    const a = (clue: string, correct: boolean, hint: boolean, p: number) => ({ clue, pick: 'XX', correct, hint, points: p });
-    st.daily[1] = { n: 1, done: true, hintFor: null, answers: [a('script-kr', true, false, 2), a('plate-nl', true, true, 1), a('script-th', false, false, 0), a('script-jp', true, false, 2), a('sign-us-diamond', true, false, 2)] };
-    st.daily[2] = { n: 2, done: false, hintFor: null, answers: [] };
+    const a = (clue: string, correct: boolean, second: boolean, p: number) => ({ clue, guesses: second ? ['XX', 'YY'] : ['XX'], correct, points: p });
+    st.daily[1] = { n: 1, done: true, first: null, answers: [a('script-kr', true, false, 2), a('plate-nl', true, true, 1), a('script-th', false, false, 0), a('script-jp', true, false, 2), a('sign-us-diamond', true, false, 2)] };
+    st.daily[2] = { n: 2, done: false, first: null, answers: [] };
     for (const x of st.daily[1].answers) recordInBook(st, x, 'd1');
     const s = computeStats(st, 2);
     expect(s.played).toBe(1);

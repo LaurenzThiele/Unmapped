@@ -5,7 +5,7 @@
 import type { Palette } from '../game/share';
 
 export const STORAGE_KEY = 'unmapped';
-export const CURRENT_VERSION = 3;
+export const CURRENT_VERSION = 4;
 
 export interface Settings {
   sound: boolean;
@@ -15,8 +15,8 @@ export interface Settings {
 
 export interface Answer {
   clue: string;
-  pick: string;
-  hint: boolean;
+  /** country codes typed, in order: one, or two when the first was wrong */
+  guesses: string[];
   correct: boolean;
   points: number;
 }
@@ -24,8 +24,8 @@ export interface Answer {
 export interface DayRecord {
   n: number;
   answers: Answer[];
-  /** clue id of the current round when a hint was used but not yet answered */
-  hintFor: string | null;
+  /** a wrong first guess in the current round, kept so a reload does not give it back */
+  first: { clue: string; guess: string } | null;
   done: boolean;
 }
 
@@ -44,6 +44,8 @@ export interface State {
   daily: Record<string, DayRecord>;
   practice: { played: number; correct: number };
   book: Record<string, BookEntry>;
+  /** passport stamps: country code -> local date (YYYY-MM-DD) it was earned */
+  stamps: Record<string, string>;
   tutorialSeen: boolean;
 }
 
@@ -56,6 +58,7 @@ export function emptyState(): State {
     daily: {},
     practice: { played: 0, correct: 0 },
     book: {},
+    stamps: {},
     tutorialSeen: false,
   };
 }
@@ -69,6 +72,9 @@ export type Migration = (s: Raw) => Raw;
  * v1 → v2 (district game): settings.miles became settings.units.
  * v2 → v3 (clue trainer): the district game's progress cannot carry over; settings and the
  * colour palette are kept, and the new tutorial is shown once.
+ * v3 → v4 (typed answers): an answer's pick becomes its one guess, a right answer after a
+ * hint counts as a right second guess (same points), and the pending hint is dropped.
+ * Stamps start empty and are awarded from the clue book on the next load.
  */
 export const MIGRATIONS: Record<number, Migration> = {
   1: (s) => {
@@ -79,6 +85,19 @@ export const MIGRATIONS: Record<number, Migration> = {
     const { theme, sound, palette } = s.settings ?? {};
     const settings = { ...DEFAULT_SETTINGS, ...(theme && { theme }), ...(sound !== undefined && { sound }), ...(palette && { palette }) };
     return { ...emptyState(), settings };
+  },
+  3: (s) => {
+    const daily: Record<string, Raw> = {};
+    for (const [k, d] of Object.entries<Raw>(s.daily ?? {})) {
+      const answers = (d.answers ?? []).map((a: Raw) => ({
+        clue: a.clue,
+        guesses: a.correct && a.hint ? ['', a.pick] : [a.pick],
+        correct: !!a.correct,
+        points: a.points,
+      }));
+      daily[k] = { n: d.n, answers, first: null, done: !!d.done };
+    }
+    return { ...s, version: 4, daily, stamps: {} };
   },
 };
 

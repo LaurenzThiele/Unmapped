@@ -12,18 +12,18 @@ export function showHelp(ctx: Ctx, firstTime = false): void {
   const body = h(
     'div',
     { class: 'howto' },
-    h('p', {}, 'Each day brings ', h('b', {}, 'five clues'), ' of the kind GeoGuessr players use to place a country: the script on a sign, a number plate, a road sign, the lines on the road.'),
+    h('p', {}, 'Each day is a road trip of ', h('b', {}, 'five stops'), '. At each one you see a roadside clue of the kind GeoGuessr players use: the script on a sign, a number plate, a road sign, the lines on the road.'),
     h(
       'ol',
       {},
-      h('li', {}, h('b', {}, 'Look. '), 'Each round shows one clue and asks a question about it.'),
-      h('li', {}, h('b', {}, 'Pick. '), 'Choose the country from four. Stuck? A hint removes two wrong ones.'),
+      h('li', {}, h('b', {}, 'Look. '), 'Each stop shows one clue and asks a question about it.'),
+      h('li', {}, h('b', {}, 'Type. '), 'Start typing a country and pick it from the list. You have two tries.'),
       h('li', {}, h('b', {}, 'Learn. '), 'The tip card tells you how to spot the clue, what it gets confused with, and links to the country’s guide.'),
     ),
-    h('p', {}, `A clean answer scores 2, an answer after a hint 1. The best day is ${MAX_DAY_SCORE}. Rounds get harder as the day goes on.`),
-    h('p', {}, `Share squares: ${square({ correct: true, hint: false }, pal)} right, ${square({ correct: true, hint: true }, pal)} right with a hint, ${square({ correct: false, hint: false }, pal)} wrong.`),
-    h('p', {}, 'Every clue you meet goes into your ', h('b', {}, 'clue book'), '. Practice brings back the ones you missed.'),
-    h('p', { class: 'fineprint' }, 'A new puzzle unlocks at your local midnight. No account, no ads, no tracking: your progress stays in this browser.'),
+    h('p', {}, `Right first time scores 2, right on the second try 1. The best day is ${MAX_DAY_SCORE}. Stops get harder as the day goes on.`),
+    h('p', {}, `Share squares: ${square({ correct: true, guesses: ['x'] }, pal)} right first time, ${square({ correct: true, guesses: ['x', 'y'] }, pal)} right on the second try, ${square({ correct: false, guesses: [] }, pal)} missed.`),
+    h('p', {}, 'Your ', h('b', {}, 'passport'), ' collects a stamp for every country whose clues you have all answered right. Practice brings back the ones you missed.'),
+    h('p', { class: 'fineprint' }, 'A new trip starts at your local midnight. No account, no ads, no tracking: your progress stays in this browser.'),
     firstTime ? h('button', { class: 'btn btn-primary btn-block', onclick: () => document.querySelector<HTMLDialogElement>('dialog.modal')?.close() }, 'Let’s play') : null,
   );
   openModal('How to play', body);

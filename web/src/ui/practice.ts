@@ -2,6 +2,7 @@
 import { CLUE_TYPE_LABEL, CONTENT, type Clue, type ClueType } from '../game/content';
 import { rng } from '../game/rng';
 import { clear, h } from '../lib/dom';
+import { awardStamps, isoDay } from '../state/passport';
 import { recordInBook, type State } from '../state/storage';
 import type { Ctx } from './context';
 import { renderRound } from './round';
@@ -46,21 +47,20 @@ export function renderPractice(root: HTMLElement, ctx: Ctx, type: ClueType | 'al
       ),
     );
     const streakEl = h('span', { class: 'practice-streak num', 'aria-live': 'polite' }, streak ? `${streak} in a row` : '');
-    const page = h('div', { class: 'game' }, h('div', { class: 'game-top' }, h('span', { class: 'game-title' }, 'Practice'), streakEl), filter);
+    const page = h('div', { class: 'game page' }, h('div', { class: 'game-top' }, h('span', { class: 'game-title' }, 'Practice'), streakEl), filter);
     root.append(page);
-    let hint = false;
     renderRound(page, {
       clue,
-      seed,
-      label: `Practice · ${st.practice.correct} of ${st.practice.played} right`,
-      hintUsed: false,
-      onHint: () => (hint = true),
+      label: `Practice, ${st.practice.correct} of ${st.practice.played} right so far`,
+      firstGuess: null,
+      onFirstMiss: () => undefined,
       onAnswer: (a) => {
         st.practice.played++;
         if (a.correct) st.practice.correct++;
-        streak = a.correct && !hint ? streak + 1 : 0;
+        streak = a.correct && a.guesses.length === 1 ? streak + 1 : 0;
         streakEl.textContent = streak ? `${streak} in a row` : '';
         recordInBook(st, a, `p${st.practice.played}`);
+        awardStamps(st, isoDay(new Date()));
         ctx.store.save();
       },
       next: {

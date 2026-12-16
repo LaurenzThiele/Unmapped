@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GAME } from '../../src/game/config';
 import { CONTENT } from '../../src/game/content';
-import { dailyClues, hintRemoves, options, points } from '../../src/game/daily';
+import { dailyClues, points } from '../../src/game/daily';
 
 describe('daily selection', () => {
   it('is deterministic', () => {
@@ -25,24 +25,11 @@ describe('daily selection', () => {
   });
 });
 
-describe('options and hints', () => {
-  const clue = CONTENT.clues[0];
-  it('offers the answer and its three distractors in a stable order', () => {
-    const o = options(clue, 'day:3');
-    expect(o).toEqual(options(clue, 'day:3'));
-    expect([...o].sort()).toEqual([clue.country, ...clue.distractors].sort());
-  });
-  it('removes two wrong options, never the answer', () => {
-    for (let n = 1; n < 50; n++) {
-      const r = hintRemoves(clue, `day:${n}`);
-      expect(r).toHaveLength(2);
-      expect(r).not.toContain(clue.country);
-    }
-  });
-  it('scores 2, 1 or 0', () => {
-    expect(points(true, false)).toBe(2);
-    expect(points(true, true)).toBe(1);
-    expect(points(false, false)).toBe(0);
-    expect(points(false, true)).toBe(0);
+describe('points', () => {
+  it('scores 2 first time, 1 on the second try, 0 for a miss', () => {
+    expect(points(true, 1)).toBe(2);
+    expect(points(true, 2)).toBe(1);
+    expect(points(false, 2)).toBe(0);
+    expect(points(false, 0)).toBe(0);
   });
 });

@@ -1,12 +1,13 @@
 import { puzzleNumber } from '../game/dates';
 import { clear, h } from '../lib/dom';
 import { openStore } from '../state/storage';
-import { renderBook } from './book';
 import type { Ctx } from './context';
 import { showHelp, showSettings, showStats } from './dialogs';
 import { renderHome } from './home';
 import { renderPlay } from './play';
+import { renderPassport } from './passport';
 import { renderPractice } from './practice';
+import { awardStamps, isoDay } from '../state/passport';
 import { CLUE_TYPE_LABEL, type ClueType } from '../game/content';
 import { ICONS } from './icons';
 import { setSound } from './sound';
@@ -30,13 +31,15 @@ function header(ctx: Ctx): HTMLElement {
     ),
     btn(ICONS.help, 'How to play', () => showHelp(ctx)),
     btn(ICONS.stats, 'Statistics', () => showStats(ctx)),
-    btn(ICONS.book, 'Clue book', () => ctx.navigate('#/book')),
+    btn(ICONS.book, 'Passport', () => ctx.navigate('#/passport')),
     btn(ICONS.settings, 'Settings', () => showSettings(ctx)),
   );
 }
 
 export function startApp(app: HTMLElement): void {
   const store = openStore();
+  // stamps already earned in the clue book (after an update that added them) are awarded now
+  if (!store.readOnly && awardStamps(store.state, isoDay(new Date())).length) store.save();
   const media = window.matchMedia?.('(prefers-color-scheme: dark)');
   const applySettings = (): void => {
     const st = store.state.settings;
@@ -81,8 +84,8 @@ export function startApp(app: HTMLElement): void {
       cleanup = renderPlay(main, ctx);
     } else if (page === 'practice') {
       cleanup = renderPractice(main, ctx, arg && arg in CLUE_TYPE_LABEL ? (arg as ClueType) : 'all');
-    } else if (page === 'book') {
-      cleanup = renderBook(main, ctx);
+    } else if (page === 'passport' || page === 'book') {
+      cleanup = renderPassport(main, ctx);
     } else {
       cleanup = renderHome(main, ctx);
     }
