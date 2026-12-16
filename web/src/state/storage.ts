@@ -2,77 +2,60 @@
  * Everything the game remembers lives in one localStorage key, with an explicit schema
  * version and forward migrations. No cookies, no server, no tracking.
  */
-import type { LonLat } from '../game/geo';
 import type { Palette } from '../game/share';
 
 export const STORAGE_KEY = 'unmapped';
-export const CURRENT_VERSION = 2;
+export const CURRENT_VERSION = 3;
 
 export interface Settings {
   sound: boolean;
   theme: 'auto' | 'light' | 'dark';
   palette: Palette;
-  units: 'km' | 'mi';
 }
 
-export interface RoundRecord {
-  id: string;
-  clues: number;
-  guess: LonLat;
-  km: number;
-  base: number;
+export interface Answer {
+  clue: string;
+  pick: string;
+  hint: boolean;
+  correct: boolean;
   points: number;
-  centre: LonLat;
-  name: string;
-  country: string;
 }
 
-export type Mode = 'daily' | 'archive' | 'practice';
-
-export interface GameRecord {
-  mode: Mode;
-  n: number | null;
-  rounds: RoundRecord[];
-  /** clues revealed in the round in progress */
-  revealed: number;
+export interface DayRecord {
+  n: number;
+  answers: Answer[];
+  /** clue id of the current round when a hint was used but not yet answered */
+  hintFor: string | null;
   done: boolean;
-  total: number;
-  startedAt: string;
 }
 
-export interface Discovery {
-  centre: LonLat;
-  name: string;
-  country: string;
-  base: number;
-  when: string;
+export interface BookEntry {
+  seen: number;
+  correct: number;
+  /** puzzle number or practice game counter when last seen, for spaced repetition */
+  last: string;
+  /** true when the latest answer was wrong */
+  due: boolean;
 }
 
 export interface State {
   version: number;
   settings: Settings;
-  daily: Record<string, GameRecord>;
-  archive: Record<string, GameRecord>;
-  practice: { played: number; best: number; seen: string[]; current: GameRecord | null };
-  discovered: Record<string, Discovery>;
+  daily: Record<string, DayRecord>;
+  practice: { played: number; correct: number };
+  book: Record<string, BookEntry>;
   tutorialSeen: boolean;
 }
 
-export const DEFAULT_SETTINGS: Settings = {
-  sound: false,
-  theme: 'auto',
-  palette: 'standard',
-  units: 'km',
-};
+export const DEFAULT_SETTINGS: Settings = { sound: false, theme: 'auto', palette: 'standard' };
 
 export function emptyState(): State {
   return {
     version: CURRENT_VERSION,
     settings: { ...DEFAULT_SETTINGS },
     daily: {},
-    archive: {},
-    practice: { played: 0, best: 0, seen: [], current: null },
-    discovered: {},
+    practice: { played: 0, correct: 0 },
+    book: {},
     tutorialSeen: false,
   };
 }
@@ -83,19 +66,19 @@ export type Migration = (s: Raw) => Raw;
 
 /**
  * MIGRATIONS[v] upgrades a version-v object to version v+1.
- * v1 (first beta) stored settings.miles: boolean and no discovered map; v2 replaced it with
- * settings.units and rebuilds the discovered map from finished games.
+ * v1 → v2 (district game): settings.miles became settings.units.
+ * v2 → v3 (clue trainer): the district game's progress cannot carry over; settings and the
+ * colour palette are kept, and the new tutorial is shown once.
  */
 export const MIGRATIONS: Record<number, Migration> = {
   1: (s) => {
     const { miles, ...settings } = s.settings ?? {};
-    const discovered: Record<string, Discovery> = {};
-    for (const g of [...Object.values(s.daily ?? {}), ...Object.values(s.archive ?? {})] as GameRecord[]) {
-      for (const r of g.rounds ?? []) {
-        discovered[r.id] = { centre: r.centre, name: r.name, country: r.country, base: r.base, when: g.startedAt };
-      }
-    }
-    return { ...s, version: 2, settings: { ...settings, units: miles ? 'mi' : 'km' }, discovered };
+    return { ...s, version: 2, settings: { ...settings, units: miles ? 'mi' : 'km' } };
+  },
+  2: (s) => {
+    const { theme, sound, palette } = s.settings ?? {};
+    const settings = { ...DEFAULT_SETTINGS, ...(theme && { theme }), ...(sound !== undefined && { sound }), ...(palette && { palette }) };
+    return { ...emptyState(), settings };
   },
 };
 
@@ -162,4 +145,14 @@ export function openStore(storage: Storage = window.localStorage): Store {
     },
   };
   return store;
+}
+
+/** Record an answer in the clue book (spaced repetition: a wrong answer makes the clue due). */
+export function recordInBook(state: State, a: Answer, when: string): void {
+  const e = state.book[a.clue] ?? { seen: 0, correct: 0, last: when, due: false };
+  e.seen++;
+  if (a.correct) e.correct++;
+  e.last = when;
+  e.due = !a.correct;
+  state.book[a.clue] = e;
 }

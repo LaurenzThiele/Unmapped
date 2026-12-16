@@ -1,4 +1,5 @@
-import { GAME } from '../game/config';
+import { MAX_DAY_SCORE } from '../game/config';
+import { CLUE_TYPE_LABEL, type ClueType } from '../game/content';
 import { square } from '../game/share';
 import { h } from '../lib/dom';
 import { computeStats } from '../state/stats';
@@ -8,38 +9,25 @@ import { openModal } from './modal';
 
 export function showHelp(ctx: Ctx, firstTime = false): void {
   const pal = ctx.store.state.settings.palette;
-  const caps = GAME.clue_caps;
   const body = h(
     'div',
     { class: 'howto' },
-    h('p', {}, 'Every day there are ', h('b', {}, 'five mystery districts'), ', from well known to obscure. There is no map of the place, only clues. Work out where on Earth it is.'),
+    h('p', {}, 'Each day brings ', h('b', {}, 'five clues'), ' of the kind GeoGuessr players use to place a country: the script on a sign, a number plate, a road sign, the lines on the road.'),
     h(
       'ol',
       {},
-      h('li', {}, h('b', {}, 'Read the clue. '), 'You start with a free climate chart: temperature and rainfall through the year.'),
-      h('li', {}, h('b', {}, 'Need more? '), 'Reveal the next clue: land cover, terrain, night lights, roads, place names, and finally the shape. Each one lowers the most you can score this round.'),
-      h('li', {}, h('b', {}, 'Guess. '), 'Tap the globe at any time and confirm. One guess per round.'),
-      h('li', {}, h('b', {}, 'Learn. '), 'See where it was, how far off you were, and a short card about the place.'),
+      h('li', {}, h('b', {}, 'Look. '), 'Each round shows one clue and asks a question about it.'),
+      h('li', {}, h('b', {}, 'Pick. '), 'Choose the country from four. Stuck? A hint removes two wrong ones.'),
+      h('li', {}, h('b', {}, 'Learn. '), 'The tip card tells you how to spot the clue, what it gets confused with, and links to the country’s guide.'),
     ),
-    h('p', {}, h('b', {}, 'Maximum points by clues revealed:')),
-    h(
-      'table',
-      { class: 'cap-table' },
-      h('tr', {}, h('th', { scope: 'row' }, 'Clues'), ...caps.map((_, i) => h('th', { scope: 'col' }, String(i + 1)))),
-      h('tr', {}, h('th', { scope: 'row' }, 'Max'), ...caps.map((c) => h('td', {}, String(c)))),
-    ),
-    h('p', {}, 'Guesses inside the district or within 25 km score the full maximum. Points fade smoothly with distance: about 97 % at 500 km, half at 2,500 km, almost nothing on the wrong continent.'),
-    h('p', {}, `Rounds count ×${GAME.round_multipliers.join(', ×')}: the hard ones matter most. The best possible day is 1,000.`),
-    h('p', {}, 'Each district has a ', h('b', {}, 'par'), ': the number of clues a strong player would probably use.'),
-    h('p', {}, `Share squares, before multipliers: ${square(90, pal)} 80 or more, ${square(60, pal)} 50 or more, ${square(30, pal)} 20 or more, ${square(0, pal)} below 20.`),
+    h('p', {}, `A clean answer scores 2, an answer after a hint 1. The best day is ${MAX_DAY_SCORE}. Rounds get harder as the day goes on.`),
+    h('p', {}, `Share squares: ${square({ correct: true, hint: false }, pal)} right, ${square({ correct: true, hint: true }, pal)} right with a hint, ${square({ correct: false, hint: false }, pal)} wrong.`),
+    h('p', {}, 'Every clue you meet goes into your ', h('b', {}, 'clue book'), '. Practice brings back the ones you missed.'),
     h('p', { class: 'fineprint' }, 'A new puzzle unlocks at your local midnight. No account, no ads, no tracking: your progress stays in this browser.'),
-    firstTime
-      ? h('button', { class: 'btn btn-primary btn-block', onclick: () => document.querySelector<HTMLDialogElement>('dialog.modal')?.close() }, 'Let’s play')
-      : null,
+    firstTime ? h('button', { class: 'btn btn-primary btn-block', onclick: () => document.querySelector<HTMLDialogElement>('dialog.modal')?.close() }, 'Let’s play') : null,
   );
   openModal('How to play', body);
   if (!ctx.store.state.tutorialSeen) {
-    // Seen once is enough: closing the tab mid-tutorial should not nag on every visit.
     ctx.store.state.tutorialSeen = true;
     ctx.store.save();
   }
@@ -51,34 +39,40 @@ export function showStats(ctx: Ctx): void {
   const cell = (v: string | number, label: string): HTMLElement => h('div', {}, h('b', {}, String(v)), h('span', {}, label));
   const histo = h(
     'div',
-    { class: 'histo', 'aria-label': 'Score distribution' },
+    { class: 'histo', 'aria-label': 'Daily scores' },
     ...s.histogram
       .map((count, i) =>
-        h(
-          'div',
-          { class: 'histo-row' },
-          h('span', {}, i === 9 ? '900–1000' : `${i * 100}–${i * 100 + 99}`),
-          h('div', { class: `histo-bar${count ? '' : ' empty'}`, style: `width:${Math.max(8, (count / max) * 100)}%` }, String(count)),
-        ),
+        h('div', { class: 'histo-row' }, h('span', { class: 'num' }, String(i)), h('div', { class: `histo-bar${count ? '' : ' empty'}`, style: `width:${Math.max(8, (count / max) * 100)}%` }, String(count))),
       )
       .reverse(),
   );
+  const types = Object.entries(s.byType) as [ClueType, { seen: number; correct: number }][];
+  const pr = ctx.store.state.practice;
   const body = h(
     'div',
     {},
-    h(
-      'div',
-      { class: 'stat-grid' },
-      cell(s.played, 'Played'),
-      cell(s.average, 'Average'),
-      cell(s.best, 'Best'),
-      cell(s.streak, 'Streak'),
-      cell(s.maxStreak, 'Max streak'),
-    ),
-    h('h3', {}, 'Daily scores'),
-    histo,
-    s.played ? h('p', { class: 'fineprint' }, `On average you use ${s.avgClues.toFixed(1)} clues per round.`) : h('p', { class: 'fineprint' }, 'Finish a daily puzzle to start your stats.'),
-    h('p', { class: 'fineprint' }, `Practice games played: ${ctx.store.state.practice.played}. Best score: ${ctx.store.state.practice.best}.`),
+    h('div', { class: 'stat-grid' }, cell(s.played, 'Played'), cell(s.average, 'Average'), cell(s.best, 'Best'), cell(s.streak, 'Streak'), cell(s.maxStreak, 'Max streak')),
+    h('h3', {}, `Daily scores (out of ${MAX_DAY_SCORE})`),
+    s.played ? histo : h('p', { class: 'fineprint' }, 'Finish a daily puzzle to start your stats.'),
+    types.length
+      ? [
+          h('h3', {}, 'By clue type'),
+          h(
+            'div',
+            { class: 'type-stats' },
+            ...types.map(([t, v]) =>
+              h(
+                'div',
+                { class: 'type-row' },
+                h('span', {}, CLUE_TYPE_LABEL[t]),
+                h('span', { class: 'type-bar' }, h('i', { style: `width:${Math.round((v.correct / v.seen) * 100)}%` })),
+                h('span', { class: 'num' }, `${Math.round((v.correct / v.seen) * 100)}%`),
+              ),
+            ),
+          ),
+        ]
+      : null,
+    h('p', { class: 'fineprint' }, `Practice: ${pr.correct} right out of ${pr.played}.`),
   );
   openModal('Statistics', body);
 }
@@ -104,14 +98,12 @@ export function showSettings(ctx: Ctx): void {
     ctx.store.save();
     ctx.applySettings();
   };
-  const row = (label: string, sub: string, control: HTMLElement): HTMLElement =>
-    h('div', { class: 'setting' }, h('div', {}, label, h('small', {}, sub)), control);
+  const row = (label: string, sub: string, control: HTMLElement): HTMLElement => h('div', { class: 'setting' }, h('div', {}, label, h('small', {}, sub)), control);
   const body = h(
     'div',
     {},
     row('Theme', 'Follows your device on Auto', choice(st.theme, [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], (v) => set('theme', v))),
-    row('Colours', 'Colour-blind friendly squares and scores', choice(st.palette, [['standard', 'Standard'], ['colourblind', 'Colour-blind']], (v) => set('palette', v))),
-    row('Distance', 'Units for distances', choice(st.units, [['km', 'km'], ['mi', 'miles']], (v) => set('units', v))),
+    row('Colours', 'Colour-blind friendly squares', choice(st.palette, [['standard', 'Standard'], ['colourblind', 'Colour-blind']], (v) => set('palette', v))),
     row('Sound', 'Soft sound effects', choice(st.sound ? 'on' : 'off', [['off', 'Off'], ['on', 'On']], (v) => set('sound', v === 'on'))),
     h('p', { class: 'fineprint' }, 'Settings and progress are stored only in this browser.'),
   );

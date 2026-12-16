@@ -1,11 +1,13 @@
 import { puzzleNumber } from '../game/dates';
-import { loadIndex } from '../game/puzzle';
 import { clear, h } from '../lib/dom';
 import { openStore } from '../state/storage';
-import { renderArchive } from './archive';
+import { renderBook } from './book';
 import type { Ctx } from './context';
 import { showHelp, showSettings, showStats } from './dialogs';
 import { renderHome } from './home';
+import { renderPlay } from './play';
+import { renderPractice } from './practice';
+import { CLUE_TYPE_LABEL, type ClueType } from '../game/content';
 import { ICONS } from './icons';
 import { setSound } from './sound';
 
@@ -24,16 +26,16 @@ function header(ctx: Ctx): HTMLElement {
       'a',
       { class: 'brand', href: '#/', 'aria-label': 'Unmapped home' },
       h('span', { class: 'brand-name' }, h('span', { class: 'un' }, 'Un'), 'mapped'),
-      ctx.today >= 1 && ctx.today <= ctx.index.days ? h('span', { class: 'brand-no' }, `#${ctx.today}`) : null,
+      ctx.today >= 1 ? h('span', { class: 'brand-no' }, `#${ctx.today}`) : null,
     ),
     btn(ICONS.help, 'How to play', () => showHelp(ctx)),
     btn(ICONS.stats, 'Statistics', () => showStats(ctx)),
-    btn(ICONS.globe, 'Your discovered world', () => ctx.navigate('#/discovered')),
+    btn(ICONS.book, 'Clue book', () => ctx.navigate('#/book')),
     btn(ICONS.settings, 'Settings', () => showSettings(ctx)),
   );
 }
 
-export async function startApp(app: HTMLElement): Promise<void> {
+export function startApp(app: HTMLElement): void {
   const store = openStore();
   const media = window.matchMedia?.('(prefers-color-scheme: dark)');
   const applySettings = (): void => {
@@ -50,22 +52,12 @@ export async function startApp(app: HTMLElement): Promise<void> {
   applySettings();
   media?.addEventListener('change', applySettings);
 
-  let index;
-  try {
-    index = await loadIndex();
-  } catch (err) {
-    console.error(err);
-    clear(app);
-    app.append(h('div', { class: 'loading' }, 'Unmapped could not load its puzzle list. Please check your connection and reload.'));
-    return;
-  }
   const ctx: Ctx = {
     store,
     today: puzzleNumber(new Date()),
-    index,
     applySettings,
     navigate: (hash) => {
-      if (location.hash === hash) void route();
+      if (location.hash === hash) route();
       else location.hash = hash;
     },
   };
@@ -75,7 +67,7 @@ export async function startApp(app: HTMLElement): Promise<void> {
   clear(app);
   app.append(headerEl, main);
 
-  const route = async (): Promise<void> => {
+  const route = (): void => {
     cleanup();
     cleanup = () => undefined;
     ctx.today = puzzleNumber(new Date());
@@ -84,29 +76,20 @@ export async function startApp(app: HTMLElement): Promise<void> {
     headerEl = fresh;
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     const [page, arg] = parts;
-    const num = arg ? Number.parseInt(arg, 10) : NaN;
     window.scrollTo(0, 0);
-    // The map library is large: load it only for screens that show a map.
-    const needsMap = ['play', 'archive', 'practice', 'discovered'].includes(page ?? '') && !(page === 'archive' && !arg);
-    const { renderGame, renderDiscovered } = needsMap ? await import('./mapViews') : { renderGame: null, renderDiscovered: null };
-    if (page === 'play' && ctx.today >= 1 && ctx.today <= index.days) {
-      const n = Number.isFinite(num) && num >= 1 && num <= ctx.today ? num : ctx.today;
-      cleanup = await renderGame!(main, ctx, 'daily', n);
-    } else if (page === 'archive' && Number.isFinite(num) && num >= 1 && num < ctx.today && num <= index.days) {
-      cleanup = await renderGame!(main, ctx, 'archive', num);
-    } else if (page === 'archive') {
-      cleanup = renderArchive(main, ctx);
+    if (page === 'play' && ctx.today >= 1) {
+      cleanup = renderPlay(main, ctx);
     } else if (page === 'practice') {
-      cleanup = await renderGame!(main, ctx, 'practice', null);
-    } else if (page === 'discovered') {
-      cleanup = renderDiscovered!(main, ctx);
+      cleanup = renderPractice(main, ctx, arg && arg in CLUE_TYPE_LABEL ? (arg as ClueType) : 'all');
+    } else if (page === 'book') {
+      cleanup = renderBook(main, ctx);
     } else {
       cleanup = renderHome(main, ctx);
     }
     main.focus?.();
   };
-  window.addEventListener('hashchange', () => void route());
-  window.addEventListener('unmapped:theme', () => void route());
-  await route();
+  window.addEventListener('hashchange', () => route());
+  window.addEventListener('unmapped:theme', () => route());
+  route();
   if (!store.state.tutorialSeen) showHelp(ctx, true);
 }
