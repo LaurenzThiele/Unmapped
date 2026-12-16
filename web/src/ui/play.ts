@@ -1,23 +1,25 @@
-/** The daily puzzle: five rounds, then a summary to share. */
+/** The daily puzzle: a road trip of five stops, then a summary to share. */
 import { GAME, MAX_DAY_SCORE } from '../game/config';
-import { CLUE_TYPE_LABEL, clueById, country, flag } from '../game/content';
+import { CLUE_TYPE_LABEL, clueById, country } from '../game/content';
+import { placeName } from '../game/countries';
 import { dailyClues } from '../game/daily';
 import { formatCountdown, formatDate, msUntilLocalMidnight, puzzleDate } from '../game/dates';
 import { shareText, square } from '../game/share';
 import { clear, countUp, h } from '../lib/dom';
+import { awardStamps, isoDay } from '../state/passport';
 import { recordInBook, type DayRecord } from '../state/storage';
 import { dayTotal } from '../state/stats';
 import type { Ctx } from './context';
+import { flagImg } from './flag';
 import { ICONS } from './icons';
+import { road } from './road';
 import { renderRound } from './round';
 import { play } from './sound';
 import { toast } from './toast';
 
-export const daySeed = (n: number): string => `day:${n}`;
-
 function record(ctx: Ctx, n: number): DayRecord {
   const st = ctx.store.state;
-  return (st.daily[n] ??= { n, answers: [], hintFor: null, done: false });
+  return (st.daily[n] ??= { n, answers: [], first: null, done: false });
 }
 
 async function share(text: string): Promise<void> {
@@ -35,21 +37,10 @@ async function share(text: string): Promise<void> {
   }
 }
 
-function pips(rec: DayRecord, current: number): HTMLElement {
-  return h(
-    'ol',
-    { class: 'pips', 'aria-label': `Round ${current + 1} of ${GAME.rounds}` },
-    ...Array.from({ length: GAME.rounds }, (_, i) => {
-      const a = rec.answers[i];
-      const cls = a ? (a.correct ? (a.hint ? 'p-hint' : 'p-good') : 'p-bad') : i === current ? 'p-now' : '';
-      return h('li', { class: `pip ${cls}` });
-    }),
-  );
-}
-
 export function renderSummary(root: HTMLElement, ctx: Ctx, rec: DayRecord): void {
   const pal = ctx.store.state.settings.palette;
   const total = dayTotal(rec);
+  const clues = dailyClues(rec.n);
   const text = shareText(rec.n, rec.answers, pal);
   const totalEl = h('span', { class: 'total-num num' }, '0');
   const countdown = h('span', { class: 'countdown num' }, formatCountdown(msUntilLocalMidnight(new Date())));
@@ -57,41 +48,44 @@ export function renderSummary(root: HTMLElement, ctx: Ctx, rec: DayRecord): void
     if (!countdown.isConnected) return window.clearInterval(timer);
     countdown.textContent = formatCountdown(msUntilLocalMidnight(new Date()));
   }, 1000);
+  const right = rec.answers.filter((a) => a.correct).length;
   const verdict =
-    total === MAX_DAY_SCORE ? 'A perfect day.' : total >= 8 ? 'Sharp eyes.' : total >= 5 ? 'Solid. The tips below are worth a look.' : 'Every miss is a clue you now know.';
-  const shareBtn = h('button', { class: 'btn btn-primary btn-block' }, h('span', { html: ICONS.share, class: 'btn-icon' }), 'Share result');
+    total === MAX_DAY_SCORE ? 'Five for five, all first time.' : right >= 4 ? `${right} of 5 countries right.` : right ? `${right} of 5 right. The tips below are worth a look.` : 'None today. Every miss is a clue you now know.';
+  const shareBtn = h('button', { class: 'btn btn-primary btn-block' }, h('span', { html: ICONS.share, class: 'btn-icon' }), 'Share your trip');
   shareBtn.addEventListener('click', () => void share(text));
   root.append(
     h(
       'section',
-      { class: 'summary' },
-      h('p', { class: 'eyebrow' }, `Unmapped #${rec.n} · ${formatDate(puzzleDate(rec.n))}`),
-      h('h1', { class: 'total' }, totalEl, h('span', { class: 'total-max' }, ` / ${MAX_DAY_SCORE}`)),
+      { class: 'summary page' },
+      h('div', { class: 'game-top' }, h('span', { class: 'game-title' }, `Trip #${rec.n} done`), h('span', { class: 'game-date' }, formatDate(puzzleDate(rec.n)))),
+      road(rec.answers, clues, GAME.rounds),
+      h('h1', { class: 'total' }, totalEl, h('span', { class: 'total-max' }, ` out of ${MAX_DAY_SCORE}`)),
       h('p', { class: 'summary-verdict' }, verdict),
-      h('pre', { class: 'share-preview', 'aria-label': 'Share text' }, text),
-      shareBtn,
       h(
         'ol',
         { class: 'rows' },
         ...rec.answers.map((a, i) => {
           const clue = clueById(a.clue);
           if (!clue) return null;
+          const guessed = a.guesses.filter((g) => g && g !== clue.country).map(placeName);
           return h(
             'li',
             { class: 'row' },
-            h('span', { class: 'row-sq', 'aria-hidden': 'true' }, square(a, pal)),
+            flagImg(clue.country, 'flag flag-md'),
             h(
               'span',
               { class: 'row-main' },
-              h('b', {}, `${flag(clue.country)} ${country(clue.country).name}`),
-              h('small', {}, `Round ${i + 1} · ${CLUE_TYPE_LABEL[clue.type]}${a.correct ? '' : ` · you said ${country(a.pick).name}`}`),
+              h('b', {}, country(clue.country).name),
+              h('small', {}, `Stop ${i + 1}, ${CLUE_TYPE_LABEL[clue.type].toLowerCase()}${guessed.length ? `. You said ${guessed.join(', then ')}` : ''}`),
             ),
-            h('span', { class: 'row-pts num' }, `+${a.points}`),
+            h('span', { class: 'row-pts num', 'aria-label': `${a.points} points` }, square(a, pal)),
           );
         }),
       ),
-      h('p', { class: 'fineprint' }, 'Next puzzle in ', countdown),
-      h('div', { class: 'home-links' }, h('a', { class: 'btn btn-ghost', href: '#/practice' }, 'Keep practising'), h('a', { class: 'btn btn-ghost', href: '#/book' }, 'Your clue book')),
+      h('pre', { class: 'share-preview', 'aria-label': 'Share text' }, text),
+      shareBtn,
+      h('p', { class: 'fineprint' }, 'Next trip in ', countdown),
+      h('div', { class: 'home-links' }, h('a', { class: 'btn btn-ghost', href: '#/practice' }, 'Keep practising'), h('a', { class: 'btn btn-ghost', href: '#/passport' }, 'Your passport')),
     ),
   );
   countUp(totalEl, total, 700);
@@ -109,28 +103,28 @@ export function renderPlay(root: HTMLElement, ctx: Ctx): () => void {
     }
     const i = rec.answers.length;
     const clue = clues[i];
-    const page = h('div', { class: 'game' });
-    page.append(h('div', { class: 'game-top' }, h('span', { class: 'game-title' }, `Daily #${n}`), pips(rec, i)));
+    const roadEl = road(rec.answers, clues, i);
+    const page = h('div', { class: 'game page' }, h('div', { class: 'game-top' }, h('span', { class: 'game-title' }, `Stop ${i + 1}`), h('span', { class: 'game-date' }, `of ${GAME.rounds}, trip #${n}`)), roadEl);
     root.append(page);
     renderRound(page, {
       clue,
-      seed: daySeed(n),
-      label: `Round ${i + 1} of ${GAME.rounds}`,
-      hintUsed: rec.hintFor === clue.id,
-      onHint: () => {
-        rec.hintFor = clue.id;
+      label: `Stop ${i + 1} of ${GAME.rounds}`,
+      firstGuess: rec.first?.clue === clue.id ? rec.first.guess : null,
+      onFirstMiss: (guess) => {
+        rec.first = { clue: clue.id, guess };
         ctx.store.save();
       },
       onAnswer: (a) => {
         rec.answers.push(a);
-        rec.hintFor = null;
+        rec.first = null;
         recordInBook(ctx.store.state, a, `d${n}`);
+        awardStamps(ctx.store.state, isoDay(new Date()));
         if (rec.answers.length >= GAME.rounds) rec.done = true;
         ctx.store.save();
-        page.querySelector('.pips')?.replaceWith(pips(rec, i));
+        roadEl.replaceWith(road(rec.answers, clues, i));
       },
       next: {
-        label: i + 1 < GAME.rounds ? 'Next round' : 'See your result',
+        label: i + 1 < GAME.rounds ? 'Drive on to the next stop' : 'See your trip',
         go: () => {
           if (rec.done) play('finish');
           draw();

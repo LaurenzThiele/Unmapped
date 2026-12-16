@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 const DAY_TWO = new Date(2026, 11, 17, 10, 0, 0);
 
 function seenTutorial(): void {
-  if (!localStorage.getItem('unmapped')) localStorage.setItem('unmapped', JSON.stringify({ version: 3, tutorialSeen: true }));
+  if (!localStorage.getItem('unmapped')) localStorage.setItem('unmapped', JSON.stringify({ version: 4, tutorialSeen: true }));
 }
 
 function watchErrors(page: Page): string[] {
@@ -23,55 +23,89 @@ test('a first visit shows the tutorial once', async ({ page }) => {
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
-test('play a full day, reload, and share', async ({ page }, info) => {
+/** The five answers of puzzle #2, read by giving up on every stop in a throwaway context. */
+async function answersOfDayTwo(browser: import('@playwright/test').Browser, baseURL: string): Promise<string[]> {
+  const ctx = await browser.newContext({ baseURL });
+  const p = await ctx.newPage();
+  await p.clock.setFixedTime(DAY_TWO);
+  await p.addInitScript(seenTutorial);
+  await p.goto('./#/play');
+  const names: string[] = [];
+  for (let i = 0; i < 5; i++) {
+    await p.getByRole('button', { name: 'I don’t know' }).click();
+    const text = (await p.locator('.verdict b').textContent()) ?? '';
+    names.push(text.replace(/^It was /, ''));
+    await p.locator('.next-btn').click();
+  }
+  await ctx.close();
+  return names;
+}
+
+test('play a full day, reload, and share', async ({ page, browser, baseURL }, info) => {
   const errors = watchErrors(page);
+  const answers = await answersOfDayTwo(browser, baseURL!);
   await page.clock.setFixedTime(DAY_TWO);
   await page.addInitScript(seenTutorial);
   await page.goto('./');
   await expect(page.locator('.day-no')).toHaveText('#2');
-  await page.getByRole('link', { name: 'Play today’s clues' }).click();
+  await page.getByRole('link', { name: 'Start today’s trip' }).click();
+  const input = page.getByRole('combobox', { name: 'Your answer: a country' });
 
-  for (let round = 1; round <= 5; round++) {
-    await expect(page.locator('.clue-meta')).toContainText(`Round ${round} of 5`);
+  for (let stop = 1; stop <= 5; stop++) {
+    const answer = answers[stop - 1];
+    await expect(page.locator('.clue-meta')).toContainText(`Stop ${stop} of 5`);
     await expect(page.locator('.clue-svg')).toBeVisible();
-    if (round === 2) {
-      await page.locator('.hint-btn').click();
-      await expect(page.locator('.opt:disabled')).toHaveCount(2);
+    if (stop === 1) {
+      // typed and picked from the list, right first time
+      await input.fill(answer.slice(0, 4));
+      await expect(page.getByRole('option', { name: answer })).toBeVisible();
+      await page.getByRole('option', { name: answer }).click();
+      await expect(page.locator('.verdict')).toContainText('Right, first try');
+    } else if (stop === 2) {
+      // a wrong first guess, then the right one on the second try
+      await input.fill('Vatican');
+      await input.press('Enter');
+      await expect(page.locator('.miss-chip')).toContainText('Vatican');
       if (info.project.name === 'desktop') {
-        // a hint survives a reload mid-round
+        // the used try survives a reload mid-round
         await page.reload();
-        await expect(page.locator('.opt:disabled')).toHaveCount(2);
-        await expect(page.locator('.hint-btn')).toHaveCount(0);
+        await expect(page.locator('.miss-chip')).toContainText('Vatican');
+        await expect(page.locator('.tries')).toContainText('Last try');
       }
+      await input.fill(answer);
+      await input.press('Enter');
+      await expect(page.locator('.verdict')).toContainText('second try');
+    } else {
+      await page.getByRole('button', { name: 'I don’t know' }).click();
+      await expect(page.locator('.verdict')).toContainText(`It was ${answer}`);
     }
-    await page.locator('.opt:not(:disabled)').first().click();
-    await expect(page.locator('.verdict')).toBeVisible();
     await expect(page.locator('.tip h4').first()).toHaveText('How to spot it');
     await expect(page.locator('.tip-link')).toHaveAttribute('href', /plonkit\.net/);
-    await expect(page.locator('.opt.is-answer')).toHaveCount(1);
     await page.locator('.next-btn').click();
   }
 
   await expect(page.locator('.summary')).toBeVisible();
+  await expect(page.locator('.total-num')).toHaveText('3');
   const preview = await page.locator('.share-preview').textContent();
-  expect(preview).toMatch(/^🌍 Unmapped #2 · \d+\/10\n(?:🟩|🟨|🟥){5}\n/u);
+  expect(preview).toBe('Unmapped #2: 3/10\n🟩🟨🟥🟥🟥\nlaurenzthiele.github.io/Unmapped');
   await expect(page.locator('.row')).toHaveCount(5);
 
   await page.reload();
   await expect(page.locator('.summary')).toBeVisible();
   await page.goto('./#/');
-  await expect(page.getByRole('link', { name: 'See today’s result' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'See today’s trip' })).toBeVisible();
 
   if (info.project.name === 'desktop') {
     await page.goto('./#/play');
-    await page.getByRole('button', { name: 'Share result' }).click();
+    await page.getByRole('button', { name: 'Share your trip' }).click();
     await expect(page.locator('.toast')).toContainText('copied');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(preview);
   }
 
-  await page.goto('./#/book');
-  await expect(page.locator('.book-sub')).toContainText('5 of');
-  await page.locator('button.book-item').first().click();
+  await page.goto('./#/passport');
+  await expect(page.getByRole('heading', { name: 'Passport' })).toBeVisible();
+  await page.locator('.c-row', { hasText: answers[0] }).first().click();
+  await page.locator('dialog button.book-item').first().click();
   await expect(page.locator('dialog .tip')).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -82,13 +116,13 @@ test('practice filters by clue type and keeps going', async ({ page }) => {
   await page.addInitScript(seenTutorial);
   await page.goto('./#/practice/plate');
   for (let i = 0; i < 3; i++) {
-    await expect(page.locator('.clue-kind')).toHaveText('Licence plates');
-    await page.locator('.opt').first().click();
+    await expect(page.locator('.clue-meta')).toContainText('licence plates');
+    await page.getByRole('button', { name: 'I don’t know' }).click();
     await expect(page.locator('.verdict')).toBeVisible();
     await page.locator('.next-btn').click();
   }
   await page.getByRole('link', { name: 'Road signs' }).click();
-  await expect(page.locator('.clue-kind')).toHaveText('Road signs');
+  await expect(page.locator('.clue-meta')).toContainText('road signs');
   expect(errors).toEqual([]);
 });
 

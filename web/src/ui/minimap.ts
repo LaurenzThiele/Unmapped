@@ -1,7 +1,7 @@
 /** A small world map that highlights the answer (and a wrong pick) on the tip card. */
 import { h } from '../lib/dom';
 
-interface World {
+export interface World {
   w: number;
   h: number;
   countries: Record<string, { d: string; c: [number, number] }>;
@@ -9,7 +9,7 @@ interface World {
 
 let world: Promise<World> | null = null;
 
-function loadWorld(): Promise<World> {
+export function loadWorld(): Promise<World> {
   world ??= fetch(`${import.meta.env.BASE_URL}world.json`).then((r) => {
     if (!r.ok) throw new Error(`world.json: HTTP ${r.status}`);
     return r.json() as Promise<World>;

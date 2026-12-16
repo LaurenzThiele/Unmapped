@@ -4,7 +4,7 @@
 [![Deploy](https://github.com/LaurenzThiele/Unmapped/actions/workflows/deploy.yml/badge.svg)](https://github.com/LaurenzThiele/Unmapped/actions/workflows/deploy.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-1f2a2e)](LICENSE)
 
-**A daily GeoGuessr clue trainer.** Five roadside clues a day: the script on a street sign, a number plate, a road sign, the lines on the road. Pick the country from four. After each answer, a tip card teaches you how to spot that clue next time.
+**A daily GeoGuessr clue trainer.** Five roadside clues a day: the script on a street sign, a number plate, a road sign, the lines on the road. Type the country, with two tries. After each answer, a tip card teaches you how to spot that clue next time.
 
 **Play: [laurenzthiele.github.io/Unmapped](https://laurenzthiele.github.io/Unmapped/)**
 
@@ -15,7 +15,7 @@ laurenzthiele.github.io/Unmapped
 ```
 
 <p align="center">
-<img src="docs/media/phone-round.png" width="260" alt="A clue with four country options">
+<img src="docs/media/phone-round.png" width="260" alt="A clue and the box where you type the country">
 <img src="docs/media/phone-tip.png" width="260" alt="The tip card after an answer">
 <img src="docs/media/phone-summary.png" width="260" alt="The end-of-day summary">
 </p>
@@ -24,12 +24,12 @@ laurenzthiele.github.io/Unmapped
 
 | | |
 |---|---|
-| **Daily** | The same five clues for everyone, easy to hard; a new set at local midnight. |
-| **Answer** | Four countries, chosen to be the ones people really confuse. A hint removes two wrong ones. |
-| **Score** | 2 points for a clean answer, 1 after a hint, 0 for a miss. The best day is 10. |
+| **Daily** | A road trip of five stops, the same for everyone, easy to hard; a new trip at local midnight. |
+| **Answer** | Type the country and pick it from the list (any country on the map, with common aliases like USA or Holland). Two tries, no hints. |
+| **Score** | 2 points right first time, 1 on the second try, 0 for a miss. The best day is 10. |
 | **Learn** | How to spot it, what it gets confused with, the country on a map, and a link to the country's guide on [Plonk It](https://www.plonkit.net/). |
 | **Practice** | Endless rounds, filtered by clue type. Clues you missed come back first. |
-| **Clue book** | Every clue you have met, with your record on it. |
+| **Passport** | A country is stamped once you have answered every one of its clues right. Each country lists its clues and their tips. |
 
 The rules and content guidelines are in [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md).
 

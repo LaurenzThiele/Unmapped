@@ -1,47 +1,41 @@
 /**
- * One round: the clue drawing, four country buttons and a hint; after the answer, the tip
- * card that teaches the clue. Shared by the daily puzzle and practice.
+ * One round: the clue drawing and a box to type the country, with two tries. After the
+ * answer, the tip card that teaches the clue. Shared by the daily puzzle and practice.
  */
-import { CLUE_TYPE_LABEL, country, flag, plonkitUrl, type Clue } from '../game/content';
-import { hintRemoves, options, points } from '../game/daily';
+import { GAME } from '../game/config';
+import { CLUE_TYPE_LABEL, country, plonkitUrl, type Clue } from '../game/content';
+import { exactPlace, placeName, suggest, type Place } from '../game/countries';
+import { points } from '../game/daily';
 import { h } from '../lib/dom';
 import type { Answer } from '../state/storage';
+import { flagImg } from './flag';
 import { miniMap } from './minimap';
 import { play } from './sound';
 import { renderVisual } from './visuals';
 
 export interface RoundOpts {
   clue: Clue;
-  seed: string;
-  /** e.g. "Round 2 of 5" */
+  /** e.g. "Stop 2 of 5" */
   label: string;
-  hintUsed: boolean;
-  onHint(): void;
+  /** a wrong first guess already made in this round (reload mid-round) */
+  firstGuess: string | null;
+  onFirstMiss(guess: string): void;
   onAnswer(a: Answer): void;
   /** Label of the button under the tip card, and what it does. */
   next: { label: string; go(): void };
-  /** Shown instead of the buttons when the round was already answered (reload mid-day). */
+  /** Shown instead of the input when the round was already answered (reload mid-day). */
   answered?: Answer;
 }
 
-function optionBtn(code: string): HTMLButtonElement {
-  return h(
-    'button',
-    { class: 'opt', 'data-code': code },
-    h('span', { class: 'opt-flag', 'aria-hidden': 'true' }, flag(code)),
-    h('span', { class: 'opt-name' }, country(code).name),
-  );
-}
-
-export function tipCard(clue: Clue, pick: string | null): HTMLElement {
+export function tipCard(clue: Clue, wrongGuess: string | null): HTMLElement {
   const c = country(clue.country);
   const url = plonkitUrl(clue.country);
-  const wrong = pick && pick !== clue.country ? pick : null;
+  const wrong = wrongGuess && wrongGuess !== clue.country ? wrongGuess : null;
   return h(
     'section',
     { class: 'tip', 'aria-label': 'What to remember' },
-    h('div', { class: 'tip-head' }, h('span', { class: 'tip-flag', 'aria-hidden': 'true' }, flag(clue.country)), h('h3', {}, c.name), h('span', { class: 'tip-type' }, CLUE_TYPE_LABEL[clue.type])),
-    miniMap(clue.country, wrong, wrong ? `${c.name} highlighted on a world map, with your pick ${country(wrong).name}` : `${c.name} highlighted on a world map`),
+    h('div', { class: 'tip-head' }, flagImg(clue.country, 'flag flag-md'), h('h3', {}, c.name), h('span', { class: 'tip-type' }, CLUE_TYPE_LABEL[clue.type])),
+    miniMap(clue.country, wrong, wrong ? `${c.name} highlighted on a world map, with your guess ${placeName(wrong)}` : `${c.name} highlighted on a world map`),
     h('h4', {}, 'How to spot it'),
     h('p', {}, clue.tip),
     h('h4', {}, 'Don’t confuse it with'),
@@ -50,76 +44,162 @@ export function tipCard(clue: Clue, pick: string | null): HTMLElement {
   );
 }
 
+let uid = 0;
+
 export function renderRound(root: HTMLElement, o: RoundOpts): void {
   const { clue } = o;
-  const opts = options(clue, o.seed);
-  const removed = new Set(hintRemoves(clue, o.seed));
+  const id = `guess-${++uid}`;
   const card = h(
     'div',
     { class: 'clue-card' },
-    h('div', { class: 'clue-meta' }, h('span', {}, o.label), h('span', { class: 'clue-kind' }, CLUE_TYPE_LABEL[clue.type])),
     h('div', { class: 'clue-art', html: renderVisual(clue.visual, `Clue: ${CLUE_TYPE_LABEL[clue.type].toLowerCase()}`) }),
-    h('p', { class: 'clue-prompt' }, clue.prompt),
+    h('p', { class: 'clue-meta' }, `${o.label}, ${CLUE_TYPE_LABEL[clue.type].toLowerCase()}`),
   );
-  const buttons = opts.map(optionBtn);
-  const grid = h('div', { class: 'opts', role: 'group', 'aria-label': 'Which country?' }, ...buttons);
-  const hintBtn = h('button', { class: 'btn btn-ghost hint-btn' }, 'Hint: remove two  ', h('small', {}, '(worth 1 point instead of 2)'));
-  const after = h('div', { class: 'after' });
-  root.append(h('div', { class: 'round' }, card, grid, hintBtn, after));
-
-  const applyHint = (): void => {
-    for (const b of buttons) if (removed.has(b.dataset.code!)) b.disabled = true;
-    hintBtn.remove();
-  };
-  if (o.hintUsed) applyHint();
-  hintBtn.addEventListener('click', () => {
-    applyHint();
-    play('reveal');
-    o.onHint();
-    buttons.find((b) => !b.disabled)?.focus();
+  const prompt = h('h1', { class: 'clue-prompt' }, clue.prompt);
+  const input = h('input', {
+    id,
+    class: 'guess-input',
+    type: 'text',
+    role: 'combobox',
+    'aria-autocomplete': 'list',
+    'aria-expanded': 'false',
+    'aria-controls': `${id}-list`,
+    autocomplete: 'off',
+    autocapitalize: 'words',
+    spellcheck: 'false',
+    placeholder: 'Type a country',
   });
+  const list = h('ul', { id: `${id}-list`, class: 'sugg', role: 'listbox', 'aria-label': 'Countries', hidden: true });
+  const status = h('p', { class: 'guess-status', role: 'status' });
+  const tries = h('p', { class: 'tries' });
+  const skip = h('button', { class: 'btn-link skip', type: 'button' }, 'I don’t know');
+  const form = h(
+    'form',
+    { class: 'guess', autocomplete: 'off' },
+    h('label', { class: 'sr-only', for: id }, 'Your answer: a country'),
+    h('div', { class: 'guess-box' }, input, list),
+    status,
+    h('div', { class: 'guess-foot' }, tries, skip),
+  );
+  const after = h('div', { class: 'after' });
+  root.append(h('div', { class: 'round' }, card, prompt, form, after));
+
+  let first = o.firstGuess;
+  let items: Place[] = [];
+  let active = -1;
+
+  const showTries = (): void => {
+    const left = GAME.tries - (first ? 1 : 0);
+    tries.textContent = left > 1 ? 'Two tries: 2 points first time, 1 the second.' : 'Last try, for 1 point.';
+  };
+  const showMiss = (code: string): void => {
+    status.replaceChildren(h('span', { class: 'miss-chip' }, flagImg(code), h('s', {}, placeName(code))), ' Not this one. One more try.');
+  };
+  const close = (): void => {
+    list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    active = -1;
+  };
+  const highlight = (i: number): void => {
+    active = i;
+    [...list.children].forEach((li, k) => li.setAttribute('aria-selected', String(k === i)));
+    if (i >= 0) input.setAttribute('aria-activedescendant', `${id}-o${i}`);
+    else input.removeAttribute('aria-activedescendant');
+  };
+  const refresh = (): void => {
+    items = suggest(input.value).filter((p) => p.code !== first);
+    list.replaceChildren(
+      ...items.map((p, i) => {
+        const li = h('li', { id: `${id}-o${i}`, role: 'option', 'aria-selected': 'false', class: 'sugg-item' }, flagImg(p.code), h('span', {}, p.name));
+        // mousedown, so the input keeps focus and the pick lands before blur closes the list
+        li.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          guess(p.code);
+        });
+        return li;
+      }),
+    );
+    list.hidden = items.length === 0;
+    input.setAttribute('aria-expanded', String(!list.hidden));
+    highlight(items.length ? 0 : -1);
+  };
 
   const settle = (a: Answer, animate: boolean): void => {
-    for (const b of buttons) {
-      b.disabled = true;
-      const code = b.dataset.code!;
-      if (code === clue.country) b.classList.add('is-answer');
-      else if (code === a.pick) b.classList.add('is-wrong');
-      else b.classList.add('is-dim');
-    }
-    hintBtn.remove();
-    const verdict = a.correct ? (a.hint ? 'Right, with a hint' : 'Right!') : 'Not quite';
+    form.remove();
+    const right = a.correct;
+    const verdict = right ? (a.guesses.length > 1 ? 'Right, on the second try' : 'Right, first try') : `It was ${country(clue.country).name}`;
     const nextBtn = h('button', { class: 'btn btn-primary btn-block next-btn' }, o.next.label);
     nextBtn.addEventListener('click', () => o.next.go());
+    const wrong = [...a.guesses].reverse().find((g) => g && g !== clue.country) ?? null;
     after.append(
       h(
         'div',
-        { class: `verdict ${a.correct ? (a.hint ? 'v-hint' : 'v-good') : 'v-bad'}`, role: 'status' },
+        { class: `verdict ${right ? (a.guesses.length > 1 ? 'v-second' : 'v-good') : 'v-bad'}`, role: 'status' },
+        flagImg(clue.country, 'flag flag-md'),
         h('b', {}, verdict),
-        h('span', { class: 'num' }, `+${a.points}`),
+        a.points ? h('span', { class: 'num' }, `+${a.points}`) : null,
       ),
-      tipCard(clue, a.pick),
+      tipCard(clue, wrong),
       nextBtn,
     );
     if (animate) {
-      play(a.correct ? (a.hint ? 'ok' : 'good') : 'bad');
+      play(right ? (a.guesses.length > 1 ? 'ok' : 'good') : 'bad');
       after.scrollIntoView({ behavior: 'smooth', block: 'start' });
       nextBtn.focus({ preventScroll: true });
     }
   };
 
+  const finish = (guesses: string[], correct: boolean): void => {
+    const a: Answer = { clue: clue.id, guesses, correct, points: points(correct, guesses.length) };
+    o.onAnswer(a);
+    settle(a, true);
+  };
+
+  function guess(code: string): void {
+    close();
+    input.value = '';
+    if (code === clue.country) return finish(first ? [first, code] : [code], true);
+    if (!first) {
+      first = code;
+      o.onFirstMiss(code);
+      play('bad');
+      showMiss(code);
+      showTries();
+      input.focus();
+      return;
+    }
+    finish([first, code], false);
+  }
+
   if (o.answered) {
     settle(o.answered, false);
     return;
   }
-  for (const b of buttons) {
-    b.addEventListener('click', () => {
-      const pick = b.dataset.code!;
-      const hint = o.hintUsed || !hintBtn.isConnected;
-      const correct = pick === clue.country;
-      const a: Answer = { clue: clue.id, pick, hint, correct, points: points(correct, hint) };
-      o.onAnswer(a);
-      settle(a, true);
-    });
-  }
+  if (first) showMiss(first);
+  showTries();
+
+  input.addEventListener('input', refresh);
+  input.addEventListener('blur', () => window.setTimeout(close, 0));
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' && items.length) {
+      e.preventDefault();
+      if (list.hidden) refresh();
+      highlight((active + 1) % items.length);
+    } else if (e.key === 'ArrowUp' && items.length) {
+      e.preventDefault();
+      highlight((active - 1 + items.length) % items.length);
+    } else if (e.key === 'Escape') {
+      close();
+    }
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pick = active >= 0 && !list.hidden ? items[active] : exactPlace(input.value);
+    if (pick && pick.code !== first) guess(pick.code);
+    else if (input.value.trim()) status.textContent = 'Pick a country from the list.';
+  });
+  skip.addEventListener('click', () => finish(first ? [first] : [], false));
+  // on touch screens the keyboard would cover the clue, so focus only with a mouse
+  if (window.matchMedia?.('(pointer: fine)').matches) window.setTimeout(() => input.focus({ preventScroll: true }), 0);
 }

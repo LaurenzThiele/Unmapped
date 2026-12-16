@@ -111,3 +111,17 @@ The originals are listed under "Optional upgrades" in the README.
 - **Decision:** each clue type uses one medium for every clue of that type. Photos from Wikimedia Commons are planned for road signs, driving side and road lines; plates, scripts and bollards stay drawn. A type only switches to photos once every clue of that type has a photo with a checked licence; until then the whole type stays drawn.
 - **Alternatives:** choosing photo or drawing clue by clue (rejected by the owner as inconsistent); photos everywhere; drawings only.
 - **Reason:** mixing media within a type looks inconsistent, and the owner wants real pictures where they exist. Commons search (the API and file pages) still returns HTTP 429 from this network; direct file downloads from upload.wikimedia.org work, so photos can be added once file names and licences are known.
+
+## 2026-12-16 · D22 · Typed answers with two tries, no hints
+- **Decision:** the player types the country and picks it from a list of every country and territory on the map (names from the browser's English region names, plus aliases such as USA, UK, Holland, Czech Republic). Two tries: 2 points right first time, 1 on the second try, 0 for a miss. "I don't know" ends the round. Share squares: green, yellow, red.
+- **Alternatives:** four options with a hint (v2), the owner found it too easy to guess; one try only.
+- **Reason:** the owner asked for typed answers and no hints. A second try keeps the 2/1/0 scoring and the three share colours, and suggesting from all 236 places stops the list from giving the answer set away. Storage moved to v4: an old answer's pick became its one guess, and a right answer after a hint counts as a right second try (same points).
+
+## 2026-12-16 · D23 · Passport stamps as achievements
+- **Decision:** a country is stamped when every one of its clues has been answered right (the latest answer to each is right). A stamp stays once earned. Stamps, the stamp map and progress per country appear only on the Passport page, which replaces the clue book; rounds and the end-of-day summary do not mention them.
+- **Alternatives:** a stamp for every right answer (the first mock-up); progress shown after each answer (the owner asked to remove it).
+- **Reason:** the owner wanted stamps to mean "I know this country", and kept as an achievements page. Countries need several clues each for this to mean anything, so content is being grown to at least four clues per country.
+
+## 2026-12-16 · D24 · Flags as images
+- **Decision:** flags are SVG images from flag-icons (MIT), one file per country in `web/public/flags/`, loaded only when shown.
+- **Reason:** flag emoji show as letters on Windows. The largest flag (Serbia) is about 50 KB gzipped; most are under 2 KB.
