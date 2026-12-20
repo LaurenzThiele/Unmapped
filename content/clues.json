@@ -11222,6 +11222,7 @@
    "prompt": "Whose roadside bollard is this?"
   },
   {
+<<<<<<< HEAD
    "id": "script-us-fm",
    "type": "script",
    "country": "US",
@@ -11267,10 +11268,38 @@
    "id": "sign-pr-velocidad",
    "type": "sign",
    "country": "PR",
+=======
+   "id": "road-no-buss",
+   "type": "road",
+   "country": "NO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "right",
+    "centre": "yellow-dashed",
+    "edge": "white-solid",
+    "text": "BUSS"
+   },
+   "tip": "A yellow centre line narrows it to Norway or Finland; BUSS, the Scandinavian spelling, painted in the bus lane makes it Norway.",
+   "confuse": "Sweden also paints BUSS, but its centre lines are white; Finland's centre lines are yellow too, so the word is what tells them apart.",
+   "distractors": [
+    "SE",
+    "FI",
+    "DK"
+   ],
+   "prompt": "Which country has road lines like these?"
+  },
+  {
+   "id": "sign-se-blue",
+   "type": "sign",
+   "country": "SE",
+>>>>>>> worktree-agent-adf61a2564951ab76
    "difficulty": 2,
    "visual": {
     "kind": "sign",
     "shape": "rect",
+<<<<<<< HEAD
     "bg": "#ffffff",
     "border": "#15191b",
     "rows": [
@@ -11294,17 +11323,77 @@
     "MX",
     "US",
     "DO"
+=======
+    "bg": "#1d4fa0",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "Göteborg",
+      "size": 40
+     },
+     {
+      "text": "Borås",
+      "size": 40
+     }
+    ]
+   },
+   "tip": "Swedish direction signs on main roads are blue with white letters; names with ö and å, like Göteborg and Borås, are Swedish.",
+   "confuse": "Norwegian names use ø, not ö; Finnish signs pair a Finnish name with a Swedish one.",
+   "distractors": [
+    "NO",
+    "FI",
+    "DK"
+>>>>>>> worktree-agent-adf61a2564951ab76
    ],
    "prompt": "Where would you see this sign?"
   },
   {
+<<<<<<< HEAD
    "id": "sign-cl-lomo",
    "type": "sign",
    "country": "CL",
+=======
+   "id": "sign-fi-bilingual",
+   "type": "sign",
+   "country": "FI",
+   "difficulty": 1,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1d4fa0",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "Turku",
+      "size": 44
+     },
+     {
+      "text": "Åbo",
+      "size": 40
+     }
+    ]
+   },
+   "tip": "A blue direction sign giving a town's Finnish name with its Swedish name under it is Finland, which is officially bilingual.",
+   "confuse": "Swedish signs give only the Swedish name; Estonian names use õ and ä instead.",
+   "distractors": [
+    "SE",
+    "EE",
+    "NO"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-ee-blue",
+   "type": "sign",
+   "country": "EE",
+>>>>>>> worktree-agent-adf61a2564951ab76
    "difficulty": 2,
    "visual": {
     "kind": "sign",
     "shape": "rect",
+<<<<<<< HEAD
     "bg": "#ffd200",
     "border": "#15191b",
     "rows": [
@@ -11314,27 +11403,303 @@
      },
      {
       "text": "DE TORO",
+=======
+    "bg": "#1d4fa0",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "Tartu",
+      "size": 44
+     },
+     {
+      "text": "Võru",
+>>>>>>> worktree-agent-adf61a2564951ab76
       "size": 44
      }
     ]
    },
+<<<<<<< HEAD
    "tip": "Chileans call a speed bump a lomo de toro (bull's back), and warning signs say so in big black letters.",
    "confuse": "Argentina says lomo de burro or lomada, Peru rompemuelles, Mexico tope.",
    "distractors": [
     "AR",
     "PE",
     "BO"
+=======
+   "tip": "Estonian direction signs on main roads are blue; the letter õ (as in Võru) is used only in Estonian here.",
+   "confuse": "Finnish has ä and ö but no õ; Latvian and Lithuanian use other accents (ā, ė, š).",
+   "distractors": [
+    "FI",
+    "LV",
+    "LT"
+>>>>>>> worktree-agent-adf61a2564951ab76
    ],
    "prompt": "Where would you see this sign?"
   },
   {
+<<<<<<< HEAD
    "id": "plate-do",
    "type": "plate",
    "country": "DO",
+=======
+   "id": "sign-lv-blue",
+   "type": "sign",
+   "country": "LV",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1d4fa0",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "Daugavpils",
+      "size": 40
+     },
+     {
+      "text": "Rēzekne",
+      "size": 40
+     }
+    ]
+   },
+   "tip": "Latvian direction signs on main roads are blue; long-vowel bars like ē and ā are the Latvian tell.",
+   "confuse": "Lithuanian uses ė (a dot) and ą rather than bars; Estonian has õ and ä.",
+   "distractors": [
+    "LT",
+    "EE",
+    "PL"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-be-bilingual",
+   "type": "sign",
+   "country": "BE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1d4fa0",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "Bruxelles",
+      "size": 38
+     },
+     {
+      "text": "Brussel",
+      "size": 38
+     }
+    ]
+   },
+   "tip": "Blue direction signs naming Brussels in French and Dutch together are Belgian; around Brussels both languages share the sign.",
+   "confuse": "The Netherlands writes only Brussel, France only Bruxelles.",
+   "distractors": [
+    "NL",
+    "FR",
+    "LU"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-pt-viaverde",
+   "type": "sign",
+   "country": "PT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1f7a45",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "V",
+      "size": 70
+     },
+     {
+      "text": "Via Verde",
+      "size": 34
+     }
+    ]
+   },
+   "tip": "A white V on green marks the Via Verde lanes at Portuguese motorway toll plazas, Portugal's electronic toll system.",
+   "confuse": "Spain's toll lanes say Telepeaje or VIA-T, and Italy's Telepass lanes are yellow.",
+   "distractors": [
+    "ES",
+    "BR",
+    "IT"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-lu-blue",
+   "type": "sign",
+   "country": "LU",
+   "difficulty": 3,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1d4fa0",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "Ettelbruck",
+      "size": 38
+     },
+     {
+      "text": "Diekirch",
+      "size": 38
+     }
+    ]
+   },
+   "tip": "Luxembourg's motorway signs are blue like France's, but the towns have German-looking names such as Ettelbruck and Diekirch.",
+   "confuse": "German motorway signs are blue too, but these two towns are in northern Luxembourg.",
+   "distractors": [
+    "BE",
+    "FR",
+    "DE"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-ch-green",
+   "type": "sign",
+   "country": "CH",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1f7a45",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "Zürich",
+      "size": 44
+     },
+     {
+      "text": "Winterthur",
+      "size": 36
+     }
+    ]
+   },
+   "tip": "Swiss motorway signs are green, and German place names on a green motorway sign mean Switzerland.",
+   "confuse": "German and Austrian motorway signs are blue; Italy's are green but Italian.",
+   "distractors": [
+    "AT",
+    "DE",
+    "IT"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-si-green",
+   "type": "sign",
+   "country": "SI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1f7a45",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "Ljubljana",
+      "size": 40
+     },
+     {
+      "text": "Maribor",
+      "size": 40
+     }
+    ]
+   },
+   "tip": "Slovenian motorway signs are green with white letters; Ljubljana and Maribor are its two biggest cities.",
+   "confuse": "Croatia's motorway signs are green too but name Zagreb or Split; Austria's are blue.",
+   "distractors": [
+    "HR",
+    "AT",
+    "SK"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-sk-green",
+   "type": "sign",
+   "country": "SK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1f7a45",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "Žilina",
+      "size": 44
+     },
+     {
+      "text": "Trenčín",
+      "size": 44
+     }
+    ]
+   },
+   "tip": "Slovak motorway signs are green; ž, č and the long í in Trenčín spell Slovak, and the D1 runs from Bratislava past these towns.",
+   "confuse": "Czech motorway signs look alike but name Czech towns, and Czech writes ř, which Slovak lacks.",
+   "distractors": [
+    "CZ",
+    "PL",
+    "SI"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-by-blue",
+   "type": "sign",
+   "country": "BY",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1d4fa0",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "Гродна",
+      "size": 42
+     },
+     {
+      "text": "Віцебск",
+      "size": 42
+     }
+    ]
+   },
+   "tip": "Belarusian spelling on a blue direction sign: Гродна ends in -а and Віцебск uses the Latin-looking і, where Russian writes Гродно and Витебск.",
+   "confuse": "Russian has no і; Ukrainian has і but would write Гродно and Вітебськ.",
+   "distractors": [
+    "RU",
+    "UA",
+    "KZ"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "plate-fo",
+   "type": "plate",
+   "country": "FO",
+>>>>>>> worktree-agent-adf61a2564951ab76
    "difficulty": 2,
    "visual": {
     "kind": "plate",
     "bg": "#ffffff",
+<<<<<<< HEAD
     "text": "A123456",
     "header": "REP. DOMINICANA",
     "shape": "short"
@@ -11451,6 +11816,21 @@
     "GU",
     "MP",
     "US"
+=======
+    "text": "AB 123",
+    "left": {
+     "color": "#0b3d91",
+     "label": "FO"
+    },
+    "frame": "#0b3d91"
+   },
+   "tip": "Faroese plates carry FO in a blue band on the left (under a small Faroese flag), with no EU stars, and a thin blue border.",
+   "confuse": "Danish plates have EU stars and a red border; Iceland's have IS.",
+   "distractors": [
+    "DK",
+    "IS",
+    "NO"
+>>>>>>> worktree-agent-adf61a2564951ab76
    ],
    "prompt": "Whose licence plate is this?"
   }
