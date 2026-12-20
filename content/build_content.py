@@ -3849,6 +3849,73 @@ CLUES += [
           "Guam's plates say GUAM U.S.A. on top and Tano Y Chamorro below, with no Hafa Adai."),
 ]
 
+CLUES += [
+    # ================================================ scenery (photos): Europe and the North Atlantic
+    dict(id="scene-fo-turf", type="scene", country="FO", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-fo-turf.jpg", "credit": "briantoronto",
+                 "license": "CC BY-SA 4.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Saksun_house.jpg"},
+         tip="Look for grass (turf) roofs on black-tarred wooden houses, set on steep, completely "
+             "treeless green slopes. Faroese villages still build them.",
+         confuse="Norway has turf roofs too, but mostly on log cabins among trees; Iceland's turf "
+                 "houses are museum farms, and its ordinary houses are concrete with metal roofs.",
+         distractors=["IS", "NO", "GB"]),
+    dict(id="scene-mt-gallarija", type="scene", country="MT", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-mt-gallarija.jpg", "credit": "CEphoto, Uwe Aranas",
+                 "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Sliema_Malta_Colored-Balconies-01.jpg"},
+         tip="Look for gallariji: enclosed wooden balconies, each painted one strong colour, sitting "
+             "on stone brackets in front of pale limestone walls. Malta's streets are full of them.",
+         confuse="Spain has some glazed balconies (A Coruña's are white galleries across the whole "
+                 "front), but Malta's are single colourful boxes, one per floor, on honey-coloured stone.",
+         distractors=["IT", "ES", "CY"]),
+    dict(id="scene-gl-houses", type="scene", country="GL", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-gl-houses.jpg", "credit": "Adrian Boliston",
+                 "license": "CC BY 2.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Narsaq_Houses.jpg"},
+         tip="Look for wooden houses each painted one bright colour (blue, red, yellow), scattered "
+             "over bare rock or tundra with no trees, joined by gravel tracks instead of streets.",
+         confuse="Iceland and the Faroes are treeless too, but their houses line paved roads and "
+                 "Iceland's are concrete; Svalbard's stand in tight rows under flat-topped mountains.",
+         distractors=["IS", "FO", "SJ"]),
+    dict(id="scene-sj-longyearbyen", type="scene", country="SJ", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-sj-longyearbyen.jpg", "credit": "Kawon Kez Sel",
+                 "license": "CC0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Longyearbyen,_Hilmar_Rekstens_vei,_Svalbard,_July_2026.jpg"},
+         tip="Look for rows of coloured wooden houses raised off the frozen ground, with not a tree "
+             "or bush anywhere, under broad flat-topped mountains streaked with snow in summer.",
+         confuse="Northern Norway has birch scrub and trees along its fjords; Greenland's houses are "
+                 "scattered over rocky knolls rather than set in rows along a valley road.",
+         distractors=["NO", "GL", "IS"]),
+    dict(id="scene-gi-rock", type="scene", country="GI", difficulty=1,
+         visual={"kind": "photo", "src": "photos/scene-gi-rock.jpg", "credit": "Nathan Harig",
+                 "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Rock_of_Gibraltar_and_Gibraltar_Airport.jpg"},
+         tip="Look for the Rock: a huge pale limestone cliff rising straight out of the town. Its "
+             "sheer north face looms over the airport and most of Gibraltar's streets.",
+         confuse="The Rock is also visible from La Línea in Spain, just across the border, but there "
+                 "the plates and signs are Spanish.",
+         distractors=["ES", "GB", "MT"]),
+    dict(id="scene-si-kozolec", type="scene", country="SI", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-si-kozolec.jpg", "credit": "Matjaž Mirt",
+                 "license": "CC BY 2.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Kozolec_(48073062276).jpg"},
+         tip="Look for a kozolec: a free-standing hayrack, a row of posts with horizontal bars under "
+             "its own little roof, standing alone in a field. They are a Slovenian hallmark.",
+         confuse="A few stand just over the border in Austrian Carinthia and Italian Friuli, but "
+                 "nowhere are they as common as in Slovenia.",
+         distractors=["AT", "HR", "IT"]),
+    dict(id="scene-sm-guaita", type="scene", country="SM", difficulty=1,
+         visual={"kind": "photo", "src": "photos/scene-sm-guaita.jpg", "credit": "Terragio67",
+                 "license": "CC BY-SA 4.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Guaita_fortress_and_the_City_of_San_Marino_(2023).jpg"},
+         tip="Look for medieval towers and battlements on the sheer cliff edge of Monte Titano, the "
+             "limestone ridge San Marino is built on; it stands over much of the country.",
+         confuse="Italian hill towns have castles too, but none on a lone sheer ridge like this; "
+                 "from Italy near Rimini, Titano only shows as a distant jagged profile.",
+         distractors=["IT", "MC", "AD"]),
+]
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"
