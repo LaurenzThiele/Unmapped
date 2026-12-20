@@ -4,7 +4,7 @@
 [![Deploy](https://github.com/LaurenzThiele/Unmapped/actions/workflows/deploy.yml/badge.svg)](https://github.com/LaurenzThiele/Unmapped/actions/workflows/deploy.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-1f2a2e)](LICENSE)
 
-**A daily mystery country, solved from GeoGuessr clues.** Each day one country hides behind its roadside clues: the script on a street sign, a number plate, a road sign, a bollard. You get one clue and five guesses. Every wrong guess tells you how far off you are and which way to head, and shows the next clue. Find it and the country is stamped in your passport.
+**A daily mystery country, solved from GeoGuessr clues.** Each day one country hides behind the clues GeoGuessr players look for: the Street View car, utility poles, bollards, number plates, road signs, road lines and the script on a street sign. You get one clue and five guesses. Every wrong guess tells you how far off you are and which way to head, and shows the next clue. Find it and the country is stamped in your passport.
 
 **Play: [laurenzthiele.github.io/Unmapped](https://laurenzthiele.github.io/Unmapped/)**
 

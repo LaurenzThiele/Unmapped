@@ -64,6 +64,11 @@ PROMPTS = {
     "drive": "Traffic keeps left here. Which country is it?",
     "road": "Which country has road lines like these?",
     "bollard": "Whose roadside bollard is this?",
+    "car": "Whose Street View camera car is this?",
+    "pole": "Where do utility poles look like this?",
+    "domain": "Which country's web address is on this shop sign?",
+    "phone": "Which country's phone number is on this billboard?",
+    "currency": "Which country's prices are these?",
 }
 
 
@@ -90,6 +95,20 @@ def drive(id, country, diff, tip, distractors, confuse=""):
                 visual={"kind": "road", "side": "left", "centre": "white-dashed",
                         "edge": "white-solid", "cars": True},
                 tip=tip, confuse=confuse, distractors=distractors)
+
+
+def car(id, country, diff, visual, tip, distractors, confuse=""):
+    """The camera car seen from its own camera (the "car meta"); see the car kind in web/src/game/content.ts."""
+    return dict(id=id, type="car", country=country, difficulty=diff,
+                visual={"kind": "car", **visual}, tip=tip, confuse=confuse,
+                distractors=distractors)
+
+
+def pole(id, country, diff, visual, tip, distractors, confuse=""):
+    """A utility pole; see the pole kind in web/src/game/content.ts."""
+    return dict(id=id, type="pole", country=country, difficulty=diff,
+                visual={"kind": "pole", **visual}, tip=tip, confuse=confuse,
+                distractors=distractors)
 
 
 def road(id, country, diff, visual, tip, distractors, confuse=""):
@@ -419,12 +438,6 @@ CLUES = [
          ["GB", "FR", "DE"],
          "In Europe nearly all lines are white."),
     # ---------------------------------------------------------------- bollards
-    dict(id="bollard-pl", type="bollard", country="PL", difficulty=3,
-         visual={"kind": "bollard", "body": "#f7f7f2", "cap": None,
-                 "bands": [{"top": 0.14, "height": 0.12, "color": "#d1001f"}]},
-         tip="Polish bollards are white with a red band that wraps all the way around.",
-         confuse="Czech, Slovak and German bollards are also white, but their band is black.",
-         distractors=["CZ", "DE", "SK"]),
 ]
 
 
@@ -2159,14 +2172,6 @@ CLUES += [
          "Thai script painted on the road (หยุด, stop) with traffic keeping left: Thailand.",
          ["LA", "KH", "MY"],
          "Laos and Cambodia drive on the right; Malaysia paints Malay words."),
-    dict(id="bollard-de", type="bollard", country="DE", difficulty=2,
-         visual={"kind": "bollard", "body": "#f7f7f2", "cap": None, "shape": "slant",
-                 "bands": [{"top": 0.0, "height": 0.2, "color": "#15191b", "slant": True}],
-                 "reflectors": [{"shape": "rect", "color": "#f4f4ee", "y": 0.14}]},
-         tip="German bollards are white with a sloping top and a black band near the top that "
-             "holds a white reflector.",
-         confuse="Polish bollards have a red band instead of a black one.",
-         distractors=["PL", "NL", "DK"]),
 ]
 
 
@@ -2665,6 +2670,1146 @@ CLUES += [
            "Puerto Rico's old town is called Viejo San Juan."),
 ]
 
+CLUES += [
+    # ================================================================ round 8: GeoGuessr metas outside Europe
+    # Camera cars, poles and plates; only metas the community agrees on.
+    car("car-ke-snorkel", "KE", 2,
+        {"body": "#f4f4f2", "snorkel": True, "land": "#b98a5e"},
+        "A black snorkel (raised air intake) rising at the front right corner of the camera car "
+        "is the famous Kenya meta; it shows in much of Kenya's Gen 3 coverage.",
+        ["UG", "TZ", "RW"],
+        "Mongolia's car can have a snorkel too, but it drives on steppe tracks with a loaded "
+        "roof rack; Uganda and Tanzania have no snorkel."),
+    car("car-ng-follow", "NG", 2,
+        {"body": "#f4f4f2", "view": "back", "follow": "#e8e8e4"},
+        "In much of Nigeria a police escort car follows the camera car; look back down the road "
+        "and it is often right there.",
+        ["GH", "SN", "UG"],
+        "Kenya sometimes has a grey SUV following too, but its own car shows a snorkel."),
+    plate("plate-us-tx", "US", 1,
+          {"bg": "#ffffff", "text": "ABC-1234", "header": "TEXAS", "shape": "short"},
+          "American plates are short and wide and name their state at the top; Texas uses three "
+          "letters, a dash and four digits.",
+          ["MX", "CA", "PR"],
+          "Mexican plates name a Mexican state; Puerto Rico's say PUERTO RICO."),
+]
+
+CLUES += [
+    # ================================================================ European metas: bollards and poles
+    pole("pole-ro-holes", "RO", 3,
+         {"material": "concrete", "section": "holes", "arms": 1, "insulators": "#e9e4d6",
+          "bands": [{"top": 0.8, "height": 0.2, "color": "#f4f4ee"}],
+          "tag": {"color": "#f2c500", "y": 0.55}},
+         "Romanian concrete poles have holes like Hungary's, but their foot is painted white "
+         "and many carry a small yellow voltage warning plate.",
+         ["HU", "PL", "RS"],
+         "Hungary's holed poles are left bare grey."),
+]
+
+CLUES += [
+    # ================================================================ Americas & Pacific territories
+    # Mostly place names: no car, pole or bollard here is confidently unique to one of these
+    # places (Guam and the Northern Marianas, for one, share their concrete poles).
+    # ---------------------------------------------------------------- Guatemala
+    plate("plate-gt", "GT", 1, {"bg": "#ffffff", "text": "P 512DFV", "header": "GUATEMALA", "shape": "short"},
+          "Guatemalan plates name the country across the top; private cars start with P, followed "
+          "by three digits and three letters.",
+          ["MX", "CR", "PA"],
+          "Mexican plates name a state, not the country."),
+    script("script-gt-xela", "GT", 2, ["Quetzaltenango", "Xela"],
+           "Quetzaltenango, Guatemala's second city in the western highlands, goes by its Mayan "
+           "short name Xela.",
+           ["MX", "CR", "PA"],
+           "Chiapas in Mexico has Mayan place names too, but not this one."),
+    script("script-gt-atitlan", "GT", 2, ["Lago de Atitlán", "Panajachel"],
+           "Lake Atitlán, ringed by volcanoes, and Panajachel, the town on its shore: Guatemala's "
+           "highlands.",
+           ["MX", "CR", "PE"],
+           "Mexico's big highland lake is Chapala; Peru's is Titicaca."),
+    script("script-gt-huehue", "GT", 3, ["Departamento de Huehuetenango"],
+           "Guatemala is split into 22 departments; Huehuetenango is the mountainous one on the "
+           "Mexican border.",
+           ["CO", "BO", "MX"],
+           "Colombia and Bolivia have departments too, but Mexico has states."),
+    script("script-gt-chichi", "GT", 2, ["Chichicastenango"],
+           "Chichicastenango, in El Quiché, is a highland Maya town known for its huge market.",
+           ["MX", "PE", "BO"],
+           "Place names ending in -tenango come from Nahuatl and occur in Mexico too, but this "
+           "town is Guatemalan."),
+    # ---------------------------------------------------------------- Panama
+    script("script-pa-chiriqui", "PA", 2, ["Provincia de Chiriquí"],
+           "Chiriquí is Panama's western province on the Costa Rican border, around the city of "
+           "David.",
+           ["CR", "CO", "EC"],
+           "Costa Rica's provinces are San José, Alajuela, Cartago, Heredia, Guanacaste, "
+           "Puntarenas and Limón."),
+    script("script-pa-ngabe", "PA", 3, ["Comarca Ngäbe-Buglé"],
+           "Panama's 'comarcas' are self-governing indigenous territories; the Ngäbe-Buglé one "
+           "is the largest.",
+           ["CR", "CO", "GT"],
+           "Colombia's indigenous lands are 'resguardos'."),
+    script("script-pa-tocumen", "PA", 3, ["Corredor Sur", "Aeropuerto de Tocumen"],
+           "The Corredor Sur toll road runs along the bay of Panama City out to Tocumen, the "
+           "country's main airport.",
+           ["CR", "CO", "DO"],
+           "Costa Rica's main airport is Juan Santamaría; Bogotá's is El Dorado."),
+    script("script-pa-miraflores", "PA", 2, ["Esclusas de Miraflores"],
+           "The Miraflores locks lift ships at the Pacific end of the Panama Canal.",
+           ["PE", "CO", "CR"],
+           "Miraflores is also a district of Lima, but only Panama has locks ('esclusas') there."),
+    script("script-pa-bocas", "PA", 2, ["Bocas del Toro"],
+           "Bocas del Toro is an island province on Panama's Caribbean side, next to Costa Rica.",
+           ["CR", "CO", "DO"],
+           "Costa Rica's Caribbean coast is Limón province."),
+    # ---------------------------------------------------------------- Costa Rica
+    script("script-cr-guanacaste", "CR", 2, ["Provincia de Guanacaste"],
+           "Guanacaste is Costa Rica's dry north-western province, on the Pacific.",
+           ["PA", "GT", "MX"],
+           "Panama's provinces include Chiriquí, Veraguas and Coclé."),
+    script("script-cr-puntarenas", "CR", 2, ["Puntarenas"],
+           "Puntarenas is Costa Rica's Pacific port and the province that runs along most of the "
+           "Pacific coast.",
+           ["PA", "CL", "GT"],
+           "Chile's far south has Punta Arenas, written as two words."),
+    script("script-cr-escazu", "CR", 3, ["Municipalidad de Escazú"],
+           "Escazú is a wealthy suburb west of San José; Costa Rican cantons are run by a "
+           "'Municipalidad'.",
+           ["GT", "PE", "PA"],
+           "Peru and Guatemala say 'Municipalidad' too, but have no Escazú."),
+    script("script-cr-irazu", "CR", 2, ["Parque Nacional Volcán Irazú"],
+           "Irazú is the tallest volcano in Costa Rica, above Cartago.",
+           ["GT", "EC", "PA"],
+           "Guatemala's best-known volcanoes are Agua, Fuego and Pacaya."),
+    script("script-cr-manuelantonio", "CR", 2, ["Parque Nacional Manuel Antonio"],
+           "Manuel Antonio is a small coastal national park near Quepos on Costa Rica's central "
+           "Pacific coast.",
+           ["PA", "CO", "EC"],
+           "Panama's best-known parks are Soberanía and Coiba."),
+    # ---------------------------------------------------------------- Bermuda
+    script("script-bm-sandys", "BM", 3, ["Sandys Parish"],
+           "Bermuda is divided into nine parishes named after early shareholders: Sandys, "
+           "Southampton, Warwick, Paget, Pembroke, Devonshire, Smith's, Hamilton and St. George's.",
+           ["GB", "IE", "US"],
+           "England and Jamaica have parishes too, but none called Sandys."),
+    script("script-bm-flatts", "BM", 3, ["Flatts Village"],
+           "Flatts Village sits at the inlet to Harrington Sound in the middle of Bermuda.",
+           ["GB", "US", "CA"],
+           "The name sounds English, but Flatts Village is only in Bermuda."),
+    script("script-bm-wade", "BM", 2, ["L.F. Wade International Airport"],
+           "Bermuda's only airport is named after the politician L. Frederick Wade.",
+           ["US", "GB", "PR"],
+           "Puerto Rico's main airport is Luis Muñoz Marín."),
+    script("script-bm-gibbshill", "BM", 3, ["Gibbs Hill Lighthouse"],
+           "Gibbs Hill Lighthouse, a cast-iron tower in Southampton Parish, is one of Bermuda's "
+           "landmarks.",
+           ["GB", "US", "IE"],
+           "Britain's lighthouses are usually named after a head or point."),
+    script("script-bm-harrington", "BM", 3, ["Harrington Sound Road"],
+           "Harrington Sound is the enclosed lagoon in the east of Bermuda's main island; a road "
+           "runs right round it.",
+           ["GB", "US", "CA"],
+           "English-sounding road names fit Britain too, but Harrington Sound is only in Bermuda."),
+    # ---------------------------------------------------------------- Curaçao
+    script("script-cw-julianabrug", "CW", 2, ["Koningin Julianabrug"],
+           "The Queen Juliana Bridge arches high over the harbour mouth in Willemstad, Curaçao.",
+           ["NL", "DO", "PR"],
+           "A Dutch name alone could be the Netherlands, but this bridge is Curaçao's."),
+    script("script-cw-otrobanda", "CW", 2, ["Otrobanda"],
+           "Otrobanda ('the other side' in Papiamentu) is the half of Willemstad west of the "
+           "harbour, facing Punda.",
+           ["NL", "DO", "CO"],
+           "Spanish would say 'el otro lado'; 'banda' is Papiamentu."),
+    script("script-cw-schottegat", "CW", 3, ["Schottegatweg"],
+           "The Schottegatweg is Willemstad's ring road round the Schottegat, Curaçao's inner "
+           "harbour.",
+           ["NL", "BE", "DO"],
+           "Dutch '-weg' road names also fill the Netherlands, but not around the Schottegat."),
+    script("script-cw-christoffel", "CW", 3, ["Christoffelpark"],
+           "Christoffelpark is the national park around Mount Christoffel, Curaçao's highest point.",
+           ["NL", "DO", "PR"],
+           "The name is Dutch, but the park is on Curaçao, not in the Netherlands."),
+    script("script-cw-korsou", "CW", 2, ["Bon bini na Kòrsou"],
+           "'Bon bini' is Papiamentu for welcome, and Kòrsou is the island's own name for "
+           "Curaçao.",
+           ["NL", "DO", "CO"],
+           "Aruba and Bonaire say 'Bon bini' too, but name their own island."),
+    # ---------------------------------------------------------------- US Virgin Islands
+    script("script-vi-amalie", "VI", 2, ["Charlotte Amalie"],
+           "Charlotte Amalie, the capital on St. Thomas, is named after a Danish queen from the "
+           "islands' Danish era.",
+           ["DK", "PR", "BM"],
+           "Denmark has no town of this name."),
+    script("script-vi-christiansted", "VI", 2, ["Christiansted"],
+           "Christiansted, on St. Croix, keeps its Danish name and colonial buildings.",
+           ["DK", "PR", "US"],
+           "The name looks Danish, but Denmark has no Christiansted (its town is Christiansfeld)."),
+    script("script-vi-frederiksted", "VI", 3, ["Frederiksted"],
+           "Frederiksted is the town at the west end of St. Croix, with a long cruise pier.",
+           ["DK", "PR", "BM"],
+           "Frederikssund and Frederikshavn are in Denmark; Frederiksted is not."),
+    script("script-vi-cruzbay", "VI", 3, ["Cruz Bay", "St. John"],
+           "Cruz Bay is the ferry town of St. John, most of which is a US national park.",
+           ["PR", "US", "BM"],
+           "Puerto Rican places are named in Spanish, not 'Bay'."),
+    script("script-vi-magens", "VI", 3, ["Magens Bay"],
+           "Magens Bay is the famous heart-shaped beach on the north side of St. Thomas.",
+           ["PR", "BM", "US"],
+           "Bermuda's beaches are Horseshoe Bay and Warwick Long Bay."),
+    # ---------------------------------------------------------------- Martinique
+    eu_plate("plate-mq", "MQ", 2, "GH-416-KL", "F",
+             "A French plate whose regional strip shows 972, Martinique's department number, as it "
+             "usually does on cars registered there.",
+             ["FR", "DO", "CW"],
+             "Guadeloupe shows 971, French Guiana 973, Réunion 974; mainland numbers have two "
+             "digits.",
+             right={"color": EU, "label": "972"}),
+    script("script-mq-fdf", "MQ", 2, ["Fort-de-France"],
+           "Fort-de-France is the capital of Martinique.",
+           ["FR", "CA", "BE"],
+           "Guadeloupe's capital is Basse-Terre and its biggest town Pointe-à-Pitre."),
+    script("script-mq-schoelcher", "MQ", 3, ["Schœlcher"],
+           "Schœlcher, the town next to Fort-de-France, is named after Victor Schœlcher, who "
+           "ended slavery in the French colonies.",
+           ["FR", "BE", "CH"],
+           "Many French streets honour Schœlcher, but only Martinique has a town of that name."),
+    script("script-mq-troisilets", "MQ", 3, ["Les Trois-Îlets"],
+           "Les Trois-Îlets, across the bay from Fort-de-France, is the birthplace of the "
+           "Empress Joséphine.",
+           ["FR", "CA", "BE"],
+           "Guadeloupe's tourist towns are Le Gosier, Sainte-Anne and Deshaies."),
+    script("script-mq-pelee", "MQ", 2, ["Montagne Pelée"],
+           "Mount Pelée, the volcano in the north of Martinique, destroyed the town of "
+           "Saint-Pierre in 1902.",
+           ["FR", "CA", "CW"],
+           "Guadeloupe's volcano is La Soufrière."),
+    # ---------------------------------------------------------------- Guam
+    script("script-gu-hagatna", "GU", 2, ["Hagåtña"],
+           "Hagåtña (once Agana) is Guam's capital; the å is a Chamorro spelling.",
+           ["MP", "PH", "AS"],
+           "The Northern Marianas also write Chamorro, but their main town is Garapan on Saipan."),
+    script("script-gu-marinecorps", "GU", 2, ["Marine Corps Drive"],
+           "Marine Corps Drive, Route 1, is Guam's main road along the west coast.",
+           ["MP", "US", "PH"],
+           "Saipan's main roads are Beach Road and Middle Road."),
+    script("script-gu-tumon", "GU", 2, ["Tumon Bay"],
+           "Tumon Bay is Guam's hotel strip, lined with resorts for visitors from Japan and Korea.",
+           ["MP", "PH", "JP"],
+           "Saipan's hotels cluster in Garapan."),
+    script("script-gu-dededo", "GU", 3, ["Dededo"],
+           "Dededo, in the north, is the most populous of Guam's villages.",
+           ["MP", "PH", "AS"],
+           "Saipan's villages include Susupe, Chalan Kanoa and San Vicente."),
+    script("script-gu-andersen", "GU", 3, ["Andersen Air Force Base"],
+           "Andersen Air Force Base covers much of Guam's northern tip.",
+           ["MP", "US", "JP"],
+           "There is no Andersen base in the Northern Marianas."),
+    # ---------------------------------------------------------------- Northern Mariana Islands
+    script("script-mp-garapan", "MP", 2, ["Garapan"],
+           "Garapan, on Saipan's west coast, is the main town of the Northern Mariana Islands.",
+           ["GU", "PH", "JP"],
+           "Guam's capital is Hagåtña and its hotel strip Tumon."),
+    script("script-mp-tinian", "MP", 2, ["Tinian"],
+           "Tinian, just south of Saipan, is one of the three inhabited main islands of the "
+           "Northern Marianas.",
+           ["GU", "PH", "AS"],
+           "Guam is a single island and territory of its own."),
+    script("script-mp-palearnold", "MP", 3, ["Chalan Pale Arnold"],
+           "'Chalan' is Chamorro for road; Chalan Pale Arnold is Saipan's Middle Road.",
+           ["GU", "PH", "US"],
+           "Guam also uses 'Chalan' in road names, but this one is Saipan's."),
+    script("script-mp-banzai", "MP", 3, ["Banzai Cliff"],
+           "Banzai Cliff, at Saipan's northern tip, is a memorial to the 1944 battle.",
+           ["GU", "JP", "PH"],
+           "Guam's cliff landmark is Two Lovers Point."),
+    script("script-mp-managaha", "MP", 3, ["Managaha Island"],
+           "Managaha is the small island in Saipan's lagoon, reached by boat from Garapan.",
+           ["GU", "PH", "AS"],
+           "Guam's small offshore island is Cocos Island."),
+    # ---------------------------------------------------------------- American Samoa
+    script("script-as-pagopago", "AS", 2, ["Pago Pago"],
+           "Pago Pago, on its deep harbour, is the main town of American Samoa.",
+           ["NZ", "GU", "VU"],
+           "Independent Samoa's capital is Apia, on Upolu."),
+    script("script-as-fagatogo", "AS", 3, ["Fagatogo"],
+           "Fagatogo, on Pago Pago harbour, is American Samoa's seat of government.",
+           ["NZ", "GU", "VU"],
+           "Independent Samoa writes Samoan too, but its villages are on Upolu and Savaiʻi."),
+    script("script-as-tafuna", "AS", 3, ["Tafuna"],
+           "Tafuna, on the flat south side of Tutuila, is home to Pago Pago's airport.",
+           ["NZ", "GU", "VU"],
+           "Independent Samoa's airport is Faleolo, on Upolu."),
+    script("script-as-nuuuli", "AS", 3, ["Nuʻuuli"],
+           "Nuʻuuli, by the Pala lagoon, is one of Tutuila's largest villages.",
+           ["NZ", "GU", "VU"],
+           "Independent Samoa's big villages are on Upolu and Savaiʻi."),
+    script("script-as-manua", "AS", 3, ["Manuʻa Islands"],
+           "The Manuʻa islands (Ofu, Olosega, Taʻū) are the eastern part of American Samoa.",
+           ["NZ", "GU", "VU"],
+           "Independent Samoa's islands are Upolu and Savaiʻi."),
+    # ---------------------------------------------------------------- Vanuatu
+    script("script-vu-portvila", "VU", 2, ["Port Vila"],
+           "Port Vila, on Efate, is the capital of Vanuatu.",
+           ["NZ", "AU", "AS"],
+           "Fiji's capital is Suva; New Caledonia's Nouméa."),
+    script("script-vu-luganville", "VU", 2, ["Luganville"],
+           "Luganville, on Espiritu Santo, is Vanuatu's second town.",
+           ["NZ", "AU", "AS"],
+           "Fiji's second city is Lautoka."),
+    script("script-vu-yasur", "VU", 2, ["Mount Yasur", "Tanna"],
+           "Mount Yasur, on the island of Tanna, is an active volcano you can walk up to the rim.",
+           ["NZ", "ID", "AS"],
+           "New Zealand's volcanoes are Ruapehu, Tongariro and Taranaki."),
+    script("script-vu-ringroad", "VU", 3, ["Efate Ring Road"],
+           "The Efate Ring Road circles the island of Efate, home to Port Vila.",
+           ["NZ", "AU", "AS"],
+           "Rarotonga in the Cook Islands has a ring road too, but no Efate."),
+    script("script-vu-bauerfield", "VU", 3, ["Bauerfield International Airport"],
+           "Bauerfield, a former US wartime airfield, is Port Vila's international airport.",
+           ["AU", "NZ", "GU"],
+           "Guam's airport is Antonio B. Won Pat."),
+]
+
+COUNTRIES.update({
+    "GT": ("Guatemala", "North America"), "PA": ("Panama", "North America"),
+    "CR": ("Costa Rica", "North America"), "BM": ("Bermuda", "North America"),
+    "CW": ("Curaçao", "North America"), "VI": ("U.S. Virgin Islands", "North America"),
+    "MQ": ("Martinique", "North America"), "GU": ("Guam", "Oceania"),
+    "MP": ("Northern Mariana Islands", "Oceania"), "AS": ("American Samoa", "Oceania"),
+    "VU": ("Vanuatu", "Oceania"),
+})
+
+# Small European territories, southern Africa, the Sahel, the Gulf of Guinea, Réunion and the
+# Middle East (round 8): enough clues for each to be the daily mystery.
+COUNTRIES.update({
+    "GI": ("Gibraltar", "Europe"), "IM": ("Isle of Man", "Europe"), "JE": ("Jersey", "Europe"),
+    "LI": ("Liechtenstein", "Europe"), "MC": ("Monaco", "Europe"),
+    "SM": ("San Marino", "Europe"), "SJ": ("Svalbard", "Europe"),
+    "LS": ("Lesotho", "Africa"), "ML": ("Mali", "Africa"),
+    "ST": ("São Tomé and Príncipe", "Africa"), "RE": ("Réunion", "Africa"),
+    "EG": ("Egypt", "Africa"), "IQ": ("Iraq", "Asia"), "LB": ("Lebanon", "Asia"),
+    "OM": ("Oman", "Asia"),
+})
+
+CLUES += [
+    # ---------------------------------------------------------------- Gibraltar
+    plate("plate-gi", "GI", 2,
+          {"bg": "#ffffff", "text": "G 1234 A", "left": {"color": EU, "label": "GBZ"}},
+          "Gibraltar plates start with G, then four digits and a letter, with GBZ in the blue "
+          "band on the left.",
+          ["GB", "ES", "MT"],
+          "UK plates read like AB12 CDE; Spanish ones are four digits and three letters."),
+    script("script-gi-europa", "GI", 2, ["Europa Point"],
+           "Europa Point is the southern tip of Gibraltar, looking across the strait to Africa.",
+           ["ES", "GB", "MT"],
+           "Spain's southern tip is Tarifa (Punta de Tarifa)."),
+    script("script-gi-catalan", "GI", 3, ["Catalan Bay"],
+           "Catalan Bay is a fishing village on the east side of the Rock of Gibraltar; an "
+           "English name with 'Catalan' in it.",
+           ["ES", "MT", "GB"],
+           "In Spain it would be 'Bahía' or 'Cala', never 'Bay'."),
+    script("script-gi-devils", "GI", 3, ["Devil's Tower Road"],
+           "Devil's Tower Road runs along the north face of the Rock, by the border with Spain.",
+           ["GB", "MT", "IE"],
+           "Gibraltar's English signs sit on roads where traffic keeps right, unlike the UK."),
+    script("script-gi-casemates", "GI", 2, ["Grand Casemates Square"],
+           "Grand Casemates Square, inside the old British barracks, is the main square of "
+           "Gibraltar town.",
+           ["MT", "GB", "CY"],
+           "Valletta's main squares are named in Maltese and English, like Pjazza San Ġorġ."),
+    # ---------------------------------------------------------------- Isle of Man
+    plate("plate-im", "IM", 3,
+          {"bg": "#ffffff", "text": "CMN 123", "left": {"color": "#c8102e", "label": "GBM"}},
+          "Manx registrations contain MN (for Mann); the side band is often the red Manx flag "
+          "with GBM, the island's vehicle code.",
+          ["GB", "IE", "JE"],
+          "UK plates follow AB12 CDE; Jersey's start with J."),
+    script("script-im-doolish", "IM", 2, ["Douglas", "Doolish"],
+           "Manx Gaelic names under English ones: Doolish is Douglas, the island's capital.",
+           ["IE", "GB", "JE"],
+           "Irish signs would read Dúglas, with an accent; Manx spelling follows English sounds."),
+    script("script-im-rhumsaa", "IM", 2, ["Ramsey", "Rhumsaa"],
+           "Rhumsaa is the Manx name of Ramsey, the island's northern town; Manx spells with "
+           "doubled vowels like aa and ee.",
+           ["GB", "IE", "FO"],
+           "Scottish Gaelic and Irish do not double vowels; they use accents."),
+    script("script-im-peel", "IM", 3, ["Peel", "Purt ny h-Inshey"],
+           "Purt ny h-Inshey, 'port of the island', is the Manx name of Peel on the west coast.",
+           ["IE", "GB", "JE"],
+           "Irish spelling would use accents like á and í; Manx has none."),
+    script("script-im-castletown", "IM", 3, ["Castletown", "Balley Chashtal"],
+           "Balley Chashtal is Castletown, the old Manx capital; 'balley' is the Manx word for "
+           "town, where Irish writes 'baile'.",
+           ["IE", "GB", "JE"],
+           "Irish names begin Baile, not Balley."),
+    # ---------------------------------------------------------------- Jersey
+    plate("plate-je", "JE", 2, {"bg": "#ffffff", "text": "J 12345"},
+          "Jersey plates are a J followed by digits only.",
+          ["GB", "IM", "GI"],
+          "Guernsey's plates are digits alone; UK plates follow AB12 CDE."),
+    script("script-je-helier", "JE", 1, ["St Helier"],
+           "St Helier is Jersey's capital and its largest parish.",
+           ["GB", "FR", "IM"],
+           "Guernsey's capital is St Peter Port."),
+    script("script-je-brelade", "JE", 2, ["St Brelade's Bay"],
+           "St Brelade is a Jersey parish on the island's south-west corner, with its long bay.",
+           ["GB", "FR", "IM"],
+           "French places would be written Saint-Brélade, with a hyphen."),
+    script("script-je-grouville", "JE", 3, ["Parish of Grouville"],
+           "Grouville is one of Jersey's twelve parishes, on the island's east coast.",
+           ["FR", "GB", "IM"],
+           "Guernsey's parishes include Castel, Vale and Torteval, but not Grouville."),
+    script("script-je-orgueil", "JE", 2, ["Mont Orgueil"],
+           "Mont Orgueil is the castle above Gorey harbour on Jersey's east coast.",
+           ["FR", "GB", "IM"],
+           "Guernsey's harbour castle is Castle Cornet."),
+    # ---------------------------------------------------------------- Liechtenstein
+    plate("plate-li", "LI", 1,
+          {"bg": "#111418", "text": "FL 12345", "textColor": "#ffffff"},
+          "Liechtenstein plates are black with white letters and start with FL.",
+          ["CH", "AT", "DE"],
+          "Swiss plates are white with black letters and a canton code like ZH."),
+    script("script-li-vaduz", "LI", 1, ["Vaduz"],
+           "Vaduz is the capital of Liechtenstein, on the Rhine across from Switzerland.",
+           ["CH", "AT", "LU"],
+           "Switzerland's capital is Bern; Austria's Vorarlberg towns are Feldkirch and Bregenz."),
+    script("script-li-schaan", "LI", 2, ["Schaan"],
+           "Schaan, just north of Vaduz, is Liechtenstein's largest town.",
+           ["CH", "AT", "DE"],
+           "Across the Rhine, Swiss towns are Buchs and Sargans."),
+    script("script-li-triesenberg", "LI", 2, ["Triesenberg"],
+           "Triesenberg is the Liechtenstein village on the hillside above Vaduz and Triesen.",
+           ["CH", "AT", "DE"],
+           "Austrian mountain villages nearby are in the Montafon or Walgau."),
+    script("script-li-balzers", "LI", 3, ["Balzers"],
+           "Balzers, under Gutenberg Castle, is Liechtenstein's southernmost village.",
+           ["CH", "AT", "DE"],
+           "Switzerland's town over the border to the south is Maienfeld."),
+    # ---------------------------------------------------------------- Monaco
+    plate("plate-mc", "MC", 2,
+          {"bg": "#ffffff", "text": "A123", "textColor": "#1c3f94"},
+          "Monaco plates are short and white, with blue characters and the princely coat of "
+          "arms.",
+          ["FR", "IT", "BE"],
+          "French plates have black letters and blue strips at both ends; Belgian letters are red."),
+    script("script-mc-montecarlo", "MC", 1, ["Monte-Carlo"],
+           "Monte-Carlo is the district of Monaco around the casino.",
+           ["FR", "IT", "SM"],
+           "Nice and Menton next door are French."),
+    script("script-mc-monacoville", "MC", 2, ["Monaco-Ville"],
+           "Monaco-Ville is the old town on the Rock of Monaco, around the Prince's Palace.",
+           ["FR", "IT", "SM"],
+           "France's border towns next door are Beausoleil and Cap-d'Ail."),
+    script("script-mc-larvotto", "MC", 2, ["Plage du Larvotto"],
+           "Larvotto is Monaco's public beach, at the eastern end of Monte-Carlo.",
+           ["FR", "IT", "BE"],
+           "The French beaches next door belong to Roquebrune-Cap-Martin."),
+    script("script-mc-grace", "MC", 2, ["Avenue Princesse Grace"],
+           "Monaco's seafront avenue is named after Princess Grace, the American-born wife of "
+           "Prince Rainier III.",
+           ["FR", "IT", "US"],
+           "The French Riviera's seafronts next door have names like Promenade des Anglais."),
+    # ---------------------------------------------------------------- San Marino
+    script("script-sm-rsm", "SM", 1, ["Repubblica di San Marino"],
+           "Italian words naming San Marino: the small republic entirely inside Italy.",
+           ["IT", "MC", "CH"],
+           "Italian signs say Repubblica Italiana, or just the town name."),
+    script("script-sm-borgo", "SM", 2, ["Borgo Maggiore"],
+           "Borgo Maggiore is the market town of San Marino at the foot of Monte Titano.",
+           ["IT", "MC", "CH"],
+           "Not an Italian comune; Italian towns near the border are Rimini and Novafeltria."),
+    script("script-sm-domagnano", "SM", 3, ["Domagnano"],
+           "Domagnano is one of San Marino's nine castelli (municipalities).",
+           ["IT", "MC", "CH"],
+           "Not an Italian comune; the Italian towns around the border are in Rimini province."),
+    script("script-sm-faetano", "SM", 3, ["Castello di Faetano"],
+           "San Marino's nine municipalities are called castelli; Faetano is one of them.",
+           ["IT", "MC", "CH"],
+           "Italian municipalities are called 'comune'."),
+    script("script-sm-montegiardino", "SM", 3, ["Montegiardino"],
+           "Montegiardino is San Marino's smallest castello, in the south of the republic.",
+           ["IT", "MC", "CH"],
+           "Not an Italian comune: Montegiardino is a San Marino castello."),
+    # ---------------------------------------------------------------- Svalbard
+    sign("sign-sj-bear", "SJ", 2,
+         {"shape": "rect", "bg": "#ffffff", "border": "#15191b", "fg": "#15191b",
+          "rows": [{"text": "Gjelder hele", "size": 40}, {"text": "Svalbard", "size": 46}]},
+         "This plate sits under the triangle with a polar bear outside Longyearbyen: the bear "
+         "warning applies to all of Svalbard.",
+         ["NO", "IS", "GL"],
+         "Mainland Norway's triangles show moose and reindeer, not polar bears."),
+    script("script-sj-longyearbyen", "SJ", 1, ["Longyearbyen"],
+           "Longyearbyen, named after an American mine owner, is Svalbard's main town.",
+           ["NO", "GL", "IS"],
+           "Greenland's towns have Greenlandic names like Nuuk and Sisimiut."),
+    script("script-sj-nyalesund", "SJ", 2, ["Ny-Ålesund"],
+           "Ny-Ålesund is Svalbard's research settlement, one of the northernmost in the world.",
+           ["NO", "GL", "IS"],
+           "Mainland Norway has Ålesund; 'Ny-' (new) is the Svalbard mining town."),
+    script("script-sj-barentsburg", "SJ", 2, ["Баренцбург"],
+           "Barentsburg, written in Russian, is the Russian mining settlement on Svalbard.",
+           ["RU", "NO", "UA"],
+           "There is no Barentsburg in Russia itself; the Barents Sea coast towns are Murmansk "
+           "and Teriberka."),
+    script("script-sj-adventdalen", "SJ", 3, ["Adventdalen"],
+           "Adventdalen is the wide valley just east of Longyearbyen, on Svalbard.",
+           ["NO", "IS", "GL"],
+           "Mainland Norwegian valleys end in -dalen too, but Advent is Svalbard's."),
+    # ---------------------------------------------------------------- Botswana (5th with plate-bw)
+    script("script-bw-gaborone", "BW", 1, ["Gaborone City Council"],
+           "Gaborone is the capital of Botswana.",
+           ["ZA", "NA", "SZ"],
+           "South Africa's cities are 'Metropolitan Municipality'; Namibia's capital is Windhoek."),
+    script("script-bw-molepolole", "BW", 2, ["Molepolole"],
+           "Molepolole is a large Setswana village north-west of Gaborone.",
+           ["ZA", "NA", "LS"],
+           "Setswana is also spoken in South Africa's North West, but Molepolole is in Botswana."),
+    script("script-bw-mahalapye", "BW", 2, ["Mahalapye"],
+           "Mahalapye is on Botswana's A1 road between Gaborone and Francistown.",
+           ["ZA", "NA", "SZ"],
+           "Not a South African town; the A1 is Botswana's main north-south road."),
+    script("script-bw-francistown", "BW", 2, ["Francistown"],
+           "Francistown, Botswana's second city, sits near the border with Zimbabwe.",
+           ["ZA", "NA", "KE"],
+           "Not in South Africa; Francistown is in north-east Botswana."),
+    # ---------------------------------------------------------------- Eswatini (5th with script-sz-umbuso)
+    script("script-sz-mbabane", "SZ", 1, ["Mbabane"],
+           "Mbabane is the capital of Eswatini.",
+           ["ZA", "BW", "LS"],
+           "Lesotho's capital is Maseru; Botswana's is Gaborone."),
+    script("script-sz-manzini", "SZ", 2, ["Manzini"],
+           "Manzini is Eswatini's largest town, in the middle of the country.",
+           ["ZA", "BW", "LS"],
+           "Not a South African town; Manzini is between Mbabane and Siteki."),
+    script("script-sz-siteki", "SZ", 3, ["Siteki"],
+           "Siteki is a town on the Lubombo plateau in eastern Eswatini.",
+           ["ZA", "BW", "LS"],
+           "Not South African; across the mountains to the east is Mozambique."),
+    script("script-sz-matsapha", "SZ", 3, ["Matsapha"],
+           "Matsapha is Eswatini's industrial town between Mbabane and Manzini.",
+           ["ZA", "BW", "LS"],
+           "Not South African; Matsapha lies between Mbabane and Manzini."),
+    # ---------------------------------------------------------------- Lesotho
+    script("script-ls-maseru", "LS", 1, ["Maseru"],
+           "Maseru is the capital of Lesotho, on the border river with South Africa.",
+           ["ZA", "SZ", "BW"],
+           "Eswatini's capital is Mbabane; Botswana's is Gaborone."),
+    script("script-ls-mohales", "LS", 2, ["Mohale's Hoek"],
+           "Mohale's Hoek is a district town in southern Lesotho.",
+           ["ZA", "SZ", "NA"],
+           "'Hoek' sounds Afrikaans, but Mohale was a Basotho chief: the town is in Lesotho."),
+    script("script-ls-qachas", "LS", 2, ["Qacha's Nek"],
+           "Qacha's Nek is a district town on Lesotho's south-eastern border.",
+           ["ZA", "SZ", "BW"],
+           "Not South African; the border post leads to the Eastern Cape."),
+    script("script-ls-teyateyaneng", "LS", 3, ["Teyateyaneng"],
+           "Teyateyaneng, north of Maseru, is the capital of Lesotho's Berea district.",
+           ["ZA", "SZ", "BW"],
+           "Sesotho is also spoken in South Africa's Free State, but this town is in Lesotho."),
+    script("script-ls-moshoeshoe", "LS", 3, ["Moshoeshoe I", "International Airport"],
+           "Lesotho spells its founding king Moshoeshoe, with 'oe'; its airport near Maseru is "
+           "named after him.",
+           ["ZA", "SZ", "BW"],
+           "South African Sesotho spells the name Moshweshwe, with 'w'."),
+    # ---------------------------------------------------------------- Mali
+    script("script-ml-bamako", "ML", 1, ["District de Bamako"],
+           "Bamako is the capital of Mali, on the Niger river.",
+           ["SN", "GH", "NG"],
+           "Senegal's capital is Dakar."),
+    script("script-ml-segou", "ML", 2, ["Ségou"],
+           "Ségou is a Malian city on the Niger downstream from Bamako.",
+           ["SN", "TN", "GH"],
+           "Senegal's inland towns are names like Thiès and Kaolack."),
+    script("script-ml-sikasso", "ML", 2, ["Sikasso"],
+           "Sikasso is the main town of southern Mali, near Burkina Faso and Côte d'Ivoire.",
+           ["SN", "GH", "NG"],
+           "Not in Senegal; Sikasso is in Mali's far south."),
+    script("script-ml-koulikoro", "ML", 3, ["Koulikoro"],
+           "Koulikoro is a Malian town on the Niger, just downstream from Bamako.",
+           ["SN", "GH", "NG"],
+           "Not in Senegal; Koulikoro gives its name to a Malian region."),
+    script("script-ml-mopti", "ML", 2, ["Mopti"],
+           "Mopti is Mali's river port where the Bani meets the Niger.",
+           ["SN", "GH", "NG"],
+           "Not in Senegal; Mopti is in central Mali."),
+    # ---------------------------------------------------------------- São Tomé and Príncipe
+    script("script-st-stp", "ST", 1, ["República Democrática", "de São Tomé e Príncipe"],
+           "Portuguese words naming São Tomé and Príncipe, the island state in the Gulf of "
+           "Guinea.",
+           ["PT", "BR", "GH"],
+           "Portugal and Brazil sign as República Portuguesa and Brasil."),
+    script("script-st-mezochi", "ST", 2, ["Distrito de Mé-Zóchi"],
+           "Mé-Zóchi is a district of São Tomé island, inland from the capital.",
+           ["PT", "BR", "MG"],
+           "Portugal's divisions are concelhos and freguesias; Brazil's are municípios."),
+    script("script-st-lobata", "ST", 3, ["Distrito de Lobata"],
+           "Lobata is a district on the north coast of São Tomé island.",
+           ["PT", "BR", "MG"],
+           "Portugal's divisions are concelhos and freguesias; Brazil's are municípios."),
+    script("script-st-lemba", "ST", 3, ["Distrito de Lembá"],
+           "Lembá is the district on São Tomé island's rainy west coast.",
+           ["PT", "BR", "MG"],
+           "Portugal's divisions are concelhos and freguesias; Brazil's are municípios."),
+    script("script-st-caogrande", "ST", 2, ["Pico Cão Grande"],
+           "Pico Cão Grande, a needle of volcanic rock, rises from the forest in southern São "
+           "Tomé.",
+           ["PT", "BR", "MG"],
+           "Cão Grande (big dog) is São Tomé's own peak; no Portuguese or Brazilian one has the name."),
+    # ---------------------------------------------------------------- Réunion
+    plate("plate-re", "RE", 2,
+          {"bg": "#ffffff", "text": "AB-123-CD", "left": {"color": EU, "label": "F", "eu": True},
+           "right": {"color": EU, "label": "974"}},
+          "A French plate with 974 in the right-hand strip: the department number of Réunion.",
+          ["FR", "MG", "BE"],
+          "Mainland French departments are two digits (75, 13); overseas ones have three, 97x."),
+    script("script-re-cilaos", "RE", 2, ["Cilaos"],
+           "Cilaos is the mountain village in one of Réunion's three volcanic cirques.",
+           ["FR", "MG", "BE"],
+           "Not a French mainland commune; Cilaos is at the end of Réunion's road of 400 bends."),
+    script("script-re-salazie", "RE", 2, ["Salazie"],
+           "Salazie is Réunion's green, rainy cirque on the east side of the island.",
+           ["FR", "MG", "BE"],
+           "Not a French mainland commune; Salazie is in Réunion's interior."),
+    script("script-re-tamarins", "RE", 3, ["Route des Tamarins"],
+           "The Route des Tamarins is Réunion's expressway along the hills of the west coast.",
+           ["FR", "MG", "BE"],
+           "Mainland France numbers its expressways (A or N); this named road is Réunion's."),
+    script("script-re-tampon", "RE", 2, ["Le Tampon"],
+           "Le Tampon is a town in Réunion's southern highlands, above Saint-Pierre.",
+           ["FR", "MG", "BE"],
+           "Not a commune of mainland France; Le Tampon is on the road to the volcano."),
+    # ---------------------------------------------------------------- Egypt
+    plate("plate-eg", "EG", 2,
+          {"bg": "#ffffff", "text": "ب ص ١٢٣", "top": {"color": "#6aa9de", "label": "EGYPT  مصر"}},
+          "Egyptian plates have a coloured band at the top (light blue for private cars) reading "
+          "EGYPT and مصر, over Arabic letters and digits.",
+          ["JO", "AE", "TN"],
+          "Jordan's plates are digits only; UAE plates name the emirate."),
+    script("script-eg-cairo", "EG", 1, ["القاهرة", "Cairo"],
+           "Al-Qahira, Cairo, the capital of Egypt.",
+           ["JO", "AE", "TN"],
+           "Amman is Jordan's capital, Tunis Tunisia's."),
+    script("script-eg-alex", "EG", 2, ["الإسكندرية", "Alexandria"],
+           "Al-Iskandariyya, Alexandria, Egypt's city on the Mediterranean.",
+           ["JO", "TN", "AE"],
+           "Not in Tunisia: Alexandria is on Egypt's coast west of the Nile delta."),
+    script("script-eg-aswan", "EG", 2, ["أسوان", "Aswan"],
+           "Aswan, on the Nile in the far south of Egypt, by the High Dam.",
+           ["JO", "TN", "AE"],
+           "Not in Jordan or Tunisia: Aswan is upstream on Egypt's Nile."),
+    script("script-eg-luxor", "EG", 2, ["الأقصر", "Luxor"],
+           "Al-Uqsur, Luxor, the Nile city of ancient Thebes in Upper Egypt.",
+           ["JO", "TN", "AE"],
+           "Not in Jordan or Tunisia: Luxor is on Egypt's Nile."),
+    # ---------------------------------------------------------------- Iraq (Kurdistan Region)
+    script("script-iq-hewler", "IQ", 2, ["هەولێر", "Erbil"],
+           "Kurdish (Sorani) in Arabic letters, with ێ and ە that Arabic lacks: Hewlêr, the "
+           "Kurdish name of Erbil, capital of Iraq's Kurdistan Region.",
+           ["TR", "JO", "AE"],
+           "Turkey writes Kurdish in Latin letters, and Iran's signs are in Persian."),
+    script("script-iq-slemani", "IQ", 2, ["سلێمانی", "Sulaymaniyah"],
+           "Slêmanî, Sulaymaniyah: a city in Iraqi Kurdistan, written with the Kurdish letter ێ.",
+           ["TR", "JO", "AE"],
+           "Arabic would write السليمانية; the ێ is Kurdish."),
+    script("script-iq-duhok", "IQ", 3, ["دهۆک", "Duhok"],
+           "Duhok, in the north of Iraqi Kurdistan; ۆ (a 'w' with a hat) is a Kurdish letter.",
+           ["TR", "JO", "AE"],
+           "Arabic writes Dahuk as دهوك, without the hat."),
+    script("script-iq-krg", "IQ", 2, ["هەرێمی کوردستان", "Kurdistan Region"],
+           "'Herêmî Kurdistan', the Kurdistan Region: the self-governing north of Iraq.",
+           ["TR", "JO", "AE"],
+           "Turkey's Kurdish areas have no regional government or Kurdish-script signs."),
+    script("script-iq-baghdad", "IQ", 1, ["بغداد", "Baghdad"],
+           "Baghdad, the capital of Iraq, on Arabic and English signs.",
+           ["JO", "AE", "QA"],
+           "Jordan's capital is Amman; Qatar's is Doha."),
+    # ---------------------------------------------------------------- Lebanon
+    script("script-lb-beyrouth", "LB", 1, ["بيروت", "Beyrouth"],
+           "Beirut written the French way, Beyrouth, under Arabic: Lebanese signs often pair "
+           "Arabic with French.",
+           ["JO", "TN", "IL"],
+           "Jordan pairs Arabic with English; Tunisia's capital is Tunis."),
+    script("script-lb-jounieh", "LB", 2, ["جونيه", "Jounieh"],
+           "Jounieh is the Lebanese coastal city on the bay north of Beirut.",
+           ["JO", "TN", "IL"],
+           "Not Jordanian or Israeli: Jounieh is on Lebanon's coast."),
+    script("script-lb-zahle", "LB", 2, ["زحلة", "Zahlé"],
+           "Zahlé, with a French accent on the e, is the main town of Lebanon's Bekaa valley.",
+           ["JO", "TN", "IL"],
+           "Not in Tunisia: Zahlé is in eastern Lebanon."),
+    script("script-lb-jbeil", "LB", 2, ["جبيل", "Jbeil"],
+           "Jbeil is the Arabic name of Byblos, the ancient port north of Beirut.",
+           ["JO", "IL", "TN"],
+           "Israel's ancient ports are Jaffa and Caesarea."),
+    script("script-lb-baabda", "LB", 3, ["بعبدا", "Baabda"],
+           "Baabda, in the hills above Beirut, is home to Lebanon's presidential palace.",
+           ["JO", "IL", "TN"],
+           "Not Jordanian: Baabda is a Lebanese district town."),
+    # ---------------------------------------------------------------- Oman
+    script("script-om-muscat", "OM", 1, ["مسقط", "Muscat"],
+           "Muscat is the capital of Oman.",
+           ["AE", "QA", "JO"],
+           "Doha is Qatar's capital, Abu Dhabi the UAE's."),
+    script("script-om-nizwa", "OM", 2, ["نزوى", "Nizwa"],
+           "Nizwa, with its round fort, is the old capital of Oman's interior.",
+           ["AE", "QA", "JO"],
+           "Not in the UAE: Nizwa is in Oman's mountains, south-west of Muscat."),
+    script("script-om-salalah", "OM", 2, ["صلالة", "Salalah"],
+           "Salalah is the city of Oman's far south, in Dhofar.",
+           ["AE", "QA", "JO"],
+           "Not in the UAE or Qatar: Salalah is near Yemen."),
+    script("script-om-sohar", "OM", 2, ["صحار", "Sohar"],
+           "Sohar is Oman's port city on the Batinah coast north-west of Muscat.",
+           ["AE", "QA", "JO"],
+           "Not in the UAE: Sohar is south of the border, on Oman's coast."),
+    script("script-om-qaboos", "OM", 2, ["شارع السلطان قابوس", "Sultan Qaboos Street"],
+           "Sultan Qaboos Street is Muscat's main road, named after the sultan who ruled Oman "
+           "from 1970 to 2020.",
+           ["AE", "QA", "JO"],
+           "UAE roads honour Sheikh Zayed; Qatar's honour its emirs."),
+]
+
+
+# ==================================================================== data clues
+# Web domains on shop signs, phone numbers on billboards and prices on boards: GeoGuessr
+# players read all three. Domains and calling codes come from content/data/countries.json
+# (world-countries, ODbL); second-level domains, area codes and currency signs are written
+# here. A domain, code or sign shared by two countries in the game is left out.
+
+COUNTRY_DATA = json.loads((HERE / "data" / "countries.json").read_text())
+
+# the ending local businesses actually use, where it is not the bare country domain
+DOMAIN = {
+    "GB": ".co.uk", "AU": ".com.au", "NZ": ".co.nz", "ZA": ".co.za", "JP": ".co.jp",
+    "KR": ".co.kr", "BR": ".com.br", "AR": ".com.ar", "MX": ".com.mx", "CO": ".com.co",
+    "PE": ".com.pe", "EC": ".com.ec", "BO": ".com.bo", "UY": ".com.uy", "TR": ".com.tr",
+    "TW": ".com.tw", "MY": ".com.my", "SG": ".com.sg", "PH": ".com.ph", "ID": ".co.id",
+    "TH": ".co.th", "BD": ".com.bd", "PK": ".com.pk", "NP": ".com.np", "KE": ".co.ke",
+    "UG": ".co.ug", "TZ": ".co.tz", "NG": ".com.ng", "GH": ".com.gh", "IL": ".co.il",
+    "EG": ".com.eg", "LB": ".com.lb", "KH": ".com.kh", "GT": ".com.gt", "PA": ".com.pa",
+    "CR": ".co.cr", "DO": ".com.do", "LS": ".co.ls", "SZ": ".co.sz", "BW": ".co.bw",
+    "NA": ".com.na", "MT": ".com.mt", "CY": ".com.cy", "MO": ".com.mo", "UA": ".com.ua",
+    "IN": ".co.in", "CN": ".com.cn",
+}
+# country domains rarely seen on local signs (.com or the parent country's domain is used),
+# or sold worldwide as vanity endings
+NO_DOMAIN = {"US", "SJ", "PM", "MQ", "RE", "GU", "MP", "AS", "VI", "PR", "CW", "ME", "ML",
+             "ST", "FK", "CX", "CC", "CO"} - {"CO"}
+
+# calling code, with the area code where countries share one
+PHONE = {
+    "US": "+1 212", "CA": "+1 416", "DO": "+1 809", "PR": "+1 787", "VI": "+1 340",
+    "GU": "+1 671", "MP": "+1 670", "AS": "+1 684", "BM": "+1 441",
+    "RU": "+7 495", "KZ": "+7 727", "GB": "+44 20", "IM": "+44 1624", "JE": "+44 1534",
+    "NO": "+47 22", "SJ": "+47 79",
+}
+AREA_NOTE = {
+    "US": "212 is New York City; plenty of other US area codes exist, but +1 with a US city's code is the US.",
+    "CA": "416 is Toronto.", "DO": "809 (and 829, 849) is the Dominican Republic.",
+    "PR": "787 (and 939) is Puerto Rico.", "VI": "340 is the US Virgin Islands.",
+    "GU": "671 is Guam.", "MP": "670 is the Northern Mariana Islands.",
+    "AS": "684 is American Samoa.", "BM": "441 is Bermuda.",
+    "RU": "495 is Moscow.", "KZ": "Kazakh numbers start +7 7 (727 is Almaty).",
+    "GB": "20 is London.", "IM": "1624 is the Isle of Man.", "JE": "1534 is Jersey.",
+    "NO": "22 is Oslo.", "SJ": "79 is Svalbard.",
+}
+
+# (price as written, note); only signs no other country in the game writes
+CURRENCY = {
+    "BG": ("12,49 лв", "Bulgaria priced in leva (лв) until it took up the euro in 2026, so Street View shows лв."),
+    "CZ": ("129 Kč", "Kč (koruna) is Czech."),
+    "PL": ("24,99 zł", "zł (złoty) is Polish."),
+    "HU": ("1 290 Ft", "Ft (forint) is Hungarian."),
+    "RO": ("19,90 lei", "Lei is Romanian (Moldova also writes lei, but is not in the game)."),
+    "HR": ("49,99 kn", "kn (kuna) was Croatia's currency until the euro in 2023, so most coverage shows kn."),
+    "RS": ("1.290 дин", "дин (dinar) in Cyrillic is Serbian."),
+    "MK": ("590 ден", "ден (denar) is North Macedonian."),
+    "AL": ("1 200 lekë", "Lekë is Albanian."),
+    "UA": ("89 ₴", "₴ (hryvnia) is Ukrainian."),
+    "RU": ("199 ₽", "₽ (rouble) is Russian."),
+    "KZ": ("1 490 ₸", "₸ (tenge) is Kazakh."),
+    "KG": ("250 сом", "сом in Cyrillic is Kyrgyz som."),
+    "MN": ("5 000 ₮", "₮ (tögrög) is Mongolian."),
+    "TR": ("₺49,90", "₺ (lira) is Turkish."),
+    "IL": ("29.90 ₪", "₪ (shekel) is Israeli."),
+    "IN": ("₹ 499", "₹ (rupee) is Indian."),
+    "BD": ("৳ 250", "৳ (taka) is Bangladeshi."),
+    "BT": ("Nu. 150", "Nu. (ngultrum) is Bhutanese."),
+    "TH": ("฿ 89", "฿ (baht) is Thai."),
+    "VN": ("45.000 ₫", "₫ (đồng) is Vietnamese."),
+    "LA": ("25 000 ₭", "₭ (kip) is Lao."),
+    "KH": ("4 000 ៛", "៛ (riel) is Cambodian."),
+    "MY": ("RM 12.90", "RM (ringgit) is Malaysian."),
+    "ID": ("Rp 15.000", "Rp (rupiah) is Indonesian."),
+    "PH": ("₱ 199", "₱ (peso) is Philippine."),
+    "SG": ("S$ 4.50", "S$ is the Singapore dollar."),
+    "TW": ("NT$ 120", "NT$ is the New Taiwan dollar."),
+    "JP": ("980円", "円 (yen) after the price is Japanese; China writes 元."),
+    "CN": ("38元", "元 (yuan) after the price is Chinese; Japan writes 円."),
+    "KR": ("12,000원", "원 (won) is Korean."),
+    "ZA": ("R 19.99", "R before the price is the South African rand."),
+    "NA": ("N$ 19.99", "N$ is the Namibian dollar."),
+    "KE": ("KSh 250", "KSh is the Kenyan shilling."),
+    "UG": ("USh 5,000", "USh is the Ugandan shilling."),
+    "TZ": ("TSh 2,000", "TSh is the Tanzanian shilling."),
+    "RW": ("1,500 FRw", "FRw is the Rwandan franc."),
+    "GH": ("GH₵ 25", "GH₵ (cedi) is Ghanaian."),
+    "NG": ("₦ 1,500", "₦ (naira) is Nigerian."),
+    "MG": ("5 000 Ar", "Ar (ariary) is Malagasy."),
+    "TN": ("2,500 DT", "DT (dinar) is Tunisian."),
+    "BR": ("R$ 19,90", "R$ (real) is Brazilian."),
+    "UY": ("$U 290", "$U is the Uruguayan peso."),
+    "PE": ("S/ 15.90", "S/ (sol) is Peruvian."),
+    "BO": ("Bs 25", "Bs (boliviano) is Bolivian."),
+    "GT": ("Q 49.99", "Q (quetzal) is Guatemalan."),
+    "CR": ("₡ 2 500", "₡ (colón) is Costa Rican."),
+    "DO": ("RD$ 350", "RD$ is the Dominican peso."),
+    "AE": ("AED 25", "AED (dirham) is the UAE's."),
+    "QA": ("QR 25", "QR (riyal) is Qatari."),
+    "MO": ("MOP 35", "MOP (pataca) is Macau's."),
+}
+
+
+def data_clues() -> list:
+    out = []
+    in_game = set(COUNTRIES)
+    # domains
+    endings = {}
+    for cc in sorted(in_game - NO_DOMAIN):
+        tld = DOMAIN.get(cc) or (COUNTRY_DATA.get(cc, {}).get("facts", {}).get("tld") or [None])[0]
+        if tld:
+            endings[cc] = tld
+    last = {}
+    for cc, e in endings.items():
+        last.setdefault(e.split(".")[-1], []).append(cc)
+    for cc, e in sorted(endings.items()):
+        if len(last[e.split(".")[-1]]) > 1:
+            continue
+        name = COUNTRIES[cc][0]
+        out.append(dict(id=f"domain-{cc.lower()}", type="domain", country=cc, difficulty=1,
+                        visual={"kind": "domain", "url": f"www.roadstop{e}"},
+                        tip=f"Web addresses ending {e} are {name}'s: read shop signs, vans and billboards.",
+                        confuse="Big brands use .com everywhere; only local businesses show the country ending.",
+                        distractors=[]))
+    # phone numbers
+    codes = {}
+    for cc in sorted(in_game):
+        code = PHONE.get(cc) or COUNTRY_DATA.get(cc, {}).get("facts", {}).get("calling_code")
+        if code:
+            codes[cc] = code
+    seen = {}
+    for cc, code in codes.items():
+        seen.setdefault(code, []).append(cc)
+    for cc, code in sorted(codes.items()):
+        if len(seen[code]) > 1:
+            continue
+        name = COUNTRIES[cc][0]
+        note = AREA_NOTE.get(cc, "")
+        out.append(dict(id=f"phone-{cc.lower()}", type="phone", country=cc, difficulty=3,
+                        visual={"kind": "phone", "number": f"{code} 123 4567"},
+                        tip=f"{code.split()[0]} is {name}'s calling code. {note}".strip(),
+                        confuse="Numbers on billboards often leave the code out; look for it on van and shop signs.",
+                        distractors=[]))
+    for cc, (price, note) in sorted(CURRENCY.items()):
+        if cc not in in_game:
+            continue
+        out.append(dict(id=f"currency-{cc.lower()}", type="currency", country=cc, difficulty=2,
+                        visual={"kind": "currency", "price": price},
+                        tip=f"{note} Look for prices on market stalls, menus and fuel boards.",
+                        confuse="Euro, dollar and pound prices fit many countries; local signs like this one fit one.",
+                        distractors=[]))
+    # wrong options: the nearest countries in the game by position
+    import math
+    def dist(a, b):
+        A, B = COUNTRY_DATA.get(a), COUNTRY_DATA.get(b)
+        if not A or not B or A.get("lat") is None or B.get("lat") is None:
+            return 1e9
+        la1, lo1, la2, lo2 = map(math.radians, (A["lat"], A["lon"], B["lat"], B["lon"]))
+        return math.acos(min(1, math.sin(la1) * math.sin(la2) + math.cos(la1) * math.cos(la2) * math.cos(lo1 - lo2)))
+    for c in out:
+        near = sorted((x for x in sorted(in_game) if x != c["country"]), key=lambda x: dist(c["country"], x))
+        c["distractors"] = near[:3]
+    return out
+
+
+CLUES += data_clues()
+
+CLUES += [
+    # ================================================================ Utility poles (photos)
+    dict(id="pole-jp-sleeve", type="pole", country="JP", difficulty=1,
+         visual={"kind": "photo", "src": "photos/pole-jp-sleeve.jpg", "credit": "Mti",
+                 "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Shigeru_Mizuki_Road_No,4.JPG"},
+         tip="Japanese utility poles are grey concrete, busy with wires and boxes, and many wear "
+             "yellow-and-black stripes near their foot.",
+         confuse="South Korean and Taiwanese poles are also grey concrete, but the striped band "
+                 "at the foot is the Japanese giveaway.",
+         distractors=["KR", "TW", "TH"]),
+    dict(id="pole-au-stobie", type="pole", country="AU", difficulty=2,
+         visual={"kind": "photo", "src": "photos/pole-au-stobie.jpg", "credit": "Nick-D",
+                 "license": "CC BY-SA 4.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Stobie_Pole_in_Norwood_September_2025.jpg"},
+         tip="A Stobie pole: two steel I-beams joined by concrete poured between them. They stand "
+             "all over South Australia (Adelaide) and almost nowhere else.",
+         confuse="New Zealand and the rest of Australia use wooden or plain concrete poles, with "
+                 "no steel edges.",
+         distractors=["NZ", "ZA", "US"]),
+    dict(id="pole-hu-holes", type="pole", country="HU", difficulty=2,
+         visual={"kind": "photo", "src": "photos/pole-hu-holes.jpg", "credit": "Globetrotter19",
+                 "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Villanyszerelés_a_81-es_főút_mentén,_2019_Ászár.jpg"},
+         tip="Hungary's grey concrete poles have a column of oval holes running up most of their "
+             "length, so you can see through them.",
+         confuse="Slovakia, Austria and Croatia mostly use solid concrete or wooden poles; western "
+                 "Romania has some holed poles too, but nowhere are they as common as in Hungary.",
+         distractors=["RO", "SK", "PL"]),
+    # ================================================================ bollards: Commons photos
+    dict(id="bollard-de", type="bollard", country="DE", difficulty=2,
+         visual={"kind": "photo", "src": "photos/bollard-de.jpg", "credit": "UuMUfQ", "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Lauterbach_Rudlos_Delineator_Integrated_Snow_Pole_in.png"},
+         tip="German bollards are white with a top that slopes towards the road and a black band, "
+             "cut at the same slant, holding a narrow white reflector.",
+         confuse="Austrian posts have a flat black cap instead of a slanted band; Polish ones have "
+                 "a red band.",
+         distractors=["AT", "PL", "NL"]),
+    dict(id="bollard-at", type="bollard", country="AT", difficulty=2,
+         visual={"kind": "photo", "src": "photos/bollard-at.jpg", "credit": "Karl Gruber", "license": "CC BY-SA 4.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Leitpflock_mit_Schneestange.jpg"},
+         tip="Austrian bollards are white with a short, flat black cap on top and a thin "
+             "reflector strip on the white body below it.",
+         confuse="German bollards have a slanted top and their reflector sits inside a black band.",
+         distractors=["DE", "CH", "SI"]),
+    dict(id="bollard-pl", type="bollard", country="PL", difficulty=2,
+         visual={"kind": "photo", "src": "photos/bollard-pl.jpg", "credit": "Julo", "license": "Public domain",
+                 "source": "https://commons.wikimedia.org/wiki/File:Droga933-Oswiecim-Chrzanow90.0km.jpg"},
+         tip="Polish bollards are white with a red band near the top holding a red reflector; "
+             "many also carry the road number and kilometre painted on them.",
+         confuse="German, Czech and Slovak bollards are also white, but their band is black.",
+         distractors=["CZ", "DE", "SK"]),
+    dict(id="bollard-dk", type="bollard", country="DK", difficulty=2,
+         visual={"kind": "photo", "src": "photos/bollard-dk.jpg", "credit": "Villy Fink Isaksen", "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Kantpæl_ved_Løgten.jpg"},
+         tip="Danish bollards are white with a slanted top, a red-orange stripe across it and a "
+             "large yellow reflector below.",
+         confuse="German bollards slope too, but carry a black band with a white reflector.",
+         distractors=["DE", "NL", "SE"]),
+    dict(id="bollard-is", type="bollard", country="IS", difficulty=1,
+         visual={"kind": "photo", "src": "photos/bollard-is.jpg", "credit": "Szilas", "license": "CC BY 4.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:2014-08-01_Iceland_38.jpg"},
+         tip="Iceland lines its roads with thin yellow posts on both sides; no other European "
+             "country uses yellow bollards like these.",
+         confuse="Norway, Sweden and the Faroes use white or black posts.",
+         distractors=["NO", "FO", "SE"]),
+]
+
+CLUES += [
+    # ================================================================ Americas & Pacific: filling to five types
+    script("script-us-fm", "US", 2, ["Farm to Market Rd 1960", "FM 1960"],
+           "Farm to Market (FM) and Ranch to Market roads are a road class only Texas has, so an "
+           "FM number on a street sign means the United States.",
+           ["CA", "MX", "AU"],
+           "Canada and Australia number rural roads too, but never as Farm to Market roads."),
+    plate("plate-mx-jal", "MX", 2,
+          {"bg": "#ffffff", "text": "JKL-123-A", "header": "JALISCO", "shape": "short"},
+          "Mexican plates are US-sized and carry the name of the issuing state, such as Jalisco, "
+          "with a serial in three groups like ABC-123-D.",
+          ["US", "GT", "CO"],
+          "US plates also name a state, but no US state is called Jalisco."),
+    sign("sign-pr-velocidad", "PR", 2,
+         {"shape": "rect", "bg": "#ffffff", "border": "#15191b",
+          "rows": [{"text": "VELOCIDAD", "size": 30}, {"text": "MAXIMA", "size": 30},
+                   {"text": "45", "size": 64}]},
+         "A US-style white speed sign written in Spanish is Puerto Rico's: the layout is the "
+         "American SPEED LIMIT sign, and the number is in miles per hour.",
+         ["MX", "US", "DO"],
+         "Mexico and the rest of Latin America show speed limits in a red circle, in km/h."),
+    sign("sign-cl-lomo", "CL", 2,
+         {"shape": "rect", "bg": "#ffd200", "border": "#15191b",
+          "rows": [{"text": "LOMO", "size": 44}, {"text": "DE TORO", "size": 44}]},
+         "Chileans call a speed bump a lomo de toro (bull's back), and warning signs say so in "
+         "big black letters.",
+         ["AR", "PE", "BO"],
+         "Argentina says lomo de burro or lomada, Peru rompemuelles, Mexico tope."),
+    plate("plate-do", "DO", 1,
+          {"bg": "#ffffff", "text": "A123456", "header": "REP. DOMINICANA", "shape": "short"},
+          "Dominican plates read REP. DOMINICANA on top, then one letter for the vehicle class "
+          "(A for a car, G for an SUV) and six digits.",
+          ["PR", "GT", "CO"],
+          "Puerto Rico's plates are three letters and three digits under PUERTO RICO; Guatemala's start with P and say GUATEMALA."),
+    plate("plate-cr", "CR", 1,
+          {"bg": "#ffffff", "text": "BCD-123", "header": "COSTA RICA", "textColor": "#1d4fa0",
+           "shape": "short"},
+          "Costa Rican plates are white with blue lettering, COSTA RICA across the top and a "
+          "three-letter, three-digit serial (older ones have six digits).",
+          ["PA", "GT", "MX"],
+          "Panama's plates have two letters and four digits under PANAMÁ; Guatemala's say GUATEMALA."),
+    plate("plate-pa", "PA", 1,
+          {"bg": "#ffffff", "text": "AB1234", "header": "PANAMÁ", "shape": "short"},
+          "Panamanian plates are US-sized with PANAMÁ along the top and, since 2013, two letters "
+          "followed by four digits (older cars keep six digits).",
+          ["CR", "CO", "GT"],
+          "Costa Rica uses three letters and three digits; Colombia's plates are yellow."),
+    plate("plate-vi", "VI", 1,
+          {"bg": "#ffffff", "text": "TCK 123", "header": "U.S. VIRGIN ISLANDS", "shape": "short"},
+          "US Virgin Islands plates say so on top, and the first letter of the serial tells the "
+          "island: T for St Thomas, C for St Croix, J for St John.",
+          ["PR", "US", "GU"],
+          "Puerto Rico's plates name Puerto Rico; Guam's say GUAM."),
+    plate("plate-gu", "GU", 1,
+          {"bg": "#ffffff", "text": "AB 1234", "header": "GUAM", "shape": "short"},
+          "Guam's US-sized plates carry GUAM and the Chamorro slogan Tano Y Chamorro; the "
+          "letters of the serial code the village of registration.",
+          ["MP", "AS", "US"],
+          "Northern Mariana plates greet you with Hafa Adai and the CNMI seal instead."),
+    plate("plate-as", "AS", 1,
+          {"bg": "#ffffff", "text": "1234", "header": "AMERICAN SAMOA", "shape": "short"},
+          "American Samoa's plates show Fatu Rock, the slogan Motu O Fiafiaga and the territory's "
+          "name, with a short serial of just a few digits.",
+          ["GU", "MP", "US"],
+          "Guam and Northern Mariana plates are US-sized too but carry their own names."),
+
+    # ================================================================ fill to five: Africa, Middle East, Asia
+    plate("plate-ph", "PH", 1,
+          {"bg": "#ffffff", "text": "NBC 1234", "header": "PHILIPPINES", "shape": "short"},
+          "Philippine car plates since 2014 are white with PHILIPPINES across the top and three "
+          "letters then four digits.",
+          ["ID", "MY", "TH"],
+          "Indonesian plates start with a region letter before the digits (B 1234 XYZ); Malaysian "
+          "plates are black with white letters."),
+    plate("plate-kg", "KG", 3, {"bg": "#ffffff", "text": "01 123 ABC"},
+          "Kyrgyz plates open with a two-digit region code (01 is Bishkek), then three digits and "
+          "three letters; a small flag and KG sit under the region code.",
+          ["KZ", "RU", "MN"],
+          "Kazakhstan puts the region code at the end (123 ABC 02); Russia starts with a letter."),
+    plate("plate-lb", "LB", 2,
+          {"bg": "#ffffff", "text": "B 123456", "left": {"color": EU, "label": "لبنان"}},
+          "Lebanese plates are white with a blue strip on the left reading لبنان, no EU stars, and "
+          "one Latin letter (B is Beirut) before up to six digits.",
+          ["JO", "TR", "IL"],
+          "Turkey's blue strip says TR; Jordanian plates have no strip and are digits only."),
+    plate("plate-sz", "SZ", 3, {"bg": "#ffffff", "text": "BSD 472 AM"},
+          "Eswatini plates hide SD (for Swaziland) as the second and third letters, and end with a "
+          "region letter: H, L, S or M (Manzini).",
+          ["ZA", "BW", "LS"],
+          "South African and Botswanan plates have no SD inside the letters."),
+    plate("plate-ls", "LS", 3, {"bg": "#ffffff", "text": "A 1234", "textColor": "#1d4fa0"},
+          "Lesotho's private plates are short: one or two letters and four digits, in blue on "
+          "white.",
+          ["ZA", "SZ", "BW"],
+          "South Africa, Eswatini and Botswana print black characters and use longer numbers."),
+    sign("sign-lk-kandy", "LK", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "මහනුවර", "size": 30}, {"text": "கண்டி", "size": 26},
+                   {"text": "Kandy", "size": 30}]},
+         "Sri Lanka's direction signs on A and B roads are green and give every place in three "
+         "scripts: Sinhala, Tamil and English.",
+         ["IN", "BD", "NP"],
+         "India's signs mix English with Hindi or a state script, never Sinhala."),
+    sign("sign-pk-m2", "PK", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "M-2", "size": 44}, {"text": "Islamabad", "size": 30},
+                   {"text": "اسلام آباد", "size": 30}]},
+         "Pakistan's motorways are numbered M-1, M-2 and so on, written with a hyphen, and are "
+         "signed in green with English and Urdu.",
+         ["IN", "BD", "AE"],
+         "India numbers its highways NH 44 and so on; British M roads are signed in blue and in "
+         "English only."),
+]
+
+# Europe: a fifth clue type (drawn signs, a road and a plate)
+CLUES += [
+    road("road-no-buss", "NO", 2,
+         {"side": "right", "centre": "yellow-dashed", "edge": "white-solid", "text": "BUSS"},
+         "A yellow centre line narrows it to Norway or Finland; BUSS, the Scandinavian "
+         "spelling, painted in the bus lane makes it Norway.",
+         ["SE", "FI", "DK"],
+         "Sweden also paints BUSS, but its centre lines are white; Finland's centre lines are "
+         "yellow too, so the word is what tells them apart."),
+    sign("sign-se-blue", "SE", 2,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Göteborg", "size": 40}, {"text": "Borås", "size": 40}]},
+         "Swedish direction signs on main roads are blue with white letters; names with ö and "
+         "å, like Göteborg and Borås, are Swedish.",
+         ["NO", "FI", "DK"],
+         "Norwegian names use ø, not ö; Finnish signs pair a Finnish name with a Swedish one."),
+    sign("sign-fi-bilingual", "FI", 1,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Turku", "size": 44}, {"text": "Åbo", "size": 40}]},
+         "A blue direction sign giving a town's Finnish name with its Swedish name under it is "
+         "Finland, which is officially bilingual.",
+         ["SE", "EE", "NO"],
+         "Swedish signs give only the Swedish name; Estonian names use õ and ä instead."),
+    sign("sign-ee-blue", "EE", 2,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Tartu", "size": 44}, {"text": "Võru", "size": 44}]},
+         "Estonian direction signs on main roads are blue; the letter õ (as in Võru) is used "
+         "only in Estonian here.",
+         ["FI", "LV", "LT"],
+         "Finnish has ä and ö but no õ; Latvian and Lithuanian use other accents (ā, ė, š)."),
+    sign("sign-lv-blue", "LV", 2,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Daugavpils", "size": 40}, {"text": "Rēzekne", "size": 40}]},
+         "Latvian direction signs on main roads are blue; long-vowel bars like ē and ā are the "
+         "Latvian tell.",
+         ["LT", "EE", "PL"],
+         "Lithuanian uses ė (a dot) and ą rather than bars; Estonian has õ and ä."),
+    sign("sign-be-bilingual", "BE", 2,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Bruxelles", "size": 38}, {"text": "Brussel", "size": 38}]},
+         "Blue direction signs naming Brussels in French and Dutch together are Belgian; around "
+         "Brussels both languages share the sign.",
+         ["NL", "FR", "LU"],
+         "The Netherlands writes only Brussel, France only Bruxelles."),
+    sign("sign-pt-viaverde", "PT", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "V", "size": 70}, {"text": "Via Verde", "size": 34}]},
+         "A white V on green marks the Via Verde lanes at Portuguese motorway toll plazas, "
+         "Portugal's electronic toll system.",
+         ["ES", "BR", "IT"],
+         "Spain's toll lanes say Telepeaje or VIA-T, and Italy's Telepass lanes are yellow."),
+    sign("sign-lu-blue", "LU", 3,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Ettelbruck", "size": 38}, {"text": "Diekirch", "size": 38}]},
+         "Luxembourg's motorway signs are blue like France's, but the towns have German-looking "
+         "names such as Ettelbruck and Diekirch.",
+         ["BE", "FR", "DE"],
+         "German motorway signs are blue too, but these two towns are in northern Luxembourg."),
+    sign("sign-ch-green", "CH", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Zürich", "size": 44}, {"text": "Winterthur", "size": 36}]},
+         "Swiss motorway signs are green, and German place names on a green motorway sign mean "
+         "Switzerland.",
+         ["AT", "DE", "IT"],
+         "German and Austrian motorway signs are blue; Italy's are green but Italian."),
+    sign("sign-si-green", "SI", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Ljubljana", "size": 40}, {"text": "Maribor", "size": 40}]},
+         "Slovenian motorway signs are green with white letters; Ljubljana and Maribor are its "
+         "two biggest cities.",
+         ["HR", "AT", "SK"],
+         "Croatia's motorway signs are green too but name Zagreb or Split; Austria's are blue."),
+    sign("sign-sk-green", "SK", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Žilina", "size": 44}, {"text": "Trenčín", "size": 44}]},
+         "Slovak motorway signs are green; ž, č and the long í in Trenčín spell Slovak, and the "
+         "D1 runs from Bratislava past these towns.",
+         ["CZ", "PL", "SI"],
+         "Czech motorway signs look alike but name Czech towns, and Czech writes ř, which Slovak lacks."),
+    sign("sign-by-blue", "BY", 2,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Гродна", "size": 42}, {"text": "Віцебск", "size": 42}]},
+         "Belarusian spelling on a blue direction sign: Гродна ends in -а and Віцебск uses the "
+         "Latin-looking і, where Russian writes Гродно and Витебск.",
+         ["RU", "UA", "KZ"],
+         "Russian has no і; Ukrainian has і but would write Гродно and Вітебськ."),
+    plate("plate-fo", "FO", 2,
+          {"bg": "#ffffff", "text": "AB 123", "left": {"color": EU, "label": "FO"},
+           "frame": EU},
+          "Faroese plates carry FO in a blue band on the left (under a small Faroese flag), with "
+          "no EU stars, and a thin blue border.",
+          ["DK", "IS", "NO"],
+          "Danish plates have EU stars and a red border; Iceland's have IS."),
+]
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"
@@ -2709,6 +3854,25 @@ RETIRED = {
     "script-ch-strasse": "'-strasse' without ß also fits Liechtenstein",
     "script-ca-bienvenue": "French-English welcome signs also fit Cameroon",
 }
+RETIRED.update({
+    "pole-ro-holes": "Romania's holed concrete poles look like Hungary's; the painted foot and "
+                     "yellow plate are not a confirmed Romanian meta",
+})
+
+# Camera cars are now a photo type, but Commons has no openly licensed photo of Kenya's
+# snorkel car or Nigeria's escort car (no "Google Street View camera cars in Kenya/Nigeria"
+# category); the countries Commons does cover only show generic cars, which are no clue.
+RETIRED.update({
+    **{i: "the place names give the answer away; the sign design alone fits several countries"
+       for i in ["sign-se-blue", "sign-ee-blue", "sign-lv-blue", "sign-lu-blue",
+                 "sign-si-green", "sign-sk-green", "sign-by-blue"]},
+    "road-no-buss": "not confirmed that Norwegian bus lanes have BUSS painted in them",
+})
+
+RETIRED.update({
+    "car-ke-snorkel": "car is a photo type; Commons has no open photo of Kenya's snorkel camera car",
+    "car-ng-follow": "car is a photo type; Commons has no open photo of Nigeria's escort car",
+})
 
 
 def build() -> dict:
@@ -2722,15 +3886,37 @@ def build() -> dict:
     if unknown:
         raise SystemExit(f"RETIRED names unknown clues: {sorted(unknown)}")
     retired = []
+    kept: dict[tuple[str, str], str] = {}
     for c in CLUES:
         c = {**c, "prompt": PROMPTS[c["type"]]}
         if c["id"] in RETIRED:
             # kept so answers saved before a clue was retired can still be shown
             retired.append({**c, "retired": RETIRED[c["id"]]})
+        elif (c["country"], c["type"]) in kept:
+            # one clue per type per country: a day never teaches the same thing twice.
+            # The first one written (usually the general lesson) stays.
+            first = kept[(c["country"], c["type"])]
+            retired.append({**c, "retired": f"one clue per type per country; {first} is this country's {c['type']} clue"})
         else:
+            kept[(c["country"], c["type"])] = c["id"]
             clues.append(c)
     validate(countries, clues)
     return {"version": 1, "countries": countries, "clues": clues, "retired": retired}
+
+
+OPEN_LICENCES = {"Public domain", "CC0", "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0",
+                 "CC BY-SA 2.0", "CC BY-SA 2.5", "CC BY-SA 3.0", "CC BY-SA 4.0"}
+
+
+def photo_credits(clues: list) -> str:
+    rows = [c for c in clues if c["visual"]["kind"] == "photo"]
+    out = ["# Photo credits", "", "Clue photos from Wikimedia Commons, resized. Generated by `content/build_content.py`.", "",
+           "| Clue | Photo | Author | Licence |", "|---|---|---|---|"]
+    for c in sorted(rows, key=lambda c: c["id"]):
+        v = c["visual"]
+        name = v["source"].rsplit("File:", 1)[-1].replace("_", " ")
+        out.append(f"| {c['id']} | [{name}]({v['source']}) | {v['credit']} | {v['license']} |")
+    return "\n".join(out) + "\n"
 
 
 def validate(countries: dict, clues: list) -> None:
@@ -2752,6 +3938,25 @@ def validate(countries: dict, clues: list) -> None:
         for field in ("tip", "confuse", "prompt"):
             if not c.get(field, "").strip():
                 problems.append(f"{where}: empty {field}")
+    # photos: an open licence, a credit, the file in web/public, and one medium per type
+    for c in clues:
+        v = c["visual"]
+        if v["kind"] != "photo":
+            continue
+        if v.get("license") not in OPEN_LICENCES:
+            problems.append(f"{c['id']}: licence {v.get('license')!r} is not one we can use")
+        if not v.get("credit", "").strip():
+            problems.append(f"{c['id']}: photo needs a credit")
+        if not str(v.get("source", "")).startswith("https://commons.wikimedia.org/wiki/File:"):
+            problems.append(f"{c['id']}: photo source must be its Commons file page")
+        if not (HERE.parent / "web" / "public" / v.get("src", "")).is_file():
+            problems.append(f"{c['id']}: missing file web/public/{v.get('src')}")
+    media: dict[str, set] = {}
+    for c in clues:
+        media.setdefault(c["type"], set()).add(c["visual"]["kind"] == "photo")
+    for t, m in media.items():
+        if len(m) > 1:
+            problems.append(f"type {t}: mixes photos and drawings (one medium per type)")
     # typed answers: one picture must not stand for two countries
     seen: dict[str, dict] = {}
     for c in clues:
@@ -2767,4 +3972,5 @@ if __name__ == "__main__":
     out = HERE / "clues.json"
     data = build()
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
-    print(f"wrote {out}: {len(data['clues'])} clues ({len(RETIRED)} retired)")
+    (HERE.parent / "docs" / "PHOTO_CREDITS.md").write_text(photo_credits(data["clues"]))
+    print(f"wrote {out}: {len(data['clues'])} clues ({len(data['retired'])} retired)")

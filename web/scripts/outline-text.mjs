@@ -24,6 +24,7 @@ export const FONTS = {
   thai: `${NOTO}/NotoSansThai/hinted/ttf/NotoSansThai-Bold.ttf`,
   khmer: `${NOTO}/NotoSansKhmer/hinted/ttf/NotoSansKhmer-Bold.ttf`,
   sinhala: `${NOTO}/NotoSansSinhala/hinted/ttf/NotoSansSinhala-Bold.ttf`,
+  tamil: `${NOTO}/NotoSansTamil/hinted/ttf/NotoSansTamil-Bold.ttf`,
   bengali: `${NOTO}/NotoSansBengali/hinted/ttf/NotoSansBengali-Bold.ttf`,
   devanagari: `${NOTO}/NotoSansDevanagari/hinted/ttf/NotoSansDevanagari-Bold.ttf`,
   hebrew: `${NOTO}/NotoSansHebrew/hinted/ttf/NotoSansHebrew-Bold.ttf`,
@@ -39,6 +40,7 @@ const RANGES = [
   [/[฀-๿]/, 'thai'],
   [/[ក-៿]/, 'khmer'],
   [/[඀-෿]/, 'sinhala'],
+  [/[\u0B80-\u0BFF]/, 'tamil'],
   [/[ঀ-৿]/, 'bengali'],
   [/[ऀ-ॿ]/, 'devanagari'],
   [/[֐-׿]/, 'hebrew'],
@@ -68,6 +70,9 @@ export function textsOf(clue) {
     (v.rows ?? []).forEach((r) => add('sign', r.text));
   }
   if (v.kind === 'road' && v.text) for (const t of v.text.split('\n')) add('sign', t);
+  if (v.kind === 'domain') add('sign', v.url);
+  if (v.kind === 'phone') add('sign', v.number);
+  if (v.kind === 'currency') add('sign', v.price);
   if (v.kind === 'plate') {
     add('plate', v.text);
     add('plate', v.header);

@@ -1,6 +1,6 @@
 import raw from '../../../content/clues.json';
 
-export type ClueType = 'script' | 'plate' | 'sign' | 'drive' | 'road' | 'bollard';
+export type ClueType = 'script' | 'plate' | 'sign' | 'drive' | 'road' | 'bollard' | 'car' | 'pole' | 'domain' | 'phone' | 'currency';
 
 export interface PlateStrip {
   color: string;
@@ -69,6 +69,69 @@ export type Visual =
       bands: { top: number; height: number; color: string; slant?: boolean }[];
       /** reflectors; y is the centre as a fraction of the post's height */
       reflectors?: { shape: 'rect' | 'circle' | 'dots' | 'stripe' | 'diamond'; color: string; y: number }[];
+    }
+  | {
+      /** the Street View camera car, seen from its own camera: the edge of the car at the bottom of the picture */
+      kind: 'car';
+      body: string;
+      /** looking forward over the bonnet (default) or back over the roof */
+      view?: 'front' | 'back';
+      /** road surface and the land beside it */
+      road?: 'paved' | 'dirt';
+      land?: string;
+      /** roof rack bars across the car */
+      rack?: boolean;
+      /** a raised air intake (snorkel) at the front corner */
+      snorkel?: boolean;
+      /** a whip antenna */
+      antenna?: boolean;
+      /** a strip of tape across the bodywork */
+      tape?: string;
+      /** a follow car on the road behind (back view) or ahead */
+      follow?: string;
+      /** the camera mast's shadow or a visible mast pole */
+      mast?: boolean;
+    }
+  | {
+      kind: 'pole';
+      material: 'wood' | 'concrete' | 'metal';
+      /** round post, square post, H-section, two rails with rungs (ladder), or a post with a column of holes */
+      section: 'round' | 'square' | 'h' | 'ladder' | 'holes';
+      /** cross-arms at the top (0 to 3) */
+      arms: number;
+      /** insulator colour; none if omitted */
+      insulators?: string;
+      /** a striped sleeve at the foot of the pole, two alternating colours */
+      sleeve?: [string, string];
+      /** painted bands; top and height are fractions of the pole's height */
+      bands?: { top: number; height: number; color: string }[];
+      /** a street lamp on an arm */
+      lamp?: boolean;
+      /** a transformer drum hanging on the pole */
+      transformer?: boolean;
+      /** a small plate or tag; y is a fraction of the pole's height */
+      tag?: { color: string; y: number };
+    }
+  /** a shop sign with a web address */
+  | { kind: 'domain'; url: string }
+  /** a roadside billboard with a phone number */
+  | { kind: 'phone'; number: string }
+  /** a price board */
+  | { kind: 'currency'; price: string }
+  /**
+   * A photo from Wikimedia Commons, stored in public/photos. Every clue of a type is a photo
+   * or none is (the build checks), so a type looks the same on every day.
+   */
+  | {
+      kind: 'photo';
+      /** path under public/, e.g. photos/bollard-at.jpg */
+      src: string;
+      /** author as Commons credits them */
+      credit: string;
+      /** e.g. "CC BY-SA 4.0" or "Public domain" */
+      license: string;
+      /** the Commons file page */
+      source: string;
     };
 
 /**
@@ -116,6 +179,11 @@ export const CLUE_TYPE_LABEL: Record<ClueType, string> = {
   drive: 'Driving side',
   road: 'Road lines',
   bollard: 'Bollards',
+  car: 'Camera car',
+  pole: 'Poles',
+  domain: 'Web domains',
+  phone: 'Phone numbers',
+  currency: 'Currencies',
 };
 
 /** Any clue by id, including retired ones (old saved answers may point at them). */

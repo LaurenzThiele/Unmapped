@@ -697,6 +697,29 @@ dialog.modal[open] {
   width: 100%;
   height: auto;
 }
+.clue-photo {
+  margin: 0;
+  position: relative;
+}
+.clue-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 400 / 260;
+  object-fit: cover;
+}
+.clue-photo figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-top-left-radius: 8px;
+  background: rgb(0 0 0 / 55%);
+  color: #fff;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
 .clue-prompt {
   margin: 0;
   padding: 0 4px;
@@ -1605,7 +1628,8 @@ html {
     display: flex;
     justify-content: center;
   }
-  .clue-art .clue-svg {
+  .clue-art .clue-svg,
+  .clue-art .clue-photo img {
     width: auto;
     max-width: 100%;
     max-height: max(160px, 42svh);
