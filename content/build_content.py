@@ -3652,6 +3652,14 @@ RETIRED.update({
                      "yellow plate are not a confirmed Romanian meta",
 })
 
+# Camera cars are now a photo type, but Commons has no openly licensed photo of Kenya's
+# snorkel car or Nigeria's escort car (no "Google Street View camera cars in Kenya/Nigeria"
+# category); the countries Commons does cover only show generic cars, which are no clue.
+RETIRED.update({
+    "car-ke-snorkel": "car is a photo type; Commons has no open photo of Kenya's snorkel camera car",
+    "car-ng-follow": "car is a photo type; Commons has no open photo of Nigeria's escort car",
+})
+
 
 def build() -> dict:
     slugs = json.loads((HERE / "plonkit_slugs.json").read_text())
