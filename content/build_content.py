@@ -3878,15 +3878,6 @@ CLUES += [
          confuse="Iceland and the Faroes are treeless too, but their houses line paved roads and "
                  "Iceland's are concrete; Svalbard's stand in tight rows under flat-topped mountains.",
          distractors=["IS", "FO", "SJ"]),
-    dict(id="scene-sj-longyearbyen", type="scene", country="SJ", difficulty=2,
-         visual={"kind": "photo", "src": "photos/scene-sj-longyearbyen.jpg", "credit": "Kawon Kez Sel",
-                 "license": "CC0",
-                 "source": "https://commons.wikimedia.org/wiki/File:Longyearbyen,_Hilmar_Rekstens_vei,_Svalbard,_July_2026.jpg"},
-         tip="Look for rows of coloured wooden houses raised off the frozen ground, with not a tree "
-             "or bush anywhere, under broad flat-topped mountains streaked with snow in summer.",
-         confuse="Northern Norway has birch scrub and trees along its fjords; Greenland's houses are "
-                 "scattered over rocky knolls rather than set in rows along a valley road.",
-         distractors=["NO", "GL", "IS"]),
     dict(id="scene-gi-rock", type="scene", country="GI", difficulty=1,
          visual={"kind": "photo", "src": "photos/scene-gi-rock.jpg", "credit": "Nathan Harig",
                  "license": "CC BY-SA 3.0",
@@ -3905,16 +3896,49 @@ CLUES += [
          confuse="A few stand just over the border in Austrian Carinthia and Italian Friuli, but "
                  "nowhere are they as common as in Slovenia.",
          distractors=["AT", "HR", "IT"]),
-    dict(id="scene-sm-guaita", type="scene", country="SM", difficulty=1,
-         visual={"kind": "photo", "src": "photos/scene-sm-guaita.jpg", "credit": "Terragio67",
-                 "license": "CC BY-SA 4.0",
-                 "source": "https://commons.wikimedia.org/wiki/File:Guaita_fortress_and_the_City_of_San_Marino_(2023).jpg"},
-         tip="Look for medieval towers and battlements on the sheer cliff edge of Monte Titano, the "
-             "limestone ridge San Marino is built on; it stands over much of the country.",
-         confuse="Italian hill towns have castles too, but none on a lone sheer ridge like this; "
-                 "from Italy near Rimini, Titano only shows as a distant jagged profile.",
-         distractors=["IT", "MC", "AD"]),
 ]
+
+def _scene(id, country, diff, src_file, credit, licence, tip, confuse, distractors):
+    """A scene photo whose one named feature gives the country away."""
+    return dict(id=id, type="scene", country=country, difficulty=diff,
+                visual={"kind": "photo", "src": f"photos/{id}.jpg", "credit": credit, "license": licence,
+                        "source": "https://commons.wikimedia.org/wiki/File:" + src_file.replace(" ", "_")},
+                tip=tip, confuse=confuse, distractors=distractors)
+
+
+# Africa, Middle East, Asia, Indian Ocean: scenes with one named feature, and Oman's plate.
+CLUES += [
+    _scene("scene-mg-baobabs", "MG", 2,
+           "Allée des Baobabs, 2026.jpg", "Felana RASOARIMANANA", "CC0",
+           "Look for very tall, straight, smooth grey-pink baobab trunks with a small flat crown of "
+           "branches only at the top: Grandidier's baobabs, found only in western Madagascar.",
+           "Baobabs on the African mainland (Senegal, Tanzania) and Australia's boab are squat and "
+           "bottle-shaped, branching low.",
+           ["TZ", "SN", "KE"]),
+    _scene("scene-sn-car-rapide", "SN", 2,
+           "Blessed Journey.jpg", "Ewien van Bergeijk - Kwant", "CC BY-SA 4.0",
+           "Look for a car rapide: an old blue-and-yellow minibus painted all over with patterns and "
+           "slogans, luggage rack on the roof and a ladder at the back, as in Dakar.",
+           "Mali's green sotrama minibuses are plain; Ghana's tro-tros are ordinary vans with "
+           "slogans only on the back window.",
+           ["GH", "ML", "NG"]),
+    _scene("scene-np-pagoda", "NP", 2,
+           "Nyatapola Temple and Bhairavnath Temple, Bhaktapur Durbar Square.jpg", "Safalphotos",
+           "CC BY-SA 4.0",
+           "Look for Newar pagoda temples: tiered roofs held up by carved wooden struts over a red "
+           "brick stepped plinth, on squares of brick houses with carved windows, as in the "
+           "Kathmandu Valley.",
+           "Chinese and Japanese pagodas have upturned roof corners and no brick plinth; Bhutan's "
+           "dzongs are whitewashed fortresses.",
+           ["BT", "IN", "CN"]),
+    plate("plate-om", "OM", 1,
+          {"bg": YELLOW_PLATE, "text": "91169 أ A عُمان"},
+          "Omani private plates are yellow, split into three boxes: digits, one or two letters in "
+          "Arabic and Latin, and the country name عُمان.",
+          ["AE", "QA", "IL"],
+          "UAE plates are white and name the emirate; Israel's yellow plates have no Arabic word."),
+]
+
 
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.

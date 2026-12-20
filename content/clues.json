@@ -11923,27 +11923,6 @@
    "prompt": "Which country has scenery like this?"
   },
   {
-   "id": "scene-sj-longyearbyen",
-   "type": "scene",
-   "country": "SJ",
-   "difficulty": 2,
-   "visual": {
-    "kind": "photo",
-    "src": "photos/scene-sj-longyearbyen.jpg",
-    "credit": "Kawon Kez Sel",
-    "license": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Longyearbyen,_Hilmar_Rekstens_vei,_Svalbard,_July_2026.jpg"
-   },
-   "tip": "Look for rows of coloured wooden houses raised off the frozen ground, with not a tree or bush anywhere, under broad flat-topped mountains streaked with snow in summer.",
-   "confuse": "Northern Norway has birch scrub and trees along its fjords; Greenland's houses are scattered over rocky knolls rather than set in rows along a valley road.",
-   "distractors": [
-    "NO",
-    "GL",
-    "IS"
-   ],
-   "prompt": "Which country has scenery like this?"
-  },
-  {
    "id": "scene-gi-rock",
    "type": "scene",
    "country": "GI",
@@ -11986,25 +11965,86 @@
    "prompt": "Which country has scenery like this?"
   },
   {
-   "id": "scene-sm-guaita",
+   "id": "scene-mg-baobabs",
    "type": "scene",
-   "country": "SM",
-   "difficulty": 1,
+   "country": "MG",
+   "difficulty": 2,
    "visual": {
     "kind": "photo",
-    "src": "photos/scene-sm-guaita.jpg",
-    "credit": "Terragio67",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Guaita_fortress_and_the_City_of_San_Marino_(2023).jpg"
+    "src": "photos/scene-mg-baobabs.jpg",
+    "credit": "Felana RASOARIMANANA",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Allée_des_Baobabs,_2026.jpg"
    },
-   "tip": "Look for medieval towers and battlements on the sheer cliff edge of Monte Titano, the limestone ridge San Marino is built on; it stands over much of the country.",
-   "confuse": "Italian hill towns have castles too, but none on a lone sheer ridge like this; from Italy near Rimini, Titano only shows as a distant jagged profile.",
+   "tip": "Look for very tall, straight, smooth grey-pink baobab trunks with a small flat crown of branches only at the top: Grandidier's baobabs, found only in western Madagascar.",
+   "confuse": "Baobabs on the African mainland (Senegal, Tanzania) and Australia's boab are squat and bottle-shaped, branching low.",
    "distractors": [
-    "IT",
-    "MC",
-    "AD"
+    "TZ",
+    "SN",
+    "KE"
    ],
    "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-sn-car-rapide",
+   "type": "scene",
+   "country": "SN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-sn-car-rapide.jpg",
+    "credit": "Ewien van Bergeijk - Kwant",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blessed_Journey.jpg"
+   },
+   "tip": "Look for a car rapide: an old blue-and-yellow minibus painted all over with patterns and slogans, luggage rack on the roof and a ladder at the back, as in Dakar.",
+   "confuse": "Mali's green sotrama minibuses are plain; Ghana's tro-tros are ordinary vans with slogans only on the back window.",
+   "distractors": [
+    "GH",
+    "ML",
+    "NG"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-np-pagoda",
+   "type": "scene",
+   "country": "NP",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-np-pagoda.jpg",
+    "credit": "Safalphotos",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nyatapola_Temple_and_Bhairavnath_Temple,_Bhaktapur_Durbar_Square.jpg"
+   },
+   "tip": "Look for Newar pagoda temples: tiered roofs held up by carved wooden struts over a red brick stepped plinth, on squares of brick houses with carved windows, as in the Kathmandu Valley.",
+   "confuse": "Chinese and Japanese pagodas have upturned roof corners and no brick plinth; Bhutan's dzongs are whitewashed fortresses.",
+   "distractors": [
+    "BT",
+    "IN",
+    "CN"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "plate-om",
+   "type": "plate",
+   "country": "OM",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#f6c400",
+    "text": "91169 أ A عُمان"
+   },
+   "tip": "Omani private plates are yellow, split into three boxes: digits, one or two letters in Arabic and Latin, and the country name عُمان.",
+   "confuse": "UAE plates are white and name the emirate; Israel's yellow plates have no Arabic word.",
+   "distractors": [
+    "AE",
+    "QA",
+    "IL"
+   ],
+   "prompt": "Whose licence plate is this?"
   }
  ],
  "retired": [
