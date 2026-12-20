@@ -3666,6 +3666,53 @@ CLUES += [
           "name, with a short serial of just a few digits.",
           ["GU", "MP", "US"],
           "Guam and Northern Mariana plates are US-sized too but carry their own names."),
+
+    # ================================================================ fill to five: Africa, Middle East, Asia
+    plate("plate-ph", "PH", 1,
+          {"bg": "#ffffff", "text": "NBC 1234", "header": "PHILIPPINES", "shape": "short"},
+          "Philippine car plates since 2014 are white with PHILIPPINES across the top and three "
+          "letters then four digits.",
+          ["ID", "MY", "TH"],
+          "Indonesian plates start with a region letter before the digits (B 1234 XYZ); Malaysian "
+          "plates are black with white letters."),
+    plate("plate-kg", "KG", 3, {"bg": "#ffffff", "text": "01 123 ABC"},
+          "Kyrgyz plates open with a two-digit region code (01 is Bishkek), then three digits and "
+          "three letters; a small flag and KG sit under the region code.",
+          ["KZ", "RU", "MN"],
+          "Kazakhstan puts the region code at the end (123 ABC 02); Russia starts with a letter."),
+    plate("plate-lb", "LB", 2,
+          {"bg": "#ffffff", "text": "B 123456", "left": {"color": EU, "label": "لبنان"}},
+          "Lebanese plates are white with a blue strip on the left reading لبنان, no EU stars, and "
+          "one Latin letter (B is Beirut) before up to six digits.",
+          ["JO", "TR", "IL"],
+          "Turkey's blue strip says TR; Jordanian plates have no strip and are digits only."),
+    plate("plate-sz", "SZ", 3, {"bg": "#ffffff", "text": "BSD 472 AM"},
+          "Eswatini plates hide SD (for Swaziland) as the second and third letters, and end with a "
+          "region letter: H, L, S or M (Manzini).",
+          ["ZA", "BW", "LS"],
+          "South African and Botswanan plates have no SD inside the letters."),
+    plate("plate-ls", "LS", 3, {"bg": "#ffffff", "text": "A 1234", "textColor": "#1d4fa0"},
+          "Lesotho's private plates are short: one or two letters and four digits, in blue on "
+          "white.",
+          ["ZA", "SZ", "BW"],
+          "South Africa, Eswatini and Botswana print black characters and use longer numbers."),
+    sign("sign-lk-kandy", "LK", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "මහනුවර", "size": 30}, {"text": "கண்டி", "size": 26},
+                   {"text": "Kandy", "size": 30}]},
+         "Sri Lanka's direction signs on A and B roads are green and give every place in three "
+         "scripts: Sinhala, Tamil and English.",
+         ["IN", "BD", "NP"],
+         "India's signs mix English with Hindi or a state script, never Sinhala."),
+    sign("sign-pk-m2", "PK", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "M-2", "size": 44}, {"text": "Islamabad", "size": 30},
+                   {"text": "اسلام آباد", "size": 30}]},
+         "Pakistan's motorways are numbered M-1, M-2 and so on, written with a hyphen, and are "
+         "signed in green with English and Urdu.",
+         ["IN", "BD", "AE"],
+         "India numbers its highways NH 44 and so on; British M roads are signed in blue and in "
+         "English only."),
 ]
 
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
