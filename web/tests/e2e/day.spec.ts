@@ -30,8 +30,10 @@ async function answerOfDayTwo(browser: import('@playwright/test').Browser, baseU
   await p.clock.setFixedTime(DAY_TWO);
   await p.addInitScript(seenTutorial);
   await p.goto('./#/play');
-  await p.getByRole('button', { name: 'Give up' }).click();
-  await p.getByRole('button', { name: 'Sure? Tap again' }).click();
+  // pass every guess: four with the button, the last with Enter in the empty box
+  for (let i = 0; i < 4; i++) await p.getByRole('button', { name: 'Show next clue' }).click();
+  await expect(p.locator('.clue-meta')).toContainText('Clue 5 of');
+  await p.getByRole('combobox').press('Enter');
   const name = (await p.locator('.result-stamp b').textContent()) ?? '';
   await ctx.close();
   return name;

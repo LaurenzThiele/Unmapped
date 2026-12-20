@@ -101,6 +101,9 @@ export interface Judged {
   deg: number;
 }
 
+/** A guess that was passed to see the next clue; it uses up a guess. */
+export const SKIP = '-';
+
 export function judge(code: string, answer: string): Judged {
   const a = GEO[code];
   const b = GEO[answer];

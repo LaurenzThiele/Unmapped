@@ -1819,6 +1819,16 @@ html {
   width: calc(max(0.04, var(--w)) * 100%);
   background: var(--heat);
 }
+.g-row.is-skip {
+  display: block;
+  padding: 8px 12px;
+  background: transparent;
+  border-style: dashed;
+  color: var(--muted);
+}
+.g-row.is-skip .g-name {
+  font-weight: 500;
+}
 .g-row.is-hit {
   border: 2px solid var(--good);
   background: var(--good-bg);
