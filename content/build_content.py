@@ -3601,6 +3601,101 @@ CLUES += [
          distractors=["NO", "FO", "SE"]),
 ]
 
+# Europe: a fifth clue type (drawn signs, a road and a plate)
+CLUES += [
+    road("road-no-buss", "NO", 2,
+         {"side": "right", "centre": "yellow-dashed", "edge": "white-solid", "text": "BUSS"},
+         "A yellow centre line narrows it to Norway or Finland; BUSS, the Scandinavian "
+         "spelling, painted in the bus lane makes it Norway.",
+         ["SE", "FI", "DK"],
+         "Sweden also paints BUSS, but its centre lines are white; Finland's centre lines are "
+         "yellow too, so the word is what tells them apart."),
+    sign("sign-se-blue", "SE", 2,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Göteborg", "size": 40}, {"text": "Borås", "size": 40}]},
+         "Swedish direction signs on main roads are blue with white letters; names with ö and "
+         "å, like Göteborg and Borås, are Swedish.",
+         ["NO", "FI", "DK"],
+         "Norwegian names use ø, not ö; Finnish signs pair a Finnish name with a Swedish one."),
+    sign("sign-fi-bilingual", "FI", 1,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Turku", "size": 44}, {"text": "Åbo", "size": 40}]},
+         "A blue direction sign giving a town's Finnish name with its Swedish name under it is "
+         "Finland, which is officially bilingual.",
+         ["SE", "EE", "NO"],
+         "Swedish signs give only the Swedish name; Estonian names use õ and ä instead."),
+    sign("sign-ee-blue", "EE", 2,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Tartu", "size": 44}, {"text": "Võru", "size": 44}]},
+         "Estonian direction signs on main roads are blue; the letter õ (as in Võru) is used "
+         "only in Estonian here.",
+         ["FI", "LV", "LT"],
+         "Finnish has ä and ö but no õ; Latvian and Lithuanian use other accents (ā, ė, š)."),
+    sign("sign-lv-blue", "LV", 2,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Daugavpils", "size": 40}, {"text": "Rēzekne", "size": 40}]},
+         "Latvian direction signs on main roads are blue; long-vowel bars like ē and ā are the "
+         "Latvian tell.",
+         ["LT", "EE", "PL"],
+         "Lithuanian uses ė (a dot) and ą rather than bars; Estonian has õ and ä."),
+    sign("sign-be-bilingual", "BE", 2,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Bruxelles", "size": 38}, {"text": "Brussel", "size": 38}]},
+         "Blue direction signs naming Brussels in French and Dutch together are Belgian; around "
+         "Brussels both languages share the sign.",
+         ["NL", "FR", "LU"],
+         "The Netherlands writes only Brussel, France only Bruxelles."),
+    sign("sign-pt-viaverde", "PT", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "V", "size": 70}, {"text": "Via Verde", "size": 34}]},
+         "A white V on green marks the Via Verde lanes at Portuguese motorway toll plazas, "
+         "Portugal's electronic toll system.",
+         ["ES", "BR", "IT"],
+         "Spain's toll lanes say Telepeaje or VIA-T, and Italy's Telepass lanes are yellow."),
+    sign("sign-lu-blue", "LU", 3,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Ettelbruck", "size": 38}, {"text": "Diekirch", "size": 38}]},
+         "Luxembourg's motorway signs are blue like France's, but the towns have German-looking "
+         "names such as Ettelbruck and Diekirch.",
+         ["BE", "FR", "DE"],
+         "German motorway signs are blue too, but these two towns are in northern Luxembourg."),
+    sign("sign-ch-green", "CH", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Zürich", "size": 44}, {"text": "Winterthur", "size": 36}]},
+         "Swiss motorway signs are green, and German place names on a green motorway sign mean "
+         "Switzerland.",
+         ["AT", "DE", "IT"],
+         "German and Austrian motorway signs are blue; Italy's are green but Italian."),
+    sign("sign-si-green", "SI", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Ljubljana", "size": 40}, {"text": "Maribor", "size": 40}]},
+         "Slovenian motorway signs are green with white letters; Ljubljana and Maribor are its "
+         "two biggest cities.",
+         ["HR", "AT", "SK"],
+         "Croatia's motorway signs are green too but name Zagreb or Split; Austria's are blue."),
+    sign("sign-sk-green", "SK", 2,
+         {"shape": "rect", "bg": GREEN_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Žilina", "size": 44}, {"text": "Trenčín", "size": 44}]},
+         "Slovak motorway signs are green; ž, č and the long í in Trenčín spell Slovak, and the "
+         "D1 runs from Bratislava past these towns.",
+         ["CZ", "PL", "SI"],
+         "Czech motorway signs look alike but name Czech towns, and Czech writes ř, which Slovak lacks."),
+    sign("sign-by-blue", "BY", 2,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Гродна", "size": 42}, {"text": "Віцебск", "size": 42}]},
+         "Belarusian spelling on a blue direction sign: Гродна ends in -а and Віцебск uses the "
+         "Latin-looking і, where Russian writes Гродно and Витебск.",
+         ["RU", "UA", "KZ"],
+         "Russian has no і; Ukrainian has і but would write Гродно and Вітебськ."),
+    plate("plate-fo", "FO", 2,
+          {"bg": "#ffffff", "text": "AB 123", "left": {"color": EU, "label": "FO"},
+           "frame": EU},
+          "Faroese plates carry FO in a blue band on the left (under a small Faroese flag), with "
+          "no EU stars, and a thin blue border.",
+          ["DK", "IS", "NO"],
+          "Danish plates have EU stars and a red border; Iceland's have IS."),
+]
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"
