@@ -2716,6 +2716,9 @@ CLUES += [
           "letters, a dash and four digits.",
           ["MX", "CA", "PR"],
           "Mexican plates name a Mexican state; Puerto Rico's say PUERTO RICO."),
+]
+
+CLUES += [
     # ================================================================ European metas: bollards and poles
     dict(id="bollard-at", type="bollard", country="AT", difficulty=2,
          visual={"kind": "bollard", "body": "#f7f7f2", "cap": None,
@@ -2759,6 +2762,7 @@ CLUES += [
          "Hungary's holed poles are left bare grey."),
 ]
 
+CLUES += [
     # ================================================================ Americas & Pacific territories
     # Mostly place names: no car, pole or bollard here is confidently unique to one of these
     # places (Guam and the Northern Marianas, for one, share their concrete poles).
