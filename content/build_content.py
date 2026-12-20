@@ -2716,6 +2716,47 @@ CLUES += [
           "letters, a dash and four digits.",
           ["MX", "CA", "PR"],
           "Mexican plates name a Mexican state; Puerto Rico's say PUERTO RICO."),
+    # ================================================================ European metas: bollards and poles
+    dict(id="bollard-at", type="bollard", country="AT", difficulty=2,
+         visual={"kind": "bollard", "body": "#f7f7f2", "cap": None,
+                 "bands": [{"top": 0.0, "height": 0.24, "color": "#15191b"}],
+                 "reflectors": [{"shape": "rect", "color": "#7a1622", "y": 0.12}]},
+         tip="Austrian bollards are white with a black top section; the reflector in it is a "
+             "dark red (sometimes almost black) strip rather than a bright one.",
+         confuse="German bollards slope towards the road and carry a white reflector in their "
+                 "black band.",
+         distractors=["DE", "CH", "SI"]),
+    dict(id="bollard-dk", type="bollard", country="DK", difficulty=2,
+         visual={"kind": "bollard", "body": "#f7f7f2", "cap": None,
+                 "bands": [{"top": 0.04, "height": 0.05, "color": "#e0601a"}],
+                 "reflectors": [{"shape": "rect", "color": "#f2c500", "y": 0.22}]},
+         tip="Danish bollards are white with a yellow reflector near the top and a thin dark "
+             "orange stripe above it.",
+         confuse="Belgium has similar white posts with a yellow reflector, but without the orange "
+                 "stripe.",
+         distractors=["BE", "NL", "DE"]),
+    dict(id="bollard-is", type="bollard", country="IS", difficulty=1,
+         visual={"kind": "bollard", "body": "#f2c500", "cap": None, "bands": [],
+                 "reflectors": [{"shape": "rect", "color": "#f4f4ee", "y": 0.14}]},
+         tip="Iceland lines its rural roads with yellow bollards carrying a white reflector; no "
+             "other European country uses yellow posts like these.",
+         confuse="Norway, Sweden and the Faroes use white or black-and-white posts.",
+         distractors=["NO", "FO", "SE"]),
+    pole("pole-hu-holes", "HU", 2,
+         {"material": "concrete", "section": "holes", "arms": 1, "insulators": "#e9e4d6"},
+         "Hungary's grey concrete poles have a column of holes running up almost their whole "
+         "length, usually with no paint or plate on them.",
+         ["RO", "PL", "SK"],
+         "Romania's holed poles are painted white at the foot and often carry a yellow plate; "
+         "in Poland the holes stop well above the ground."),
+    pole("pole-ro-holes", "RO", 3,
+         {"material": "concrete", "section": "holes", "arms": 1, "insulators": "#e9e4d6",
+          "bands": [{"top": 0.8, "height": 0.2, "color": "#f4f4ee"}],
+          "tag": {"color": "#f2c500", "y": 0.55}},
+         "Romanian concrete poles have holes like Hungary's, but their foot is painted white "
+         "and many carry a small yellow voltage warning plate.",
+         ["HU", "PL", "RS"],
+         "Hungary's holed poles are left bare grey."),
 ]
 
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
