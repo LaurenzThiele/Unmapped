@@ -3811,6 +3811,106 @@ CLUES += [
           "Danish plates have EU stars and a red border; Iceland's have IS."),
 ]
 
+
+def _scene(id, country, diff, src_file, credit, licence, tip, confuse, distractors):
+    """A scene photo whose one named feature gives the country away."""
+    return dict(id=id, type="scene", country=country, difficulty=diff,
+                visual={"kind": "photo", "src": f"photos/{id}.jpg", "credit": credit, "license": licence,
+                        "source": "https://commons.wikimedia.org/wiki/File:" + src_file.replace(" ", "_")},
+                tip=tip, confuse=confuse, distractors=distractors)
+
+
+# Africa, Middle East, Asia, Indian Ocean: scenes with one named feature, and Oman's plate.
+CLUES += [
+    _scene("scene-eg-giza", "EG", 1,
+           "Pyramids from El Mansouria Road, Giza, GG, EGY (47902630051).jpg", "w_lemay", "CC0",
+           "Look for the smooth-sided, broad stone pyramids of Giza rising behind ordinary apartment "
+           "blocks on Cairo's western edge.",
+           "Sudan's Nubian pyramids at Meroë are small and steep and stand in empty desert; Mexico's "
+           "and Guatemala's are stepped with temples on top.",
+           ["JO", "TN", "IL"]),
+    _scene("scene-jo-petra", "JO", 1,
+           "Petra, Jordan -The Treasury.JPG", "Davidchocron", "CC BY-SA 4.0",
+           "Look for a classical temple front with columns carved straight into a rose-red sandstone "
+           "cliff: Al-Khazneh, the Treasury of Petra.",
+           "Rock-cut tomb fronts at Mada'in Salih in Saudi Arabia are plainer, cut into lone yellow "
+           "outcrops rather than a narrow red gorge.",
+           ["IL", "EG", "TN"]),
+    _scene("scene-mg-baobabs", "MG", 2,
+           "Allée des Baobabs, 2026.jpg", "Felana RASOARIMANANA", "CC0",
+           "Look for very tall, straight, smooth grey-pink baobab trunks with a small flat crown of "
+           "branches only at the top: Grandidier's baobabs, found only in western Madagascar.",
+           "Baobabs on the African mainland (Senegal, Tanzania) and Australia's boab are squat and "
+           "bottle-shaped, branching low.",
+           ["TZ", "SN", "KE"]),
+    _scene("scene-sn-car-rapide", "SN", 2,
+           "Blessed Journey.jpg", "Ewien van Bergeijk - Kwant", "CC BY-SA 4.0",
+           "Look for a car rapide: an old blue-and-yellow minibus painted all over with patterns and "
+           "slogans, luggage rack on the roof and a ladder at the back, as in Dakar.",
+           "Mali's green sotrama minibuses are plain; Ghana's tro-tros are ordinary vans with "
+           "slogans only on the back window.",
+           ["GH", "ML", "NG"]),
+    _scene("scene-pk-faisal", "PK", 2,
+           "Faisal Mosque - Islamabad, Pakistan.JPG", "Faisal.mehmood", "CC BY-SA 3.0",
+           "Look for a white tent-shaped mosque with four very thin, pencil-like minarets at the foot "
+           "of green hills: the Faisal Mosque in Islamabad.",
+           "Most large mosques, in Pakistan and elsewhere, have a dome; Turkey's have domes with "
+           "pencil minarets, but none has a tent roof.",
+           ["IN", "BD", "TR"]),
+    _scene("scene-lb-raouche", "LB", 2,
+           "Pigeon Rocks of Beirut, Rock of Raouche, Beirut, Lebanon.jpg", "Vyacheslav Argenberg",
+           "CC BY 4.0",
+           "Look for two pale limestone sea stacks just off a city corniche, the larger pierced by an "
+           "arch: the Pigeon Rocks of Raouché in Beirut.",
+           "Sea arches in Malta, Portugal or Cyprus stand off empty cliffs and beaches, not next to "
+           "a high-rise seafront.",
+           ["CY", "IL", "JO"]),
+    _scene("scene-iq-malwiya", "IQ", 2,
+           "Malwiya Minaret (30553349415).jpg", "David Stanley", "CC BY 2.0",
+           "Look for a round, cone-shaped tower of tan brick with a ramp spiralling around the "
+           "outside: the Malwiya minaret of Samarra.",
+           "Cairo's Ibn Tulun mosque has a small stone minaret with an outside stair, but it is "
+           "square at the base, not a spiral cone.",
+           ["EG", "JO", "OM"]),
+    _scene("scene-np-pagoda", "NP", 2,
+           "Nyatapola Temple and Bhairavnath Temple, Bhaktapur Durbar Square.jpg", "Safalphotos",
+           "CC BY-SA 4.0",
+           "Look for Newar pagoda temples: tiered roofs held up by carved wooden struts over a red "
+           "brick stepped plinth, on squares of brick houses with carved windows, as in the "
+           "Kathmandu Valley.",
+           "Chinese and Japanese pagodas have upturned roof corners and no brick plinth; Bhutan's "
+           "dzongs are whitewashed fortresses.",
+           ["BT", "IN", "CN"]),
+    _scene("scene-ml-djenne", "ML", 2,
+           "Great Mosque of Djenne 2.jpg", "JM", "CC BY 2.0",
+           "Look for the Great Mosque of Djenné: a huge mud-plastered front with three square towers "
+           "topped by cones and palm-wood beams sticking out of the walls.",
+           "Mud mosques in Burkina Faso and Niger (Bobo-Dioulasso, Agadez) use the same beams but "
+           "lack Djenné's long front of three square towers in a row.",
+           ["SN", "NG", "GH"]),
+    _scene("scene-st-cao-grande", "ST", 3,
+           "Pico Cão Grande.jpg", "Philippe Bourachot", "CC BY-SA 3.0",
+           "Look for a bare, needle-shaped volcanic plug standing alone above rainforest and oil "
+           "palms: Pico Cão Grande in the south of São Tomé.",
+           "Other tropical volcanic islands (Martinique, Réunion) have rounded green peaks, not a "
+           "lone bare rock spire.",
+           ["MQ", "RE", "GH"]),
+    _scene("scene-ls-mokorotlo", "LS", 2,
+           "LS Maseru 0112 001 (17063326610).jpg", "Diego Tirira", "CC BY-SA 2.0",
+           "Look for the mokorotlo, the Basotho hat: a steep thatched cone topped by a knot, built "
+           "as a whole building on Kingsway in Maseru.",
+           "Thatched rondavels across southern Africa have plain cone roofs without the knotted "
+           "top.",
+           ["ZA", "SZ", "BW"]),
+    plate("plate-om", "OM", 1,
+          {"bg": YELLOW_PLATE, "text": "91169 أ A عُمان"},
+          "Omani private plates are yellow, split into three boxes: digits, one or two letters in "
+          "Arabic and Latin, and the country name عُمان.",
+          ["AE", "QA", "IL"],
+          "UAE plates are white and name the emirate; Israel's yellow plates have no Arabic word."),
+]
+
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"

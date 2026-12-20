@@ -11773,6 +11773,256 @@
     "NO"
    ],
    "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "scene-eg-giza",
+   "type": "scene",
+   "country": "EG",
+   "difficulty": 1,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-eg-giza.jpg",
+    "credit": "w_lemay",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyramids_from_El_Mansouria_Road,_Giza,_GG,_EGY_(47902630051).jpg"
+   },
+   "tip": "Look for the smooth-sided, broad stone pyramids of Giza rising behind ordinary apartment blocks on Cairo's western edge.",
+   "confuse": "Sudan's Nubian pyramids at Meroë are small and steep and stand in empty desert; Mexico's and Guatemala's are stepped with temples on top.",
+   "distractors": [
+    "JO",
+    "TN",
+    "IL"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-jo-petra",
+   "type": "scene",
+   "country": "JO",
+   "difficulty": 1,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-jo-petra.jpg",
+    "credit": "Davidchocron",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Petra,_Jordan_-The_Treasury.JPG"
+   },
+   "tip": "Look for a classical temple front with columns carved straight into a rose-red sandstone cliff: Al-Khazneh, the Treasury of Petra.",
+   "confuse": "Rock-cut tomb fronts at Mada'in Salih in Saudi Arabia are plainer, cut into lone yellow outcrops rather than a narrow red gorge.",
+   "distractors": [
+    "IL",
+    "EG",
+    "TN"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-mg-baobabs",
+   "type": "scene",
+   "country": "MG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-mg-baobabs.jpg",
+    "credit": "Felana RASOARIMANANA",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Allée_des_Baobabs,_2026.jpg"
+   },
+   "tip": "Look for very tall, straight, smooth grey-pink baobab trunks with a small flat crown of branches only at the top: Grandidier's baobabs, found only in western Madagascar.",
+   "confuse": "Baobabs on the African mainland (Senegal, Tanzania) and Australia's boab are squat and bottle-shaped, branching low.",
+   "distractors": [
+    "TZ",
+    "SN",
+    "KE"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-sn-car-rapide",
+   "type": "scene",
+   "country": "SN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-sn-car-rapide.jpg",
+    "credit": "Ewien van Bergeijk - Kwant",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blessed_Journey.jpg"
+   },
+   "tip": "Look for a car rapide: an old blue-and-yellow minibus painted all over with patterns and slogans, luggage rack on the roof and a ladder at the back, as in Dakar.",
+   "confuse": "Mali's green sotrama minibuses are plain; Ghana's tro-tros are ordinary vans with slogans only on the back window.",
+   "distractors": [
+    "GH",
+    "ML",
+    "NG"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-pk-faisal",
+   "type": "scene",
+   "country": "PK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-pk-faisal.jpg",
+    "credit": "Faisal.mehmood",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Faisal_Mosque_-_Islamabad,_Pakistan.JPG"
+   },
+   "tip": "Look for a white tent-shaped mosque with four very thin, pencil-like minarets at the foot of green hills: the Faisal Mosque in Islamabad.",
+   "confuse": "Most large mosques, in Pakistan and elsewhere, have a dome; Turkey's have domes with pencil minarets, but none has a tent roof.",
+   "distractors": [
+    "IN",
+    "BD",
+    "TR"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-lb-raouche",
+   "type": "scene",
+   "country": "LB",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-lb-raouche.jpg",
+    "credit": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pigeon_Rocks_of_Beirut,_Rock_of_Raouche,_Beirut,_Lebanon.jpg"
+   },
+   "tip": "Look for two pale limestone sea stacks just off a city corniche, the larger pierced by an arch: the Pigeon Rocks of Raouché in Beirut.",
+   "confuse": "Sea arches in Malta, Portugal or Cyprus stand off empty cliffs and beaches, not next to a high-rise seafront.",
+   "distractors": [
+    "CY",
+    "IL",
+    "JO"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-iq-malwiya",
+   "type": "scene",
+   "country": "IQ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-iq-malwiya.jpg",
+    "credit": "David Stanley",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Malwiya_Minaret_(30553349415).jpg"
+   },
+   "tip": "Look for a round, cone-shaped tower of tan brick with a ramp spiralling around the outside: the Malwiya minaret of Samarra.",
+   "confuse": "Cairo's Ibn Tulun mosque has a small stone minaret with an outside stair, but it is square at the base, not a spiral cone.",
+   "distractors": [
+    "EG",
+    "JO",
+    "OM"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-np-pagoda",
+   "type": "scene",
+   "country": "NP",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-np-pagoda.jpg",
+    "credit": "Safalphotos",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nyatapola_Temple_and_Bhairavnath_Temple,_Bhaktapur_Durbar_Square.jpg"
+   },
+   "tip": "Look for Newar pagoda temples: tiered roofs held up by carved wooden struts over a red brick stepped plinth, on squares of brick houses with carved windows, as in the Kathmandu Valley.",
+   "confuse": "Chinese and Japanese pagodas have upturned roof corners and no brick plinth; Bhutan's dzongs are whitewashed fortresses.",
+   "distractors": [
+    "BT",
+    "IN",
+    "CN"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-ml-djenne",
+   "type": "scene",
+   "country": "ML",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-ml-djenne.jpg",
+    "credit": "JM",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Djenne_2.jpg"
+   },
+   "tip": "Look for the Great Mosque of Djenné: a huge mud-plastered front with three square towers topped by cones and palm-wood beams sticking out of the walls.",
+   "confuse": "Mud mosques in Burkina Faso and Niger (Bobo-Dioulasso, Agadez) use the same beams but lack Djenné's long front of three square towers in a row.",
+   "distractors": [
+    "SN",
+    "NG",
+    "GH"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-st-cao-grande",
+   "type": "scene",
+   "country": "ST",
+   "difficulty": 3,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-st-cao-grande.jpg",
+    "credit": "Philippe Bourachot",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pico_Cão_Grande.jpg"
+   },
+   "tip": "Look for a bare, needle-shaped volcanic plug standing alone above rainforest and oil palms: Pico Cão Grande in the south of São Tomé.",
+   "confuse": "Other tropical volcanic islands (Martinique, Réunion) have rounded green peaks, not a lone bare rock spire.",
+   "distractors": [
+    "MQ",
+    "RE",
+    "GH"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-ls-mokorotlo",
+   "type": "scene",
+   "country": "LS",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-ls-mokorotlo.jpg",
+    "credit": "Diego Tirira",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:LS_Maseru_0112_001_(17063326610).jpg"
+   },
+   "tip": "Look for the mokorotlo, the Basotho hat: a steep thatched cone topped by a knot, built as a whole building on Kingsway in Maseru.",
+   "confuse": "Thatched rondavels across southern Africa have plain cone roofs without the knotted top.",
+   "distractors": [
+    "ZA",
+    "SZ",
+    "BW"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "plate-om",
+   "type": "plate",
+   "country": "OM",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#f6c400",
+    "text": "91169 أ A عُمان"
+   },
+   "tip": "Omani private plates are yellow, split into three boxes: digits, one or two letters in Arabic and Latin, and the country name عُمان.",
+   "confuse": "UAE plates are white and name the emirate; Israel's yellow plates have no Arabic word.",
+   "distractors": [
+    "AE",
+    "QA",
+    "IL"
+   ],
+   "prompt": "Whose licence plate is this?"
   }
  ],
  "retired": [
