@@ -5239,53 +5239,6 @@
    "prompt": "Whose Street View camera car is this?"
   },
   {
-   "id": "pole-jp-sleeve",
-   "type": "pole",
-   "country": "JP",
-   "difficulty": 1,
-   "visual": {
-    "kind": "pole",
-    "material": "concrete",
-    "section": "round",
-    "arms": 2,
-    "insulators": "#e9e4d6",
-    "sleeve": [
-     "#f2c500",
-     "#111111"
-    ],
-    "transformer": true
-   },
-   "tip": "Japanese utility poles are grey concrete, busy with wires and transformers, and often wear a yellow-and-black striped guard at their foot.",
-   "confuse": "Korean poles are similar grey concrete but usually without the striped guard.",
-   "distractors": [
-    "KR",
-    "TW",
-    "TH"
-   ],
-   "prompt": "Where do utility poles look like this?"
-  },
-  {
-   "id": "pole-au-stobie",
-   "type": "pole",
-   "country": "AU",
-   "difficulty": 2,
-   "visual": {
-    "kind": "pole",
-    "material": "metal",
-    "section": "h",
-    "arms": 1,
-    "insulators": "#e9e4d6"
-   },
-   "tip": "A Stobie pole, two steel beams with concrete poured between them, is South Australia's (Adelaide's) own pole.",
-   "confuse": "New Zealand and South Africa use wooden or plain concrete poles.",
-   "distractors": [
-    "NZ",
-    "ZA",
-    "US"
-   ],
-   "prompt": "Where do utility poles look like this?"
-  },
-  {
    "id": "plate-us-tx",
    "type": "plate",
    "country": "US",
@@ -5398,59 +5351,6 @@
     "SE"
    ],
    "prompt": "Whose roadside bollard is this?"
-  },
-  {
-   "id": "pole-hu-holes",
-   "type": "pole",
-   "country": "HU",
-   "difficulty": 2,
-   "visual": {
-    "kind": "pole",
-    "material": "concrete",
-    "section": "holes",
-    "arms": 1,
-    "insulators": "#e9e4d6"
-   },
-   "tip": "Hungary's grey concrete poles have a column of holes running up almost their whole length, usually with no paint or plate on them.",
-   "confuse": "Romania's holed poles are painted white at the foot and often carry a yellow plate; in Poland the holes stop well above the ground.",
-   "distractors": [
-    "RO",
-    "PL",
-    "SK"
-   ],
-   "prompt": "Where do utility poles look like this?"
-  },
-  {
-   "id": "pole-ro-holes",
-   "type": "pole",
-   "country": "RO",
-   "difficulty": 3,
-   "visual": {
-    "kind": "pole",
-    "material": "concrete",
-    "section": "holes",
-    "arms": 1,
-    "insulators": "#e9e4d6",
-    "bands": [
-     {
-      "top": 0.8,
-      "height": 0.2,
-      "color": "#f4f4ee"
-     }
-    ],
-    "tag": {
-     "color": "#f2c500",
-     "y": 0.55
-    }
-   },
-   "tip": "Romanian concrete poles have holes like Hungary's, but their foot is painted white and many carry a small yellow voltage warning plate.",
-   "confuse": "Hungary's holed poles are left bare grey.",
-   "distractors": [
-    "HU",
-    "PL",
-    "RS"
-   ],
-   "prompt": "Where do utility poles look like this?"
   },
   {
    "id": "plate-gt",
@@ -11346,6 +11246,69 @@
     "SZ"
    ],
    "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "pole-jp-sleeve",
+   "type": "pole",
+   "country": "JP",
+   "difficulty": 1,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/pole-jp-sleeve.jpg",
+    "credit": "Mti",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shigeru_Mizuki_Road_No,4.JPG"
+   },
+   "tip": "Japanese utility poles are grey concrete, busy with wires and boxes, and many wear yellow-and-black stripes near their foot.",
+   "confuse": "South Korean and Taiwanese poles are also grey concrete, but the striped band at the foot is the Japanese giveaway.",
+   "distractors": [
+    "KR",
+    "TW",
+    "TH"
+   ],
+   "prompt": "Where do utility poles look like this?"
+  },
+  {
+   "id": "pole-au-stobie",
+   "type": "pole",
+   "country": "AU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/pole-au-stobie.jpg",
+    "credit": "Nick-D",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stobie_Pole_in_Norwood_September_2025.jpg"
+   },
+   "tip": "A Stobie pole: two steel I-beams joined by concrete poured between them. They stand all over South Australia (Adelaide) and almost nowhere else.",
+   "confuse": "New Zealand and the rest of Australia use wooden or plain concrete poles, with no steel edges.",
+   "distractors": [
+    "NZ",
+    "ZA",
+    "US"
+   ],
+   "prompt": "Where do utility poles look like this?"
+  },
+  {
+   "id": "pole-hu-holes",
+   "type": "pole",
+   "country": "HU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/pole-hu-holes.jpg",
+    "credit": "Globetrotter19",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Villanyszerelés_a_81-es_főút_mentén,_2019_Ászár.jpg"
+   },
+   "tip": "Hungary's grey concrete poles have a column of oval holes running up most of their length, so you can see through them.",
+   "confuse": "Slovakia, Austria and Croatia mostly use solid concrete or wooden poles; western Romania has some holed poles too, but nowhere are they as common as in Hungary.",
+   "distractors": [
+    "RO",
+    "SK",
+    "PL"
+   ],
+   "prompt": "Where do utility poles look like this?"
   }
  ],
  "retired": [
@@ -18520,6 +18483,39 @@
    ],
    "prompt": "Which country's street sign is this?",
    "retired": "one clue per type per country; script-do-faro is this country's script clue"
+  },
+  {
+   "id": "pole-ro-holes",
+   "type": "pole",
+   "country": "RO",
+   "difficulty": 3,
+   "visual": {
+    "kind": "pole",
+    "material": "concrete",
+    "section": "holes",
+    "arms": 1,
+    "insulators": "#e9e4d6",
+    "bands": [
+     {
+      "top": 0.8,
+      "height": 0.2,
+      "color": "#f4f4ee"
+     }
+    ],
+    "tag": {
+     "color": "#f2c500",
+     "y": 0.55
+    }
+   },
+   "tip": "Romanian concrete poles have holes like Hungary's, but their foot is painted white and many carry a small yellow voltage warning plate.",
+   "confuse": "Hungary's holed poles are left bare grey.",
+   "distractors": [
+    "HU",
+    "PL",
+    "RS"
+   ],
+   "prompt": "Where do utility poles look like this?",
+   "retired": "Romania's holed concrete poles look like Hungary's; the painted foot and yellow plate are not a confirmed Romanian meta"
   },
   {
    "id": "script-gt-atitlan",
