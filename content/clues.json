@@ -5199,46 +5199,6 @@
    "prompt": "Which country's street sign is this?"
   },
   {
-   "id": "car-ke-snorkel",
-   "type": "car",
-   "country": "KE",
-   "difficulty": 2,
-   "visual": {
-    "kind": "car",
-    "body": "#f4f4f2",
-    "snorkel": true,
-    "land": "#b98a5e"
-   },
-   "tip": "A black snorkel (raised air intake) rising at the front right corner of the camera car is the famous Kenya meta; it shows in much of Kenya's Gen 3 coverage.",
-   "confuse": "Mongolia's car can have a snorkel too, but it drives on steppe tracks with a loaded roof rack; Uganda and Tanzania have no snorkel.",
-   "distractors": [
-    "UG",
-    "TZ",
-    "RW"
-   ],
-   "prompt": "Whose Street View camera car is this?"
-  },
-  {
-   "id": "car-ng-follow",
-   "type": "car",
-   "country": "NG",
-   "difficulty": 2,
-   "visual": {
-    "kind": "car",
-    "body": "#f4f4f2",
-    "view": "back",
-    "follow": "#e8e8e4"
-   },
-   "tip": "In much of Nigeria a police escort car follows the camera car; look back down the road and it is often right there.",
-   "confuse": "Kenya sometimes has a grey SUV following too, but its own car shows a snorkel.",
-   "distractors": [
-    "GH",
-    "SN",
-    "UG"
-   ],
-   "prompt": "Whose Street View camera car is this?"
-  },
-  {
    "id": "pole-jp-sleeve",
    "type": "pole",
    "country": "JP",
@@ -18520,6 +18480,48 @@
    ],
    "prompt": "Which country's street sign is this?",
    "retired": "one clue per type per country; script-do-faro is this country's script clue"
+  },
+  {
+   "id": "car-ke-snorkel",
+   "type": "car",
+   "country": "KE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "snorkel": true,
+    "land": "#b98a5e"
+   },
+   "tip": "A black snorkel (raised air intake) rising at the front right corner of the camera car is the famous Kenya meta; it shows in much of Kenya's Gen 3 coverage.",
+   "confuse": "Mongolia's car can have a snorkel too, but it drives on steppe tracks with a loaded roof rack; Uganda and Tanzania have no snorkel.",
+   "distractors": [
+    "UG",
+    "TZ",
+    "RW"
+   ],
+   "prompt": "Whose Street View camera car is this?",
+   "retired": "car is a photo type; Commons has no open photo of Kenya's snorkel camera car"
+  },
+  {
+   "id": "car-ng-follow",
+   "type": "car",
+   "country": "NG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "view": "back",
+    "follow": "#e8e8e4"
+   },
+   "tip": "In much of Nigeria a police escort car follows the camera car; look back down the road and it is often right there.",
+   "confuse": "Kenya sometimes has a grey SUV following too, but its own car shows a snorkel.",
+   "distractors": [
+    "GH",
+    "SN",
+    "UG"
+   ],
+   "prompt": "Whose Street View camera car is this?",
+   "retired": "car is a photo type; Commons has no open photo of Nigeria's escort car"
   },
   {
    "id": "script-gt-atitlan",
