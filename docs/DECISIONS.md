@@ -131,8 +131,11 @@ The originals are listed under "Optional upgrades" in the README.
 - **Alternatives:** accepting several answers per clue; keeping options for those clues only.
 - **Reason:** both alternatives make the clue teach less. Retired clues stay in the source, so they can come back with a more specific picture (for example a Commons photo for driving side). 365 clues are active across 90 countries; Botswana and Eswatini have one each, because no further clue for them could be confirmed. Of the 43 further countries with a Plonk It guide that were considered, 11 were added (4 clues each); the rest were left out until 4 clues each can be confirmed, or because every picture would be shared with a neighbour (Curaçao and Aruba, Guam and the Northern Marianas).
 
-## D26: every daily trip mixes clue types
+## 2026-12-20 · D26 · Every daily trip mixes clue types
+- **Decision:** a daily trip holds at most two clues of one type and at most three that look like signs (script and sign clues), so every trip has at least two plates, roads or bollards. The picker still walks each difficulty level's seeded order and takes the first clue that fits.
+- **Alternatives:** weighting the shuffle by type; writing many more non-sign clues first.
+- **Reason:** most clues are text on signs, and the picker only kept countries apart, so day #5 came out as five sign pictures. The rule fixes that now and still uses the whole pool before clues repeat. It reshuffled the days from #5 on.
 
-Day #5 came out as five sign pictures, because most clues are text on signs and the daily picker only kept countries apart. Now a trip holds at most two clues of one type and at most three that look like signs (script and sign clues), so every trip has at least two plates, roads or bollards. The picker still walks each difficulty level's seeded order and takes the first clue that fits, so the whole pool is still used before clues repeat. This reshuffled the days from #5 on.
-
-The dev tools ("Skip to next trip") are now on for every build while `GAME.dev_tools` is true; `?dev=off` hides them in one browser. Turn the flag off for launch.
+## 2026-12-20 · D27 · Dev tools on the live site during development
+- **Decision:** "Skip to next trip" shows on every build while `GAME.dev_tools` is true; `?dev=off` hides it in one browser. Turn the flag off for launch.
+- **Reason:** the owner tests on the deployed site, where the `?dev` switch alone was easy to miss.
