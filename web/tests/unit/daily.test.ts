@@ -22,13 +22,27 @@ describe('daily selection', () => {
       expect(types.filter((t) => t === 'script' || t === 'sign').length, `day ${n}: ${types}`).toBeLessThanOrEqual(GAME.max_signs);
     }
   });
-  it('differs from day to day and uses the whole pool before repeating', () => {
+  it('never repeats a clue within two weeks', () => {
+    const last = new Map<string, number>();
+    for (let n = 1; n <= 1500; n++) {
+      for (const c of dailyClues(n)) {
+        const prev = last.get(c.id);
+        if (prev !== undefined) expect(n - prev, `${c.id} on days ${prev} and ${n}`).toBeGreaterThan(14);
+        last.set(c.id, n);
+      }
+    }
+  });
+  it('differs from day to day and uses every clue within 300 days', () => {
     expect(dailyClues(1).map((c) => c.id)).not.toEqual(dailyClues(2).map((c) => c.id));
-    const levelOne = CONTENT.clues.filter((c) => c.difficulty === 1).length;
     const seen = new Set<string>();
-    // two level-1 rounds a day: the pool is covered in about half as many days (country clashes can shift a few)
-    for (let n = 1; n <= Math.ceil(levelOne / 2); n++) dailyClues(n).filter((c) => c.difficulty === 1).forEach((c) => seen.add(c.id));
-    expect(seen.size).toBeGreaterThanOrEqual(levelOne - 3);
+    for (let n = 1; n <= 300; n++) dailyClues(n).forEach((c) => seen.add(c.id));
+    expect(CONTENT.clues.filter((c) => !seen.has(c.id)).map((c) => c.id)).toEqual([]);
+  });
+  it('never asks about a country two days running', () => {
+    for (let n = 2; n <= 730; n++) {
+      const before = new Set(dailyClues(n - 1).map((c) => c.country));
+      expect(dailyClues(n).filter((c) => before.has(c.country)).map((c) => `${n}: ${c.id}`)).toEqual([]);
+    }
   });
 });
 

@@ -1,0 +1,7944 @@
+{
+ "AD": {
+  "area_km2": 468,
+  "borders": [
+   "ES",
+   "FR"
+  ],
+  "capital": "Andorra la Vella",
+  "facts": {
+   "calling_code": "+376",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Catalan"
+   ],
+   "tld": [
+    ".ad"
+   ]
+  },
+  "landlocked": true,
+  "lat": 42.5,
+  "lon": 1.5,
+  "name": "Andorra",
+  "region": "Europe",
+  "subregion": "Southern Europe"
+ },
+ "AE": {
+  "area_km2": 83600,
+  "borders": [
+   "OM",
+   "SA"
+  ],
+  "capital": "Abu Dhabi",
+  "facts": {
+   "calling_code": "+971",
+   "currencies": [
+    {
+     "code": "AED",
+     "name": "United Arab Emirates dirham",
+     "symbol": "د.إ"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".ae",
+    "امارات."
+   ]
+  },
+  "landlocked": false,
+  "lat": 24,
+  "lon": 54,
+  "name": "United Arab Emirates",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "AF": {
+  "area_km2": 652230,
+  "borders": [
+   "CN",
+   "IR",
+   "PK",
+   "TJ",
+   "TM",
+   "UZ"
+  ],
+  "capital": "Kabul",
+  "facts": {
+   "calling_code": "+93",
+   "currencies": [
+    {
+     "code": "AFN",
+     "name": "Afghan afghani",
+     "symbol": "؋"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Dari",
+    "Pashto",
+    "Turkmen"
+   ],
+   "tld": [
+    ".af"
+   ]
+  },
+  "landlocked": true,
+  "lat": 33,
+  "lon": 65,
+  "name": "Afghanistan",
+  "region": "Asia",
+  "subregion": "Southern Asia"
+ },
+ "AG": {
+  "area_km2": 442,
+  "borders": [],
+  "capital": "Saint John's",
+  "facts": {
+   "calling_code": "+1268",
+   "currencies": [
+    {
+     "code": "XCD",
+     "name": "Eastern Caribbean dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".ag"
+   ]
+  },
+  "landlocked": false,
+  "lat": 17.05,
+  "lon": -61.8,
+  "name": "Antigua and Barbuda",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "AI": {
+  "area_km2": 91,
+  "borders": [],
+  "capital": "The Valley",
+  "facts": {
+   "calling_code": "+1264",
+   "currencies": [
+    {
+     "code": "XCD",
+     "name": "Eastern Caribbean dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".ai"
+   ]
+  },
+  "landlocked": false,
+  "lat": 18.25,
+  "lon": -63.16666666,
+  "name": "Anguilla",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "AL": {
+  "area_km2": 28748,
+  "borders": [
+   "GR",
+   "ME",
+   "MK",
+   "XK"
+  ],
+  "capital": "Tirana",
+  "facts": {
+   "calling_code": "+355",
+   "currencies": [
+    {
+     "code": "ALL",
+     "name": "Albanian lek",
+     "symbol": "L"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Albanian"
+   ],
+   "tld": [
+    ".al"
+   ]
+  },
+  "landlocked": false,
+  "lat": 41,
+  "lon": 20,
+  "name": "Albania",
+  "region": "Europe",
+  "subregion": "Southeast Europe"
+ },
+ "AM": {
+  "area_km2": 29743,
+  "borders": [
+   "AZ",
+   "GE",
+   "IR",
+   "TR"
+  ],
+  "capital": "Yerevan",
+  "facts": {
+   "calling_code": "+374",
+   "currencies": [
+    {
+     "code": "AMD",
+     "name": "Armenian dram",
+     "symbol": "֏"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Armenian"
+   ],
+   "tld": [
+    ".am"
+   ]
+  },
+  "landlocked": true,
+  "lat": 40,
+  "lon": 45,
+  "name": "Armenia",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "AO": {
+  "area_km2": 1246700,
+  "borders": [
+   "CD",
+   "CG",
+   "NA",
+   "ZM"
+  ],
+  "capital": "Luanda",
+  "facts": {
+   "calling_code": "+244",
+   "currencies": [
+    {
+     "code": "AOA",
+     "name": "Angolan kwanza",
+     "symbol": "Kz"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Portuguese"
+   ],
+   "tld": [
+    ".ao"
+   ]
+  },
+  "landlocked": false,
+  "lat": -12.5,
+  "lon": 18.5,
+  "name": "Angola",
+  "region": "Africa",
+  "subregion": "Middle Africa"
+ },
+ "AR": {
+  "area_km2": 2780400,
+  "borders": [
+   "BO",
+   "BR",
+   "CL",
+   "PY",
+   "UY"
+  ],
+  "capital": "Buenos Aires",
+  "facts": {
+   "calling_code": "+54",
+   "currencies": [
+    {
+     "code": "ARS",
+     "name": "Argentine peso",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Guaraní",
+    "Spanish"
+   ],
+   "tld": [
+    ".ar"
+   ]
+  },
+  "landlocked": false,
+  "lat": -34,
+  "lon": -64,
+  "name": "Argentina",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "AS": {
+  "area_km2": 199,
+  "borders": [],
+  "capital": "Pago Pago",
+  "facts": {
+   "calling_code": "+1684",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English",
+    "Samoan"
+   ],
+   "tld": [
+    ".as"
+   ]
+  },
+  "landlocked": false,
+  "lat": -14.33333333,
+  "lon": -170,
+  "name": "American Samoa",
+  "region": "Oceania",
+  "subregion": "Polynesia"
+ },
+ "AT": {
+  "area_km2": 83871,
+  "borders": [
+   "CH",
+   "CZ",
+   "DE",
+   "HU",
+   "IT",
+   "LI",
+   "SI",
+   "SK"
+  ],
+  "capital": "Vienna",
+  "facts": {
+   "calling_code": "+43",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Austro-Bavarian German"
+   ],
+   "tld": [
+    ".at"
+   ]
+  },
+  "landlocked": true,
+  "lat": 47.33333333,
+  "lon": 13.33333333,
+  "name": "Austria",
+  "region": "Europe",
+  "subregion": "Central Europe"
+ },
+ "AU": {
+  "area_km2": 7692024,
+  "borders": [],
+  "capital": "Canberra",
+  "facts": {
+   "calling_code": "+61",
+   "currencies": [
+    {
+     "code": "AUD",
+     "name": "Australian dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".au"
+   ]
+  },
+  "landlocked": false,
+  "lat": -27,
+  "lon": 133,
+  "name": "Australia",
+  "region": "Oceania",
+  "subregion": "Australia and New Zealand"
+ },
+ "AW": {
+  "area_km2": 180,
+  "borders": [],
+  "capital": "Oranjestad",
+  "facts": {
+   "calling_code": "+297",
+   "currencies": [
+    {
+     "code": "AWG",
+     "name": "Aruban florin",
+     "symbol": "ƒ"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Dutch",
+    "Papiamento"
+   ],
+   "tld": [
+    ".aw"
+   ]
+  },
+  "landlocked": false,
+  "lat": 12.5,
+  "lon": -69.96666666,
+  "name": "Aruba",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "AX": {
+  "area_km2": 1580,
+  "borders": [],
+  "capital": "Mariehamn",
+  "facts": {
+   "calling_code": "+35818",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "languages": [
+    "Swedish"
+   ],
+   "tld": [
+    ".ax"
+   ]
+  },
+  "landlocked": false,
+  "lat": 60.116667,
+  "lon": 19.9,
+  "name": "Åland Islands",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "AZ": {
+  "area_km2": 86600,
+  "borders": [
+   "AM",
+   "GE",
+   "IR",
+   "RU",
+   "TR"
+  ],
+  "capital": "Baku",
+  "facts": {
+   "calling_code": "+994",
+   "currencies": [
+    {
+     "code": "AZN",
+     "name": "Azerbaijani manat",
+     "symbol": "₼"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Azerbaijani",
+    "Russian"
+   ],
+   "tld": [
+    ".az"
+   ]
+  },
+  "landlocked": true,
+  "lat": 40.5,
+  "lon": 47.5,
+  "name": "Azerbaijan",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "BA": {
+  "area_km2": 51209,
+  "borders": [
+   "HR",
+   "ME",
+   "RS"
+  ],
+  "capital": "Sarajevo",
+  "facts": {
+   "calling_code": "+387",
+   "currencies": [
+    {
+     "code": "BAM",
+     "name": "Bosnia and Herzegovina convertible mark",
+     "symbol": "KM"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Bosnian",
+    "Croatian",
+    "Serbian"
+   ],
+   "tld": [
+    ".ba"
+   ]
+  },
+  "landlocked": false,
+  "lat": 44,
+  "lon": 18,
+  "name": "Bosnia and Herzegovina",
+  "region": "Europe",
+  "subregion": "Southeast Europe"
+ },
+ "BB": {
+  "area_km2": 430,
+  "borders": [],
+  "capital": "Bridgetown",
+  "facts": {
+   "calling_code": "+1246",
+   "currencies": [
+    {
+     "code": "BBD",
+     "name": "Barbadian dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".bb"
+   ]
+  },
+  "landlocked": false,
+  "lat": 13.16666666,
+  "lon": -59.53333333,
+  "name": "Barbados",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "BD": {
+  "area_km2": 147570,
+  "borders": [
+   "IN",
+   "MM"
+  ],
+  "capital": "Dhaka",
+  "facts": {
+   "calling_code": "+880",
+   "currencies": [
+    {
+     "code": "BDT",
+     "name": "Bangladeshi taka",
+     "symbol": "৳"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Bengali"
+   ],
+   "tld": [
+    ".bd"
+   ]
+  },
+  "landlocked": false,
+  "lat": 24,
+  "lon": 90,
+  "name": "Bangladesh",
+  "region": "Asia",
+  "subregion": "Southern Asia"
+ },
+ "BE": {
+  "area_km2": 30528,
+  "borders": [
+   "DE",
+   "FR",
+   "LU",
+   "NL"
+  ],
+  "capital": "Brussels",
+  "facts": {
+   "calling_code": "+32",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "German",
+    "French",
+    "Dutch"
+   ],
+   "tld": [
+    ".be"
+   ]
+  },
+  "landlocked": false,
+  "lat": 50.83333333,
+  "lon": 4,
+  "name": "Belgium",
+  "region": "Europe",
+  "subregion": "Western Europe"
+ },
+ "BF": {
+  "area_km2": 272967,
+  "borders": [
+   "BJ",
+   "CI",
+   "GH",
+   "ML",
+   "NE",
+   "TG"
+  ],
+  "capital": "Ouagadougou",
+  "facts": {
+   "calling_code": "+226",
+   "currencies": [
+    {
+     "code": "XOF",
+     "name": "West African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".bf"
+   ]
+  },
+  "landlocked": true,
+  "lat": 13,
+  "lon": -2,
+  "name": "Burkina Faso",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "BG": {
+  "area_km2": 110879,
+  "borders": [
+   "GR",
+   "MK",
+   "RO",
+   "RS",
+   "TR"
+  ],
+  "capital": "Sofia",
+  "facts": {
+   "calling_code": "+359",
+   "currencies": [
+    {
+     "code": "BGN",
+     "name": "Bulgarian lev",
+     "symbol": "лв"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Bulgarian"
+   ],
+   "tld": [
+    ".bg"
+   ]
+  },
+  "landlocked": false,
+  "lat": 43,
+  "lon": 25,
+  "name": "Bulgaria",
+  "region": "Europe",
+  "subregion": "Southeast Europe"
+ },
+ "BH": {
+  "area_km2": 765,
+  "borders": [],
+  "capital": "Manama",
+  "facts": {
+   "calling_code": "+973",
+   "currencies": [
+    {
+     "code": "BHD",
+     "name": "Bahraini dinar",
+     "symbol": ".د.ب"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".bh"
+   ]
+  },
+  "landlocked": false,
+  "lat": 26,
+  "lon": 50.55,
+  "name": "Bahrain",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "BI": {
+  "area_km2": 27834,
+  "borders": [
+   "CD",
+   "RW",
+   "TZ"
+  ],
+  "capital": "Gitega",
+  "facts": {
+   "calling_code": "+257",
+   "currencies": [
+    {
+     "code": "BIF",
+     "name": "Burundian franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French",
+    "Kirundi"
+   ],
+   "tld": [
+    ".bi"
+   ]
+  },
+  "landlocked": true,
+  "lat": -3.5,
+  "lon": 30,
+  "name": "Burundi",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "BJ": {
+  "area_km2": 112622,
+  "borders": [
+   "BF",
+   "NE",
+   "NG",
+   "TG"
+  ],
+  "capital": "Porto-Novo",
+  "facts": {
+   "calling_code": "+229",
+   "currencies": [
+    {
+     "code": "XOF",
+     "name": "West African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".bj"
+   ]
+  },
+  "landlocked": false,
+  "lat": 9.5,
+  "lon": 2.25,
+  "name": "Benin",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "BL": {
+  "area_km2": 21,
+  "borders": [],
+  "capital": "Gustavia",
+  "facts": {
+   "calling_code": "+590",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".bl"
+   ]
+  },
+  "landlocked": false,
+  "lat": 18.5,
+  "lon": -63.41666666,
+  "name": "Saint Barthélemy",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "BM": {
+  "area_km2": 54,
+  "borders": [],
+  "capital": "Hamilton",
+  "facts": {
+   "calling_code": "+1441",
+   "currencies": [
+    {
+     "code": "BMD",
+     "name": "Bermudian dollar",
+     "symbol": "$"
+    }
+   ],
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".bm"
+   ]
+  },
+  "landlocked": false,
+  "lat": 32.33333333,
+  "lon": -64.75,
+  "name": "Bermuda",
+  "region": "Americas",
+  "subregion": "North America"
+ },
+ "BN": {
+  "area_km2": 5765,
+  "borders": [
+   "MY"
+  ],
+  "capital": "Bandar Seri Begawan",
+  "facts": {
+   "calling_code": "+673",
+   "currencies": [
+    {
+     "code": "BND",
+     "name": "Brunei dollar",
+     "symbol": "$"
+    },
+    {
+     "code": "SGD",
+     "name": "Singapore dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Malay"
+   ],
+   "tld": [
+    ".bn"
+   ]
+  },
+  "landlocked": false,
+  "lat": 4.5,
+  "lon": 114.66666666,
+  "name": "Brunei",
+  "region": "Asia",
+  "subregion": "South-Eastern Asia"
+ },
+ "BO": {
+  "area_km2": 1098581,
+  "borders": [
+   "AR",
+   "BR",
+   "CL",
+   "PE",
+   "PY"
+  ],
+  "capital": "Sucre",
+  "facts": {
+   "calling_code": "+591",
+   "currencies": [
+    {
+     "code": "BOB",
+     "name": "Bolivian boliviano",
+     "symbol": "Bs."
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Aymara",
+    "Guaraní",
+    "Quechua",
+    "Spanish"
+   ],
+   "tld": [
+    ".bo"
+   ]
+  },
+  "landlocked": true,
+  "lat": -17,
+  "lon": -65,
+  "name": "Bolivia",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "BQ": {
+  "area_km2": 328,
+  "borders": [],
+  "capital": [
+   "Kralendijk",
+   "Oranjestad",
+   "The Bottom"
+  ],
+  "facts": {
+   "calling_code": "+599",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "languages": [
+    "English",
+    "Dutch",
+    "Papiamento"
+   ],
+   "tld": [
+    ".bq",
+    ".nl"
+   ]
+  },
+  "landlocked": false,
+  "lat": 12.18,
+  "lon": -68.25,
+  "name": "Caribbean Netherlands",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "BR": {
+  "area_km2": 8515767,
+  "borders": [
+   "AR",
+   "BO",
+   "CO",
+   "GF",
+   "GY",
+   "PE",
+   "PY",
+   "SR",
+   "UY",
+   "VE"
+  ],
+  "capital": "Brasília",
+  "facts": {
+   "calling_code": "+55",
+   "currencies": [
+    {
+     "code": "BRL",
+     "name": "Brazilian real",
+     "symbol": "R$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Portuguese"
+   ],
+   "tld": [
+    ".br"
+   ]
+  },
+  "landlocked": false,
+  "lat": -10,
+  "lon": -55,
+  "name": "Brazil",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "BS": {
+  "area_km2": 13943,
+  "borders": [],
+  "capital": "Nassau",
+  "facts": {
+   "calling_code": "+1242",
+   "currencies": [
+    {
+     "code": "BSD",
+     "name": "Bahamian dollar",
+     "symbol": "$"
+    },
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".bs"
+   ]
+  },
+  "landlocked": false,
+  "lat": 24.25,
+  "lon": -76,
+  "name": "Bahamas",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "BT": {
+  "area_km2": 38394,
+  "borders": [
+   "CN",
+   "IN"
+  ],
+  "capital": "Thimphu",
+  "facts": {
+   "calling_code": "+975",
+   "currencies": [
+    {
+     "code": "BTN",
+     "name": "Bhutanese ngultrum",
+     "symbol": "Nu."
+    },
+    {
+     "code": "INR",
+     "name": "Indian rupee",
+     "symbol": "₹"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Dzongkha"
+   ],
+   "tld": [
+    ".bt"
+   ]
+  },
+  "landlocked": true,
+  "lat": 27.5,
+  "lon": 90.5,
+  "name": "Bhutan",
+  "region": "Asia",
+  "subregion": "Southern Asia"
+ },
+ "BW": {
+  "area_km2": 582000,
+  "borders": [
+   "NA",
+   "ZA",
+   "ZM",
+   "ZW"
+  ],
+  "capital": "Gaborone",
+  "facts": {
+   "calling_code": "+267",
+   "currencies": [
+    {
+     "code": "BWP",
+     "name": "Botswana pula",
+     "symbol": "P"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Tswana"
+   ],
+   "tld": [
+    ".bw"
+   ]
+  },
+  "landlocked": true,
+  "lat": -22,
+  "lon": 24,
+  "name": "Botswana",
+  "region": "Africa",
+  "subregion": "Southern Africa"
+ },
+ "BY": {
+  "area_km2": 207600,
+  "borders": [
+   "LT",
+   "LV",
+   "PL",
+   "RU",
+   "UA"
+  ],
+  "capital": "Minsk",
+  "facts": {
+   "calling_code": "+375",
+   "currencies": [
+    {
+     "code": "BYN",
+     "name": "Belarusian ruble",
+     "symbol": "Br"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Belarusian",
+    "Russian"
+   ],
+   "tld": [
+    ".by"
+   ]
+  },
+  "landlocked": true,
+  "lat": 53,
+  "lon": 28,
+  "name": "Belarus",
+  "region": "Europe",
+  "subregion": "Eastern Europe"
+ },
+ "BZ": {
+  "area_km2": 22966,
+  "borders": [
+   "GT",
+   "MX"
+  ],
+  "capital": "Belmopan",
+  "facts": {
+   "calling_code": "+501",
+   "currencies": [
+    {
+     "code": "BZD",
+     "name": "Belize dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Belizean Creole",
+    "English",
+    "Spanish"
+   ],
+   "tld": [
+    ".bz"
+   ]
+  },
+  "landlocked": false,
+  "lat": 17.25,
+  "lon": -88.75,
+  "name": "Belize",
+  "region": "Americas",
+  "subregion": "Central America"
+ },
+ "CA": {
+  "area_km2": 9984670,
+  "borders": [
+   "US"
+  ],
+  "capital": "Ottawa",
+  "facts": {
+   "calling_code": "+1",
+   "currencies": [
+    {
+     "code": "CAD",
+     "name": "Canadian dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English",
+    "French"
+   ],
+   "tld": [
+    ".ca"
+   ]
+  },
+  "landlocked": false,
+  "lat": 60,
+  "lon": -95,
+  "name": "Canada",
+  "region": "Americas",
+  "subregion": "North America"
+ },
+ "CC": {
+  "area_km2": 14,
+  "borders": [],
+  "capital": "West Island",
+  "facts": {
+   "calling_code": "+61",
+   "currencies": [
+    {
+     "code": "AUD",
+     "name": "Australian dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".cc"
+   ]
+  },
+  "landlocked": false,
+  "lat": -12.5,
+  "lon": 96.83333333,
+  "name": "Cocos (Keeling) Islands",
+  "region": "Oceania",
+  "subregion": "Australia and New Zealand"
+ },
+ "CD": {
+  "area_km2": 2344858,
+  "borders": [
+   "AO",
+   "BI",
+   "CF",
+   "CG",
+   "RW",
+   "SS",
+   "TZ",
+   "UG",
+   "ZM"
+  ],
+  "capital": "Kinshasa",
+  "facts": {
+   "calling_code": "+243",
+   "currencies": [
+    {
+     "code": "CDF",
+     "name": "Congolese franc",
+     "symbol": "FC"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French",
+    "Kikongo",
+    "Lingala",
+    "Tshiluba",
+    "Swahili"
+   ],
+   "tld": [
+    ".cd"
+   ]
+  },
+  "landlocked": false,
+  "lat": 0,
+  "lon": 25,
+  "name": "DR Congo",
+  "region": "Africa",
+  "subregion": "Middle Africa"
+ },
+ "CF": {
+  "area_km2": 622984,
+  "borders": [
+   "CD",
+   "CG",
+   "CM",
+   "SD",
+   "SS",
+   "TD"
+  ],
+  "capital": "Bangui",
+  "facts": {
+   "calling_code": "+236",
+   "currencies": [
+    {
+     "code": "XAF",
+     "name": "Central African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French",
+    "Sango"
+   ],
+   "tld": [
+    ".cf"
+   ]
+  },
+  "landlocked": true,
+  "lat": 7,
+  "lon": 21,
+  "name": "Central African Republic",
+  "region": "Africa",
+  "subregion": "Middle Africa"
+ },
+ "CG": {
+  "area_km2": 342000,
+  "borders": [
+   "AO",
+   "CD",
+   "CF",
+   "CM",
+   "GA"
+  ],
+  "capital": "Brazzaville",
+  "facts": {
+   "calling_code": "+242",
+   "currencies": [
+    {
+     "code": "XAF",
+     "name": "Central African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French",
+    "Kikongo",
+    "Lingala"
+   ],
+   "tld": [
+    ".cg"
+   ]
+  },
+  "landlocked": false,
+  "lat": -1,
+  "lon": 15,
+  "name": "Republic of the Congo",
+  "region": "Africa",
+  "subregion": "Middle Africa"
+ },
+ "CH": {
+  "area_km2": 41284,
+  "borders": [
+   "AT",
+   "DE",
+   "FR",
+   "IT",
+   "LI"
+  ],
+  "capital": "Bern",
+  "facts": {
+   "calling_code": "+41",
+   "currencies": [
+    {
+     "code": "CHF",
+     "name": "Swiss franc",
+     "symbol": "Fr."
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French",
+    "Swiss German",
+    "Italian",
+    "Romansh"
+   ],
+   "tld": [
+    ".ch"
+   ]
+  },
+  "landlocked": true,
+  "lat": 47,
+  "lon": 8,
+  "name": "Switzerland",
+  "region": "Europe",
+  "subregion": "Western Europe"
+ },
+ "CI": {
+  "area_km2": 322463,
+  "borders": [
+   "BF",
+   "GH",
+   "GN",
+   "LR",
+   "ML"
+  ],
+  "capital": "Yamoussoukro",
+  "facts": {
+   "calling_code": "+225",
+   "currencies": [
+    {
+     "code": "XOF",
+     "name": "West African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".ci"
+   ]
+  },
+  "landlocked": false,
+  "lat": 8,
+  "lon": -5,
+  "name": "Ivory Coast",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "CK": {
+  "area_km2": 236,
+  "borders": [],
+  "capital": "Avarua",
+  "facts": {
+   "calling_code": "+682",
+   "currencies": [
+    {
+     "code": "CKD",
+     "name": "Cook Islands dollar",
+     "symbol": "$"
+    },
+    {
+     "code": "NZD",
+     "name": "New Zealand dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Cook Islands Māori"
+   ],
+   "tld": [
+    ".ck"
+   ]
+  },
+  "landlocked": false,
+  "lat": -21.23333333,
+  "lon": -159.76666666,
+  "name": "Cook Islands",
+  "region": "Oceania",
+  "subregion": "Polynesia"
+ },
+ "CL": {
+  "area_km2": 756102,
+  "borders": [
+   "AR",
+   "BO",
+   "PE"
+  ],
+  "capital": "Santiago",
+  "facts": {
+   "calling_code": "+56",
+   "currencies": [
+    {
+     "code": "CLP",
+     "name": "Chilean peso",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".cl"
+   ]
+  },
+  "landlocked": false,
+  "lat": -30,
+  "lon": -71,
+  "name": "Chile",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "CM": {
+  "area_km2": 475442,
+  "borders": [
+   "CF",
+   "CG",
+   "GA",
+   "GQ",
+   "NG",
+   "TD"
+  ],
+  "capital": "Yaoundé",
+  "facts": {
+   "calling_code": "+237",
+   "currencies": [
+    {
+     "code": "XAF",
+     "name": "Central African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English",
+    "French"
+   ],
+   "tld": [
+    ".cm"
+   ]
+  },
+  "landlocked": false,
+  "lat": 6,
+  "lon": 12,
+  "name": "Cameroon",
+  "region": "Africa",
+  "subregion": "Middle Africa"
+ },
+ "CN": {
+  "area_km2": 9706961,
+  "borders": [
+   "AF",
+   "BT",
+   "HK",
+   "IN",
+   "KG",
+   "KP",
+   "KZ",
+   "LA",
+   "MM",
+   "MN",
+   "MO",
+   "NP",
+   "PK",
+   "RU",
+   "TJ",
+   "VN"
+  ],
+  "capital": "Beijing",
+  "facts": {
+   "calling_code": "+86",
+   "currencies": [
+    {
+     "code": "CNY",
+     "name": "Chinese yuan",
+     "symbol": "¥"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Chinese"
+   ],
+   "tld": [
+    ".cn",
+    ".中国",
+    ".中國",
+    ".公司",
+    ".网络"
+   ]
+  },
+  "landlocked": false,
+  "lat": 35,
+  "lon": 105,
+  "name": "China",
+  "region": "Asia",
+  "subregion": "Eastern Asia"
+ },
+ "CO": {
+  "area_km2": 1141748,
+  "borders": [
+   "BR",
+   "EC",
+   "PA",
+   "PE",
+   "VE"
+  ],
+  "capital": "Bogotá",
+  "facts": {
+   "calling_code": "+57",
+   "currencies": [
+    {
+     "code": "COP",
+     "name": "Colombian peso",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".co"
+   ]
+  },
+  "landlocked": false,
+  "lat": 4,
+  "lon": -72,
+  "name": "Colombia",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "CR": {
+  "area_km2": 51100,
+  "borders": [
+   "NI",
+   "PA"
+  ],
+  "capital": "San José",
+  "facts": {
+   "calling_code": "+506",
+   "currencies": [
+    {
+     "code": "CRC",
+     "name": "Costa Rican colón",
+     "symbol": "₡"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".cr"
+   ]
+  },
+  "landlocked": false,
+  "lat": 10,
+  "lon": -84,
+  "name": "Costa Rica",
+  "region": "Americas",
+  "subregion": "Central America"
+ },
+ "CU": {
+  "area_km2": 109884,
+  "borders": [],
+  "capital": "Havana",
+  "facts": {
+   "calling_code": "+53",
+   "currencies": [
+    {
+     "code": "CUC",
+     "name": "Cuban convertible peso",
+     "symbol": "$"
+    },
+    {
+     "code": "CUP",
+     "name": "Cuban peso",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".cu"
+   ]
+  },
+  "landlocked": false,
+  "lat": 21.5,
+  "lon": -80,
+  "name": "Cuba",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "CV": {
+  "area_km2": 4033,
+  "borders": [],
+  "capital": "Praia",
+  "facts": {
+   "calling_code": "+238",
+   "currencies": [
+    {
+     "code": "CVE",
+     "name": "Cape Verdean escudo",
+     "symbol": "Esc"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Portuguese"
+   ],
+   "tld": [
+    ".cv"
+   ]
+  },
+  "landlocked": false,
+  "lat": 16,
+  "lon": -24,
+  "name": "Cape Verde",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "CW": {
+  "area_km2": 444,
+  "borders": [],
+  "capital": "Willemstad",
+  "facts": {
+   "calling_code": "+599",
+   "currencies": [
+    {
+     "code": "ANG",
+     "name": "Netherlands Antillean guilder",
+     "symbol": "ƒ"
+    }
+   ],
+   "languages": [
+    "English",
+    "Dutch",
+    "Papiamento"
+   ],
+   "tld": [
+    ".cw"
+   ]
+  },
+  "landlocked": false,
+  "lat": 12.116667,
+  "lon": -68.933333,
+  "name": "Curaçao",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "CX": {
+  "area_km2": 135,
+  "borders": [],
+  "capital": "Flying Fish Cove",
+  "facts": {
+   "calling_code": "+61",
+   "currencies": [
+    {
+     "code": "AUD",
+     "name": "Australian dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".cx"
+   ]
+  },
+  "landlocked": false,
+  "lat": -10.5,
+  "lon": 105.66666666,
+  "name": "Christmas Island",
+  "region": "Oceania",
+  "subregion": "Australia and New Zealand"
+ },
+ "CY": {
+  "area_km2": 9251,
+  "borders": [],
+  "capital": "Nicosia",
+  "facts": {
+   "calling_code": "+357",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Greek",
+    "Turkish"
+   ],
+   "tld": [
+    ".cy"
+   ]
+  },
+  "landlocked": false,
+  "lat": 35,
+  "lon": 33,
+  "name": "Cyprus",
+  "region": "Europe",
+  "subregion": "Southern Europe"
+ },
+ "CZ": {
+  "area_km2": 78865,
+  "borders": [
+   "AT",
+   "DE",
+   "PL",
+   "SK"
+  ],
+  "capital": "Prague",
+  "facts": {
+   "calling_code": "+420",
+   "currencies": [
+    {
+     "code": "CZK",
+     "name": "Czech koruna",
+     "symbol": "Kč"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Czech",
+    "Slovak"
+   ],
+   "tld": [
+    ".cz"
+   ]
+  },
+  "landlocked": true,
+  "lat": 49.75,
+  "lon": 15.5,
+  "name": "Czechia",
+  "region": "Europe",
+  "subregion": "Central Europe"
+ },
+ "DE": {
+  "area_km2": 357114,
+  "borders": [
+   "AT",
+   "BE",
+   "CH",
+   "CZ",
+   "DK",
+   "FR",
+   "LU",
+   "NL",
+   "PL"
+  ],
+  "capital": "Berlin",
+  "facts": {
+   "calling_code": "+49",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "German"
+   ],
+   "tld": [
+    ".de"
+   ]
+  },
+  "landlocked": false,
+  "lat": 51,
+  "lon": 9,
+  "name": "Germany",
+  "region": "Europe",
+  "subregion": "Western Europe"
+ },
+ "DJ": {
+  "area_km2": 23200,
+  "borders": [
+   "ER",
+   "ET",
+   "SO"
+  ],
+  "capital": "Djibouti",
+  "facts": {
+   "calling_code": "+253",
+   "currencies": [
+    {
+     "code": "DJF",
+     "name": "Djiboutian franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic",
+    "French"
+   ],
+   "tld": [
+    ".dj"
+   ]
+  },
+  "landlocked": false,
+  "lat": 11.5,
+  "lon": 43,
+  "name": "Djibouti",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "DK": {
+  "area_km2": 43094,
+  "borders": [
+   "DE"
+  ],
+  "capital": "Copenhagen",
+  "facts": {
+   "calling_code": "+45",
+   "currencies": [
+    {
+     "code": "DKK",
+     "name": "Danish krone",
+     "symbol": "kr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Danish"
+   ],
+   "tld": [
+    ".dk"
+   ]
+  },
+  "landlocked": false,
+  "lat": 56,
+  "lon": 10,
+  "name": "Denmark",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "DM": {
+  "area_km2": 751,
+  "borders": [],
+  "capital": "Roseau",
+  "facts": {
+   "calling_code": "+1767",
+   "currencies": [
+    {
+     "code": "XCD",
+     "name": "Eastern Caribbean dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".dm"
+   ]
+  },
+  "landlocked": false,
+  "lat": 15.41666666,
+  "lon": -61.33333333,
+  "name": "Dominica",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "DO": {
+  "area_km2": 48671,
+  "borders": [
+   "HT"
+  ],
+  "capital": "Santo Domingo",
+  "facts": {
+   "calling_code": "+1",
+   "currencies": [
+    {
+     "code": "DOP",
+     "name": "Dominican peso",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".do"
+   ]
+  },
+  "landlocked": false,
+  "lat": 19,
+  "lon": -70.66666666,
+  "name": "Dominican Republic",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "DZ": {
+  "area_km2": 2381741,
+  "borders": [
+   "EH",
+   "LY",
+   "MA",
+   "ML",
+   "MR",
+   "NE",
+   "TN"
+  ],
+  "capital": "Algiers",
+  "facts": {
+   "calling_code": "+213",
+   "currencies": [
+    {
+     "code": "DZD",
+     "name": "Algerian dinar",
+     "symbol": "د.ج"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".dz",
+    "الجزائر."
+   ]
+  },
+  "landlocked": false,
+  "lat": 28,
+  "lon": 3,
+  "name": "Algeria",
+  "region": "Africa",
+  "subregion": "Northern Africa"
+ },
+ "EC": {
+  "area_km2": 276841,
+  "borders": [
+   "CO",
+   "PE"
+  ],
+  "capital": "Quito",
+  "facts": {
+   "calling_code": "+593",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".ec"
+   ]
+  },
+  "landlocked": false,
+  "lat": -2,
+  "lon": -77.5,
+  "name": "Ecuador",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "EE": {
+  "area_km2": 45227,
+  "borders": [
+   "LV",
+   "RU"
+  ],
+  "capital": "Tallinn",
+  "facts": {
+   "calling_code": "+372",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Estonian"
+   ],
+   "tld": [
+    ".ee"
+   ]
+  },
+  "landlocked": false,
+  "lat": 59,
+  "lon": 26,
+  "name": "Estonia",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "EG": {
+  "area_km2": 1002450,
+  "borders": [
+   "IL",
+   "LY",
+   "PS",
+   "SD"
+  ],
+  "capital": "Cairo",
+  "facts": {
+   "calling_code": "+20",
+   "currencies": [
+    {
+     "code": "EGP",
+     "name": "Egyptian pound",
+     "symbol": "£"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".eg",
+    ".مصر"
+   ]
+  },
+  "landlocked": false,
+  "lat": 27,
+  "lon": 30,
+  "name": "Egypt",
+  "region": "Africa",
+  "subregion": "Northern Africa"
+ },
+ "EH": {
+  "area_km2": 266000,
+  "borders": [
+   "DZ",
+   "MA",
+   "MR"
+  ],
+  "capital": "El Aaiún",
+  "facts": {
+   "calling_code": "+2",
+   "currencies": [
+    {
+     "code": "DZD",
+     "name": "Algerian dinar",
+     "symbol": "دج"
+    },
+    {
+     "code": "MAD",
+     "name": "Moroccan dirham",
+     "symbol": "DH"
+    },
+    {
+     "code": "MRU",
+     "name": "Mauritanian ouguiya",
+     "symbol": "UM"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Berber",
+    "Hassaniya",
+    "Spanish"
+   ],
+   "tld": [
+    ".eh"
+   ]
+  },
+  "landlocked": false,
+  "lat": 24.5,
+  "lon": -13,
+  "name": "Western Sahara",
+  "region": "Africa",
+  "subregion": "Northern Africa"
+ },
+ "ER": {
+  "area_km2": 117600,
+  "borders": [
+   "DJ",
+   "ET",
+   "SD"
+  ],
+  "capital": "Asmara",
+  "facts": {
+   "calling_code": "+291",
+   "currencies": [
+    {
+     "code": "ERN",
+     "name": "Eritrean nakfa",
+     "symbol": "Nfk"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic",
+    "English",
+    "Tigrinya"
+   ],
+   "tld": [
+    ".er"
+   ]
+  },
+  "landlocked": false,
+  "lat": 15,
+  "lon": 39,
+  "name": "Eritrea",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "ES": {
+  "area_km2": 505992,
+  "borders": [
+   "AD",
+   "FR",
+   "GI",
+   "MA",
+   "PT"
+  ],
+  "capital": "Madrid",
+  "facts": {
+   "calling_code": "+34",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".es"
+   ]
+  },
+  "landlocked": false,
+  "lat": 40,
+  "lon": -4,
+  "name": "Spain",
+  "region": "Europe",
+  "subregion": "Southern Europe"
+ },
+ "ET": {
+  "area_km2": 1104300,
+  "borders": [
+   "DJ",
+   "ER",
+   "KE",
+   "SD",
+   "SO",
+   "SS"
+  ],
+  "capital": "Addis Ababa",
+  "facts": {
+   "calling_code": "+251",
+   "currencies": [
+    {
+     "code": "ETB",
+     "name": "Ethiopian birr",
+     "symbol": "Br"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Amharic"
+   ],
+   "tld": [
+    ".et"
+   ]
+  },
+  "landlocked": true,
+  "lat": 8,
+  "lon": 38,
+  "name": "Ethiopia",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "FI": {
+  "area_km2": 338424,
+  "borders": [
+   "NO",
+   "RU",
+   "SE"
+  ],
+  "capital": "Helsinki",
+  "facts": {
+   "calling_code": "+358",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Finnish",
+    "Swedish"
+   ],
+   "tld": [
+    ".fi"
+   ]
+  },
+  "landlocked": false,
+  "lat": 64,
+  "lon": 26,
+  "name": "Finland",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "FJ": {
+  "area_km2": 18272,
+  "borders": [],
+  "capital": "Suva",
+  "facts": {
+   "calling_code": "+679",
+   "currencies": [
+    {
+     "code": "FJD",
+     "name": "Fijian dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Fijian",
+    "Fiji Hindi"
+   ],
+   "tld": [
+    ".fj"
+   ]
+  },
+  "landlocked": false,
+  "lat": -18,
+  "lon": 175,
+  "name": "Fiji",
+  "region": "Oceania",
+  "subregion": "Melanesia"
+ },
+ "FK": {
+  "area_km2": 12173,
+  "borders": [],
+  "capital": "Stanley",
+  "facts": {
+   "calling_code": "+500",
+   "currencies": [
+    {
+     "code": "FKP",
+     "name": "Falkland Islands pound",
+     "symbol": "£"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".fk"
+   ]
+  },
+  "landlocked": false,
+  "lat": -51.75,
+  "lon": -59,
+  "name": "Falkland Islands",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "FM": {
+  "area_km2": 702,
+  "borders": [],
+  "capital": "Palikir",
+  "facts": {
+   "calling_code": "+691",
+   "driving_side": "right",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".fm"
+   ]
+  },
+  "landlocked": false,
+  "lat": 6.91666666,
+  "lon": 158.25,
+  "name": "Micronesia",
+  "region": "Oceania",
+  "subregion": "Micronesia"
+ },
+ "FO": {
+  "area_km2": 1393,
+  "borders": [],
+  "capital": "Tórshavn",
+  "facts": {
+   "calling_code": "+298",
+   "currencies": [
+    {
+     "code": "DKK",
+     "name": "Danish krone",
+     "symbol": "kr"
+    },
+    {
+     "code": "FOK",
+     "name": "Faroese króna",
+     "symbol": "kr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Danish",
+    "Faroese"
+   ],
+   "tld": [
+    ".fo"
+   ]
+  },
+  "landlocked": false,
+  "lat": 62,
+  "lon": -7,
+  "name": "Faroe Islands",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "FR": {
+  "area_km2": 551695,
+  "borders": [
+   "AD",
+   "BE",
+   "CH",
+   "DE",
+   "ES",
+   "IT",
+   "LU",
+   "MC"
+  ],
+  "capital": "Paris",
+  "facts": {
+   "calling_code": "+33",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".fr"
+   ]
+  },
+  "landlocked": false,
+  "lat": 46,
+  "lon": 2,
+  "name": "France",
+  "region": "Europe",
+  "subregion": "Western Europe"
+ },
+ "GA": {
+  "area_km2": 267668,
+  "borders": [
+   "CG",
+   "CM",
+   "GQ"
+  ],
+  "capital": "Libreville",
+  "facts": {
+   "calling_code": "+241",
+   "currencies": [
+    {
+     "code": "XAF",
+     "name": "Central African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".ga"
+   ]
+  },
+  "landlocked": false,
+  "lat": -1,
+  "lon": 11.75,
+  "name": "Gabon",
+  "region": "Africa",
+  "subregion": "Middle Africa"
+ },
+ "GB": {
+  "area_km2": 242900,
+  "borders": [
+   "IE"
+  ],
+  "capital": "London",
+  "facts": {
+   "calling_code": "+44",
+   "currencies": [
+    {
+     "code": "GBP",
+     "name": "British pound",
+     "symbol": "£"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".uk"
+   ]
+  },
+  "landlocked": false,
+  "lat": 54,
+  "lon": -2,
+  "name": "United Kingdom",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "GD": {
+  "area_km2": 344,
+  "borders": [],
+  "capital": "St. George's",
+  "facts": {
+   "calling_code": "+1473",
+   "currencies": [
+    {
+     "code": "XCD",
+     "name": "Eastern Caribbean dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".gd"
+   ]
+  },
+  "landlocked": false,
+  "lat": 12.11666666,
+  "lon": -61.66666666,
+  "name": "Grenada",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "GE": {
+  "area_km2": 69700,
+  "borders": [
+   "AM",
+   "AZ",
+   "RU",
+   "TR"
+  ],
+  "capital": "Tbilisi",
+  "facts": {
+   "calling_code": "+995",
+   "currencies": [
+    {
+     "code": "GEL",
+     "name": "lari",
+     "symbol": "₾"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Georgian"
+   ],
+   "tld": [
+    ".ge"
+   ]
+  },
+  "landlocked": false,
+  "lat": 42,
+  "lon": 43.5,
+  "name": "Georgia",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "GF": {
+  "area_km2": 83534,
+  "borders": [
+   "BR",
+   "SR"
+  ],
+  "capital": "Cayenne",
+  "facts": {
+   "calling_code": "+594",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".gf"
+   ]
+  },
+  "landlocked": false,
+  "lat": 4,
+  "lon": -53,
+  "name": "French Guiana",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "GG": {
+  "area_km2": 78,
+  "borders": [],
+  "capital": "St. Peter Port",
+  "facts": {
+   "calling_code": "+44",
+   "currencies": [
+    {
+     "code": "GBP",
+     "name": "British pound",
+     "symbol": "£"
+    },
+    {
+     "code": "GGP",
+     "name": "Guernsey pound",
+     "symbol": "£"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "French",
+    "Guernésiais"
+   ],
+   "tld": [
+    ".gg"
+   ]
+  },
+  "landlocked": false,
+  "lat": 49.46666666,
+  "lon": -2.58333333,
+  "name": "Guernsey",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "GH": {
+  "area_km2": 238533,
+  "borders": [
+   "BF",
+   "CI",
+   "TG"
+  ],
+  "capital": "Accra",
+  "facts": {
+   "calling_code": "+233",
+   "currencies": [
+    {
+     "code": "GHS",
+     "name": "Ghanaian cedi",
+     "symbol": "₵"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".gh"
+   ]
+  },
+  "landlocked": false,
+  "lat": 8,
+  "lon": -2,
+  "name": "Ghana",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "GI": {
+  "area_km2": 6,
+  "borders": [
+   "ES"
+  ],
+  "capital": "Gibraltar",
+  "facts": {
+   "calling_code": "+350",
+   "currencies": [
+    {
+     "code": "GIP",
+     "name": "Gibraltar pound",
+     "symbol": "£"
+    }
+   ],
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".gi"
+   ]
+  },
+  "landlocked": false,
+  "lat": 36.13333333,
+  "lon": -5.35,
+  "name": "Gibraltar",
+  "region": "Europe",
+  "subregion": "Southern Europe"
+ },
+ "GL": {
+  "area_km2": 2166086,
+  "borders": [],
+  "capital": "Nuuk",
+  "facts": {
+   "calling_code": "+299",
+   "currencies": [
+    {
+     "code": "DKK",
+     "name": "krone",
+     "symbol": "kr."
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Greenlandic"
+   ],
+   "tld": [
+    ".gl"
+   ]
+  },
+  "landlocked": false,
+  "lat": 72,
+  "lon": -40,
+  "name": "Greenland",
+  "region": "Americas",
+  "subregion": "North America"
+ },
+ "GM": {
+  "area_km2": 10689,
+  "borders": [
+   "SN"
+  ],
+  "capital": "Banjul",
+  "facts": {
+   "calling_code": "+220",
+   "currencies": [
+    {
+     "code": "GMD",
+     "name": "dalasi",
+     "symbol": "D"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".gm"
+   ]
+  },
+  "landlocked": false,
+  "lat": 13.46666666,
+  "lon": -16.56666666,
+  "name": "Gambia",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "GN": {
+  "area_km2": 245857,
+  "borders": [
+   "CI",
+   "GW",
+   "LR",
+   "ML",
+   "SL",
+   "SN"
+  ],
+  "capital": "Conakry",
+  "facts": {
+   "calling_code": "+224",
+   "currencies": [
+    {
+     "code": "GNF",
+     "name": "Guinean franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".gn"
+   ]
+  },
+  "landlocked": false,
+  "lat": 11,
+  "lon": -10,
+  "name": "Guinea",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "GP": {
+  "area_km2": 1628,
+  "borders": [],
+  "capital": "Basse-Terre",
+  "facts": {
+   "calling_code": "+590",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".gp"
+   ]
+  },
+  "landlocked": false,
+  "lat": 16.25,
+  "lon": -61.583333,
+  "name": "Guadeloupe",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "GQ": {
+  "area_km2": 28051,
+  "borders": [
+   "CM",
+   "GA"
+  ],
+  "capital": "Malabo",
+  "facts": {
+   "calling_code": "+240",
+   "currencies": [
+    {
+     "code": "XAF",
+     "name": "Central African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French",
+    "Portuguese",
+    "Spanish"
+   ],
+   "tld": [
+    ".gq"
+   ]
+  },
+  "landlocked": false,
+  "lat": 2,
+  "lon": 10,
+  "name": "Equatorial Guinea",
+  "region": "Africa",
+  "subregion": "Middle Africa"
+ },
+ "GR": {
+  "area_km2": 131990,
+  "borders": [
+   "AL",
+   "BG",
+   "MK",
+   "TR"
+  ],
+  "capital": "Athens",
+  "facts": {
+   "calling_code": "+30",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Greek"
+   ],
+   "tld": [
+    ".gr"
+   ]
+  },
+  "landlocked": false,
+  "lat": 39,
+  "lon": 22,
+  "name": "Greece",
+  "region": "Europe",
+  "subregion": "Southern Europe"
+ },
+ "GT": {
+  "area_km2": 108889,
+  "borders": [
+   "BZ",
+   "HN",
+   "MX",
+   "SV"
+  ],
+  "capital": "Guatemala City",
+  "facts": {
+   "calling_code": "+502",
+   "currencies": [
+    {
+     "code": "GTQ",
+     "name": "Guatemalan quetzal",
+     "symbol": "Q"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".gt"
+   ]
+  },
+  "landlocked": false,
+  "lat": 15.5,
+  "lon": -90.25,
+  "name": "Guatemala",
+  "region": "Americas",
+  "subregion": "Central America"
+ },
+ "GU": {
+  "area_km2": 549,
+  "borders": [],
+  "capital": "Hagåtña",
+  "facts": {
+   "calling_code": "+1671",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Chamorro",
+    "English",
+    "Spanish"
+   ],
+   "tld": [
+    ".gu"
+   ]
+  },
+  "landlocked": false,
+  "lat": 13.46666666,
+  "lon": 144.78333333,
+  "name": "Guam",
+  "region": "Oceania",
+  "subregion": "Micronesia"
+ },
+ "GW": {
+  "area_km2": 36125,
+  "borders": [
+   "GN",
+   "SN"
+  ],
+  "capital": "Bissau",
+  "facts": {
+   "calling_code": "+245",
+   "currencies": [
+    {
+     "code": "XOF",
+     "name": "West African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Portuguese",
+    "Upper Guinea Creole"
+   ],
+   "tld": [
+    ".gw"
+   ]
+  },
+  "landlocked": false,
+  "lat": 12,
+  "lon": -15,
+  "name": "Guinea-Bissau",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "GY": {
+  "area_km2": 214969,
+  "borders": [
+   "BR",
+   "SR",
+   "VE"
+  ],
+  "capital": "Georgetown",
+  "facts": {
+   "calling_code": "+592",
+   "currencies": [
+    {
+     "code": "GYD",
+     "name": "Guyanese dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".gy"
+   ]
+  },
+  "landlocked": false,
+  "lat": 5,
+  "lon": -59,
+  "name": "Guyana",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "HK": {
+  "area_km2": 1104,
+  "borders": [
+   "CN"
+  ],
+  "capital": "City of Victoria",
+  "facts": {
+   "calling_code": "+852",
+   "currencies": [
+    {
+     "code": "HKD",
+     "name": "Hong Kong dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Chinese"
+   ],
+   "tld": [
+    ".hk",
+    ".香港"
+   ]
+  },
+  "landlocked": false,
+  "lat": 22.267,
+  "lon": 114.188,
+  "name": "Hong Kong",
+  "region": "Asia",
+  "subregion": "Eastern Asia"
+ },
+ "HN": {
+  "area_km2": 112492,
+  "borders": [
+   "GT",
+   "NI",
+   "SV"
+  ],
+  "capital": "Tegucigalpa",
+  "facts": {
+   "calling_code": "+504",
+   "currencies": [
+    {
+     "code": "HNL",
+     "name": "Honduran lempira",
+     "symbol": "L"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".hn"
+   ]
+  },
+  "landlocked": false,
+  "lat": 15,
+  "lon": -86.5,
+  "name": "Honduras",
+  "region": "Americas",
+  "subregion": "Central America"
+ },
+ "HR": {
+  "area_km2": 56594,
+  "borders": [
+   "BA",
+   "HU",
+   "ME",
+   "RS",
+   "SI"
+  ],
+  "capital": "Zagreb",
+  "facts": {
+   "calling_code": "+385",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Croatian"
+   ],
+   "tld": [
+    ".hr"
+   ]
+  },
+  "landlocked": false,
+  "lat": 45.16666666,
+  "lon": 15.5,
+  "name": "Croatia",
+  "region": "Europe",
+  "subregion": "Southeast Europe"
+ },
+ "HT": {
+  "area_km2": 27750,
+  "borders": [
+   "DO"
+  ],
+  "capital": "Port-au-Prince",
+  "facts": {
+   "calling_code": "+509",
+   "currencies": [
+    {
+     "code": "HTG",
+     "name": "Haitian gourde",
+     "symbol": "G"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French",
+    "Haitian Creole"
+   ],
+   "tld": [
+    ".ht"
+   ]
+  },
+  "landlocked": false,
+  "lat": 19,
+  "lon": -72.41666666,
+  "name": "Haiti",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "HU": {
+  "area_km2": 93028,
+  "borders": [
+   "AT",
+   "HR",
+   "RO",
+   "RS",
+   "SI",
+   "SK",
+   "UA"
+  ],
+  "capital": "Budapest",
+  "facts": {
+   "calling_code": "+36",
+   "currencies": [
+    {
+     "code": "HUF",
+     "name": "Hungarian forint",
+     "symbol": "Ft"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Hungarian"
+   ],
+   "tld": [
+    ".hu"
+   ]
+  },
+  "landlocked": true,
+  "lat": 47,
+  "lon": 20,
+  "name": "Hungary",
+  "region": "Europe",
+  "subregion": "Central Europe"
+ },
+ "ID": {
+  "area_km2": 1904569,
+  "borders": [
+   "MY",
+   "PG",
+   "TL"
+  ],
+  "capital": "Jakarta",
+  "facts": {
+   "calling_code": "+62",
+   "currencies": [
+    {
+     "code": "IDR",
+     "name": "Indonesian rupiah",
+     "symbol": "Rp"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Indonesian"
+   ],
+   "tld": [
+    ".id"
+   ]
+  },
+  "landlocked": false,
+  "lat": -5,
+  "lon": 120,
+  "name": "Indonesia",
+  "region": "Asia",
+  "subregion": "South-Eastern Asia"
+ },
+ "IE": {
+  "area_km2": 70273,
+  "borders": [
+   "GB"
+  ],
+  "capital": "Dublin",
+  "facts": {
+   "calling_code": "+353",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Irish"
+   ],
+   "tld": [
+    ".ie"
+   ]
+  },
+  "landlocked": false,
+  "lat": 53,
+  "lon": -8,
+  "name": "Ireland",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "IL": {
+  "area_km2": 20770,
+  "borders": [
+   "EG",
+   "JO",
+   "LB",
+   "PS",
+   "SY"
+  ],
+  "capital": "Jerusalem",
+  "facts": {
+   "calling_code": "+972",
+   "currencies": [
+    {
+     "code": "ILS",
+     "name": "Israeli new shekel",
+     "symbol": "₪"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic",
+    "Hebrew"
+   ],
+   "tld": [
+    ".il"
+   ]
+  },
+  "landlocked": false,
+  "lat": 31.47,
+  "lon": 35.13,
+  "name": "Israel",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "IM": {
+  "area_km2": 572,
+  "borders": [],
+  "capital": "Douglas",
+  "facts": {
+   "calling_code": "+44",
+   "currencies": [
+    {
+     "code": "GBP",
+     "name": "British pound",
+     "symbol": "£"
+    },
+    {
+     "code": "IMP",
+     "name": "Manx pound",
+     "symbol": "£"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Manx"
+   ],
+   "tld": [
+    ".im"
+   ]
+  },
+  "landlocked": false,
+  "lat": 54.25,
+  "lon": -4.5,
+  "name": "Isle of Man",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "IN": {
+  "area_km2": 3287590,
+  "borders": [
+   "BD",
+   "BT",
+   "CN",
+   "MM",
+   "NP",
+   "PK"
+  ],
+  "capital": "New Delhi",
+  "facts": {
+   "calling_code": "+91",
+   "currencies": [
+    {
+     "code": "INR",
+     "name": "Indian rupee",
+     "symbol": "₹"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Hindi",
+    "Tamil"
+   ],
+   "tld": [
+    ".in"
+   ]
+  },
+  "landlocked": false,
+  "lat": 20,
+  "lon": 77,
+  "name": "India",
+  "region": "Asia",
+  "subregion": "Southern Asia"
+ },
+ "IQ": {
+  "area_km2": 438317,
+  "borders": [
+   "IR",
+   "JO",
+   "KW",
+   "SA",
+   "SY",
+   "TR"
+  ],
+  "capital": "Baghdad",
+  "facts": {
+   "calling_code": "+964",
+   "currencies": [
+    {
+     "code": "IQD",
+     "name": "Iraqi dinar",
+     "symbol": "ع.د"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic",
+    "Aramaic",
+    "Sorani"
+   ],
+   "tld": [
+    ".iq"
+   ]
+  },
+  "landlocked": false,
+  "lat": 33,
+  "lon": 44,
+  "name": "Iraq",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "IR": {
+  "area_km2": 1648195,
+  "borders": [
+   "AF",
+   "AM",
+   "AZ",
+   "IQ",
+   "PK",
+   "TM",
+   "TR"
+  ],
+  "capital": "Tehran",
+  "facts": {
+   "calling_code": "+98",
+   "currencies": [
+    {
+     "code": "IRR",
+     "name": "Iranian rial",
+     "symbol": "﷼"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Persian (Farsi)"
+   ],
+   "tld": [
+    ".ir",
+    "ایران."
+   ]
+  },
+  "landlocked": false,
+  "lat": 32,
+  "lon": 53,
+  "name": "Iran",
+  "region": "Asia",
+  "subregion": "Southern Asia"
+ },
+ "IS": {
+  "area_km2": 103000,
+  "borders": [],
+  "capital": "Reykjavik",
+  "facts": {
+   "calling_code": "+354",
+   "currencies": [
+    {
+     "code": "ISK",
+     "name": "Icelandic króna",
+     "symbol": "kr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Icelandic"
+   ],
+   "tld": [
+    ".is"
+   ]
+  },
+  "landlocked": false,
+  "lat": 65,
+  "lon": -18,
+  "name": "Iceland",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "IT": {
+  "area_km2": 301336,
+  "borders": [
+   "AT",
+   "CH",
+   "FR",
+   "SI",
+   "SM",
+   "VA"
+  ],
+  "capital": "Rome",
+  "facts": {
+   "calling_code": "+39",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Italian"
+   ],
+   "tld": [
+    ".it"
+   ]
+  },
+  "landlocked": false,
+  "lat": 42.83333333,
+  "lon": 12.83333333,
+  "name": "Italy",
+  "region": "Europe",
+  "subregion": "Southern Europe"
+ },
+ "JE": {
+  "area_km2": 116,
+  "borders": [],
+  "capital": "Saint Helier",
+  "facts": {
+   "calling_code": "+44",
+   "currencies": [
+    {
+     "code": "GBP",
+     "name": "British pound",
+     "symbol": "£"
+    },
+    {
+     "code": "JEP",
+     "name": "Jersey pound",
+     "symbol": "£"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "French",
+    "Jèrriais"
+   ],
+   "tld": [
+    ".je"
+   ]
+  },
+  "landlocked": false,
+  "lat": 49.25,
+  "lon": -2.16666666,
+  "name": "Jersey",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "JM": {
+  "area_km2": 10991,
+  "borders": [],
+  "capital": "Kingston",
+  "facts": {
+   "calling_code": "+1876",
+   "currencies": [
+    {
+     "code": "JMD",
+     "name": "Jamaican dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Jamaican Patois"
+   ],
+   "tld": [
+    ".jm"
+   ]
+  },
+  "landlocked": false,
+  "lat": 18.25,
+  "lon": -77.5,
+  "name": "Jamaica",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "JO": {
+  "area_km2": 89342,
+  "borders": [
+   "IL",
+   "IQ",
+   "PS",
+   "SA",
+   "SY"
+  ],
+  "capital": "Amman",
+  "facts": {
+   "calling_code": "+962",
+   "currencies": [
+    {
+     "code": "JOD",
+     "name": "Jordanian dinar",
+     "symbol": "د.ا"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".jo",
+    "الاردن."
+   ]
+  },
+  "landlocked": false,
+  "lat": 31,
+  "lon": 36,
+  "name": "Jordan",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "JP": {
+  "area_km2": 377930,
+  "borders": [],
+  "capital": "Tokyo",
+  "facts": {
+   "calling_code": "+81",
+   "currencies": [
+    {
+     "code": "JPY",
+     "name": "Japanese yen",
+     "symbol": "¥"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Japanese"
+   ],
+   "tld": [
+    ".jp",
+    ".みんな"
+   ]
+  },
+  "landlocked": false,
+  "lat": 36,
+  "lon": 138,
+  "name": "Japan",
+  "region": "Asia",
+  "subregion": "Eastern Asia"
+ },
+ "KE": {
+  "area_km2": 580367,
+  "borders": [
+   "ET",
+   "SO",
+   "SS",
+   "TZ",
+   "UG"
+  ],
+  "capital": "Nairobi",
+  "facts": {
+   "calling_code": "+254",
+   "currencies": [
+    {
+     "code": "KES",
+     "name": "Kenyan shilling",
+     "symbol": "Sh"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Swahili"
+   ],
+   "tld": [
+    ".ke"
+   ]
+  },
+  "landlocked": false,
+  "lat": 1,
+  "lon": 38,
+  "name": "Kenya",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "KG": {
+  "area_km2": 199951,
+  "borders": [
+   "CN",
+   "KZ",
+   "TJ",
+   "UZ"
+  ],
+  "capital": "Bishkek",
+  "facts": {
+   "calling_code": "+996",
+   "currencies": [
+    {
+     "code": "KGS",
+     "name": "Kyrgyzstani som",
+     "symbol": "с"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Kyrgyz",
+    "Russian"
+   ],
+   "tld": [
+    ".kg"
+   ]
+  },
+  "landlocked": true,
+  "lat": 41,
+  "lon": 75,
+  "name": "Kyrgyzstan",
+  "region": "Asia",
+  "subregion": "Central Asia"
+ },
+ "KH": {
+  "area_km2": 181035,
+  "borders": [
+   "LA",
+   "TH",
+   "VN"
+  ],
+  "capital": "Phnom Penh",
+  "facts": {
+   "calling_code": "+855",
+   "currencies": [
+    {
+     "code": "KHR",
+     "name": "Cambodian riel",
+     "symbol": "៛"
+    },
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Khmer"
+   ],
+   "tld": [
+    ".kh"
+   ]
+  },
+  "landlocked": false,
+  "lat": 13,
+  "lon": 105,
+  "name": "Cambodia",
+  "region": "Asia",
+  "subregion": "South-Eastern Asia"
+ },
+ "KI": {
+  "area_km2": 811,
+  "borders": [],
+  "capital": "South Tarawa",
+  "facts": {
+   "calling_code": "+686",
+   "currencies": [
+    {
+     "code": "AUD",
+     "name": "Australian dollar",
+     "symbol": "$"
+    },
+    {
+     "code": "KID",
+     "name": "Kiribati dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Gilbertese"
+   ],
+   "tld": [
+    ".ki"
+   ]
+  },
+  "landlocked": false,
+  "lat": 1.41666666,
+  "lon": 173,
+  "name": "Kiribati",
+  "region": "Oceania",
+  "subregion": "Micronesia"
+ },
+ "KM": {
+  "area_km2": 1862,
+  "borders": [],
+  "capital": "Moroni",
+  "facts": {
+   "calling_code": "+269",
+   "currencies": [
+    {
+     "code": "KMF",
+     "name": "Comorian franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic",
+    "French",
+    "Comorian"
+   ],
+   "tld": [
+    ".km"
+   ]
+  },
+  "landlocked": false,
+  "lat": -12.16666666,
+  "lon": 44.25,
+  "name": "Comoros",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "KN": {
+  "area_km2": 261,
+  "borders": [],
+  "capital": "Basseterre",
+  "facts": {
+   "calling_code": "+1869",
+   "currencies": [
+    {
+     "code": "XCD",
+     "name": "Eastern Caribbean dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".kn"
+   ]
+  },
+  "landlocked": false,
+  "lat": 17.33333333,
+  "lon": -62.75,
+  "name": "Saint Kitts and Nevis",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "KP": {
+  "area_km2": 120538,
+  "borders": [
+   "CN",
+   "KR",
+   "RU"
+  ],
+  "capital": "Pyongyang",
+  "facts": {
+   "calling_code": "+850",
+   "currencies": [
+    {
+     "code": "KPW",
+     "name": "North Korean won",
+     "symbol": "₩"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Korean"
+   ],
+   "tld": [
+    ".kp"
+   ]
+  },
+  "landlocked": false,
+  "lat": 40,
+  "lon": 127,
+  "name": "North Korea",
+  "region": "Asia",
+  "subregion": "Eastern Asia"
+ },
+ "KR": {
+  "area_km2": 100210,
+  "borders": [
+   "KP"
+  ],
+  "capital": "Seoul",
+  "facts": {
+   "calling_code": "+82",
+   "currencies": [
+    {
+     "code": "KRW",
+     "name": "South Korean won",
+     "symbol": "₩"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Korean"
+   ],
+   "tld": [
+    ".kr",
+    ".한국"
+   ]
+  },
+  "landlocked": false,
+  "lat": 37,
+  "lon": 127.5,
+  "name": "South Korea",
+  "region": "Asia",
+  "subregion": "Eastern Asia"
+ },
+ "KW": {
+  "area_km2": 17818,
+  "borders": [
+   "IQ",
+   "SA"
+  ],
+  "capital": "Kuwait City",
+  "facts": {
+   "calling_code": "+965",
+   "currencies": [
+    {
+     "code": "KWD",
+     "name": "Kuwaiti dinar",
+     "symbol": "د.ك"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".kw"
+   ]
+  },
+  "landlocked": false,
+  "lat": 29.5,
+  "lon": 45.75,
+  "name": "Kuwait",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "KY": {
+  "area_km2": 264,
+  "borders": [],
+  "capital": "George Town",
+  "facts": {
+   "calling_code": "+1345",
+   "currencies": [
+    {
+     "code": "KYD",
+     "name": "Cayman Islands dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".ky"
+   ]
+  },
+  "landlocked": false,
+  "lat": 19.5,
+  "lon": -80.5,
+  "name": "Cayman Islands",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "KZ": {
+  "area_km2": 2724900,
+  "borders": [
+   "CN",
+   "KG",
+   "RU",
+   "TM",
+   "UZ"
+  ],
+  "capital": "Astana",
+  "facts": {
+   "calling_code": "+7",
+   "currencies": [
+    {
+     "code": "KZT",
+     "name": "Kazakhstani tenge",
+     "symbol": "₸"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Kazakh",
+    "Russian"
+   ],
+   "tld": [
+    ".kz",
+    ".қаз"
+   ]
+  },
+  "landlocked": true,
+  "lat": 48,
+  "lon": 68,
+  "name": "Kazakhstan",
+  "region": "Asia",
+  "subregion": "Central Asia"
+ },
+ "LA": {
+  "area_km2": 236800,
+  "borders": [
+   "CN",
+   "KH",
+   "MM",
+   "TH",
+   "VN"
+  ],
+  "capital": "Vientiane",
+  "facts": {
+   "calling_code": "+856",
+   "currencies": [
+    {
+     "code": "LAK",
+     "name": "Lao kip",
+     "symbol": "₭"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Lao"
+   ],
+   "tld": [
+    ".la"
+   ]
+  },
+  "landlocked": true,
+  "lat": 18,
+  "lon": 105,
+  "name": "Laos",
+  "region": "Asia",
+  "subregion": "South-Eastern Asia"
+ },
+ "LB": {
+  "area_km2": 10452,
+  "borders": [
+   "IL",
+   "SY"
+  ],
+  "capital": "Beirut",
+  "facts": {
+   "calling_code": "+961",
+   "currencies": [
+    {
+     "code": "LBP",
+     "name": "Lebanese pound",
+     "symbol": "ل.ل"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic",
+    "French"
+   ],
+   "tld": [
+    ".lb"
+   ]
+  },
+  "landlocked": false,
+  "lat": 33.83333333,
+  "lon": 35.83333333,
+  "name": "Lebanon",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "LC": {
+  "area_km2": 616,
+  "borders": [],
+  "capital": "Castries",
+  "facts": {
+   "calling_code": "+1758",
+   "currencies": [
+    {
+     "code": "XCD",
+     "name": "Eastern Caribbean dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".lc"
+   ]
+  },
+  "landlocked": false,
+  "lat": 13.88333333,
+  "lon": -60.96666666,
+  "name": "Saint Lucia",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "LI": {
+  "area_km2": 160,
+  "borders": [
+   "AT",
+   "CH"
+  ],
+  "capital": "Vaduz",
+  "facts": {
+   "calling_code": "+423",
+   "currencies": [
+    {
+     "code": "CHF",
+     "name": "Swiss franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "German"
+   ],
+   "tld": [
+    ".li"
+   ]
+  },
+  "landlocked": true,
+  "lat": 47.26666666,
+  "lon": 9.53333333,
+  "name": "Liechtenstein",
+  "region": "Europe",
+  "subregion": "Western Europe"
+ },
+ "LK": {
+  "area_km2": 65610,
+  "borders": [
+   "IN"
+  ],
+  "capital": "Colombo",
+  "facts": {
+   "calling_code": "+94",
+   "currencies": [
+    {
+     "code": "LKR",
+     "name": "Sri Lankan rupee",
+     "symbol": "Rs  රු"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Sinhala",
+    "Tamil"
+   ],
+   "tld": [
+    ".lk",
+    ".இலங்கை",
+    ".ලංකා"
+   ]
+  },
+  "landlocked": false,
+  "lat": 7,
+  "lon": 81,
+  "name": "Sri Lanka",
+  "region": "Asia",
+  "subregion": "Southern Asia"
+ },
+ "LR": {
+  "area_km2": 111369,
+  "borders": [
+   "CI",
+   "GN",
+   "SL"
+  ],
+  "capital": "Monrovia",
+  "facts": {
+   "calling_code": "+231",
+   "currencies": [
+    {
+     "code": "LRD",
+     "name": "Liberian dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".lr"
+   ]
+  },
+  "landlocked": false,
+  "lat": 6.5,
+  "lon": -9.5,
+  "name": "Liberia",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "LS": {
+  "area_km2": 30355,
+  "borders": [
+   "ZA"
+  ],
+  "capital": "Maseru",
+  "facts": {
+   "calling_code": "+266",
+   "currencies": [
+    {
+     "code": "LSL",
+     "name": "Lesotho loti",
+     "symbol": "L"
+    },
+    {
+     "code": "ZAR",
+     "name": "South African rand",
+     "symbol": "R"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Sotho"
+   ],
+   "tld": [
+    ".ls"
+   ]
+  },
+  "landlocked": true,
+  "lat": -29.5,
+  "lon": 28.5,
+  "name": "Lesotho",
+  "region": "Africa",
+  "subregion": "Southern Africa"
+ },
+ "LT": {
+  "area_km2": 65300,
+  "borders": [
+   "BY",
+   "LV",
+   "PL",
+   "RU"
+  ],
+  "capital": "Vilnius",
+  "facts": {
+   "calling_code": "+370",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Lithuanian"
+   ],
+   "tld": [
+    ".lt"
+   ]
+  },
+  "landlocked": false,
+  "lat": 56,
+  "lon": 24,
+  "name": "Lithuania",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "LU": {
+  "area_km2": 2586,
+  "borders": [
+   "BE",
+   "DE",
+   "FR"
+  ],
+  "capital": "Luxembourg",
+  "facts": {
+   "calling_code": "+352",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "German",
+    "French",
+    "Luxembourgish"
+   ],
+   "tld": [
+    ".lu"
+   ]
+  },
+  "landlocked": true,
+  "lat": 49.75,
+  "lon": 6.16666666,
+  "name": "Luxembourg",
+  "region": "Europe",
+  "subregion": "Western Europe"
+ },
+ "LV": {
+  "area_km2": 64559,
+  "borders": [
+   "BY",
+   "EE",
+   "LT",
+   "RU"
+  ],
+  "capital": "Riga",
+  "facts": {
+   "calling_code": "+371",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Latvian"
+   ],
+   "tld": [
+    ".lv"
+   ]
+  },
+  "landlocked": false,
+  "lat": 57,
+  "lon": 25,
+  "name": "Latvia",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "LY": {
+  "area_km2": 1759540,
+  "borders": [
+   "DZ",
+   "EG",
+   "NE",
+   "SD",
+   "TD",
+   "TN"
+  ],
+  "capital": "Tripoli",
+  "facts": {
+   "calling_code": "+218",
+   "currencies": [
+    {
+     "code": "LYD",
+     "name": "Libyan dinar",
+     "symbol": "ل.د"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".ly"
+   ]
+  },
+  "landlocked": false,
+  "lat": 25,
+  "lon": 17,
+  "name": "Libya",
+  "region": "Africa",
+  "subregion": "Northern Africa"
+ },
+ "MA": {
+  "area_km2": 446550,
+  "borders": [
+   "DZ",
+   "EH",
+   "ES"
+  ],
+  "capital": "Rabat",
+  "facts": {
+   "calling_code": "+212",
+   "currencies": [
+    {
+     "code": "MAD",
+     "name": "Moroccan dirham",
+     "symbol": "د.م."
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic",
+    "Berber"
+   ],
+   "tld": [
+    ".ma",
+    "المغرب."
+   ]
+  },
+  "landlocked": false,
+  "lat": 32,
+  "lon": -5,
+  "name": "Morocco",
+  "region": "Africa",
+  "subregion": "Northern Africa"
+ },
+ "MC": {
+  "area_km2": 2.02,
+  "borders": [
+   "FR"
+  ],
+  "capital": "Monaco",
+  "facts": {
+   "calling_code": "+377",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".mc"
+   ]
+  },
+  "landlocked": false,
+  "lat": 43.73333333,
+  "lon": 7.4,
+  "name": "Monaco",
+  "region": "Europe",
+  "subregion": "Western Europe"
+ },
+ "MD": {
+  "area_km2": 33846,
+  "borders": [
+   "RO",
+   "UA"
+  ],
+  "capital": "Chișinău",
+  "facts": {
+   "calling_code": "+373",
+   "currencies": [
+    {
+     "code": "MDL",
+     "name": "Moldovan leu",
+     "symbol": "L"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Moldavian"
+   ],
+   "tld": [
+    ".md"
+   ]
+  },
+  "landlocked": true,
+  "lat": 47,
+  "lon": 29,
+  "name": "Moldova",
+  "region": "Europe",
+  "subregion": "Eastern Europe"
+ },
+ "ME": {
+  "area_km2": 13812,
+  "borders": [
+   "AL",
+   "BA",
+   "HR",
+   "RS",
+   "XK"
+  ],
+  "capital": "Podgorica",
+  "facts": {
+   "calling_code": "+382",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Montenegrin"
+   ],
+   "tld": [
+    ".me"
+   ]
+  },
+  "landlocked": false,
+  "lat": 42.5,
+  "lon": 19.3,
+  "name": "Montenegro",
+  "region": "Europe",
+  "subregion": "Southeast Europe"
+ },
+ "MF": {
+  "area_km2": 53,
+  "borders": [
+   "SX"
+  ],
+  "capital": "Marigot",
+  "facts": {
+   "calling_code": "+590",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".fr",
+    ".gp"
+   ]
+  },
+  "landlocked": false,
+  "lat": 18.08333333,
+  "lon": -63.95,
+  "name": "Saint Martin",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "MG": {
+  "area_km2": 587041,
+  "borders": [],
+  "capital": "Antananarivo",
+  "facts": {
+   "calling_code": "+261",
+   "currencies": [
+    {
+     "code": "MGA",
+     "name": "Malagasy ariary",
+     "symbol": "Ar"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French",
+    "Malagasy"
+   ],
+   "tld": [
+    ".mg"
+   ]
+  },
+  "landlocked": false,
+  "lat": -20,
+  "lon": 47,
+  "name": "Madagascar",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "MH": {
+  "area_km2": 181,
+  "borders": [],
+  "capital": "Majuro",
+  "facts": {
+   "calling_code": "+692",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English",
+    "Marshallese"
+   ],
+   "tld": [
+    ".mh"
+   ]
+  },
+  "landlocked": false,
+  "lat": 9,
+  "lon": 168,
+  "name": "Marshall Islands",
+  "region": "Oceania",
+  "subregion": "Micronesia"
+ },
+ "MK": {
+  "area_km2": 25713,
+  "borders": [
+   "AL",
+   "BG",
+   "GR",
+   "RS",
+   "XK"
+  ],
+  "capital": "Skopje",
+  "facts": {
+   "calling_code": "+389",
+   "currencies": [
+    {
+     "code": "MKD",
+     "name": "denar",
+     "symbol": "den"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Macedonian"
+   ],
+   "tld": [
+    ".mk"
+   ]
+  },
+  "landlocked": true,
+  "lat": 41.83333333,
+  "lon": 22,
+  "name": "North Macedonia",
+  "region": "Europe",
+  "subregion": "Southeast Europe"
+ },
+ "ML": {
+  "area_km2": 1240192,
+  "borders": [
+   "BF",
+   "CI",
+   "DZ",
+   "GN",
+   "MR",
+   "NE",
+   "SN"
+  ],
+  "capital": "Bamako",
+  "facts": {
+   "calling_code": "+223",
+   "currencies": [
+    {
+     "code": "XOF",
+     "name": "West African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".ml"
+   ]
+  },
+  "landlocked": true,
+  "lat": 17,
+  "lon": -4,
+  "name": "Mali",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "MM": {
+  "area_km2": 676578,
+  "borders": [
+   "BD",
+   "CN",
+   "IN",
+   "LA",
+   "TH"
+  ],
+  "capital": "Naypyidaw",
+  "facts": {
+   "calling_code": "+95",
+   "currencies": [
+    {
+     "code": "MMK",
+     "name": "Burmese kyat",
+     "symbol": "Ks"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Burmese"
+   ],
+   "tld": [
+    ".mm"
+   ]
+  },
+  "landlocked": false,
+  "lat": 22,
+  "lon": 98,
+  "name": "Myanmar",
+  "region": "Asia",
+  "subregion": "South-Eastern Asia"
+ },
+ "MN": {
+  "area_km2": 1564110,
+  "borders": [
+   "CN",
+   "RU"
+  ],
+  "capital": "Ulan Bator",
+  "facts": {
+   "calling_code": "+976",
+   "currencies": [
+    {
+     "code": "MNT",
+     "name": "Mongolian tögrög",
+     "symbol": "₮"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Mongolian"
+   ],
+   "tld": [
+    ".mn"
+   ]
+  },
+  "landlocked": true,
+  "lat": 46,
+  "lon": 105,
+  "name": "Mongolia",
+  "region": "Asia",
+  "subregion": "Eastern Asia"
+ },
+ "MO": {
+  "area_km2": 30,
+  "borders": [
+   "CN"
+  ],
+  "facts": {
+   "calling_code": "+853",
+   "currencies": [
+    {
+     "code": "MOP",
+     "name": "Macanese pataca",
+     "symbol": "P"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Portuguese",
+    "Chinese"
+   ],
+   "tld": [
+    ".mo"
+   ]
+  },
+  "landlocked": false,
+  "lat": 22.16666666,
+  "lon": 113.55,
+  "name": "Macau",
+  "region": "Asia",
+  "subregion": "Eastern Asia"
+ },
+ "MP": {
+  "area_km2": 464,
+  "borders": [],
+  "capital": "Saipan",
+  "facts": {
+   "calling_code": "+1670",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Carolinian",
+    "Chamorro",
+    "English"
+   ],
+   "tld": [
+    ".mp"
+   ]
+  },
+  "landlocked": false,
+  "lat": 15.2,
+  "lon": 145.75,
+  "name": "Northern Mariana Islands",
+  "region": "Oceania",
+  "subregion": "Micronesia"
+ },
+ "MQ": {
+  "area_km2": 1128,
+  "borders": [],
+  "capital": "Fort-de-France",
+  "facts": {
+   "calling_code": "+596",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".mq"
+   ]
+  },
+  "landlocked": false,
+  "lat": 14.666667,
+  "lon": -61,
+  "name": "Martinique",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "MR": {
+  "area_km2": 1030700,
+  "borders": [
+   "DZ",
+   "EH",
+   "ML",
+   "SN"
+  ],
+  "capital": "Nouakchott",
+  "facts": {
+   "calling_code": "+222",
+   "currencies": [
+    {
+     "code": "MRU",
+     "name": "Mauritanian ouguiya",
+     "symbol": "UM"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".mr"
+   ]
+  },
+  "landlocked": false,
+  "lat": 20,
+  "lon": -12,
+  "name": "Mauritania",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "MS": {
+  "area_km2": 102,
+  "borders": [],
+  "capital": "Plymouth",
+  "facts": {
+   "calling_code": "+1664",
+   "currencies": [
+    {
+     "code": "XCD",
+     "name": "Eastern Caribbean dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".ms"
+   ]
+  },
+  "landlocked": false,
+  "lat": 16.75,
+  "lon": -62.2,
+  "name": "Montserrat",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "MT": {
+  "area_km2": 316,
+  "borders": [],
+  "capital": "Valletta",
+  "facts": {
+   "calling_code": "+356",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Maltese"
+   ],
+   "tld": [
+    ".mt"
+   ]
+  },
+  "landlocked": false,
+  "lat": 35.83333333,
+  "lon": 14.58333333,
+  "name": "Malta",
+  "region": "Europe",
+  "subregion": "Southern Europe"
+ },
+ "MU": {
+  "area_km2": 2040,
+  "borders": [],
+  "capital": "Port Louis",
+  "facts": {
+   "calling_code": "+230",
+   "currencies": [
+    {
+     "code": "MUR",
+     "name": "Mauritian rupee",
+     "symbol": "₨"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "French",
+    "Mauritian Creole"
+   ],
+   "tld": [
+    ".mu"
+   ]
+  },
+  "landlocked": false,
+  "lat": -20.28333333,
+  "lon": 57.55,
+  "name": "Mauritius",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "MV": {
+  "area_km2": 300,
+  "borders": [],
+  "capital": "Malé",
+  "facts": {
+   "calling_code": "+960",
+   "currencies": [
+    {
+     "code": "MVR",
+     "name": "Maldivian rufiyaa",
+     "symbol": ".ރ"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Maldivian"
+   ],
+   "tld": [
+    ".mv"
+   ]
+  },
+  "landlocked": false,
+  "lat": 3.25,
+  "lon": 73,
+  "name": "Maldives",
+  "region": "Asia",
+  "subregion": "Southern Asia"
+ },
+ "MW": {
+  "area_km2": 118484,
+  "borders": [
+   "MZ",
+   "TZ",
+   "ZM"
+  ],
+  "capital": "Lilongwe",
+  "facts": {
+   "calling_code": "+265",
+   "currencies": [
+    {
+     "code": "MWK",
+     "name": "Malawian kwacha",
+     "symbol": "MK"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Chewa"
+   ],
+   "tld": [
+    ".mw"
+   ]
+  },
+  "landlocked": true,
+  "lat": -13.5,
+  "lon": 34,
+  "name": "Malawi",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "MX": {
+  "area_km2": 1964375,
+  "borders": [
+   "BZ",
+   "GT",
+   "US"
+  ],
+  "capital": "Mexico City",
+  "facts": {
+   "calling_code": "+52",
+   "currencies": [
+    {
+     "code": "MXN",
+     "name": "Mexican peso",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".mx"
+   ]
+  },
+  "landlocked": false,
+  "lat": 23,
+  "lon": -102,
+  "name": "Mexico",
+  "region": "Americas",
+  "subregion": "North America"
+ },
+ "MY": {
+  "area_km2": 330803,
+  "borders": [
+   "BN",
+   "ID",
+   "TH"
+  ],
+  "capital": "Kuala Lumpur",
+  "facts": {
+   "calling_code": "+60",
+   "currencies": [
+    {
+     "code": "MYR",
+     "name": "Malaysian ringgit",
+     "symbol": "RM"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Malay"
+   ],
+   "tld": [
+    ".my"
+   ]
+  },
+  "landlocked": false,
+  "lat": 2.5,
+  "lon": 112.5,
+  "name": "Malaysia",
+  "region": "Asia",
+  "subregion": "South-Eastern Asia"
+ },
+ "MZ": {
+  "area_km2": 801590,
+  "borders": [
+   "MW",
+   "SZ",
+   "TZ",
+   "ZA",
+   "ZM",
+   "ZW"
+  ],
+  "capital": "Maputo",
+  "facts": {
+   "calling_code": "+258",
+   "currencies": [
+    {
+     "code": "MZN",
+     "name": "Mozambican metical",
+     "symbol": "MT"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Portuguese"
+   ],
+   "tld": [
+    ".mz"
+   ]
+  },
+  "landlocked": false,
+  "lat": -18.25,
+  "lon": 35,
+  "name": "Mozambique",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "NA": {
+  "area_km2": 825615,
+  "borders": [
+   "AO",
+   "BW",
+   "ZA",
+   "ZM"
+  ],
+  "capital": "Windhoek",
+  "facts": {
+   "calling_code": "+264",
+   "currencies": [
+    {
+     "code": "NAD",
+     "name": "Namibian dollar",
+     "symbol": "$"
+    },
+    {
+     "code": "ZAR",
+     "name": "South African rand",
+     "symbol": "R"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Afrikaans",
+    "German",
+    "English",
+    "Herero",
+    "Khoekhoe",
+    "Kwangali",
+    "Lozi",
+    "Ndonga",
+    "Tswana"
+   ],
+   "tld": [
+    ".na"
+   ]
+  },
+  "landlocked": false,
+  "lat": -22,
+  "lon": 17,
+  "name": "Namibia",
+  "region": "Africa",
+  "subregion": "Southern Africa"
+ },
+ "NC": {
+  "area_km2": 18575,
+  "borders": [],
+  "capital": "Nouméa",
+  "facts": {
+   "calling_code": "+687",
+   "currencies": [
+    {
+     "code": "XPF",
+     "name": "CFP franc",
+     "symbol": "₣"
+    }
+   ],
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".nc"
+   ]
+  },
+  "landlocked": false,
+  "lat": -21.5,
+  "lon": 165.5,
+  "name": "New Caledonia",
+  "region": "Oceania",
+  "subregion": "Melanesia"
+ },
+ "NE": {
+  "area_km2": 1267000,
+  "borders": [
+   "BF",
+   "BJ",
+   "DZ",
+   "LY",
+   "ML",
+   "NG",
+   "TD"
+  ],
+  "capital": "Niamey",
+  "facts": {
+   "calling_code": "+227",
+   "currencies": [
+    {
+     "code": "XOF",
+     "name": "West African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".ne"
+   ]
+  },
+  "landlocked": true,
+  "lat": 16,
+  "lon": 8,
+  "name": "Niger",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "NF": {
+  "area_km2": 36,
+  "borders": [],
+  "capital": "Kingston",
+  "facts": {
+   "calling_code": "+672",
+   "currencies": [
+    {
+     "code": "AUD",
+     "name": "Australian dollar",
+     "symbol": "$"
+    }
+   ],
+   "languages": [
+    "English",
+    "Norfuk"
+   ],
+   "tld": [
+    ".nf"
+   ]
+  },
+  "landlocked": false,
+  "lat": -29.03333333,
+  "lon": 167.95,
+  "name": "Norfolk Island",
+  "region": "Oceania",
+  "subregion": "Australia and New Zealand"
+ },
+ "NG": {
+  "area_km2": 923768,
+  "borders": [
+   "BJ",
+   "CM",
+   "NE",
+   "TD"
+  ],
+  "capital": "Abuja",
+  "facts": {
+   "calling_code": "+234",
+   "currencies": [
+    {
+     "code": "NGN",
+     "name": "Nigerian naira",
+     "symbol": "₦"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".ng"
+   ]
+  },
+  "landlocked": false,
+  "lat": 10,
+  "lon": 8,
+  "name": "Nigeria",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "NI": {
+  "area_km2": 130373,
+  "borders": [
+   "CR",
+   "HN"
+  ],
+  "capital": "Managua",
+  "facts": {
+   "calling_code": "+505",
+   "currencies": [
+    {
+     "code": "NIO",
+     "name": "Nicaraguan córdoba",
+     "symbol": "C$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".ni"
+   ]
+  },
+  "landlocked": false,
+  "lat": 13,
+  "lon": -85,
+  "name": "Nicaragua",
+  "region": "Americas",
+  "subregion": "Central America"
+ },
+ "NL": {
+  "area_km2": 41850,
+  "borders": [
+   "BE",
+   "DE"
+  ],
+  "capital": "Amsterdam",
+  "facts": {
+   "calling_code": "+31",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Dutch"
+   ],
+   "tld": [
+    ".nl"
+   ]
+  },
+  "landlocked": false,
+  "lat": 52.5,
+  "lon": 5.75,
+  "name": "Netherlands",
+  "region": "Europe",
+  "subregion": "Western Europe"
+ },
+ "NO": {
+  "area_km2": 323802,
+  "borders": [
+   "FI",
+   "RU",
+   "SE"
+  ],
+  "capital": "Oslo",
+  "facts": {
+   "calling_code": "+47",
+   "currencies": [
+    {
+     "code": "NOK",
+     "name": "Norwegian krone",
+     "symbol": "kr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Norwegian Nynorsk",
+    "Norwegian Bokmål",
+    "Sami"
+   ],
+   "tld": [
+    ".no"
+   ]
+  },
+  "landlocked": false,
+  "lat": 62,
+  "lon": 10,
+  "name": "Norway",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "NP": {
+  "area_km2": 147181,
+  "borders": [
+   "CN",
+   "IN"
+  ],
+  "capital": "Kathmandu",
+  "facts": {
+   "calling_code": "+977",
+   "currencies": [
+    {
+     "code": "NPR",
+     "name": "Nepalese rupee",
+     "symbol": "₨"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Nepali"
+   ],
+   "tld": [
+    ".np"
+   ]
+  },
+  "landlocked": true,
+  "lat": 28,
+  "lon": 84,
+  "name": "Nepal",
+  "region": "Asia",
+  "subregion": "Southern Asia"
+ },
+ "NR": {
+  "area_km2": 21,
+  "borders": [],
+  "capital": "Yaren",
+  "facts": {
+   "calling_code": "+674",
+   "currencies": [
+    {
+     "code": "AUD",
+     "name": "Australian dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Nauru"
+   ],
+   "tld": [
+    ".nr"
+   ]
+  },
+  "landlocked": false,
+  "lat": -0.53333333,
+  "lon": 166.91666666,
+  "name": "Nauru",
+  "region": "Oceania",
+  "subregion": "Micronesia"
+ },
+ "NU": {
+  "area_km2": 260,
+  "borders": [],
+  "capital": "Alofi",
+  "facts": {
+   "calling_code": "+683",
+   "currencies": [
+    {
+     "code": "NZD",
+     "name": "New Zealand dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Niuean"
+   ],
+   "tld": [
+    ".nu"
+   ]
+  },
+  "landlocked": false,
+  "lat": -19.03333333,
+  "lon": -169.86666666,
+  "name": "Niue",
+  "region": "Oceania",
+  "subregion": "Polynesia"
+ },
+ "NZ": {
+  "area_km2": 270467,
+  "borders": [],
+  "capital": "Wellington",
+  "facts": {
+   "calling_code": "+64",
+   "currencies": [
+    {
+     "code": "NZD",
+     "name": "New Zealand dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Māori",
+    "New Zealand Sign Language"
+   ],
+   "tld": [
+    ".nz"
+   ]
+  },
+  "landlocked": false,
+  "lat": -41,
+  "lon": 174,
+  "name": "New Zealand",
+  "region": "Oceania",
+  "subregion": "Australia and New Zealand"
+ },
+ "OM": {
+  "area_km2": 309500,
+  "borders": [
+   "AE",
+   "SA",
+   "YE"
+  ],
+  "capital": "Muscat",
+  "facts": {
+   "calling_code": "+968",
+   "currencies": [
+    {
+     "code": "OMR",
+     "name": "Omani rial",
+     "symbol": "ر.ع."
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".om"
+   ]
+  },
+  "landlocked": false,
+  "lat": 21,
+  "lon": 57,
+  "name": "Oman",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "PA": {
+  "area_km2": 75417,
+  "borders": [
+   "CO",
+   "CR"
+  ],
+  "capital": "Panama City",
+  "facts": {
+   "calling_code": "+507",
+   "currencies": [
+    {
+     "code": "PAB",
+     "name": "Panamanian balboa",
+     "symbol": "B/."
+    },
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".pa"
+   ]
+  },
+  "landlocked": false,
+  "lat": 9,
+  "lon": -80,
+  "name": "Panama",
+  "region": "Americas",
+  "subregion": "Central America"
+ },
+ "PE": {
+  "area_km2": 1285216,
+  "borders": [
+   "BO",
+   "BR",
+   "CL",
+   "CO",
+   "EC"
+  ],
+  "capital": "Lima",
+  "facts": {
+   "calling_code": "+51",
+   "currencies": [
+    {
+     "code": "PEN",
+     "name": "Peruvian sol",
+     "symbol": "S/."
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Aymara",
+    "Quechua",
+    "Spanish"
+   ],
+   "tld": [
+    ".pe"
+   ]
+  },
+  "landlocked": false,
+  "lat": -10,
+  "lon": -76,
+  "name": "Peru",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "PF": {
+  "area_km2": 4167,
+  "borders": [],
+  "capital": "Papeetē",
+  "facts": {
+   "calling_code": "+689",
+   "currencies": [
+    {
+     "code": "XPF",
+     "name": "CFP franc",
+     "symbol": "₣"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".pf"
+   ]
+  },
+  "landlocked": false,
+  "lat": -15,
+  "lon": -140,
+  "name": "French Polynesia",
+  "region": "Oceania",
+  "subregion": "Polynesia"
+ },
+ "PG": {
+  "area_km2": 462840,
+  "borders": [
+   "ID"
+  ],
+  "capital": "Port Moresby",
+  "facts": {
+   "calling_code": "+675",
+   "currencies": [
+    {
+     "code": "PGK",
+     "name": "Papua New Guinean kina",
+     "symbol": "K"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Hiri Motu",
+    "Tok Pisin"
+   ],
+   "tld": [
+    ".pg"
+   ]
+  },
+  "landlocked": false,
+  "lat": -6,
+  "lon": 147,
+  "name": "Papua New Guinea",
+  "region": "Oceania",
+  "subregion": "Melanesia"
+ },
+ "PH": {
+  "area_km2": 342353,
+  "borders": [],
+  "capital": "Manila",
+  "facts": {
+   "calling_code": "+63",
+   "currencies": [
+    {
+     "code": "PHP",
+     "name": "Philippine peso",
+     "symbol": "₱"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English",
+    "Filipino"
+   ],
+   "tld": [
+    ".ph"
+   ]
+  },
+  "landlocked": false,
+  "lat": 13,
+  "lon": 122,
+  "name": "Philippines",
+  "region": "Asia",
+  "subregion": "South-Eastern Asia"
+ },
+ "PK": {
+  "area_km2": 881912,
+  "borders": [
+   "AF",
+   "CN",
+   "IN",
+   "IR"
+  ],
+  "capital": "Islamabad",
+  "facts": {
+   "calling_code": "+92",
+   "currencies": [
+    {
+     "code": "PKR",
+     "name": "Pakistani rupee",
+     "symbol": "₨"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Urdu"
+   ],
+   "tld": [
+    ".pk"
+   ]
+  },
+  "landlocked": false,
+  "lat": 30,
+  "lon": 70,
+  "name": "Pakistan",
+  "region": "Asia",
+  "subregion": "Southern Asia"
+ },
+ "PL": {
+  "area_km2": 312679,
+  "borders": [
+   "BY",
+   "CZ",
+   "DE",
+   "LT",
+   "RU",
+   "SK",
+   "UA"
+  ],
+  "capital": "Warsaw",
+  "facts": {
+   "calling_code": "+48",
+   "currencies": [
+    {
+     "code": "PLN",
+     "name": "Polish złoty",
+     "symbol": "zł"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Polish"
+   ],
+   "tld": [
+    ".pl"
+   ]
+  },
+  "landlocked": false,
+  "lat": 52,
+  "lon": 20,
+  "name": "Poland",
+  "region": "Europe",
+  "subregion": "Central Europe"
+ },
+ "PM": {
+  "area_km2": 242,
+  "borders": [],
+  "capital": "Saint-Pierre",
+  "facts": {
+   "calling_code": "+508",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".pm"
+   ]
+  },
+  "landlocked": false,
+  "lat": 46.83333333,
+  "lon": -56.33333333,
+  "name": "Saint Pierre and Miquelon",
+  "region": "Americas",
+  "subregion": "North America"
+ },
+ "PN": {
+  "area_km2": 47,
+  "borders": [],
+  "capital": "Adamstown",
+  "facts": {
+   "calling_code": "+64",
+   "currencies": [
+    {
+     "code": "NZD",
+     "name": "New Zealand dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".pn"
+   ]
+  },
+  "landlocked": false,
+  "lat": -25.06666666,
+  "lon": -130.1,
+  "name": "Pitcairn Islands",
+  "region": "Oceania",
+  "subregion": "Polynesia"
+ },
+ "PR": {
+  "area_km2": 8870,
+  "borders": [],
+  "capital": "San Juan",
+  "facts": {
+   "calling_code": "+1",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English",
+    "Spanish"
+   ],
+   "tld": [
+    ".pr"
+   ]
+  },
+  "landlocked": false,
+  "lat": 18.25,
+  "lon": -66.5,
+  "name": "Puerto Rico",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "PS": {
+  "area_km2": 6220,
+  "borders": [
+   "EG",
+   "IL",
+   "JO"
+  ],
+  "capital": "Ramallah",
+  "facts": {
+   "calling_code": "+970",
+   "currencies": [
+    {
+     "code": "EGP",
+     "name": "Egyptian pound",
+     "symbol": "E£"
+    },
+    {
+     "code": "ILS",
+     "name": "Israeli new shekel",
+     "symbol": "₪"
+    },
+    {
+     "code": "JOD",
+     "name": "Jordanian dinar",
+     "symbol": "JD"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".ps",
+    "فلسطين."
+   ]
+  },
+  "landlocked": false,
+  "lat": 31.9,
+  "lon": 35.2,
+  "name": "Palestine",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "PT": {
+  "area_km2": 92090,
+  "borders": [
+   "ES"
+  ],
+  "capital": "Lisbon",
+  "facts": {
+   "calling_code": "+351",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Portuguese"
+   ],
+   "tld": [
+    ".pt"
+   ]
+  },
+  "landlocked": false,
+  "lat": 39.5,
+  "lon": -8,
+  "name": "Portugal",
+  "region": "Europe",
+  "subregion": "Southern Europe"
+ },
+ "PW": {
+  "area_km2": 459,
+  "borders": [],
+  "capital": "Ngerulmud",
+  "facts": {
+   "calling_code": "+680",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English",
+    "Palauan"
+   ],
+   "tld": [
+    ".pw"
+   ]
+  },
+  "landlocked": false,
+  "lat": 7.5,
+  "lon": 134.5,
+  "name": "Palau",
+  "region": "Oceania",
+  "subregion": "Micronesia"
+ },
+ "PY": {
+  "area_km2": 406752,
+  "borders": [
+   "AR",
+   "BO",
+   "BR"
+  ],
+  "capital": "Asunción",
+  "facts": {
+   "calling_code": "+595",
+   "currencies": [
+    {
+     "code": "PYG",
+     "name": "Paraguayan guaraní",
+     "symbol": "₲"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Guaraní",
+    "Spanish"
+   ],
+   "tld": [
+    ".py"
+   ]
+  },
+  "landlocked": true,
+  "lat": -23,
+  "lon": -58,
+  "name": "Paraguay",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "QA": {
+  "area_km2": 11586,
+  "borders": [
+   "SA"
+  ],
+  "capital": "Doha",
+  "facts": {
+   "calling_code": "+974",
+   "currencies": [
+    {
+     "code": "QAR",
+     "name": "Qatari riyal",
+     "symbol": "ر.ق"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".qa",
+    "قطر."
+   ]
+  },
+  "landlocked": false,
+  "lat": 25.5,
+  "lon": 51.25,
+  "name": "Qatar",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "RE": {
+  "area_km2": 2511,
+  "borders": [],
+  "capital": "Saint-Denis",
+  "facts": {
+   "calling_code": "+262",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".re"
+   ]
+  },
+  "landlocked": false,
+  "lat": -21.15,
+  "lon": 55.5,
+  "name": "Réunion",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "RO": {
+  "area_km2": 238391,
+  "borders": [
+   "BG",
+   "HU",
+   "MD",
+   "RS",
+   "UA"
+  ],
+  "capital": "Bucharest",
+  "facts": {
+   "calling_code": "+40",
+   "currencies": [
+    {
+     "code": "RON",
+     "name": "Romanian leu",
+     "symbol": "lei"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Romanian"
+   ],
+   "tld": [
+    ".ro"
+   ]
+  },
+  "landlocked": false,
+  "lat": 46,
+  "lon": 25,
+  "name": "Romania",
+  "region": "Europe",
+  "subregion": "Southeast Europe"
+ },
+ "RS": {
+  "area_km2": 88361,
+  "borders": [
+   "BA",
+   "BG",
+   "HR",
+   "HU",
+   "ME",
+   "MK",
+   "RO",
+   "XK"
+  ],
+  "capital": "Belgrade",
+  "facts": {
+   "calling_code": "+381",
+   "currencies": [
+    {
+     "code": "RSD",
+     "name": "Serbian dinar",
+     "symbol": "дин."
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Serbian"
+   ],
+   "tld": [
+    ".rs",
+    ".срб"
+   ]
+  },
+  "landlocked": true,
+  "lat": 44,
+  "lon": 21,
+  "name": "Serbia",
+  "region": "Europe",
+  "subregion": "Southeast Europe"
+ },
+ "RU": {
+  "area_km2": 17098242,
+  "borders": [
+   "AZ",
+   "BY",
+   "CN",
+   "EE",
+   "FI",
+   "GE",
+   "KP",
+   "KZ",
+   "LT",
+   "LV",
+   "MN",
+   "NO",
+   "PL",
+   "UA"
+  ],
+  "capital": "Moscow",
+  "facts": {
+   "calling_code": "+7",
+   "currencies": [
+    {
+     "code": "RUB",
+     "name": "Russian ruble",
+     "symbol": "₽"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Russian"
+   ],
+   "tld": [
+    ".ru",
+    ".su",
+    ".рф"
+   ]
+  },
+  "landlocked": false,
+  "lat": 60,
+  "lon": 100,
+  "name": "Russia",
+  "region": "Europe",
+  "subregion": "Eastern Europe"
+ },
+ "RW": {
+  "area_km2": 26338,
+  "borders": [
+   "BI",
+   "CD",
+   "TZ",
+   "UG"
+  ],
+  "capital": "Kigali",
+  "facts": {
+   "calling_code": "+250",
+   "currencies": [
+    {
+     "code": "RWF",
+     "name": "Rwandan franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English",
+    "French",
+    "Kinyarwanda"
+   ],
+   "tld": [
+    ".rw"
+   ]
+  },
+  "landlocked": true,
+  "lat": -2,
+  "lon": 30,
+  "name": "Rwanda",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "SA": {
+  "area_km2": 2149690,
+  "borders": [
+   "AE",
+   "IQ",
+   "JO",
+   "KW",
+   "OM",
+   "QA",
+   "YE"
+  ],
+  "capital": "Riyadh",
+  "facts": {
+   "calling_code": "+966",
+   "currencies": [
+    {
+     "code": "SAR",
+     "name": "Saudi riyal",
+     "symbol": "ر.س"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".sa",
+    ".السعودية"
+   ]
+  },
+  "landlocked": false,
+  "lat": 25,
+  "lon": 45,
+  "name": "Saudi Arabia",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "SB": {
+  "area_km2": 28896,
+  "borders": [],
+  "capital": "Honiara",
+  "facts": {
+   "calling_code": "+677",
+   "currencies": [
+    {
+     "code": "SBD",
+     "name": "Solomon Islands dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".sb"
+   ]
+  },
+  "landlocked": false,
+  "lat": -8,
+  "lon": 159,
+  "name": "Solomon Islands",
+  "region": "Oceania",
+  "subregion": "Melanesia"
+ },
+ "SC": {
+  "area_km2": 452,
+  "borders": [],
+  "capital": "Victoria",
+  "facts": {
+   "calling_code": "+248",
+   "currencies": [
+    {
+     "code": "SCR",
+     "name": "Seychellois rupee",
+     "symbol": "₨"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Seychellois Creole",
+    "English",
+    "French"
+   ],
+   "tld": [
+    ".sc"
+   ]
+  },
+  "landlocked": false,
+  "lat": -4.58333333,
+  "lon": 55.66666666,
+  "name": "Seychelles",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "SD": {
+  "area_km2": 1886068,
+  "borders": [
+   "CF",
+   "EG",
+   "ER",
+   "ET",
+   "LY",
+   "SS",
+   "TD"
+  ],
+  "capital": "Khartoum",
+  "facts": {
+   "calling_code": "+249",
+   "currencies": [
+    {
+     "code": "SDG",
+     "name": "Sudanese pound",
+     "symbol": "PT"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic",
+    "English"
+   ],
+   "tld": [
+    ".sd"
+   ]
+  },
+  "landlocked": false,
+  "lat": 15,
+  "lon": 30,
+  "name": "Sudan",
+  "region": "Africa",
+  "subregion": "Northern Africa"
+ },
+ "SE": {
+  "area_km2": 450295,
+  "borders": [
+   "FI",
+   "NO"
+  ],
+  "capital": "Stockholm",
+  "facts": {
+   "calling_code": "+46",
+   "currencies": [
+    {
+     "code": "SEK",
+     "name": "Swedish krona",
+     "symbol": "kr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Swedish"
+   ],
+   "tld": [
+    ".se"
+   ]
+  },
+  "landlocked": false,
+  "lat": 62,
+  "lon": 15,
+  "name": "Sweden",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "SG": {
+  "area_km2": 710,
+  "borders": [],
+  "capital": "Singapore",
+  "facts": {
+   "calling_code": "+65",
+   "currencies": [
+    {
+     "code": "SGD",
+     "name": "Singapore dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Malay",
+    "Tamil",
+    "Chinese"
+   ],
+   "tld": [
+    ".sg",
+    ".新加坡",
+    ".சிங்கப்பூர்"
+   ]
+  },
+  "landlocked": false,
+  "lat": 1.36666666,
+  "lon": 103.8,
+  "name": "Singapore",
+  "region": "Asia",
+  "subregion": "South-Eastern Asia"
+ },
+ "SH": {
+  "area_km2": 394,
+  "borders": [],
+  "capital": "Jamestown",
+  "facts": {
+   "calling_code": "+2",
+   "currencies": [
+    {
+     "code": "GBP",
+     "name": "Pound sterling",
+     "symbol": "£"
+    },
+    {
+     "code": "SHP",
+     "name": "Saint Helena pound",
+     "symbol": "£"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".sh",
+    ".ac"
+   ]
+  },
+  "landlocked": false,
+  "lat": -15.95,
+  "lon": -5.72,
+  "name": "Saint Helena, Ascension and Tristan da Cunha",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "SI": {
+  "area_km2": 20273,
+  "borders": [
+   "AT",
+   "HR",
+   "HU",
+   "IT"
+  ],
+  "capital": "Ljubljana",
+  "facts": {
+   "calling_code": "+386",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Slovene"
+   ],
+   "tld": [
+    ".si"
+   ]
+  },
+  "landlocked": false,
+  "lat": 46.11666666,
+  "lon": 14.81666666,
+  "name": "Slovenia",
+  "region": "Europe",
+  "subregion": "Central Europe"
+ },
+ "SJ": {
+  "borders": [],
+  "capital": "Longyearbyen",
+  "facts": {
+   "calling_code": "+4779",
+   "currencies": [
+    {
+     "code": "NOK",
+     "name": "krone",
+     "symbol": "kr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Norwegian"
+   ],
+   "tld": [
+    ".sj"
+   ]
+  },
+  "landlocked": false,
+  "lat": 78,
+  "lon": 20,
+  "name": "Svalbard and Jan Mayen",
+  "region": "Europe",
+  "subregion": "Northern Europe"
+ },
+ "SK": {
+  "area_km2": 49037,
+  "borders": [
+   "AT",
+   "CZ",
+   "HU",
+   "PL",
+   "UA"
+  ],
+  "capital": "Bratislava",
+  "facts": {
+   "calling_code": "+421",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Slovak"
+   ],
+   "tld": [
+    ".sk"
+   ]
+  },
+  "landlocked": true,
+  "lat": 48.66666666,
+  "lon": 19.5,
+  "name": "Slovakia",
+  "region": "Europe",
+  "subregion": "Central Europe"
+ },
+ "SL": {
+  "area_km2": 71740,
+  "borders": [
+   "GN",
+   "LR"
+  ],
+  "capital": "Freetown",
+  "facts": {
+   "calling_code": "+232",
+   "currencies": [
+    {
+     "code": "SLL",
+     "name": "Sierra Leonean leone",
+     "symbol": "Le"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".sl"
+   ]
+  },
+  "landlocked": false,
+  "lat": 8.5,
+  "lon": -11.5,
+  "name": "Sierra Leone",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "SM": {
+  "area_km2": 61,
+  "borders": [
+   "IT"
+  ],
+  "capital": "City of San Marino",
+  "facts": {
+   "calling_code": "+378",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Italian"
+   ],
+   "tld": [
+    ".sm"
+   ]
+  },
+  "landlocked": true,
+  "lat": 43.76666666,
+  "lon": 12.41666666,
+  "name": "San Marino",
+  "region": "Europe",
+  "subregion": "Southern Europe"
+ },
+ "SN": {
+  "area_km2": 196722,
+  "borders": [
+   "GM",
+   "GN",
+   "GW",
+   "ML",
+   "MR"
+  ],
+  "capital": "Dakar",
+  "facts": {
+   "calling_code": "+221",
+   "currencies": [
+    {
+     "code": "XOF",
+     "name": "West African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".sn"
+   ]
+  },
+  "landlocked": false,
+  "lat": 14,
+  "lon": -14,
+  "name": "Senegal",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "SO": {
+  "area_km2": 637657,
+  "borders": [
+   "DJ",
+   "ET",
+   "KE"
+  ],
+  "capital": "Mogadishu",
+  "facts": {
+   "calling_code": "+252",
+   "currencies": [
+    {
+     "code": "SOS",
+     "name": "Somali shilling",
+     "symbol": "Sh"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic",
+    "Somali"
+   ],
+   "tld": [
+    ".so"
+   ]
+  },
+  "landlocked": false,
+  "lat": 10,
+  "lon": 49,
+  "name": "Somalia",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "SR": {
+  "area_km2": 163820,
+  "borders": [
+   "BR",
+   "GF",
+   "GY"
+  ],
+  "capital": "Paramaribo",
+  "facts": {
+   "calling_code": "+597",
+   "currencies": [
+    {
+     "code": "SRD",
+     "name": "Surinamese dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Dutch"
+   ],
+   "tld": [
+    ".sr"
+   ]
+  },
+  "landlocked": false,
+  "lat": 4,
+  "lon": -56,
+  "name": "Suriname",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "SS": {
+  "area_km2": 619745,
+  "borders": [
+   "CD",
+   "CF",
+   "ET",
+   "KE",
+   "SD",
+   "UG"
+  ],
+  "capital": "Juba",
+  "facts": {
+   "calling_code": "+211",
+   "currencies": [
+    {
+     "code": "SSP",
+     "name": "South Sudanese pound",
+     "symbol": "£"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".ss"
+   ]
+  },
+  "landlocked": true,
+  "lat": 7,
+  "lon": 30,
+  "name": "South Sudan",
+  "region": "Africa",
+  "subregion": "Middle Africa"
+ },
+ "ST": {
+  "area_km2": 964,
+  "borders": [],
+  "capital": "São Tomé",
+  "facts": {
+   "calling_code": "+239",
+   "currencies": [
+    {
+     "code": "STN",
+     "name": "São Tomé and Príncipe dobra",
+     "symbol": "Db"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Portuguese"
+   ],
+   "tld": [
+    ".st"
+   ]
+  },
+  "landlocked": false,
+  "lat": 1,
+  "lon": 7,
+  "name": "São Tomé and Príncipe",
+  "region": "Africa",
+  "subregion": "Middle Africa"
+ },
+ "SV": {
+  "area_km2": 21041,
+  "borders": [
+   "GT",
+   "HN"
+  ],
+  "capital": "San Salvador",
+  "facts": {
+   "calling_code": "+503",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".sv"
+   ]
+  },
+  "landlocked": false,
+  "lat": 13.83333333,
+  "lon": -88.91666666,
+  "name": "El Salvador",
+  "region": "Americas",
+  "subregion": "Central America"
+ },
+ "SX": {
+  "area_km2": 34,
+  "borders": [
+   "MF"
+  ],
+  "capital": "Philipsburg",
+  "facts": {
+   "calling_code": "+1721",
+   "currencies": [
+    {
+     "code": "ANG",
+     "name": "Netherlands Antillean guilder",
+     "symbol": "ƒ"
+    }
+   ],
+   "languages": [
+    "English",
+    "French",
+    "Dutch"
+   ],
+   "tld": [
+    ".sx"
+   ]
+  },
+  "landlocked": false,
+  "lat": 18.033333,
+  "lon": -63.05,
+  "name": "Sint Maarten",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "SY": {
+  "area_km2": 185180,
+  "borders": [
+   "IL",
+   "IQ",
+   "JO",
+   "LB",
+   "TR"
+  ],
+  "capital": "Damascus",
+  "facts": {
+   "calling_code": "+963",
+   "currencies": [
+    {
+     "code": "SYP",
+     "name": "Syrian pound",
+     "symbol": "£"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".sy",
+    "سوريا."
+   ]
+  },
+  "landlocked": false,
+  "lat": 35,
+  "lon": 38,
+  "name": "Syria",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "SZ": {
+  "area_km2": 17364,
+  "borders": [
+   "MZ",
+   "ZA"
+  ],
+  "capital": "Lobamba",
+  "facts": {
+   "calling_code": "+268",
+   "currencies": [
+    {
+     "code": "SZL",
+     "name": "Swazi lilangeni",
+     "symbol": "L"
+    },
+    {
+     "code": "ZAR",
+     "name": "South African rand",
+     "symbol": "R"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Swazi"
+   ],
+   "tld": [
+    ".sz"
+   ]
+  },
+  "landlocked": true,
+  "lat": -26.5,
+  "lon": 31.5,
+  "name": "Eswatini",
+  "region": "Africa",
+  "subregion": "Southern Africa"
+ },
+ "TC": {
+  "area_km2": 948,
+  "borders": [],
+  "capital": "Cockburn Town",
+  "facts": {
+   "calling_code": "+1649",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".tc"
+   ]
+  },
+  "landlocked": false,
+  "lat": 21.75,
+  "lon": -71.58333333,
+  "name": "Turks and Caicos Islands",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "TD": {
+  "area_km2": 1284000,
+  "borders": [
+   "CF",
+   "CM",
+   "LY",
+   "NE",
+   "NG",
+   "SD"
+  ],
+  "capital": "N'Djamena",
+  "facts": {
+   "calling_code": "+235",
+   "currencies": [
+    {
+     "code": "XAF",
+     "name": "Central African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic",
+    "French"
+   ],
+   "tld": [
+    ".td"
+   ]
+  },
+  "landlocked": true,
+  "lat": 15,
+  "lon": 19,
+  "name": "Chad",
+  "region": "Africa",
+  "subregion": "Middle Africa"
+ },
+ "TG": {
+  "area_km2": 56785,
+  "borders": [
+   "BF",
+   "BJ",
+   "GH"
+  ],
+  "capital": "Lomé",
+  "facts": {
+   "calling_code": "+228",
+   "currencies": [
+    {
+     "code": "XOF",
+     "name": "West African CFA franc",
+     "symbol": "Fr"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".tg"
+   ]
+  },
+  "landlocked": false,
+  "lat": 8,
+  "lon": 1.16666666,
+  "name": "Togo",
+  "region": "Africa",
+  "subregion": "Western Africa"
+ },
+ "TH": {
+  "area_km2": 513120,
+  "borders": [
+   "KH",
+   "LA",
+   "MM",
+   "MY"
+  ],
+  "capital": "Bangkok",
+  "facts": {
+   "calling_code": "+66",
+   "currencies": [
+    {
+     "code": "THB",
+     "name": "Thai baht",
+     "symbol": "฿"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Thai"
+   ],
+   "tld": [
+    ".th",
+    ".ไทย"
+   ]
+  },
+  "landlocked": false,
+  "lat": 15,
+  "lon": 100,
+  "name": "Thailand",
+  "region": "Asia",
+  "subregion": "South-Eastern Asia"
+ },
+ "TJ": {
+  "area_km2": 143100,
+  "borders": [
+   "AF",
+   "CN",
+   "KG",
+   "UZ"
+  ],
+  "capital": "Dushanbe",
+  "facts": {
+   "calling_code": "+992",
+   "currencies": [
+    {
+     "code": "TJS",
+     "name": "Tajikistani somoni",
+     "symbol": "ЅМ"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Russian",
+    "Tajik"
+   ],
+   "tld": [
+    ".tj"
+   ]
+  },
+  "landlocked": true,
+  "lat": 39,
+  "lon": 71,
+  "name": "Tajikistan",
+  "region": "Asia",
+  "subregion": "Central Asia"
+ },
+ "TK": {
+  "area_km2": 12,
+  "borders": [],
+  "capital": "Fakaofo",
+  "facts": {
+   "calling_code": "+690",
+   "currencies": [
+    {
+     "code": "NZD",
+     "name": "New Zealand dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Samoan",
+    "Tokelauan"
+   ],
+   "tld": [
+    ".tk"
+   ]
+  },
+  "landlocked": false,
+  "lat": -9,
+  "lon": -172,
+  "name": "Tokelau",
+  "region": "Oceania",
+  "subregion": "Polynesia"
+ },
+ "TL": {
+  "area_km2": 14874,
+  "borders": [
+   "ID"
+  ],
+  "capital": "Dili",
+  "facts": {
+   "calling_code": "+670",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Portuguese",
+    "Tetum"
+   ],
+   "tld": [
+    ".tl"
+   ]
+  },
+  "landlocked": false,
+  "lat": -8.83333333,
+  "lon": 125.91666666,
+  "name": "Timor-Leste",
+  "region": "Asia",
+  "subregion": "South-Eastern Asia"
+ },
+ "TM": {
+  "area_km2": 488100,
+  "borders": [
+   "AF",
+   "IR",
+   "KZ",
+   "UZ"
+  ],
+  "capital": "Ashgabat",
+  "facts": {
+   "calling_code": "+993",
+   "currencies": [
+    {
+     "code": "TMT",
+     "name": "Turkmenistan manat",
+     "symbol": "m"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Russian",
+    "Turkmen"
+   ],
+   "tld": [
+    ".tm"
+   ]
+  },
+  "landlocked": true,
+  "lat": 40,
+  "lon": 60,
+  "name": "Turkmenistan",
+  "region": "Asia",
+  "subregion": "Central Asia"
+ },
+ "TN": {
+  "area_km2": 163610,
+  "borders": [
+   "DZ",
+   "LY"
+  ],
+  "capital": "Tunis",
+  "facts": {
+   "calling_code": "+216",
+   "currencies": [
+    {
+     "code": "TND",
+     "name": "Tunisian dinar",
+     "symbol": "د.ت"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".tn"
+   ]
+  },
+  "landlocked": false,
+  "lat": 34,
+  "lon": 9,
+  "name": "Tunisia",
+  "region": "Africa",
+  "subregion": "Northern Africa"
+ },
+ "TO": {
+  "area_km2": 747,
+  "borders": [],
+  "capital": "Nuku'alofa",
+  "facts": {
+   "calling_code": "+676",
+   "currencies": [
+    {
+     "code": "TOP",
+     "name": "Tongan paʻanga",
+     "symbol": "T$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Tongan"
+   ],
+   "tld": [
+    ".to"
+   ]
+  },
+  "landlocked": false,
+  "lat": -20,
+  "lon": -175,
+  "name": "Tonga",
+  "region": "Oceania",
+  "subregion": "Polynesia"
+ },
+ "TR": {
+  "area_km2": 783562,
+  "borders": [
+   "AM",
+   "AZ",
+   "BG",
+   "GE",
+   "GR",
+   "IQ",
+   "IR",
+   "SY"
+  ],
+  "capital": "Ankara",
+  "facts": {
+   "calling_code": "+90",
+   "currencies": [
+    {
+     "code": "TRY",
+     "name": "Turkish lira",
+     "symbol": "₺"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Turkish"
+   ],
+   "tld": [
+    ".tr"
+   ]
+  },
+  "landlocked": false,
+  "lat": 39,
+  "lon": 35,
+  "name": "Türkiye",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "TT": {
+  "area_km2": 5130,
+  "borders": [],
+  "capital": "Port of Spain",
+  "facts": {
+   "calling_code": "+1868",
+   "currencies": [
+    {
+     "code": "TTD",
+     "name": "Trinidad and Tobago dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".tt"
+   ]
+  },
+  "landlocked": false,
+  "lat": 11,
+  "lon": -61,
+  "name": "Trinidad and Tobago",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "TV": {
+  "area_km2": 26,
+  "borders": [],
+  "capital": "Funafuti",
+  "facts": {
+   "calling_code": "+688",
+   "currencies": [
+    {
+     "code": "AUD",
+     "name": "Australian dollar",
+     "symbol": "$"
+    },
+    {
+     "code": "TVD",
+     "name": "Tuvaluan dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Tuvaluan"
+   ],
+   "tld": [
+    ".tv"
+   ]
+  },
+  "landlocked": false,
+  "lat": -8,
+  "lon": 178,
+  "name": "Tuvalu",
+  "region": "Oceania",
+  "subregion": "Polynesia"
+ },
+ "TW": {
+  "area_km2": 36193,
+  "borders": [],
+  "capital": "Taipei",
+  "facts": {
+   "calling_code": "+886",
+   "currencies": [
+    {
+     "code": "TWD",
+     "name": "New Taiwan dollar",
+     "symbol": "$"
+    }
+   ],
+   "languages": [
+    "Chinese"
+   ],
+   "tld": [
+    ".tw",
+    ".台灣",
+    ".台湾"
+   ]
+  },
+  "landlocked": false,
+  "lat": 23.5,
+  "lon": 121,
+  "name": "Taiwan",
+  "region": "Asia",
+  "subregion": "Eastern Asia"
+ },
+ "TZ": {
+  "area_km2": 945087,
+  "borders": [
+   "BI",
+   "CD",
+   "KE",
+   "MW",
+   "MZ",
+   "RW",
+   "UG",
+   "ZM"
+  ],
+  "capital": "Dodoma",
+  "facts": {
+   "calling_code": "+255",
+   "currencies": [
+    {
+     "code": "TZS",
+     "name": "Tanzanian shilling",
+     "symbol": "Sh"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Swahili"
+   ],
+   "tld": [
+    ".tz"
+   ]
+  },
+  "landlocked": false,
+  "lat": -6,
+  "lon": 35,
+  "name": "Tanzania",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "UA": {
+  "area_km2": 603500,
+  "borders": [
+   "BY",
+   "HU",
+   "MD",
+   "PL",
+   "RO",
+   "RU",
+   "SK"
+  ],
+  "capital": "Kyiv",
+  "facts": {
+   "calling_code": "+380",
+   "currencies": [
+    {
+     "code": "UAH",
+     "name": "Ukrainian hryvnia",
+     "symbol": "₴"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Ukrainian"
+   ],
+   "tld": [
+    ".ua",
+    ".укр"
+   ]
+  },
+  "landlocked": false,
+  "lat": 49,
+  "lon": 32,
+  "name": "Ukraine",
+  "region": "Europe",
+  "subregion": "Eastern Europe"
+ },
+ "UG": {
+  "area_km2": 241550,
+  "borders": [
+   "CD",
+   "KE",
+   "RW",
+   "SS",
+   "TZ"
+  ],
+  "capital": "Kampala",
+  "facts": {
+   "calling_code": "+256",
+   "currencies": [
+    {
+     "code": "UGX",
+     "name": "Ugandan shilling",
+     "symbol": "Sh"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Swahili"
+   ],
+   "tld": [
+    ".ug"
+   ]
+  },
+  "landlocked": true,
+  "lat": 1,
+  "lon": 32,
+  "name": "Uganda",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "US": {
+  "area_km2": 9372610,
+  "borders": [
+   "CA",
+   "MX"
+  ],
+  "capital": "Washington D.C.",
+  "facts": {
+   "calling_code": "+1",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".us"
+   ]
+  },
+  "landlocked": false,
+  "lat": 38,
+  "lon": -97,
+  "name": "United States",
+  "region": "Americas",
+  "subregion": "North America"
+ },
+ "UY": {
+  "area_km2": 181034,
+  "borders": [
+   "AR",
+   "BR"
+  ],
+  "capital": "Montevideo",
+  "facts": {
+   "calling_code": "+598",
+   "currencies": [
+    {
+     "code": "UYU",
+     "name": "Uruguayan peso",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".uy"
+   ]
+  },
+  "landlocked": false,
+  "lat": -33,
+  "lon": -56,
+  "name": "Uruguay",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "UZ": {
+  "area_km2": 447400,
+  "borders": [
+   "AF",
+   "KG",
+   "KZ",
+   "TJ",
+   "TM"
+  ],
+  "capital": "Tashkent",
+  "facts": {
+   "calling_code": "+998",
+   "currencies": [
+    {
+     "code": "UZS",
+     "name": "Uzbekistani soʻm",
+     "symbol": "so'm"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Russian",
+    "Uzbek"
+   ],
+   "tld": [
+    ".uz"
+   ]
+  },
+  "landlocked": true,
+  "lat": 41,
+  "lon": 64,
+  "name": "Uzbekistan",
+  "region": "Asia",
+  "subregion": "Central Asia"
+ },
+ "VA": {
+  "area_km2": 0.44,
+  "borders": [
+   "IT"
+  ],
+  "capital": "Vatican City",
+  "facts": {
+   "calling_code": "+3",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Italian",
+    "Latin"
+   ],
+   "tld": [
+    ".va"
+   ]
+  },
+  "landlocked": true,
+  "lat": 41.9,
+  "lon": 12.45,
+  "name": "Vatican City",
+  "region": "Europe",
+  "subregion": "Southern Europe"
+ },
+ "VC": {
+  "area_km2": 389,
+  "borders": [],
+  "capital": "Kingstown",
+  "facts": {
+   "calling_code": "+1784",
+   "currencies": [
+    {
+     "code": "XCD",
+     "name": "Eastern Caribbean dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".vc"
+   ]
+  },
+  "landlocked": false,
+  "lat": 13.25,
+  "lon": -61.2,
+  "name": "Saint Vincent and the Grenadines",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "VE": {
+  "area_km2": 916445,
+  "borders": [
+   "BR",
+   "CO",
+   "GY"
+  ],
+  "capital": "Caracas",
+  "facts": {
+   "calling_code": "+58",
+   "currencies": [
+    {
+     "code": "VES",
+     "name": "Venezuelan bolívar soberano",
+     "symbol": "Bs.S."
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Spanish"
+   ],
+   "tld": [
+    ".ve"
+   ]
+  },
+  "landlocked": false,
+  "lat": 8,
+  "lon": -66,
+  "name": "Venezuela",
+  "region": "Americas",
+  "subregion": "South America"
+ },
+ "VG": {
+  "area_km2": 151,
+  "borders": [],
+  "capital": "Road Town",
+  "facts": {
+   "calling_code": "+1284",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".vg"
+   ]
+  },
+  "landlocked": false,
+  "lat": 18.431383,
+  "lon": -64.62305,
+  "name": "British Virgin Islands",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "VI": {
+  "area_km2": 347,
+  "borders": [],
+  "capital": "Charlotte Amalie",
+  "facts": {
+   "calling_code": "+1340",
+   "currencies": [
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    }
+   ],
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".vi"
+   ]
+  },
+  "landlocked": false,
+  "lat": 18.35,
+  "lon": -64.933333,
+  "name": "United States Virgin Islands",
+  "region": "Americas",
+  "subregion": "Caribbean"
+ },
+ "VN": {
+  "area_km2": 331212,
+  "borders": [
+   "CN",
+   "KH",
+   "LA"
+  ],
+  "capital": "Hanoi",
+  "facts": {
+   "calling_code": "+84",
+   "currencies": [
+    {
+     "code": "VND",
+     "name": "Vietnamese đồng",
+     "symbol": "₫"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Vietnamese"
+   ],
+   "tld": [
+    ".vn"
+   ]
+  },
+  "landlocked": false,
+  "lat": 16.16666666,
+  "lon": 107.83333333,
+  "name": "Vietnam",
+  "region": "Asia",
+  "subregion": "South-Eastern Asia"
+ },
+ "VU": {
+  "area_km2": 12189,
+  "borders": [],
+  "capital": "Port Vila",
+  "facts": {
+   "calling_code": "+678",
+   "currencies": [
+    {
+     "code": "VUV",
+     "name": "Vanuatu vatu",
+     "symbol": "Vt"
+    }
+   ],
+   "languages": [
+    "Bislama",
+    "English",
+    "French"
+   ],
+   "tld": [
+    ".vu"
+   ]
+  },
+  "landlocked": false,
+  "lat": -16,
+  "lon": 167,
+  "name": "Vanuatu",
+  "region": "Oceania",
+  "subregion": "Melanesia"
+ },
+ "WF": {
+  "area_km2": 142,
+  "borders": [],
+  "capital": "Mata-Utu",
+  "facts": {
+   "calling_code": "+681",
+   "currencies": [
+    {
+     "code": "XPF",
+     "name": "CFP franc",
+     "symbol": "₣"
+    }
+   ],
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".wf"
+   ]
+  },
+  "landlocked": false,
+  "lat": -13.3,
+  "lon": -176.2,
+  "name": "Wallis and Futuna",
+  "region": "Oceania",
+  "subregion": "Polynesia"
+ },
+ "WS": {
+  "area_km2": 2842,
+  "borders": [],
+  "capital": "Apia",
+  "facts": {
+   "calling_code": "+685",
+   "currencies": [
+    {
+     "code": "WST",
+     "name": "Samoan tālā",
+     "symbol": "T"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English",
+    "Samoan"
+   ],
+   "tld": [
+    ".ws"
+   ]
+  },
+  "landlocked": false,
+  "lat": -13.58333333,
+  "lon": -172.33333333,
+  "name": "Samoa",
+  "region": "Oceania",
+  "subregion": "Polynesia"
+ },
+ "XK": {
+  "area_km2": 10908,
+  "borders": [
+   "AL",
+   "ME",
+   "MK",
+   "RS"
+  ],
+  "capital": "Pristina",
+  "facts": {
+   "calling_code": "+383",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "languages": [
+    "Albanian",
+    "Serbian"
+   ],
+   "tld": [
+    ".xk"
+   ]
+  },
+  "landlocked": true,
+  "lat": 42.666667,
+  "lon": 21.166667,
+  "name": "Kosovo",
+  "region": "Europe",
+  "subregion": "Southeast Europe"
+ },
+ "YE": {
+  "area_km2": 527968,
+  "borders": [
+   "OM",
+   "SA"
+  ],
+  "capital": "Sana'a",
+  "facts": {
+   "calling_code": "+967",
+   "currencies": [
+    {
+     "code": "YER",
+     "name": "Yemeni rial",
+     "symbol": "﷼"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "Arabic"
+   ],
+   "tld": [
+    ".ye"
+   ]
+  },
+  "landlocked": false,
+  "lat": 15,
+  "lon": 48,
+  "name": "Yemen",
+  "region": "Asia",
+  "subregion": "Western Asia"
+ },
+ "YT": {
+  "area_km2": 374,
+  "borders": [],
+  "capital": "Mamoudzou",
+  "facts": {
+   "calling_code": "+262",
+   "currencies": [
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    }
+   ],
+   "driving_side": "right",
+   "languages": [
+    "French"
+   ],
+   "tld": [
+    ".yt"
+   ]
+  },
+  "landlocked": false,
+  "lat": -12.83333333,
+  "lon": 45.16666666,
+  "name": "Mayotte",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "ZA": {
+  "area_km2": 1221037,
+  "borders": [
+   "BW",
+   "LS",
+   "MZ",
+   "NA",
+   "SZ",
+   "ZW"
+  ],
+  "capital": [
+   "Pretoria",
+   "Bloemfontein",
+   "Cape Town"
+  ],
+  "facts": {
+   "calling_code": "+27",
+   "currencies": [
+    {
+     "code": "ZAR",
+     "name": "South African rand",
+     "symbol": "R"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Afrikaans",
+    "English",
+    "Southern Ndebele",
+    "Northern Sotho",
+    "Southern Sotho",
+    "Swazi",
+    "Tswana",
+    "Tsonga",
+    "Venda",
+    "Xhosa",
+    "Zulu"
+   ],
+   "tld": [
+    ".za"
+   ]
+  },
+  "landlocked": false,
+  "lat": -29,
+  "lon": 24,
+  "name": "South Africa",
+  "region": "Africa",
+  "subregion": "Southern Africa"
+ },
+ "ZM": {
+  "area_km2": 752612,
+  "borders": [
+   "AO",
+   "BW",
+   "CD",
+   "MW",
+   "MZ",
+   "NA",
+   "TZ",
+   "ZW"
+  ],
+  "capital": "Lusaka",
+  "facts": {
+   "calling_code": "+260",
+   "currencies": [
+    {
+     "code": "ZMW",
+     "name": "Zambian kwacha",
+     "symbol": "ZK"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "English"
+   ],
+   "tld": [
+    ".zm"
+   ]
+  },
+  "landlocked": true,
+  "lat": -15,
+  "lon": 30,
+  "name": "Zambia",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ },
+ "ZW": {
+  "area_km2": 390757,
+  "borders": [
+   "BW",
+   "MZ",
+   "ZA",
+   "ZM"
+  ],
+  "capital": "Harare",
+  "facts": {
+   "calling_code": "+263",
+   "currencies": [
+    {
+     "code": "BWP",
+     "name": "Botswana pula",
+     "symbol": "P"
+    },
+    {
+     "code": "CNY",
+     "name": "Chinese yuan",
+     "symbol": "¥"
+    },
+    {
+     "code": "EUR",
+     "name": "Euro",
+     "symbol": "€"
+    },
+    {
+     "code": "GBP",
+     "name": "British pound",
+     "symbol": "£"
+    },
+    {
+     "code": "INR",
+     "name": "Indian rupee",
+     "symbol": "₹"
+    },
+    {
+     "code": "JPY",
+     "name": "Japanese yen",
+     "symbol": "¥"
+    },
+    {
+     "code": "USD",
+     "name": "United States dollar",
+     "symbol": "$"
+    },
+    {
+     "code": "ZAR",
+     "name": "South African rand",
+     "symbol": "Rs"
+    },
+    {
+     "code": "ZWB",
+     "name": "Zimbabwean bonds",
+     "symbol": "$"
+    }
+   ],
+   "driving_side": "left",
+   "languages": [
+    "Chibarwe",
+    "English",
+    "Kalanga",
+    "Khoisan",
+    "Ndau",
+    "Northern Ndebele",
+    "Chewa",
+    "Shona",
+    "Sotho",
+    "Tonga",
+    "Tswana",
+    "Tsonga",
+    "Venda",
+    "Xhosa",
+    "Zimbabwean Sign Language"
+   ],
+   "tld": [
+    ".zw"
+   ]
+  },
+  "landlocked": true,
+  "lat": -20,
+  "lon": 30,
+  "name": "Zimbabwe",
+  "region": "Africa",
+  "subregion": "Eastern Africa"
+ }
+}
