@@ -68,6 +68,9 @@ export function textsOf(clue) {
     (v.rows ?? []).forEach((r) => add('sign', r.text));
   }
   if (v.kind === 'road' && v.text) for (const t of v.text.split('\n')) add('sign', t);
+  if (v.kind === 'domain') add('sign', v.url);
+  if (v.kind === 'phone') add('sign', v.number);
+  if (v.kind === 'currency') add('sign', v.price);
   if (v.kind === 'plate') {
     add('plate', v.text);
     add('plate', v.header);

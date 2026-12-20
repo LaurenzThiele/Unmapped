@@ -66,6 +66,9 @@ PROMPTS = {
     "bollard": "Whose roadside bollard is this?",
     "car": "Whose Street View camera car is this?",
     "pole": "Where do utility poles look like this?",
+    "domain": "Which country's web address is on this shop sign?",
+    "phone": "Which country's phone number is on this billboard?",
+    "currency": "Which country's prices are these?",
 }
 
 
@@ -3424,6 +3427,171 @@ CLUES += [
            "UAE roads honour Sheikh Zayed; Qatar's honour its emirs."),
 ]
 
+
+# ==================================================================== data clues
+# Web domains on shop signs, phone numbers on billboards and prices on boards: GeoGuessr
+# players read all three. Domains and calling codes come from content/data/countries.json
+# (world-countries, ODbL); second-level domains, area codes and currency signs are written
+# here. A domain, code or sign shared by two countries in the game is left out.
+
+COUNTRY_DATA = json.loads((HERE / "data" / "countries.json").read_text())
+
+# the ending local businesses actually use, where it is not the bare country domain
+DOMAIN = {
+    "GB": ".co.uk", "AU": ".com.au", "NZ": ".co.nz", "ZA": ".co.za", "JP": ".co.jp",
+    "KR": ".co.kr", "BR": ".com.br", "AR": ".com.ar", "MX": ".com.mx", "CO": ".com.co",
+    "PE": ".com.pe", "EC": ".com.ec", "BO": ".com.bo", "UY": ".com.uy", "TR": ".com.tr",
+    "TW": ".com.tw", "MY": ".com.my", "SG": ".com.sg", "PH": ".com.ph", "ID": ".co.id",
+    "TH": ".co.th", "BD": ".com.bd", "PK": ".com.pk", "NP": ".com.np", "KE": ".co.ke",
+    "UG": ".co.ug", "TZ": ".co.tz", "NG": ".com.ng", "GH": ".com.gh", "IL": ".co.il",
+    "EG": ".com.eg", "LB": ".com.lb", "KH": ".com.kh", "GT": ".com.gt", "PA": ".com.pa",
+    "CR": ".co.cr", "DO": ".com.do", "LS": ".co.ls", "SZ": ".co.sz", "BW": ".co.bw",
+    "NA": ".com.na", "MT": ".com.mt", "CY": ".com.cy", "MO": ".com.mo", "UA": ".com.ua",
+    "IN": ".co.in", "CN": ".com.cn",
+}
+# country domains rarely seen on local signs (.com or the parent country's domain is used),
+# or sold worldwide as vanity endings
+NO_DOMAIN = {"US", "SJ", "PM", "MQ", "RE", "GU", "MP", "AS", "VI", "PR", "CW", "ME", "ML",
+             "ST", "FK", "CX", "CC", "CO"} - {"CO"}
+
+# calling code, with the area code where countries share one
+PHONE = {
+    "US": "+1 212", "CA": "+1 416", "DO": "+1 809", "PR": "+1 787", "VI": "+1 340",
+    "GU": "+1 671", "MP": "+1 670", "AS": "+1 684", "BM": "+1 441",
+    "RU": "+7 495", "KZ": "+7 727", "GB": "+44 20", "IM": "+44 1624", "JE": "+44 1534",
+    "NO": "+47 22", "SJ": "+47 79",
+}
+AREA_NOTE = {
+    "US": "212 is New York City; plenty of other US area codes exist, but +1 with a US city's code is the US.",
+    "CA": "416 is Toronto.", "DO": "809 (and 829, 849) is the Dominican Republic.",
+    "PR": "787 (and 939) is Puerto Rico.", "VI": "340 is the US Virgin Islands.",
+    "GU": "671 is Guam.", "MP": "670 is the Northern Mariana Islands.",
+    "AS": "684 is American Samoa.", "BM": "441 is Bermuda.",
+    "RU": "495 is Moscow.", "KZ": "Kazakh numbers start +7 7 (727 is Almaty).",
+    "GB": "20 is London.", "IM": "1624 is the Isle of Man.", "JE": "1534 is Jersey.",
+    "NO": "22 is Oslo.", "SJ": "79 is Svalbard.",
+}
+
+# (price as written, note); only signs no other country in the game writes
+CURRENCY = {
+    "BG": ("12,49 лв", "Bulgaria priced in leva (лв) until it took up the euro in 2026, so Street View shows лв."),
+    "CZ": ("129 Kč", "Kč (koruna) is Czech."),
+    "PL": ("24,99 zł", "zł (złoty) is Polish."),
+    "HU": ("1 290 Ft", "Ft (forint) is Hungarian."),
+    "RO": ("19,90 lei", "Lei is Romanian (Moldova also writes lei, but is not in the game)."),
+    "HR": ("49,99 kn", "kn (kuna) was Croatia's currency until the euro in 2023, so most coverage shows kn."),
+    "RS": ("1.290 дин", "дин (dinar) in Cyrillic is Serbian."),
+    "MK": ("590 ден", "ден (denar) is North Macedonian."),
+    "AL": ("1 200 lekë", "Lekë is Albanian."),
+    "UA": ("89 ₴", "₴ (hryvnia) is Ukrainian."),
+    "RU": ("199 ₽", "₽ (rouble) is Russian."),
+    "KZ": ("1 490 ₸", "₸ (tenge) is Kazakh."),
+    "KG": ("250 сом", "сом in Cyrillic is Kyrgyz som."),
+    "MN": ("5 000 ₮", "₮ (tögrög) is Mongolian."),
+    "TR": ("₺49,90", "₺ (lira) is Turkish."),
+    "IL": ("29.90 ₪", "₪ (shekel) is Israeli."),
+    "IN": ("₹ 499", "₹ (rupee) is Indian."),
+    "BD": ("৳ 250", "৳ (taka) is Bangladeshi."),
+    "BT": ("Nu. 150", "Nu. (ngultrum) is Bhutanese."),
+    "TH": ("฿ 89", "฿ (baht) is Thai."),
+    "VN": ("45.000 ₫", "₫ (đồng) is Vietnamese."),
+    "LA": ("25 000 ₭", "₭ (kip) is Lao."),
+    "KH": ("4 000 ៛", "៛ (riel) is Cambodian."),
+    "MY": ("RM 12.90", "RM (ringgit) is Malaysian."),
+    "ID": ("Rp 15.000", "Rp (rupiah) is Indonesian."),
+    "PH": ("₱ 199", "₱ (peso) is Philippine."),
+    "SG": ("S$ 4.50", "S$ is the Singapore dollar."),
+    "TW": ("NT$ 120", "NT$ is the New Taiwan dollar."),
+    "JP": ("980円", "円 (yen) after the price is Japanese; China writes 元."),
+    "CN": ("38元", "元 (yuan) after the price is Chinese; Japan writes 円."),
+    "KR": ("12,000원", "원 (won) is Korean."),
+    "ZA": ("R 19.99", "R before the price is the South African rand."),
+    "NA": ("N$ 19.99", "N$ is the Namibian dollar."),
+    "KE": ("KSh 250", "KSh is the Kenyan shilling."),
+    "UG": ("USh 5,000", "USh is the Ugandan shilling."),
+    "TZ": ("TSh 2,000", "TSh is the Tanzanian shilling."),
+    "RW": ("1,500 FRw", "FRw is the Rwandan franc."),
+    "GH": ("GH₵ 25", "GH₵ (cedi) is Ghanaian."),
+    "NG": ("₦ 1,500", "₦ (naira) is Nigerian."),
+    "MG": ("5 000 Ar", "Ar (ariary) is Malagasy."),
+    "TN": ("2,500 DT", "DT (dinar) is Tunisian."),
+    "BR": ("R$ 19,90", "R$ (real) is Brazilian."),
+    "UY": ("$U 290", "$U is the Uruguayan peso."),
+    "PE": ("S/ 15.90", "S/ (sol) is Peruvian."),
+    "BO": ("Bs 25", "Bs (boliviano) is Bolivian."),
+    "GT": ("Q 49.99", "Q (quetzal) is Guatemalan."),
+    "CR": ("₡ 2 500", "₡ (colón) is Costa Rican."),
+    "DO": ("RD$ 350", "RD$ is the Dominican peso."),
+    "AE": ("AED 25", "AED (dirham) is the UAE's."),
+    "QA": ("QR 25", "QR (riyal) is Qatari."),
+    "MO": ("MOP 35", "MOP (pataca) is Macau's."),
+}
+
+
+def data_clues() -> list:
+    out = []
+    in_game = set(COUNTRIES)
+    # domains
+    endings = {}
+    for cc in sorted(in_game - NO_DOMAIN):
+        tld = DOMAIN.get(cc) or (COUNTRY_DATA.get(cc, {}).get("facts", {}).get("tld") or [None])[0]
+        if tld:
+            endings[cc] = tld
+    last = {}
+    for cc, e in endings.items():
+        last.setdefault(e.split(".")[-1], []).append(cc)
+    for cc, e in sorted(endings.items()):
+        if len(last[e.split(".")[-1]]) > 1:
+            continue
+        name = COUNTRIES[cc][0]
+        out.append(dict(id=f"domain-{cc.lower()}", type="domain", country=cc, difficulty=1,
+                        visual={"kind": "domain", "url": f"www.roadstop{e}"},
+                        tip=f"Web addresses ending {e} are {name}'s: read shop signs, vans and billboards.",
+                        confuse="Big brands use .com everywhere; only local businesses show the country ending.",
+                        distractors=[]))
+    # phone numbers
+    codes = {}
+    for cc in sorted(in_game):
+        code = PHONE.get(cc) or COUNTRY_DATA.get(cc, {}).get("facts", {}).get("calling_code")
+        if code:
+            codes[cc] = code
+    seen = {}
+    for cc, code in codes.items():
+        seen.setdefault(code, []).append(cc)
+    for cc, code in sorted(codes.items()):
+        if len(seen[code]) > 1:
+            continue
+        name = COUNTRIES[cc][0]
+        note = AREA_NOTE.get(cc, "")
+        out.append(dict(id=f"phone-{cc.lower()}", type="phone", country=cc, difficulty=3,
+                        visual={"kind": "phone", "number": f"{code} 123 4567"},
+                        tip=f"{code.split()[0]} is {name}'s calling code. {note}".strip(),
+                        confuse="Numbers on billboards often leave the code out; look for it on van and shop signs.",
+                        distractors=[]))
+    for cc, (price, note) in sorted(CURRENCY.items()):
+        if cc not in in_game:
+            continue
+        out.append(dict(id=f"currency-{cc.lower()}", type="currency", country=cc, difficulty=2,
+                        visual={"kind": "currency", "price": price},
+                        tip=f"{note} Look for prices on market stalls, menus and fuel boards.",
+                        confuse="Euro, dollar and pound prices fit many countries; local signs like this one fit one.",
+                        distractors=[]))
+    # wrong options: the nearest countries in the game by position
+    import math
+    def dist(a, b):
+        A, B = COUNTRY_DATA.get(a), COUNTRY_DATA.get(b)
+        if not A or not B or A.get("lat") is None or B.get("lat") is None:
+            return 1e9
+        la1, lo1, la2, lo2 = map(math.radians, (A["lat"], A["lon"], B["lat"], B["lon"]))
+        return math.acos(min(1, math.sin(la1) * math.sin(la2) + math.cos(la1) * math.cos(la2) * math.cos(lo1 - lo2)))
+    for c in out:
+        near = sorted((x for x in in_game if x != c["country"]), key=lambda x: dist(c["country"], x))
+        c["distractors"] = near[:3]
+    return out
+
+
+CLUES += data_clues()
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"
@@ -3481,12 +3649,19 @@ def build() -> dict:
     if unknown:
         raise SystemExit(f"RETIRED names unknown clues: {sorted(unknown)}")
     retired = []
+    kept: dict[tuple[str, str], str] = {}
     for c in CLUES:
         c = {**c, "prompt": PROMPTS[c["type"]]}
         if c["id"] in RETIRED:
             # kept so answers saved before a clue was retired can still be shown
             retired.append({**c, "retired": RETIRED[c["id"]]})
+        elif (c["country"], c["type"]) in kept:
+            # one clue per type per country: a day never teaches the same thing twice.
+            # The first one written (usually the general lesson) stays.
+            first = kept[(c["country"], c["type"])]
+            retired.append({**c, "retired": f"one clue per type per country; {first} is this country's {c['type']} clue"})
         else:
+            kept[(c["country"], c["type"])] = c["id"]
             clues.append(c)
     validate(countries, clues)
     return {"version": 1, "countries": countries, "clues": clues, "retired": retired}
@@ -3526,4 +3701,4 @@ if __name__ == "__main__":
     out = HERE / "clues.json"
     data = build()
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
-    print(f"wrote {out}: {len(data['clues'])} clues ({len(RETIRED)} retired)")
+    print(f"wrote {out}: {len(data['clues'])} clues ({len(data['retired'])} retired)")

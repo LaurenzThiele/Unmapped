@@ -382,6 +382,43 @@ function pole(v: Extract<Visual, { kind: 'pole' }>): string {
   return body;
 }
 
+// ------------------------------------------------------------------ shop sign, billboard, price board
+
+function shopSign(v: Extract<Visual, { kind: 'domain' }>): string {
+  // a shop front: wall, a fascia board with the web address, a striped awning and a window
+  let body = `<rect width="${VIEW.w}" height="${VIEW.h}" fill="#e9e2d3"/><rect y="226" width="${VIEW.w}" height="34" fill="#b9b5ab"/>`;
+  body += `<rect x="24" y="40" width="352" height="74" rx="6" fill="#1f4e5f" stroke="${INK}" stroke-width="3"/>`;
+  body += text('sign', v.url, VIEW.w / 2, 88, 34, '#fbfbf7', { maxW: 320 });
+  for (let i = 0; i < 11; i++) body += `<path d="M${24 + i * 32},114h32l-4,22h-24z" fill="${i % 2 ? '#fbfbf7' : '#c44034'}" stroke="${INK}" stroke-width="1.5"/>`;
+  body += `<rect x="40" y="146" width="200" height="80" fill="#cfe3ee" stroke="${INK}" stroke-width="3"/><rect x="262" y="146" width="96" height="80" fill="#7a5a3a" stroke="${INK}" stroke-width="3"/>`;
+  body += `<circle cx="344" cy="188" r="4" fill="#f2c500"/>`;
+  return body;
+}
+
+function billboard(v: Extract<Visual, { kind: 'phone' }>): string {
+  const sky = `<defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9cde6"/><stop offset="1" stop-color="#e3eff5"/></linearGradient></defs>`;
+  let body = `${sky}<rect width="${VIEW.w}" height="${VIEW.h}" fill="url(#bsky)"/><rect y="214" width="${VIEW.w}" height="46" fill="#a9b98a"/>`;
+  body += `<rect x="110" y="150" width="12" height="80" fill="#6c7479"/><rect x="278" y="150" width="12" height="80" fill="#6c7479"/>`;
+  body += `<rect x="20" y="24" width="360" height="132" rx="4" fill="#f2c500" stroke="${INK}" stroke-width="3"/>`;
+  // a headline in bars (no words: the number is the clue) and the number with a handset
+  body += `<rect x="44" y="44" width="200" height="14" rx="7" fill="${INK}" opacity="0.8"/><rect x="44" y="66" width="140" height="10" rx="5" fill="${INK}" opacity="0.5"/>`;
+  body += `<path d="M52,104c0,22 18,40 40,40l8,-10l-12,-9l-7,6c-8,-4 -14,-10 -18,-18l6,-7l-9,-12z" fill="${INK}"/>`;
+  body += text('sign', v.number, 238, 136, 34, INK, { maxW: 250 });
+  return body;
+}
+
+function priceBoard(v: Extract<Visual, { kind: 'currency' }>): string {
+  // a market stall's chalkboard: a crate of fruit and the price
+  let body = `<rect width="${VIEW.w}" height="${VIEW.h}" fill="#e9e2d3"/><rect y="210" width="${VIEW.w}" height="50" fill="#b9b5ab"/>`;
+  body += `<rect x="40" y="150" width="140" height="70" fill="#a8743f" stroke="${INK}" stroke-width="2.5"/>`;
+  for (const [x, y] of [[62, 146], [92, 140], [122, 146], [152, 141], [77, 128], [137, 128], [107, 124]]) body += `<circle cx="${x}" cy="${y}" r="15" fill="#d9480f" stroke="${INK}" stroke-width="1.5"/>`;
+  body += `<path d="M220,226L240,60M340,226L320,60" stroke="#7a5a3a" stroke-width="8"/>`;
+  body += `<rect x="204" y="52" width="172" height="120" rx="6" fill="#2d3a33" stroke="#7a5a3a" stroke-width="8"/>`;
+  body += `<rect x="226" y="72" width="70" height="8" rx="4" fill="#e9e4d6" opacity="0.6"/>`;
+  body += text('sign', v.price, 290, 140, 38, '#fbfbf7', { maxW: 150 });
+  return body;
+}
+
 export function renderVisual(v: Visual, label: string): string {
   switch (v.kind) {
     case 'plate':
@@ -398,5 +435,11 @@ export function renderVisual(v: Visual, label: string): string {
       return svg(cameraCar(v), label);
     case 'pole':
       return svg(pole(v), label);
+    case 'domain':
+      return svg(shopSign(v), label);
+    case 'phone':
+      return svg(billboard(v), label);
+    case 'currency':
+      return svg(priceBoard(v), label);
   }
 }

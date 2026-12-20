@@ -1,6 +1,6 @@
 import raw from '../../../content/clues.json';
 
-export type ClueType = 'script' | 'plate' | 'sign' | 'drive' | 'road' | 'bollard' | 'car' | 'pole';
+export type ClueType = 'script' | 'plate' | 'sign' | 'drive' | 'road' | 'bollard' | 'car' | 'pole' | 'domain' | 'phone' | 'currency';
 
 export interface PlateStrip {
   color: string;
@@ -111,7 +111,13 @@ export type Visual =
       transformer?: boolean;
       /** a small plate or tag; y is a fraction of the pole's height */
       tag?: { color: string; y: number };
-    };
+    }
+  /** a shop sign with a web address */
+  | { kind: 'domain'; url: string }
+  /** a roadside billboard with a phone number */
+  | { kind: 'phone'; number: string }
+  /** a price board */
+  | { kind: 'currency'; price: string };
 
 /**
  * Road line styles: dashed, short (short dashes, long gaps), long (long dashes, short gaps),
@@ -160,6 +166,9 @@ export const CLUE_TYPE_LABEL: Record<ClueType, string> = {
   bollard: 'Bollards',
   car: 'Camera car',
   pole: 'Poles',
+  domain: 'Web domains',
+  phone: 'Phone numbers',
+  currency: 'Currencies',
 };
 
 /** Any clue by id, including retired ones (old saved answers may point at them). */
