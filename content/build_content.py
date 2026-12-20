@@ -3863,6 +3863,13 @@ RETIRED.update({
 # snorkel car or Nigeria's escort car (no "Google Street View camera cars in Kenya/Nigeria"
 # category); the countries Commons does cover only show generic cars, which are no clue.
 RETIRED.update({
+    **{i: "the place names give the answer away; the sign design alone fits several countries"
+       for i in ["sign-se-blue", "sign-ee-blue", "sign-lv-blue", "sign-lu-blue",
+                 "sign-si-green", "sign-sk-green", "sign-by-blue"]},
+    "road-no-buss": "not confirmed that Norwegian bus lanes have BUSS painted in them",
+})
+
+RETIRED.update({
     "car-ke-snorkel": "car is a photo type; Commons has no open photo of Kenya's snorkel camera car",
     "car-ng-follow": "car is a photo type; Commons has no open photo of Nigeria's escort car",
 })
