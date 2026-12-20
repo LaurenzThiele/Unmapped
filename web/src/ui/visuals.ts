@@ -72,7 +72,7 @@ function plate(v: Extract<Visual, { kind: 'plate' }>): string {
     const W = 230, H = 124, x = (VIEW.w - W) / 2, y = (VIEW.h - H) / 2;
     return (
       `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="10" fill="${v.bg}" stroke="${INK}" stroke-width="3"/>` +
-      (v.header ? text('plate', v.header, VIEW.w / 2, y + 36, 30, fg) : '') +
+      (v.header ? text('plate', v.header, VIEW.w / 2, y + 36, 30, fg, { maxW: W - 24 }) : '') +
       (v.kana ? text('plate', v.kana, x + 34, y + 96, 34, fg) : '') +
       text('plate', v.text, VIEW.w / 2 + 16, y + 108, 74, fg, { maxW: W - 80 })
     );

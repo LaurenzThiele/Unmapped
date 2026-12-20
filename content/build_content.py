@@ -3601,6 +3601,73 @@ CLUES += [
          distractors=["NO", "FO", "SE"]),
 ]
 
+CLUES += [
+    # ================================================================ Americas & Pacific: filling to five types
+    script("script-us-fm", "US", 2, ["Farm to Market Rd 1960", "FM 1960"],
+           "Farm to Market (FM) and Ranch to Market roads are a road class only Texas has, so an "
+           "FM number on a street sign means the United States.",
+           ["CA", "MX", "AU"],
+           "Canada and Australia number rural roads too, but never as Farm to Market roads."),
+    plate("plate-mx-jal", "MX", 2,
+          {"bg": "#ffffff", "text": "JKL-123-A", "header": "JALISCO", "shape": "short"},
+          "Mexican plates are US-sized and carry the name of the issuing state, such as Jalisco, "
+          "with a serial in three groups like ABC-123-D.",
+          ["US", "GT", "CO"],
+          "US plates also name a state, but no US state is called Jalisco."),
+    sign("sign-pr-velocidad", "PR", 2,
+         {"shape": "rect", "bg": "#ffffff", "border": "#15191b",
+          "rows": [{"text": "VELOCIDAD", "size": 30}, {"text": "MAXIMA", "size": 30},
+                   {"text": "45", "size": 64}]},
+         "A US-style white speed sign written in Spanish is Puerto Rico's: the layout is the "
+         "American SPEED LIMIT sign, and the number is in miles per hour.",
+         ["MX", "US", "DO"],
+         "Mexico and the rest of Latin America show speed limits in a red circle, in km/h."),
+    sign("sign-cl-lomo", "CL", 2,
+         {"shape": "rect", "bg": "#ffd200", "border": "#15191b",
+          "rows": [{"text": "LOMO", "size": 44}, {"text": "DE TORO", "size": 44}]},
+         "Chileans call a speed bump a lomo de toro (bull's back), and warning signs say so in "
+         "big black letters.",
+         ["AR", "PE", "BO"],
+         "Argentina says lomo de burro or lomada, Peru rompemuelles, Mexico tope."),
+    plate("plate-do", "DO", 2,
+          {"bg": "#ffffff", "text": "A123456", "header": "REP. DOMINICANA", "shape": "short"},
+          "Dominican plates read REP. DOMINICANA on top, then one letter for the vehicle class "
+          "(A for a car, G for an SUV) and six digits.",
+          ["PR", "GT", "CO"],
+          "Puerto Rico's plates are three letters and three digits under PUERTO RICO; Guatemala's start with P and say GUATEMALA."),
+    plate("plate-cr", "CR", 2,
+          {"bg": "#ffffff", "text": "BCD-123", "header": "COSTA RICA", "textColor": "#1d4fa0",
+           "shape": "short"},
+          "Costa Rican plates are white with blue lettering, COSTA RICA across the top and a "
+          "three-letter, three-digit serial (older ones have six digits).",
+          ["PA", "GT", "MX"],
+          "Panama's plates have two letters and four digits under PANAMÁ; Guatemala's say GUATEMALA."),
+    plate("plate-pa", "PA", 2,
+          {"bg": "#ffffff", "text": "AB1234", "header": "PANAMÁ", "shape": "short"},
+          "Panamanian plates are US-sized with PANAMÁ along the top and, since 2013, two letters "
+          "followed by four digits (older cars keep six digits).",
+          ["CR", "CO", "GT"],
+          "Costa Rica uses three letters and three digits; Colombia's plates are yellow."),
+    plate("plate-vi", "VI", 3,
+          {"bg": "#ffffff", "text": "TCK 123", "header": "U.S. VIRGIN ISLANDS", "shape": "short"},
+          "US Virgin Islands plates say so on top, and the first letter of the serial tells the "
+          "island: T for St Thomas, C for St Croix, J for St John.",
+          ["PR", "US", "GU"],
+          "Puerto Rico's plates name Puerto Rico; Guam's say GUAM."),
+    plate("plate-gu", "GU", 3,
+          {"bg": "#ffffff", "text": "AB 1234", "header": "GUAM", "shape": "short"},
+          "Guam's US-sized plates carry GUAM and the Chamorro slogan Tano Y Chamorro; the "
+          "letters of the serial code the village of registration.",
+          ["MP", "AS", "US"],
+          "Northern Mariana plates greet you with Hafa Adai and the CNMI seal instead."),
+    plate("plate-as", "AS", 3,
+          {"bg": "#ffffff", "text": "1234", "header": "AMERICAN SAMOA", "shape": "short"},
+          "American Samoa's plates show Fatu Rock, the slogan Motu O Fiafiaga and the territory's "
+          "name, with a short serial of just a few digits.",
+          ["GU", "MP", "US"],
+          "Guam and Northern Mariana plates are US-sized too but carry their own names."),
+]
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"

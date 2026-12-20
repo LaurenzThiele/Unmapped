@@ -11220,6 +11220,239 @@
     "SE"
    ],
    "prompt": "Whose roadside bollard is this?"
+  },
+  {
+   "id": "script-us-fm",
+   "type": "script",
+   "country": "US",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Farm to Market Rd 1960",
+     "FM 1960"
+    ]
+   },
+   "tip": "Farm to Market (FM) and Ranch to Market roads are a road class only Texas has, so an FM number on a street sign means the United States.",
+   "confuse": "Canada and Australia number rural roads too, but never as Farm to Market roads.",
+   "distractors": [
+    "CA",
+    "MX",
+    "AU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-mx-jal",
+   "type": "plate",
+   "country": "MX",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "JKL-123-A",
+    "header": "JALISCO",
+    "shape": "short"
+   },
+   "tip": "Mexican plates are US-sized and carry the name of the issuing state, such as Jalisco, with a serial in three groups like ABC-123-D.",
+   "confuse": "US plates also name a state, but no US state is called Jalisco.",
+   "distractors": [
+    "US",
+    "GT",
+    "CO"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "sign-pr-velocidad",
+   "type": "sign",
+   "country": "PR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "VELOCIDAD",
+      "size": 30
+     },
+     {
+      "text": "MAXIMA",
+      "size": 30
+     },
+     {
+      "text": "45",
+      "size": 64
+     }
+    ]
+   },
+   "tip": "A US-style white speed sign written in Spanish is Puerto Rico's: the layout is the American SPEED LIMIT sign, and the number is in miles per hour.",
+   "confuse": "Mexico and the rest of Latin America show speed limits in a red circle, in km/h.",
+   "distractors": [
+    "MX",
+    "US",
+    "DO"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-cl-lomo",
+   "type": "sign",
+   "country": "CL",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffd200",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "LOMO",
+      "size": 44
+     },
+     {
+      "text": "DE TORO",
+      "size": 44
+     }
+    ]
+   },
+   "tip": "Chileans call a speed bump a lomo de toro (bull's back), and warning signs say so in big black letters.",
+   "confuse": "Argentina says lomo de burro or lomada, Peru rompemuelles, Mexico tope.",
+   "distractors": [
+    "AR",
+    "PE",
+    "BO"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "plate-do",
+   "type": "plate",
+   "country": "DO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "A123456",
+    "header": "REP. DOMINICANA",
+    "shape": "short"
+   },
+   "tip": "Dominican plates read REP. DOMINICANA on top, then one letter for the vehicle class (A for a car, G for an SUV) and six digits.",
+   "confuse": "Puerto Rico's plates are three letters and three digits under PUERTO RICO; Guatemala's start with P and say GUATEMALA.",
+   "distractors": [
+    "PR",
+    "GT",
+    "CO"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-cr",
+   "type": "plate",
+   "country": "CR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "BCD-123",
+    "header": "COSTA RICA",
+    "textColor": "#1d4fa0",
+    "shape": "short"
+   },
+   "tip": "Costa Rican plates are white with blue lettering, COSTA RICA across the top and a three-letter, three-digit serial (older ones have six digits).",
+   "confuse": "Panama's plates have two letters and four digits under PANAMÁ; Guatemala's say GUATEMALA.",
+   "distractors": [
+    "PA",
+    "GT",
+    "MX"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-pa",
+   "type": "plate",
+   "country": "PA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "AB1234",
+    "header": "PANAMÁ",
+    "shape": "short"
+   },
+   "tip": "Panamanian plates are US-sized with PANAMÁ along the top and, since 2013, two letters followed by four digits (older cars keep six digits).",
+   "confuse": "Costa Rica uses three letters and three digits; Colombia's plates are yellow.",
+   "distractors": [
+    "CR",
+    "CO",
+    "GT"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-vi",
+   "type": "plate",
+   "country": "VI",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "TCK 123",
+    "header": "U.S. VIRGIN ISLANDS",
+    "shape": "short"
+   },
+   "tip": "US Virgin Islands plates say so on top, and the first letter of the serial tells the island: T for St Thomas, C for St Croix, J for St John.",
+   "confuse": "Puerto Rico's plates name Puerto Rico; Guam's say GUAM.",
+   "distractors": [
+    "PR",
+    "US",
+    "GU"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-gu",
+   "type": "plate",
+   "country": "GU",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "AB 1234",
+    "header": "GUAM",
+    "shape": "short"
+   },
+   "tip": "Guam's US-sized plates carry GUAM and the Chamorro slogan Tano Y Chamorro; the letters of the serial code the village of registration.",
+   "confuse": "Northern Mariana plates greet you with Hafa Adai and the CNMI seal instead.",
+   "distractors": [
+    "MP",
+    "AS",
+    "US"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-as",
+   "type": "plate",
+   "country": "AS",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "1234",
+    "header": "AMERICAN SAMOA",
+    "shape": "short"
+   },
+   "tip": "American Samoa's plates show Fatu Rock, the slogan Motu O Fiafiaga and the territory's name, with a short serial of just a few digits.",
+   "confuse": "Guam and Northern Mariana plates are US-sized too but carry their own names.",
+   "distractors": [
+    "GU",
+    "MP",
+    "US"
+   ],
+   "prompt": "Whose licence plate is this?"
   }
  ],
  "retired": [
