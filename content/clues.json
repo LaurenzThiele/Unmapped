@@ -21,6 +21,11 @@
    "continent": "South America",
    "plonkit": "argentina"
   },
+  "AS": {
+   "name": "American Samoa",
+   "continent": "Oceania",
+   "plonkit": "american-samoa"
+  },
   "AT": {
    "name": "Austria",
    "continent": "Europe",
@@ -45,6 +50,11 @@
    "name": "Bulgaria",
    "continent": "Europe",
    "plonkit": "bulgaria"
+  },
+  "BM": {
+   "name": "Bermuda",
+   "continent": "North America",
+   "plonkit": "bermuda"
   },
   "BO": {
    "name": "Bolivia",
@@ -95,6 +105,16 @@
    "name": "Colombia",
    "continent": "South America",
    "plonkit": "colombia"
+  },
+  "CR": {
+   "name": "Costa Rica",
+   "continent": "North America",
+   "plonkit": "costa-rica"
+  },
+  "CW": {
+   "name": "Curaçao",
+   "continent": "North America",
+   "plonkit": "curacao"
   },
   "CY": {
    "name": "Cyprus",
@@ -170,6 +190,16 @@
    "name": "Greece",
    "continent": "Europe",
    "plonkit": "greece"
+  },
+  "GT": {
+   "name": "Guatemala",
+   "continent": "North America",
+   "plonkit": "guatemala"
+  },
+  "GU": {
+   "name": "Guam",
+   "continent": "Oceania",
+   "plonkit": "guam"
   },
   "HK": {
    "name": "Hong Kong",
@@ -301,6 +331,16 @@
    "continent": "Asia",
    "plonkit": "macau"
   },
+  "MP": {
+   "name": "Northern Mariana Islands",
+   "continent": "Oceania",
+   "plonkit": "northern-mariana-islands"
+  },
+  "MQ": {
+   "name": "Martinique",
+   "continent": "North America",
+   "plonkit": "martinique"
+  },
   "MT": {
    "name": "Malta",
    "continent": "Europe",
@@ -345,6 +385,11 @@
    "name": "New Zealand",
    "continent": "Oceania",
    "plonkit": "new-zealand"
+  },
+  "PA": {
+   "name": "Panama",
+   "continent": "North America",
+   "plonkit": "panama"
   },
   "PE": {
    "name": "Peru",
@@ -476,10 +521,20 @@
    "continent": "South America",
    "plonkit": "uruguay"
   },
+  "VI": {
+   "name": "U.S. Virgin Islands",
+   "continent": "North America",
+   "plonkit": "us-virgin-islands"
+  },
   "VN": {
    "name": "Vietnam",
    "continent": "Asia",
    "plonkit": "vietnam"
+  },
+  "VU": {
+   "name": "Vanuatu",
+   "continent": "Oceania",
+   "plonkit": "vanuatu"
   },
   "ZA": {
    "name": "South Africa",
@@ -10644,6 +10699,1120 @@
     "PR",
     "CO",
     "MX"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-gt",
+   "type": "plate",
+   "country": "GT",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "P 512DFV",
+    "header": "GUATEMALA",
+    "shape": "short"
+   },
+   "tip": "Guatemalan plates name the country across the top; private cars start with P, followed by three digits and three letters.",
+   "confuse": "Mexican plates name a state, not the country.",
+   "distractors": [
+    "MX",
+    "CR",
+    "PA"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-gt-xela",
+   "type": "script",
+   "country": "GT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Quetzaltenango",
+     "Xela"
+    ]
+   },
+   "tip": "Quetzaltenango, Guatemala's second city in the western highlands, goes by its Mayan short name Xela.",
+   "confuse": "Chiapas in Mexico has Mayan place names too, but not this one.",
+   "distractors": [
+    "MX",
+    "CR",
+    "PA"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gt-atitlan",
+   "type": "script",
+   "country": "GT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Lago de Atitlán",
+     "Panajachel"
+    ]
+   },
+   "tip": "Lake Atitlán, ringed by volcanoes, and Panajachel, the town on its shore: Guatemala's highlands.",
+   "confuse": "Mexico's big highland lake is Chapala; Peru's is Titicaca.",
+   "distractors": [
+    "MX",
+    "CR",
+    "PE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gt-huehue",
+   "type": "script",
+   "country": "GT",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Departamento de Huehuetenango"
+    ]
+   },
+   "tip": "Guatemala is split into 22 departments; Huehuetenango is the mountainous one on the Mexican border.",
+   "confuse": "Colombia and Bolivia have departments too, but Mexico has states.",
+   "distractors": [
+    "CO",
+    "BO",
+    "MX"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gt-chichi",
+   "type": "script",
+   "country": "GT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Chichicastenango"
+    ]
+   },
+   "tip": "Chichicastenango, in El Quiché, is a highland Maya town known for its huge market.",
+   "confuse": "Place names ending in -tenango come from Nahuatl and occur in Mexico too, but this town is Guatemalan.",
+   "distractors": [
+    "MX",
+    "PE",
+    "BO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pa-chiriqui",
+   "type": "script",
+   "country": "PA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Provincia de Chiriquí"
+    ]
+   },
+   "tip": "Chiriquí is Panama's western province on the Costa Rican border, around the city of David.",
+   "confuse": "Costa Rica's provinces are San José, Alajuela, Cartago, Heredia, Guanacaste, Puntarenas and Limón.",
+   "distractors": [
+    "CR",
+    "CO",
+    "EC"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pa-ngabe",
+   "type": "script",
+   "country": "PA",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Comarca Ngäbe-Buglé"
+    ]
+   },
+   "tip": "Panama's 'comarcas' are self-governing indigenous territories; the Ngäbe-Buglé one is the largest.",
+   "confuse": "Colombia's indigenous lands are 'resguardos'.",
+   "distractors": [
+    "CR",
+    "CO",
+    "GT"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pa-tocumen",
+   "type": "script",
+   "country": "PA",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Corredor Sur",
+     "Aeropuerto de Tocumen"
+    ]
+   },
+   "tip": "The Corredor Sur toll road runs along the bay of Panama City out to Tocumen, the country's main airport.",
+   "confuse": "Costa Rica's main airport is Juan Santamaría; Bogotá's is El Dorado.",
+   "distractors": [
+    "CR",
+    "CO",
+    "DO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pa-miraflores",
+   "type": "script",
+   "country": "PA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Esclusas de Miraflores"
+    ]
+   },
+   "tip": "The Miraflores locks lift ships at the Pacific end of the Panama Canal.",
+   "confuse": "Miraflores is also a district of Lima, but only Panama has locks ('esclusas') there.",
+   "distractors": [
+    "PE",
+    "CO",
+    "CR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pa-bocas",
+   "type": "script",
+   "country": "PA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Bocas del Toro"
+    ]
+   },
+   "tip": "Bocas del Toro is an island province on Panama's Caribbean side, next to Costa Rica.",
+   "confuse": "Costa Rica's Caribbean coast is Limón province.",
+   "distractors": [
+    "CR",
+    "CO",
+    "DO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cr-guanacaste",
+   "type": "script",
+   "country": "CR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Provincia de Guanacaste"
+    ]
+   },
+   "tip": "Guanacaste is Costa Rica's dry north-western province, on the Pacific.",
+   "confuse": "Panama's provinces include Chiriquí, Veraguas and Coclé.",
+   "distractors": [
+    "PA",
+    "GT",
+    "MX"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cr-puntarenas",
+   "type": "script",
+   "country": "CR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Puntarenas"
+    ]
+   },
+   "tip": "Puntarenas is Costa Rica's Pacific port and the province that runs along most of the Pacific coast.",
+   "confuse": "Chile's far south has Punta Arenas, written as two words.",
+   "distractors": [
+    "PA",
+    "CL",
+    "GT"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cr-escazu",
+   "type": "script",
+   "country": "CR",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Municipalidad de Escazú"
+    ]
+   },
+   "tip": "Escazú is a wealthy suburb west of San José; Costa Rican cantons are run by a 'Municipalidad'.",
+   "confuse": "Peru and Guatemala say 'Municipalidad' too, but have no Escazú.",
+   "distractors": [
+    "GT",
+    "PE",
+    "PA"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cr-irazu",
+   "type": "script",
+   "country": "CR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Parque Nacional Volcán Irazú"
+    ]
+   },
+   "tip": "Irazú is the tallest volcano in Costa Rica, above Cartago.",
+   "confuse": "Guatemala's best-known volcanoes are Agua, Fuego and Pacaya.",
+   "distractors": [
+    "GT",
+    "EC",
+    "PA"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cr-manuelantonio",
+   "type": "script",
+   "country": "CR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Parque Nacional Manuel Antonio"
+    ]
+   },
+   "tip": "Manuel Antonio is a small coastal national park near Quepos on Costa Rica's central Pacific coast.",
+   "confuse": "Panama's best-known parks are Soberanía and Coiba.",
+   "distractors": [
+    "PA",
+    "CO",
+    "EC"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bm-sandys",
+   "type": "script",
+   "country": "BM",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Sandys Parish"
+    ]
+   },
+   "tip": "Bermuda is divided into nine parishes named after early shareholders: Sandys, Southampton, Warwick, Paget, Pembroke, Devonshire, Smith's, Hamilton and St. George's.",
+   "confuse": "England and Jamaica have parishes too, but none called Sandys.",
+   "distractors": [
+    "GB",
+    "IE",
+    "US"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bm-flatts",
+   "type": "script",
+   "country": "BM",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Flatts Village"
+    ]
+   },
+   "tip": "Flatts Village sits at the inlet to Harrington Sound in the middle of Bermuda.",
+   "confuse": "The name sounds English, but Flatts Village is only in Bermuda.",
+   "distractors": [
+    "GB",
+    "US",
+    "CA"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bm-wade",
+   "type": "script",
+   "country": "BM",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "L.F. Wade International Airport"
+    ]
+   },
+   "tip": "Bermuda's only airport is named after the politician L. Frederick Wade.",
+   "confuse": "Puerto Rico's main airport is Luis Muñoz Marín.",
+   "distractors": [
+    "US",
+    "GB",
+    "PR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bm-gibbshill",
+   "type": "script",
+   "country": "BM",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Gibbs Hill Lighthouse"
+    ]
+   },
+   "tip": "Gibbs Hill Lighthouse, a cast-iron tower in Southampton Parish, is one of Bermuda's landmarks.",
+   "confuse": "Britain's lighthouses are usually named after a head or point.",
+   "distractors": [
+    "GB",
+    "US",
+    "IE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bm-harrington",
+   "type": "script",
+   "country": "BM",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Harrington Sound Road"
+    ]
+   },
+   "tip": "Harrington Sound is the enclosed lagoon in the east of Bermuda's main island; a road runs right round it.",
+   "confuse": "English-sounding road names fit Britain too, but Harrington Sound is only in Bermuda.",
+   "distractors": [
+    "GB",
+    "US",
+    "CA"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cw-julianabrug",
+   "type": "script",
+   "country": "CW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Koningin Julianabrug"
+    ]
+   },
+   "tip": "The Queen Juliana Bridge arches high over the harbour mouth in Willemstad, Curaçao.",
+   "confuse": "A Dutch name alone could be the Netherlands, but this bridge is Curaçao's.",
+   "distractors": [
+    "NL",
+    "DO",
+    "PR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cw-otrobanda",
+   "type": "script",
+   "country": "CW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Otrobanda"
+    ]
+   },
+   "tip": "Otrobanda ('the other side' in Papiamentu) is the half of Willemstad west of the harbour, facing Punda.",
+   "confuse": "Spanish would say 'el otro lado'; 'banda' is Papiamentu.",
+   "distractors": [
+    "NL",
+    "DO",
+    "CO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cw-schottegat",
+   "type": "script",
+   "country": "CW",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Schottegatweg"
+    ]
+   },
+   "tip": "The Schottegatweg is Willemstad's ring road round the Schottegat, Curaçao's inner harbour.",
+   "confuse": "Dutch '-weg' road names also fill the Netherlands, but not around the Schottegat.",
+   "distractors": [
+    "NL",
+    "BE",
+    "DO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cw-christoffel",
+   "type": "script",
+   "country": "CW",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Christoffelpark"
+    ]
+   },
+   "tip": "Christoffelpark is the national park around Mount Christoffel, Curaçao's highest point.",
+   "confuse": "The name is Dutch, but the park is on Curaçao, not in the Netherlands.",
+   "distractors": [
+    "NL",
+    "DO",
+    "PR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cw-korsou",
+   "type": "script",
+   "country": "CW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Bon bini na Kòrsou"
+    ]
+   },
+   "tip": "'Bon bini' is Papiamentu for welcome, and Kòrsou is the island's own name for Curaçao.",
+   "confuse": "Aruba and Bonaire say 'Bon bini' too, but name their own island.",
+   "distractors": [
+    "NL",
+    "DO",
+    "CO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-vi-amalie",
+   "type": "script",
+   "country": "VI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Charlotte Amalie"
+    ]
+   },
+   "tip": "Charlotte Amalie, the capital on St. Thomas, is named after a Danish queen from the islands' Danish era.",
+   "confuse": "Denmark has no town of this name.",
+   "distractors": [
+    "DK",
+    "PR",
+    "BM"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-vi-christiansted",
+   "type": "script",
+   "country": "VI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Christiansted"
+    ]
+   },
+   "tip": "Christiansted, on St. Croix, keeps its Danish name and colonial buildings.",
+   "confuse": "The name looks Danish, but Denmark has no Christiansted (its town is Christiansfeld).",
+   "distractors": [
+    "DK",
+    "PR",
+    "US"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-vi-frederiksted",
+   "type": "script",
+   "country": "VI",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Frederiksted"
+    ]
+   },
+   "tip": "Frederiksted is the town at the west end of St. Croix, with a long cruise pier.",
+   "confuse": "Frederikssund and Frederikshavn are in Denmark; Frederiksted is not.",
+   "distractors": [
+    "DK",
+    "PR",
+    "BM"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-vi-cruzbay",
+   "type": "script",
+   "country": "VI",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Cruz Bay",
+     "St. John"
+    ]
+   },
+   "tip": "Cruz Bay is the ferry town of St. John, most of which is a US national park.",
+   "confuse": "Puerto Rican places are named in Spanish, not 'Bay'.",
+   "distractors": [
+    "PR",
+    "US",
+    "BM"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-vi-magens",
+   "type": "script",
+   "country": "VI",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Magens Bay"
+    ]
+   },
+   "tip": "Magens Bay is the famous heart-shaped beach on the north side of St. Thomas.",
+   "confuse": "Bermuda's beaches are Horseshoe Bay and Warwick Long Bay.",
+   "distractors": [
+    "PR",
+    "BM",
+    "US"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-mq",
+   "type": "plate",
+   "country": "MQ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "GH-416-KL",
+    "left": {
+     "color": "#0b3d91",
+     "label": "F",
+     "eu": true
+    },
+    "right": {
+     "color": "#0b3d91",
+     "label": "972"
+    }
+   },
+   "tip": "A French plate whose regional strip shows 972, Martinique's department number, as it usually does on cars registered there.",
+   "confuse": "Guadeloupe shows 971, French Guiana 973, Réunion 974; mainland numbers have two digits.",
+   "distractors": [
+    "FR",
+    "DO",
+    "CW"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-mq-fdf",
+   "type": "script",
+   "country": "MQ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Fort-de-France"
+    ]
+   },
+   "tip": "Fort-de-France is the capital of Martinique.",
+   "confuse": "Guadeloupe's capital is Basse-Terre and its biggest town Pointe-à-Pitre.",
+   "distractors": [
+    "FR",
+    "CA",
+    "BE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mq-schoelcher",
+   "type": "script",
+   "country": "MQ",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Schœlcher"
+    ]
+   },
+   "tip": "Schœlcher, the town next to Fort-de-France, is named after Victor Schœlcher, who ended slavery in the French colonies.",
+   "confuse": "Many French streets honour Schœlcher, but only Martinique has a town of that name.",
+   "distractors": [
+    "FR",
+    "BE",
+    "CH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mq-troisilets",
+   "type": "script",
+   "country": "MQ",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Les Trois-Îlets"
+    ]
+   },
+   "tip": "Les Trois-Îlets, across the bay from Fort-de-France, is the birthplace of the Empress Joséphine.",
+   "confuse": "Guadeloupe's tourist towns are Le Gosier, Sainte-Anne and Deshaies.",
+   "distractors": [
+    "FR",
+    "CA",
+    "BE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mq-pelee",
+   "type": "script",
+   "country": "MQ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Montagne Pelée"
+    ]
+   },
+   "tip": "Mount Pelée, the volcano in the north of Martinique, destroyed the town of Saint-Pierre in 1902.",
+   "confuse": "Guadeloupe's volcano is La Soufrière.",
+   "distractors": [
+    "FR",
+    "CA",
+    "CW"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gu-hagatna",
+   "type": "script",
+   "country": "GU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Hagåtña"
+    ]
+   },
+   "tip": "Hagåtña (once Agana) is Guam's capital; the å is a Chamorro spelling.",
+   "confuse": "The Northern Marianas also write Chamorro, but their main town is Garapan on Saipan.",
+   "distractors": [
+    "MP",
+    "PH",
+    "AS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gu-marinecorps",
+   "type": "script",
+   "country": "GU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Marine Corps Drive"
+    ]
+   },
+   "tip": "Marine Corps Drive, Route 1, is Guam's main road along the west coast.",
+   "confuse": "Saipan's main roads are Beach Road and Middle Road.",
+   "distractors": [
+    "MP",
+    "US",
+    "PH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gu-tumon",
+   "type": "script",
+   "country": "GU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Tumon Bay"
+    ]
+   },
+   "tip": "Tumon Bay is Guam's hotel strip, lined with resorts for visitors from Japan and Korea.",
+   "confuse": "Saipan's hotels cluster in Garapan.",
+   "distractors": [
+    "MP",
+    "PH",
+    "JP"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gu-dededo",
+   "type": "script",
+   "country": "GU",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Dededo"
+    ]
+   },
+   "tip": "Dededo, in the north, is the most populous of Guam's villages.",
+   "confuse": "Saipan's villages include Susupe, Chalan Kanoa and San Vicente.",
+   "distractors": [
+    "MP",
+    "PH",
+    "AS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gu-andersen",
+   "type": "script",
+   "country": "GU",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Andersen Air Force Base"
+    ]
+   },
+   "tip": "Andersen Air Force Base covers much of Guam's northern tip.",
+   "confuse": "There is no Andersen base in the Northern Marianas.",
+   "distractors": [
+    "MP",
+    "US",
+    "JP"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mp-garapan",
+   "type": "script",
+   "country": "MP",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Garapan"
+    ]
+   },
+   "tip": "Garapan, on Saipan's west coast, is the main town of the Northern Mariana Islands.",
+   "confuse": "Guam's capital is Hagåtña and its hotel strip Tumon.",
+   "distractors": [
+    "GU",
+    "PH",
+    "JP"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mp-tinian",
+   "type": "script",
+   "country": "MP",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Tinian"
+    ]
+   },
+   "tip": "Tinian, just south of Saipan, is one of the three inhabited main islands of the Northern Marianas.",
+   "confuse": "Guam is a single island and territory of its own.",
+   "distractors": [
+    "GU",
+    "PH",
+    "AS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mp-palearnold",
+   "type": "script",
+   "country": "MP",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Chalan Pale Arnold"
+    ]
+   },
+   "tip": "'Chalan' is Chamorro for road; Chalan Pale Arnold is Saipan's Middle Road.",
+   "confuse": "Guam also uses 'Chalan' in road names, but this one is Saipan's.",
+   "distractors": [
+    "GU",
+    "PH",
+    "US"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mp-banzai",
+   "type": "script",
+   "country": "MP",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Banzai Cliff"
+    ]
+   },
+   "tip": "Banzai Cliff, at Saipan's northern tip, is a memorial to the 1944 battle.",
+   "confuse": "Guam's cliff landmark is Two Lovers Point.",
+   "distractors": [
+    "GU",
+    "JP",
+    "PH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mp-managaha",
+   "type": "script",
+   "country": "MP",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Managaha Island"
+    ]
+   },
+   "tip": "Managaha is the small island in Saipan's lagoon, reached by boat from Garapan.",
+   "confuse": "Guam's small offshore island is Cocos Island.",
+   "distractors": [
+    "GU",
+    "PH",
+    "AS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-as-pagopago",
+   "type": "script",
+   "country": "AS",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Pago Pago"
+    ]
+   },
+   "tip": "Pago Pago, on its deep harbour, is the main town of American Samoa.",
+   "confuse": "Independent Samoa's capital is Apia, on Upolu.",
+   "distractors": [
+    "NZ",
+    "GU",
+    "VU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-as-fagatogo",
+   "type": "script",
+   "country": "AS",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Fagatogo"
+    ]
+   },
+   "tip": "Fagatogo, on Pago Pago harbour, is American Samoa's seat of government.",
+   "confuse": "Independent Samoa writes Samoan too, but its villages are on Upolu and Savaiʻi.",
+   "distractors": [
+    "NZ",
+    "GU",
+    "VU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-as-tafuna",
+   "type": "script",
+   "country": "AS",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Tafuna"
+    ]
+   },
+   "tip": "Tafuna, on the flat south side of Tutuila, is home to Pago Pago's airport.",
+   "confuse": "Independent Samoa's airport is Faleolo, on Upolu.",
+   "distractors": [
+    "NZ",
+    "GU",
+    "VU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-as-nuuuli",
+   "type": "script",
+   "country": "AS",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Nuʻuuli"
+    ]
+   },
+   "tip": "Nuʻuuli, by the Pala lagoon, is one of Tutuila's largest villages.",
+   "confuse": "Independent Samoa's big villages are on Upolu and Savaiʻi.",
+   "distractors": [
+    "NZ",
+    "GU",
+    "VU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-as-manua",
+   "type": "script",
+   "country": "AS",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Manuʻa Islands"
+    ]
+   },
+   "tip": "The Manuʻa islands (Ofu, Olosega, Taʻū) are the eastern part of American Samoa.",
+   "confuse": "Independent Samoa's islands are Upolu and Savaiʻi.",
+   "distractors": [
+    "NZ",
+    "GU",
+    "VU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-vu-portvila",
+   "type": "script",
+   "country": "VU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Port Vila"
+    ]
+   },
+   "tip": "Port Vila, on Efate, is the capital of Vanuatu.",
+   "confuse": "Fiji's capital is Suva; New Caledonia's Nouméa.",
+   "distractors": [
+    "NZ",
+    "AU",
+    "AS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-vu-luganville",
+   "type": "script",
+   "country": "VU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Luganville"
+    ]
+   },
+   "tip": "Luganville, on Espiritu Santo, is Vanuatu's second town.",
+   "confuse": "Fiji's second city is Lautoka.",
+   "distractors": [
+    "NZ",
+    "AU",
+    "AS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-vu-yasur",
+   "type": "script",
+   "country": "VU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Mount Yasur",
+     "Tanna"
+    ]
+   },
+   "tip": "Mount Yasur, on the island of Tanna, is an active volcano you can walk up to the rim.",
+   "confuse": "New Zealand's volcanoes are Ruapehu, Tongariro and Taranaki.",
+   "distractors": [
+    "NZ",
+    "ID",
+    "AS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-vu-ringroad",
+   "type": "script",
+   "country": "VU",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Efate Ring Road"
+    ]
+   },
+   "tip": "The Efate Ring Road circles the island of Efate, home to Port Vila.",
+   "confuse": "Rarotonga in the Cook Islands has a ring road too, but no Efate.",
+   "distractors": [
+    "NZ",
+    "AU",
+    "AS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-vu-bauerfield",
+   "type": "script",
+   "country": "VU",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Bauerfield International Airport"
+    ]
+   },
+   "tip": "Bauerfield, a former US wartime airfield, is Port Vila's international airport.",
+   "confuse": "Guam's airport is Antonio B. Won Pat.",
+   "distractors": [
+    "AU",
+    "NZ",
+    "GU"
    ],
    "prompt": "Which country's street sign is this?"
   }
