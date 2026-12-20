@@ -64,6 +64,8 @@ PROMPTS = {
     "drive": "Traffic keeps left here. Which country is it?",
     "road": "Which country has road lines like these?",
     "bollard": "Whose roadside bollard is this?",
+    "car": "Whose Street View camera car is this?",
+    "pole": "Where do utility poles look like this?",
 }
 
 
@@ -90,6 +92,20 @@ def drive(id, country, diff, tip, distractors, confuse=""):
                 visual={"kind": "road", "side": "left", "centre": "white-dashed",
                         "edge": "white-solid", "cars": True},
                 tip=tip, confuse=confuse, distractors=distractors)
+
+
+def car(id, country, diff, visual, tip, distractors, confuse=""):
+    """The camera car seen from its own camera (the "car meta"); see the car kind in web/src/game/content.ts."""
+    return dict(id=id, type="car", country=country, difficulty=diff,
+                visual={"kind": "car", **visual}, tip=tip, confuse=confuse,
+                distractors=distractors)
+
+
+def pole(id, country, diff, visual, tip, distractors, confuse=""):
+    """A utility pole; see the pole kind in web/src/game/content.ts."""
+    return dict(id=id, type="pole", country=country, difficulty=diff,
+                visual={"kind": "pole", **visual}, tip=tip, confuse=confuse,
+                distractors=distractors)
 
 
 def road(id, country, diff, visual, tip, distractors, confuse=""):

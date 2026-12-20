@@ -295,6 +295,93 @@ function bollard(v: Extract<Visual, { kind: 'bollard' }>): string {
   return body;
 }
 
+// ------------------------------------------------------------------ the camera car and poles
+
+/** Sky, land and a road running to the horizon. */
+function scene(land: string, surface: string, hz: number): string {
+  return (
+    `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc7e4"/><stop offset="1" stop-color="#dcebf3"/></linearGradient></defs>` +
+    `<rect width="${VIEW.w}" height="${hz}" fill="url(#sky)"/><rect y="${hz}" width="${VIEW.w}" height="${VIEW.h - hz}" fill="${land}"/>` +
+    `<path d="M${VIEW.w / 2 - 8},${hz}L${VIEW.w / 2 + 8},${hz}L${VIEW.w + 40},${VIEW.h}L-40,${VIEW.h}Z" fill="${surface}"/>`
+  );
+}
+
+function cameraCar(v: Extract<Visual, { kind: 'car' }>): string {
+  const hz = 108;
+  const dirt = v.road === 'dirt';
+  let body = scene(v.land ?? '#a9b98a', dirt ? '#b99a72' : '#5d6266', hz);
+  if (!dirt) for (let y = hz + 6, k = 0; y < VIEW.h; k++, y += 10 + k * 6) body += `<rect x="${VIEW.w / 2 - 1 - k * 0.6}" y="${y}" width="${2 + k * 1.2}" height="${4 + k * 3}" fill="#f2f2ee"/>`;
+  if (v.follow) {
+    // a small car on the road: its front if it follows us (back view), its back if it leads
+    const x = VIEW.w / 2 + 6, y = hz + 22, w = 44, h = 30;
+    body += `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${h}" rx="6" fill="${v.follow}" stroke="${INK}" stroke-width="1.5"/>`;
+    body += `<rect x="${x - w / 2 + 6}" y="${y + 4}" width="${w - 12}" height="10" rx="2" fill="#2b3a44" opacity="0.85"/>`;
+    body += `<circle cx="${x - 14}" cy="${y + 21}" r="3" fill="${v.view === 'back' ? '#fff6c9' : '#d33'}"/><circle cx="${x + 14}" cy="${y + 21}" r="3" fill="${v.view === 'back' ? '#fff6c9' : '#d33'}"/>`;
+  }
+  // the car: a wide curved edge of bonnet or roof across the bottom of the picture
+  const top = 196;
+  const edge = `M-10,${VIEW.h}L-10,${top + 30}Q${VIEW.w / 2},${top - 26} ${VIEW.w + 10},${top + 30}L${VIEW.w + 10},${VIEW.h}Z`;
+  if (v.snorkel) {
+    // the intake pipe rises beside the windscreen on the right-hand front corner
+    body += `<path d="M330,${top + 30}V${top - 70}Q330,${top - 82} 342,${top - 82}H360V${top - 64}H348V${top + 30}Z" fill="#1d2124" stroke="${INK}" stroke-width="1.5"/>`;
+  }
+  if (v.antenna) body += `<path d="M72,${top + 16}L54,${top - 78}" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`;
+  if (v.mast) body += `<rect x="${VIEW.w / 2 - 5}" y="${top - 6}" width="10" height="40" fill="#2a2e31"/>`;
+  body += `<path d="${edge}" fill="${v.body}" stroke="${INK}" stroke-width="2.5"/>`;
+  body += `<path d="M30,${top + 34}Q${VIEW.w / 2},${top - 6} ${VIEW.w - 30},${top + 34}" fill="none" stroke="#fff" stroke-width="3" opacity="0.35"/>`;
+  if (v.tape) body += `<path d="M-10,${top + 50}Q${VIEW.w / 2},${top + 4} ${VIEW.w + 10},${top + 50}L${VIEW.w + 10},${top + 64}Q${VIEW.w / 2},${top + 18} -10,${top + 64}Z" fill="${v.tape}"/>`;
+  if (v.rack) {
+    for (const dy of [14, 40]) {
+      body += `<path d="M24,${top + dy + 12}Q${VIEW.w / 2},${top + dy - 24} ${VIEW.w - 24},${top + dy + 12}" fill="none" stroke="#1d2124" stroke-width="7" stroke-linecap="round"/>`;
+    }
+    body += `<rect x="40" y="${top + 6}" width="8" height="${VIEW.h - top}" fill="#1d2124"/><rect x="${VIEW.w - 48}" y="${top + 6}" width="8" height="${VIEW.h - top}" fill="#1d2124"/>`;
+  }
+  return body;
+}
+
+function pole(v: Extract<Visual, { kind: 'pole' }>): string {
+  const hz = 196, cx = VIEW.w / 2, top = 28, bottom = 238, h = bottom - top;
+  let body =
+    `<defs><linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9cde6"/><stop offset="1" stop-color="#e3eff5"/></linearGradient></defs>` +
+    `<rect width="${VIEW.w}" height="${hz}" fill="url(#psky)"/><rect y="${hz}" width="${VIEW.w}" height="${VIEW.h - hz}" fill="#a9b98a"/>`;
+  const fill = v.material === 'wood' ? '#7a5a3a' : v.material === 'metal' ? '#8d969b' : '#b9b8b0';
+  const shade = v.material === 'wood' ? '#5e4329' : v.material === 'metal' ? '#6c7479' : '#94938b';
+  // wires run off both sides from the top arm (or the top of the pole)
+  const armY = (i: number): number => top + 14 + i * 26;
+  const wireY = v.arms > 0 ? armY(0) - 8 : top + 8;
+  for (const dx of [-60, -20, 20, 60]) body += `<path d="M${cx + dx},${wireY}Q${cx + dx * 3},${wireY + 30} ${dx < 0 ? -10 : VIEW.w + 10},${wireY + 10}" fill="none" stroke="#2a2e31" stroke-width="1.5"/>`;
+  const w = v.section === 'round' ? 22 : v.section === 'square' ? 22 : 28;
+  const l = cx - w / 2;
+  if (v.section === 'ladder') {
+    // two rails joined by rungs, with open gaps between
+    body += `<rect x="${l}" y="${top}" width="8" height="${h}" fill="${fill}" stroke="${INK}" stroke-width="1.5"/><rect x="${l + w - 8}" y="${top}" width="8" height="${h}" fill="${fill}" stroke="${INK}" stroke-width="1.5"/>`;
+    for (let y = top + 10; y < bottom - 6; y += 22) body += `<rect x="${l + 8}" y="${y}" width="${w - 16}" height="7" fill="${shade}" stroke="${INK}" stroke-width="1"/>`;
+  } else {
+    const taper = v.section === 'round' && v.material !== 'metal' ? 3 : 0;
+    body += `<path d="M${l + taper},${top}H${l + w - taper}L${l + w},${bottom}H${l}Z" fill="${fill}" stroke="${INK}" stroke-width="2"/>`;
+    if (v.section === 'h') body += `<rect x="${cx - 4}" y="${top}" width="8" height="${h}" fill="${shade}"/>`;
+    if (v.section === 'square') body += `<rect x="${cx + 2}" y="${top}" width="${w / 2 - 2}" height="${h}" fill="${shade}" opacity="0.5"/>`;
+    if (v.section === 'round') body += `<rect x="${cx + 3}" y="${top}" width="4" height="${h}" fill="${shade}" opacity="0.6"/>`;
+    if (v.section === 'holes') for (let y = top + 50; y < bottom - 20; y += 26) body += `<rect x="${cx - 4}" y="${y}" width="8" height="14" rx="4" fill="#3d4246"/>`;
+  }
+  for (const b of v.bands ?? []) body += `<rect x="${l}" y="${top + h * b.top}" width="${w}" height="${h * b.height}" fill="${b.color}"/>`;
+  if (v.sleeve) {
+    const y0 = bottom - 52;
+    body += `<clipPath id="slv"><rect x="${l - 2}" y="${y0}" width="${w + 4}" height="52"/></clipPath><g clip-path="url(#slv)"><rect x="${l - 2}" y="${y0}" width="${w + 4}" height="52" fill="${v.sleeve[0]}"/>`;
+    for (let k = -4; k < 8; k++) body += `<path d="M${l - 10},${y0 + k * 14 + 16}L${l + w + 10},${y0 + k * 14}L${l + w + 10},${y0 + k * 14 + 7}L${l - 10},${y0 + k * 14 + 23}Z" fill="${v.sleeve[1]}"/>`;
+    body += `</g><rect x="${l - 2}" y="${y0}" width="${w + 4}" height="52" fill="none" stroke="${INK}" stroke-width="1.5"/>`;
+  }
+  if (v.tag) body += `<rect x="${cx - 9}" y="${top + h * v.tag.y - 10}" width="18" height="20" rx="2" fill="${v.tag.color}" stroke="${INK}" stroke-width="1"/>`;
+  for (let i = 0; i < v.arms; i++) {
+    const y = armY(i), half = 56 - i * 8;
+    body += `<rect x="${cx - half}" y="${y}" width="${half * 2}" height="7" fill="${v.material === 'wood' ? '#7a5a3a' : '#7c8489'}" stroke="${INK}" stroke-width="1.2"/>`;
+    if (v.insulators) for (const dx of [-half + 6, -half / 3, half / 3, half - 6]) body += `<rect x="${cx + dx - 4}" y="${y - 10}" width="8" height="10" rx="2" fill="${v.insulators}" stroke="${INK}" stroke-width="1"/>`;
+  }
+  if (v.transformer) body += `<rect x="${cx + w / 2 + 2}" y="${top + 70}" width="30" height="42" rx="6" fill="#8d969b" stroke="${INK}" stroke-width="1.5"/>`;
+  if (v.lamp) body += `<path d="M${cx},${top + 90}Q${cx - 40},${top + 70} ${cx - 70},${top + 76}" fill="none" stroke="#6c7479" stroke-width="4"/><rect x="${cx - 88}" y="${top + 72}" width="26" height="9" rx="4" fill="#4a5054"/>`;
+  return body;
+}
+
 export function renderVisual(v: Visual, label: string): string {
   switch (v.kind) {
     case 'plate':
@@ -307,5 +394,9 @@ export function renderVisual(v: Visual, label: string): string {
       return svg(script(v), label);
     case 'bollard':
       return svg(bollard(v), label);
+    case 'car':
+      return svg(cameraCar(v), label);
+    case 'pole':
+      return svg(pole(v), label);
   }
 }

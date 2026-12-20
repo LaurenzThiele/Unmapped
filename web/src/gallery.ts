@@ -26,6 +26,15 @@ if (new URLSearchParams(location.search).has('samples')) {
     ['bollard slant', { kind: 'bollard', body: '#fff', cap: null, shape: 'slant', bands: [{ top: 0.05, height: 0.15, color: '#c22', slant: true }], reflectors: [{ shape: 'stripe', color: '#eee', y: 0.15 }] }],
     ['bollard point', { kind: 'bollard', body: '#fff', cap: null, shape: 'point', bands: [{ top: 0.3, height: 0.1, color: '#111' }], reflectors: [{ shape: 'diamond', color: '#d33', y: 0.15 }] }],
     ['bollard flat', { kind: 'bollard', body: '#e9e4d6', cap: null, shape: 'flat', bands: [], reflectors: [{ shape: 'dots', color: '#e8a21c', y: 0.2 }] }],
+    ['car front, rack', { kind: 'car', body: '#f4f4f2', rack: true }],
+    ['car snorkel, dirt', { kind: 'car', body: '#f4f4f2', snorkel: true, road: 'dirt', land: '#c8b27c' }],
+    ['car back, follow car', { kind: 'car', body: '#1d2124', view: 'back', follow: '#e8e8e4', antenna: true }],
+    ['car tape, mast', { kind: 'car', body: '#3b5f8a', tape: '#111', mast: true }],
+    ['pole wood, 2 arms', { kind: 'pole', material: 'wood', section: 'round', arms: 2, insulators: '#e9e4d6' }],
+    ['pole concrete holes', { kind: 'pole', material: 'concrete', section: 'holes', arms: 1, insulators: '#7fa36b' }],
+    ['pole ladder', { kind: 'pole', material: 'concrete', section: 'ladder', arms: 1, insulators: '#e9e4d6' }],
+    ['pole square, sleeve, lamp', { kind: 'pole', material: 'concrete', section: 'square', arms: 3, sleeve: ['#f2c500', '#111'], lamp: true, transformer: true }],
+    ['pole metal h, bands, tag', { kind: 'pole', material: 'metal', section: 'h', arms: 0, bands: [{ top: 0.6, height: 0.05, color: '#d33' }], tag: { color: '#f2c500', y: 0.5 } }],
     ['bollard circle', { kind: 'bollard', body: '#222', cap: null, bands: [{ top: 0.08, height: 0.12, color: '#fff' }], reflectors: [{ shape: 'circle', color: '#eee', y: 0.14 }] }],
   ];
   for (const [label, v] of samples) {
