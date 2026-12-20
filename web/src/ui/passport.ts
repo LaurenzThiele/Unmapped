@@ -3,11 +3,11 @@
  * its rank (how few guesses it took), a map of them, and the countries still to find. A stamp
  * opens that country's clues and their tips.
  */
-import { CONTENT, country } from '../game/content';
+import { CLUE_TYPE_LABEL, CONTENT, country } from '../game/content';
 import { formatDate, puzzleDate } from '../game/dates';
 import { rng } from '../game/rng';
 import { clear, h } from '../lib/dom';
-import { cluesOf, collectable, daysOf, RANKS, rankOf } from '../state/passport';
+import { BADGES, cluesOf, collectable, daysOf, practiceProgress, RANKS, rankOf } from '../state/passport';
 import type { Stamp, State } from '../state/storage';
 import type { Ctx } from './context';
 import { flagImg } from './flag';
@@ -53,6 +53,34 @@ function rankTally(state: State): HTMLElement {
       h('li', { class: `rank-chip ink-${r.ink}${count[i] ? '' : ' is-empty'}` }, h('b', {}, r.name), h('span', {}, `found in ${r.level}`), h('strong', { class: 'num' }, String(count[i]))),
     ),
   );
+}
+
+/** Practice badges: one per clue type, earned by learning that type's clues in practice. */
+function practiceBadges(state: State): HTMLElement[] {
+  const rows = practiceProgress(state);
+  const total = rows.reduce((t, r) => t + r.learned, 0);
+  return [
+    h('h2', {}, 'Practice badges'),
+    h(
+      'p',
+      { class: 'book-sub' },
+      h('b', { class: 'num' }, String(total)),
+      ` clues learned in practice. Practice never stamps the passport; it earns a badge per clue type instead: ${BADGES.map((b) => `${b.name} (${b.min ? `${Math.round(b.min * 100)}%` : 'first clue'})`).join(', ')}.`,
+    ),
+    h(
+      'ul',
+      { class: 'rank-list badge-list', 'aria-label': 'Practice badges by clue type' },
+      ...rows.map((r) =>
+        h(
+          'li',
+          { class: `rank-chip ink-${r.badge?.ink ?? 'blue'}${r.badge ? '' : ' is-empty'}` },
+          h('b', {}, CLUE_TYPE_LABEL[r.type]),
+          h('span', {}, `${r.badge ? `${r.badge.name}, ` : ''}${r.learned} of ${r.total} learned`),
+          h('a', { class: 'badge-go', href: `#/practice/${r.type}`, 'aria-label': `Practise ${CLUE_TYPE_LABEL[r.type].toLowerCase()}` }, '→'),
+        ),
+      ),
+    ),
+  ];
 }
 
 function worldMap(state: State, open: ReadonlySet<string>): HTMLElement {
@@ -120,6 +148,7 @@ export function renderPassport(root: HTMLElement, ctx: Ctx): () => void {
     stamped.length
       ? h('div', { class: 'stamp-page' }, ...stamped.map(([code, st]) => stampBtn(code, st)))
       : h('p', { class: 'empty' }, 'No stamps yet. Find today’s mystery country to get your first one.'),
+    ...practiceBadges(state),
     todo.length ? h('h2', {}, `Still to find (${todo.length})`) : null,
     ...continents
       .map((cont) => [

@@ -50,9 +50,7 @@ export function renderPractice(root: HTMLElement, ctx: Ctx, type: ClueType | 'al
     root.append(page);
     renderRound(page, {
       clue,
-      label: `Practice, ${st.practice.correct} of ${st.practice.played} right so far`,
-      firstGuess: null,
-      onFirstMiss: () => undefined,
+      label: '',
       onAnswer: (a) => {
         st.practice.played++;
         if (a.correct) st.practice.correct++;

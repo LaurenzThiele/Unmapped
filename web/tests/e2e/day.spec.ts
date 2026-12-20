@@ -97,7 +97,7 @@ test('find the mystery country: a miss shows distance and the next clue, a hit s
 
   await page.goto('./#/passport');
   await expect(page.getByRole('heading', { name: 'Passport' })).toBeVisible();
-  await expect(page.locator('.book-sub')).toContainText('1 of');
+  await expect(page.locator('.book-sub').first()).toContainText('1 of');
   await page.getByRole('button', { name: `${answer}, Insider: show its clues` }).click();
   await expect(page.locator('dialog .tip').first()).toBeVisible();
   expect(errors).toEqual([]);
@@ -119,23 +119,37 @@ test('five misses end the day without a stamp', async ({ page }) => {
   }
   await expect(page.locator('.result-title')).toHaveText('Not this time');
   await page.goto('./#/passport');
-  await expect(page.locator('.book-sub')).toContainText('0 of');
+  await expect(page.locator('.book-sub').first()).toContainText('0 of');
   expect(errors).toEqual([]);
 });
 
-test('practice filters by clue type and keeps going', async ({ page }) => {
+test('practice: two tries, skip or show the answer, filter by clue type', async ({ page }) => {
   const errors = watchErrors(page);
   await page.clock.setFixedTime(DAY_TWO);
   await page.addInitScript(seenTutorial);
   await page.goto('./#/practice/plate');
   for (let i = 0; i < 3; i++) {
-    await expect(page.locator('.clue-meta')).toContainText('licence plates');
-    await page.getByRole('button', { name: 'I don’t know' }).click();
+    // Enter in the empty box skips, like the button
+    if (i === 2) await page.getByRole('combobox').press('Enter');
+    else await page.getByRole('button', { name: 'Skip' }).click();
+    await expect(page.locator('.tip-type')).toHaveText('Licence plates');
+    await page.locator('.next-btn').click();
+  }
+  // a wrong answer: "Try again", and Skip turns into Show answer
+  const box = page.getByRole('combobox');
+  const plateOf = (await page.locator('.clue-art').innerHTML()).includes('NL') ? 'Japan' : 'Netherlands';
+  await box.fill(plateOf);
+  await box.press('Enter');
+  if (await page.locator('.verdict').count()) await page.locator('.next-btn').click();
+  else {
+    await expect(page.locator('.guess-status')).toHaveText('Try again');
+    await page.getByRole('button', { name: 'Show answer' }).click();
     await expect(page.locator('.verdict')).toBeVisible();
     await page.locator('.next-btn').click();
   }
   await page.getByRole('link', { name: 'Road signs' }).click();
-  await expect(page.locator('.clue-meta')).toContainText('road signs');
+  await page.getByRole('button', { name: 'Skip' }).click();
+  await expect(page.locator('.tip-type')).toHaveText('Road signs');
   expect(errors).toEqual([]);
 });
 
