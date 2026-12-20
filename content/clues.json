@@ -1,6 +1,11 @@
 {
  "version": 1,
  "countries": {
+  "AD": {
+   "name": "Andorra",
+   "continent": "Europe",
+   "plonkit": "andorra"
+  },
   "AE": {
    "name": "United Arab Emirates",
    "continent": "Asia",
@@ -110,6 +115,16 @@
    "name": "Denmark",
    "continent": "Europe",
    "plonkit": "denmark"
+  },
+  "DO": {
+   "name": "Dominican Republic",
+   "continent": "North America",
+   "plonkit": "dominican-republic"
+  },
+  "EC": {
+   "name": "Ecuador",
+   "continent": "South America",
+   "plonkit": "ecuador"
   },
   "EE": {
    "name": "Estonia",
@@ -321,6 +336,11 @@
    "continent": "Europe",
    "plonkit": "norway"
   },
+  "NP": {
+   "name": "Nepal",
+   "continent": "Asia",
+   "plonkit": "nepal"
+  },
   "NZ": {
    "name": "New Zealand",
    "continent": "Oceania",
@@ -336,15 +356,30 @@
    "continent": "Asia",
    "plonkit": "philippines"
   },
+  "PK": {
+   "name": "Pakistan",
+   "continent": "Asia",
+   "plonkit": "pakistan"
+  },
   "PL": {
    "name": "Poland",
    "continent": "Europe",
    "plonkit": "poland"
   },
+  "PR": {
+   "name": "Puerto Rico",
+   "continent": "North America",
+   "plonkit": "puerto-rico"
+  },
   "PT": {
    "name": "Portugal",
    "continent": "Europe",
    "plonkit": "portugal"
+  },
+  "QA": {
+   "name": "Qatar",
+   "continent": "Asia",
+   "plonkit": "qatar"
   },
   "RO": {
    "name": "Romania",
@@ -9875,6 +9910,740 @@
     "NA",
     "BW",
     "KE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pk-jinnah",
+   "type": "script",
+   "country": "PK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "جناح روڈ",
+     "Jinnah Road"
+    ]
+   },
+   "tip": "Urdu is written in Arabic script but adds letters Arabic lacks, like ڈ (a hard d) in روڈ, 'road'. Nearly every Pakistani city has a road named after Jinnah, the founder.",
+   "confuse": "Arabic and Persian signs never use ڈ; India writes Hindi in Devanagari.",
+   "distractors": [
+    "IN",
+    "AE",
+    "BD"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pk-shahrah",
+   "type": "script",
+   "country": "PK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "شاہراہ قائداعظم",
+     "Shahrah-e-Quaid-e-Azam"
+    ]
+   },
+   "tip": "'Shahrah' (avenue, highway) and Quaid-e-Azam ('great leader', Jinnah's title) are Pakistani; Urdu writes h with the hooked ہ.",
+   "confuse": "Arab countries say 'Shari' or 'Tariq' for a road.",
+   "distractors": [
+    "IN",
+    "JO",
+    "AE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pk-sector",
+   "type": "script",
+   "country": "PK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Sector G-9",
+     "Islamabad"
+    ]
+   },
+   "tip": "Islamabad is laid out as a grid of sectors named by a letter and a number, like F-7 or G-9.",
+   "confuse": "Planned Indian cities such as Chandigarh number their sectors without letters.",
+   "distractors": [
+    "IN",
+    "BD",
+    "AE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pk-kkh",
+   "type": "script",
+   "country": "PK",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "شاہراہ قراقرم",
+     "Karakoram Highway"
+    ]
+   },
+   "tip": "The Karakoram Highway climbs through northern Pakistan to the Chinese border; on the Pakistani side it is signed in Urdu and English.",
+   "confuse": "On the Chinese side the road is signed in Chinese.",
+   "distractors": [
+    "CN",
+    "IN",
+    "KG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pk-motorway",
+   "type": "script",
+   "country": "PK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "M-2",
+     "Lahore Islamabad Motorway"
+    ]
+   },
+   "tip": "Pakistan's motorways are numbered M-1, M-2 and so on; the M-2 links Lahore and Islamabad.",
+   "confuse": "British motorways are written M1, M6, without a dash, and link British cities.",
+   "distractors": [
+    "GB",
+    "IN",
+    "BD"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-np",
+   "type": "plate",
+   "country": "NP",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#c8102e",
+    "text": "बा २ च ३४५६",
+    "textColor": "#ffffff"
+   },
+   "tip": "Private vehicles in Nepal carry red plates with white Devanagari letters and digits; बा is Bagmati, the zone around Kathmandu.",
+   "confuse": "Indian plates use Latin letters and Western digits; Bhutan's red plates are in Latin letters too.",
+   "distractors": [
+    "IN",
+    "BT",
+    "BD"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-np-welcome",
+   "type": "script",
+   "country": "NP",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "हार्दिक स्वागत छ"
+    ]
+   },
+   "tip": "Nepali ends the sentence with छ where Hindi uses है: 'स्वागत छ' is a Nepali welcome.",
+   "confuse": "A Hindi sign in India would say 'स्वागत है'.",
+   "distractors": [
+    "IN",
+    "BT",
+    "BD"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-np-gaunpalika",
+   "type": "script",
+   "country": "NP",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "गाउँपालिका कार्यालय"
+    ]
+   },
+   "tip": "A 'gaunpalika' (rural municipality) is a Nepali unit of local government; this is its office.",
+   "confuse": "Indian villages are run by a 'gram panchayat' (ग्राम पंचायत).",
+   "distractors": [
+    "IN",
+    "BT",
+    "BD"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-np-ktm",
+   "type": "script",
+   "country": "NP",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "काठमाडौं महानगरपालिका",
+     "Kathmandu Metropolitan City"
+    ]
+   },
+   "tip": "Kathmandu is written काठमाडौं in Nepali; Nepal's big cities are 'mahanagarpalika' (metropolitan city).",
+   "confuse": "Devanagari alone also fits India; the city name settles it.",
+   "distractors": [
+    "IN",
+    "BT",
+    "BD"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-np-prithvi",
+   "type": "script",
+   "country": "NP",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "पृथ्वी राजमार्ग",
+     "Prithvi Highway"
+    ]
+   },
+   "tip": "Nepal's highways (राजमार्ग) go by names: the Prithvi Highway links Kathmandu and Pokhara.",
+   "confuse": "India signs its national highways by number, like NH 44.",
+   "distractors": [
+    "IN",
+    "BT",
+    "BD"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-qa",
+   "type": "plate",
+   "country": "QA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "123456",
+    "left": {
+     "color": "#8a1538",
+     "label": "QATAR"
+    }
+   },
+   "tip": "Qatari plates are white with a maroon band on the left reading QATAR, and the number is digits only.",
+   "confuse": "UAE plates name the emirate and add a code letter; Jordanian plates have no band.",
+   "distractors": [
+    "AE",
+    "JO",
+    "TN"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "sign-qa-address",
+   "type": "sign",
+   "country": "QA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1d4fa0",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "Zone 61",
+      "size": 34
+     },
+     {
+      "text": "Street 230",
+      "size": 34
+     },
+     {
+      "text": "Building 15",
+      "size": 34
+     }
+    ]
+   },
+   "tip": "Qatar's blue address plates give every building a zone, street and building number.",
+   "confuse": "Bahrain numbers its addresses by block and road instead.",
+   "distractors": [
+    "AE",
+    "JO",
+    "IL"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "script-qa-salwa",
+   "type": "script",
+   "country": "QA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "طريق سلوى",
+     "Salwa Road"
+    ]
+   },
+   "tip": "Salwa Road runs from Doha south-west towards the Saudi border, signed in Arabic and English.",
+   "confuse": "UAE roads are mostly named after sheikhs or numbered E 11, E 311.",
+   "distractors": [
+    "AE",
+    "JO",
+    "IL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-qa-lusail",
+   "type": "script",
+   "country": "QA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "مدينة لوسيل",
+     "Lusail City"
+    ]
+   },
+   "tip": "Lusail is the new city north of Doha, built around the stadium of the 2022 World Cup final.",
+   "confuse": "Dubai's new districts have English names like Marina or Downtown.",
+   "distractors": [
+    "AE",
+    "JO",
+    "TN"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-qa-hamad",
+   "type": "script",
+   "country": "QA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "مطار حمد الدولي",
+     "Hamad International Airport"
+    ]
+   },
+   "tip": "Hamad International is Doha's airport, named after Qatar's former emir.",
+   "confuse": "Dubai's airport is DXB, Amman's is Queen Alia.",
+   "distractors": [
+    "AE",
+    "JO",
+    "IL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-pr",
+   "type": "plate",
+   "country": "PR",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "ABC-123",
+    "header": "PUERTO RICO",
+    "shape": "short"
+   },
+   "tip": "Puerto Rican plates say PUERTO RICO across the top, over three letters and three digits.",
+   "confuse": "US plates name a state instead.",
+   "distractors": [
+    "US",
+    "DO",
+    "MX"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-pr-52",
+   "type": "script",
+   "country": "PR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Autopista Luis A. Ferré",
+     "PR-52"
+    ]
+   },
+   "tip": "Route numbers with PR- are Puerto Rico's; the PR-52 toll motorway links San Juan and Ponce and is named after a former governor.",
+   "confuse": "US highways are signed in English; Mexico numbers its roads with plain digits.",
+   "distractors": [
+    "US",
+    "DO",
+    "MX"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pr-ponce",
+   "type": "script",
+   "country": "PR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Municipio Autónomo de Ponce"
+    ]
+   },
+   "tip": "Puerto Rico is divided into 78 'municipios', and many sign themselves as 'Municipio Autónomo'.",
+   "confuse": "Dominican towns are run by an 'Ayuntamiento'.",
+   "distractors": [
+    "DO",
+    "MX",
+    "CO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pr-viejo",
+   "type": "script",
+   "country": "PR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Viejo San Juan"
+    ]
+   },
+   "tip": "Old San Juan is the walled colonial centre of Puerto Rico's capital.",
+   "confuse": "San Juan in Argentina is a city and province, never 'Viejo'.",
+   "distractors": [
+    "DO",
+    "AR",
+    "MX"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pr-baldorioty",
+   "type": "script",
+   "country": "PR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Expreso Baldorioty de Castro"
+    ]
+   },
+   "tip": "'Expreso' is Puerto Rico's word for an urban expressway; this one in San Juan honours the statesman Román Baldorioty de Castro.",
+   "confuse": "Mexico City calls its ring roads 'Periférico' and 'Circuito'.",
+   "distractors": [
+    "DO",
+    "MX",
+    "CO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-ec",
+   "type": "plate",
+   "country": "EC",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "PBC-1234",
+    "header": "ECUADOR",
+    "shape": "short"
+   },
+   "tip": "Ecuadorian plates say ECUADOR across the top: three letters and four digits, the first letter being the province (P is Pichincha, G is Guayas).",
+   "confuse": "Colombian plates are yellow; Peruvian ones say PERÚ.",
+   "distractors": [
+    "PE",
+    "CO",
+    "BO"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-ec-gad",
+   "type": "script",
+   "country": "EC",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "GAD Municipal del Cantón Cuenca"
+    ]
+   },
+   "tip": "Ecuador's municipalities are cantons, and their councils sign as GAD (decentralised autonomous government).",
+   "confuse": "Peru says 'Municipalidad', Colombia 'Alcaldía'.",
+   "distractors": [
+    "PE",
+    "CO",
+    "BO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ec-mitad",
+   "type": "script",
+   "country": "EC",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Mitad del Mundo"
+    ]
+   },
+   "tip": "Mitad del Mundo ('middle of the world') marks the equator just north of Quito.",
+   "confuse": "The equator also crosses Colombia and Brazil, but this monument and name are Ecuador's.",
+   "distractors": [
+    "CO",
+    "PE",
+    "BR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ec-pichincha",
+   "type": "script",
+   "country": "EC",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Provincia de Pichincha"
+    ]
+   },
+   "tip": "Pichincha, the volcano above Quito, gives its name to Ecuador's capital province.",
+   "confuse": "Colombia and Bolivia are divided into departments, not provinces.",
+   "distractors": [
+    "PE",
+    "CO",
+    "BO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ec-malecon",
+   "type": "script",
+   "country": "EC",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Malecón 2000",
+     "Guayaquil"
+    ]
+   },
+   "tip": "Malecón 2000 is the riverside promenade of Guayaquil, Ecuador's largest city.",
+   "confuse": "A 'malecón' alone fits many coastal cities, from Lima to Santo Domingo.",
+   "distractors": [
+    "PE",
+    "CO",
+    "DO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ad-principat",
+   "type": "script",
+   "country": "AD",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Principat d'Andorra"
+    ]
+   },
+   "tip": "Catalan is Andorra's official language; 'Principat d'Andorra' greets you at its borders.",
+   "confuse": "Catalonia in Spain writes Catalan too, under 'Generalitat de Catalunya'.",
+   "distractors": [
+    "ES",
+    "FR",
+    "PT"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ad-comu",
+   "type": "script",
+   "country": "AD",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Comú d'Encamp"
+    ]
+   },
+   "tip": "Each Andorran parish is run by a 'comú' (Encamp, Canillo, Ordino, La Massana and so on).",
+   "confuse": "Catalan town halls in Spain are 'Ajuntament'.",
+   "distractors": [
+    "ES",
+    "FR",
+    "PT"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ad-parroquia",
+   "type": "script",
+   "country": "AD",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Parròquia d'Ordino"
+    ]
+   },
+   "tip": "Andorra is divided into seven parishes (parròquies) instead of municipalities or provinces.",
+   "confuse": "Catalonia is divided into municipis and comarques, not parishes.",
+   "distractors": [
+    "ES",
+    "FR",
+    "CH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ad-cg2",
+   "type": "script",
+   "country": "AD",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "CG-2",
+     "Pas de la Casa"
+    ]
+   },
+   "tip": "Andorra's main roads are 'carreteres generals', numbered CG; the CG-2 climbs to Pas de la Casa on the French border.",
+   "confuse": "Spanish main roads are N- or C-; French ones N- or D-.",
+   "distractors": [
+    "ES",
+    "FR",
+    "CH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ad-envalira",
+   "type": "script",
+   "country": "AD",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Port d'Envalira"
+    ]
+   },
+   "tip": "Port d'Envalira, at about 2,400 m, is the highest paved road pass in the Pyrenees, on Andorra's way to France.",
+   "confuse": "Swiss passes are named in German, French or Italian, never with Catalan 'Port'.",
+   "distractors": [
+    "ES",
+    "FR",
+    "CH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-do-faro",
+   "type": "script",
+   "country": "DO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Faro a Colón"
+    ]
+   },
+   "tip": "The Faro a Colón (Columbus Lighthouse) is a vast cross-shaped monument in Santo Domingo Este, said to hold Columbus's remains.",
+   "confuse": "Spain's Columbus monuments are called 'Monumento a Colón'.",
+   "distractors": [
+    "PR",
+    "ES",
+    "CO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-do-duarte",
+   "type": "script",
+   "country": "DO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Autopista Duarte"
+    ]
+   },
+   "tip": "The Autopista Duarte, named after the founding father Juan Pablo Duarte, links Santo Domingo with Santiago.",
+   "confuse": "Puerto Rico's motorways carry PR- numbers.",
+   "distractors": [
+    "PR",
+    "CO",
+    "MX"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-do-santiago",
+   "type": "script",
+   "country": "DO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Santiago de los Caballeros"
+    ]
+   },
+   "tip": "The Dominican Republic's second city goes by its full name, Santiago de los Caballeros.",
+   "confuse": "Chile's capital is just Santiago.",
+   "distractors": [
+    "CL",
+    "PR",
+    "MX"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-do-dn",
+   "type": "script",
+   "country": "DO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Ayuntamiento del Distrito Nacional"
+    ]
+   },
+   "tip": "Central Santo Domingo is the Distrito Nacional; Dominican town councils are 'Ayuntamientos'.",
+   "confuse": "Spain has Ayuntamientos too, but no Distrito Nacional.",
+   "distractors": [
+    "ES",
+    "PR",
+    "MX"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-do-conde",
+   "type": "script",
+   "country": "DO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Calle El Conde",
+     "Zona Colonial"
+    ]
+   },
+   "tip": "Calle El Conde is the pedestrian street of Santo Domingo's Zona Colonial, the oldest European-built city centre in the Americas.",
+   "confuse": "Puerto Rico's old town is called Viejo San Juan.",
+   "distractors": [
+    "PR",
+    "CO",
+    "MX"
    ],
    "prompt": "Which country's street sign is this?"
   }

@@ -50,6 +50,13 @@ COUNTRIES = {
     "TZ": ("Tanzania", "Africa"), "RW": ("Rwanda", "Africa"), "MG": ("Madagascar", "Africa"),
 }
 
+# Added with their first five clues (round 7).
+COUNTRIES.update({
+    "AD": ("Andorra", "Europe"), "DO": ("Dominican Republic", "North America"),
+    "EC": ("Ecuador", "South America"), "NP": ("Nepal", "Asia"), "PK": ("Pakistan", "Asia"),
+    "PR": ("Puerto Rico", "North America"), "QA": ("Qatar", "Asia"),
+})
+
 PROMPTS = {
     "script": "Which country's street sign is this?",
     "plate": "Whose licence plate is this?",
@@ -2473,8 +2480,190 @@ CLUES += [
            "(eThekwini, KwaZulu) are South African.",
            ["NA", "BW", "KE"],
            "Namibia and Botswana don't use Zulu names."),
+    # ================================================================ round 7: new countries
+    # ---------------------------------------------------------------- Pakistan
+    script("script-pk-jinnah", "PK", 2, ["جناح روڈ", "Jinnah Road"],
+           "Urdu is written in Arabic script but adds letters Arabic lacks, like ڈ (a hard d) "
+           "in روڈ, 'road'. Nearly every Pakistani city has a road named after Jinnah, the "
+           "founder.",
+           ["IN", "AE", "BD"],
+           "Arabic and Persian signs never use ڈ; India writes Hindi in Devanagari."),
+    script("script-pk-shahrah", "PK", 2, ["شاہراہ قائداعظم", "Shahrah-e-Quaid-e-Azam"],
+           "'Shahrah' (avenue, highway) and Quaid-e-Azam ('great leader', Jinnah's title) are "
+           "Pakistani; Urdu writes h with the hooked ہ.",
+           ["IN", "JO", "AE"],
+           "Arab countries say 'Shari' or 'Tariq' for a road."),
+    script("script-pk-sector", "PK", 2, ["Sector G-9", "Islamabad"],
+           "Islamabad is laid out as a grid of sectors named by a letter and a number, like F-7 "
+           "or G-9.",
+           ["IN", "BD", "AE"],
+           "Planned Indian cities such as Chandigarh number their sectors without letters."),
+    script("script-pk-kkh", "PK", 3, ["شاہراہ قراقرم", "Karakoram Highway"],
+           "The Karakoram Highway climbs through northern Pakistan to the Chinese border; on the "
+           "Pakistani side it is signed in Urdu and English.",
+           ["CN", "IN", "KG"],
+           "On the Chinese side the road is signed in Chinese."),
+    script("script-pk-motorway", "PK", 2, ["M-2", "Lahore Islamabad Motorway"],
+           "Pakistan's motorways are numbered M-1, M-2 and so on; the M-2 links Lahore and "
+           "Islamabad.",
+           ["GB", "IN", "BD"],
+           "British motorways are written M1, M6, without a dash, and link British cities."),
+    # ---------------------------------------------------------------- Nepal
+    plate("plate-np", "NP", 1, {"bg": "#c8102e", "text": "बा २ च ३४५६", "textColor": "#ffffff"},
+          "Private vehicles in Nepal carry red plates with white Devanagari letters and digits; "
+          "बा is Bagmati, the zone around Kathmandu.",
+          ["IN", "BT", "BD"],
+          "Indian plates use Latin letters and Western digits; Bhutan's red plates are in "
+          "Latin letters too."),
+    script("script-np-welcome", "NP", 2, ["हार्दिक स्वागत छ"],
+           "Nepali ends the sentence with छ where Hindi uses है: 'स्वागत छ' is a Nepali welcome.",
+           ["IN", "BT", "BD"],
+           "A Hindi sign in India would say 'स्वागत है'."),
+    script("script-np-gaunpalika", "NP", 3, ["गाउँपालिका कार्यालय"],
+           "A 'gaunpalika' (rural municipality) is a Nepali unit of local government; this is "
+           "its office.",
+           ["IN", "BT", "BD"],
+           "Indian villages are run by a 'gram panchayat' (ग्राम पंचायत)."),
+    script("script-np-ktm", "NP", 2, ["काठमाडौं महानगरपालिका", "Kathmandu Metropolitan City"],
+           "Kathmandu is written काठमाडौं in Nepali; Nepal's big cities are 'mahanagarpalika' "
+           "(metropolitan city).",
+           ["IN", "BT", "BD"],
+           "Devanagari alone also fits India; the city name settles it."),
+    script("script-np-prithvi", "NP", 2, ["पृथ्वी राजमार्ग", "Prithvi Highway"],
+           "Nepal's highways (राजमार्ग) go by names: the Prithvi Highway links Kathmandu and "
+           "Pokhara.",
+           ["IN", "BT", "BD"],
+           "India signs its national highways by number, like NH 44."),
+    # ---------------------------------------------------------------- Qatar
+    plate("plate-qa", "QA", 2,
+          {"bg": "#ffffff", "text": "123456", "left": {"color": "#8a1538", "label": "QATAR"}},
+          "Qatari plates are white with a maroon band on the left reading QATAR, and the number "
+          "is digits only.",
+          ["AE", "JO", "TN"],
+          "UAE plates name the emirate and add a code letter; Jordanian plates have no band."),
+    sign("sign-qa-address", "QA", 2,
+         {"shape": "rect", "bg": BLUE_SIGN, "border": "#ffffff", "fg": "#ffffff",
+          "rows": [{"text": "Zone 61", "size": 34}, {"text": "Street 230", "size": 34},
+                   {"text": "Building 15", "size": 34}]},
+         "Qatar's blue address plates give every building a zone, street and building number.",
+         ["AE", "JO", "IL"],
+         "Bahrain numbers its addresses by block and road instead."),
+    script("script-qa-salwa", "QA", 2, ["طريق سلوى", "Salwa Road"],
+           "Salwa Road runs from Doha south-west towards the Saudi border, signed in Arabic and "
+           "English.",
+           ["AE", "JO", "IL"],
+           "UAE roads are mostly named after sheikhs or numbered E 11, E 311."),
+    script("script-qa-lusail", "QA", 2, ["مدينة لوسيل", "Lusail City"],
+           "Lusail is the new city north of Doha, built around the stadium of the 2022 World Cup "
+           "final.",
+           ["AE", "JO", "TN"],
+           "Dubai's new districts have English names like Marina or Downtown."),
+    script("script-qa-hamad", "QA", 2, ["مطار حمد الدولي", "Hamad International Airport"],
+           "Hamad International is Doha's airport, named after Qatar's former emir.",
+           ["AE", "JO", "IL"],
+           "Dubai's airport is DXB, Amman's is Queen Alia."),
+    # ---------------------------------------------------------------- Puerto Rico
+    plate("plate-pr", "PR", 1, {"bg": "#ffffff", "text": "ABC-123", "header": "PUERTO RICO", "shape": "short"},
+          "Puerto Rican plates say PUERTO RICO across the top, over three letters and three "
+          "digits.",
+          ["US", "DO", "MX"],
+          "US plates name a state instead."),
+    script("script-pr-52", "PR", 2, ["Autopista Luis A. Ferré", "PR-52"],
+           "Route numbers with PR- are Puerto Rico's; the PR-52 toll motorway links San Juan "
+           "and Ponce and is named after a former governor.",
+           ["US", "DO", "MX"],
+           "US highways are signed in English; Mexico numbers its roads with plain digits."),
+    script("script-pr-ponce", "PR", 2, ["Municipio Autónomo de Ponce"],
+           "Puerto Rico is divided into 78 'municipios', and many sign themselves as "
+           "'Municipio Autónomo'.",
+           ["DO", "MX", "CO"],
+           "Dominican towns are run by an 'Ayuntamiento'."),
+    script("script-pr-viejo", "PR", 2, ["Viejo San Juan"],
+           "Old San Juan is the walled colonial centre of Puerto Rico's capital.",
+           ["DO", "AR", "MX"],
+           "San Juan in Argentina is a city and province, never 'Viejo'."),
+    script("script-pr-baldorioty", "PR", 2, ["Expreso Baldorioty de Castro"],
+           "'Expreso' is Puerto Rico's word for an urban expressway; this one in San Juan honours "
+           "the statesman Román Baldorioty de Castro.",
+           ["DO", "MX", "CO"],
+           "Mexico City calls its ring roads 'Periférico' and 'Circuito'."),
+    # ---------------------------------------------------------------- Ecuador
+    plate("plate-ec", "EC", 1, {"bg": "#ffffff", "text": "PBC-1234", "header": "ECUADOR", "shape": "short"},
+          "Ecuadorian plates say ECUADOR across the top: three letters and four digits, the "
+          "first letter being the province (P is Pichincha, G is Guayas).",
+          ["PE", "CO", "BO"],
+          "Colombian plates are yellow; Peruvian ones say PERÚ."),
+    script("script-ec-gad", "EC", 2, ["GAD Municipal del Cantón Cuenca"],
+           "Ecuador's municipalities are cantons, and their councils sign as GAD (decentralised "
+           "autonomous government).",
+           ["PE", "CO", "BO"],
+           "Peru says 'Municipalidad', Colombia 'Alcaldía'."),
+    script("script-ec-mitad", "EC", 2, ["Mitad del Mundo"],
+           "Mitad del Mundo ('middle of the world') marks the equator just north of Quito.",
+           ["CO", "PE", "BR"],
+           "The equator also crosses Colombia and Brazil, but this monument and name are "
+           "Ecuador's."),
+    script("script-ec-pichincha", "EC", 2, ["Provincia de Pichincha"],
+           "Pichincha, the volcano above Quito, gives its name to Ecuador's capital province.",
+           ["PE", "CO", "BO"],
+           "Colombia and Bolivia are divided into departments, not provinces."),
+    script("script-ec-malecon", "EC", 2, ["Malecón 2000", "Guayaquil"],
+           "Malecón 2000 is the riverside promenade of Guayaquil, Ecuador's largest city.",
+           ["PE", "CO", "DO"],
+           "A 'malecón' alone fits many coastal cities, from Lima to Santo Domingo."),
+    # ---------------------------------------------------------------- Andorra
+    script("script-ad-principat", "AD", 1, ["Principat d'Andorra"],
+           "Catalan is Andorra's official language; 'Principat d'Andorra' greets you at its "
+           "borders.",
+           ["ES", "FR", "PT"],
+           "Catalonia in Spain writes Catalan too, under 'Generalitat de Catalunya'."),
+    script("script-ad-comu", "AD", 2, ["Comú d'Encamp"],
+           "Each Andorran parish is run by a 'comú' (Encamp, Canillo, Ordino, La Massana and so "
+           "on).",
+           ["ES", "FR", "PT"],
+           "Catalan town halls in Spain are 'Ajuntament'."),
+    script("script-ad-parroquia", "AD", 2, ["Parròquia d'Ordino"],
+           "Andorra is divided into seven parishes (parròquies) instead of municipalities or "
+           "provinces.",
+           ["ES", "FR", "CH"],
+           "Catalonia is divided into municipis and comarques, not parishes."),
+    script("script-ad-cg2", "AD", 2, ["CG-2", "Pas de la Casa"],
+           "Andorra's main roads are 'carreteres generals', numbered CG; the CG-2 climbs to Pas "
+           "de la Casa on the French border.",
+           ["ES", "FR", "CH"],
+           "Spanish main roads are N- or C-; French ones N- or D-."),
+    script("script-ad-envalira", "AD", 3, ["Port d'Envalira"],
+           "Port d'Envalira, at about 2,400 m, is the highest paved road pass in the Pyrenees, "
+           "on Andorra's way to France.",
+           ["ES", "FR", "CH"],
+           "Swiss passes are named in German, French or Italian, never with Catalan 'Port'."),
+    # ---------------------------------------------------------------- Dominican Republic
+    script("script-do-faro", "DO", 2, ["Faro a Colón"],
+           "The Faro a Colón (Columbus Lighthouse) is a vast cross-shaped monument in Santo "
+           "Domingo Este, said to hold Columbus's remains.",
+           ["PR", "ES", "CO"],
+           "Spain's Columbus monuments are called 'Monumento a Colón'."),
+    script("script-do-duarte", "DO", 2, ["Autopista Duarte"],
+           "The Autopista Duarte, named after the founding father Juan Pablo Duarte, links Santo "
+           "Domingo with Santiago.",
+           ["PR", "CO", "MX"],
+           "Puerto Rico's motorways carry PR- numbers."),
+    script("script-do-santiago", "DO", 2, ["Santiago de los Caballeros"],
+           "The Dominican Republic's second city goes by its full name, Santiago de los "
+           "Caballeros.",
+           ["CL", "PR", "MX"],
+           "Chile's capital is just Santiago."),
+    script("script-do-dn", "DO", 2, ["Ayuntamiento del Distrito Nacional"],
+           "Central Santo Domingo is the Distrito Nacional; Dominican town councils are "
+           "'Ayuntamientos'.",
+           ["ES", "PR", "MX"],
+           "Spain has Ayuntamientos too, but no Distrito Nacional."),
+    script("script-do-conde", "DO", 2, ["Calle El Conde", "Zona Colonial"],
+           "Calle El Conde is the pedestrian street of Santo Domingo's Zona Colonial, the oldest "
+           "European-built city centre in the Americas.",
+           ["PR", "CO", "MX"],
+           "Puerto Rico's old town is called Viejo San Juan."),
 ]
-
 
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
