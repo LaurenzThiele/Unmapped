@@ -2681,6 +2681,43 @@ CLUES += [
            "Puerto Rico's old town is called Viejo San Juan."),
 ]
 
+CLUES += [
+    # ================================================================ round 8: GeoGuessr metas outside Europe
+    # Camera cars, poles and plates; only metas the community agrees on.
+    car("car-ke-snorkel", "KE", 2,
+        {"body": "#f4f4f2", "snorkel": True, "land": "#b98a5e"},
+        "A black snorkel (raised air intake) rising at the front right corner of the camera car "
+        "is the famous Kenya meta; it shows in much of Kenya's Gen 3 coverage.",
+        ["UG", "TZ", "RW"],
+        "Mongolia's car can have a snorkel too, but it drives on steppe tracks with a loaded "
+        "roof rack; Uganda and Tanzania have no snorkel."),
+    car("car-ng-follow", "NG", 2,
+        {"body": "#f4f4f2", "view": "back", "follow": "#e8e8e4"},
+        "In much of Nigeria a police escort car follows the camera car; look back down the road "
+        "and it is often right there.",
+        ["GH", "SN", "UG"],
+        "Kenya sometimes has a grey SUV following too, but its own car shows a snorkel."),
+    pole("pole-jp-sleeve", "JP", 1,
+         {"material": "concrete", "section": "round", "arms": 2, "insulators": "#e9e4d6",
+          "sleeve": ["#f2c500", "#111111"], "transformer": True},
+         "Japanese utility poles are grey concrete, busy with wires and transformers, and often "
+         "wear a yellow-and-black striped guard at their foot.",
+         ["KR", "TW", "TH"],
+         "Korean poles are similar grey concrete but usually without the striped guard."),
+    pole("pole-au-stobie", "AU", 2,
+         {"material": "metal", "section": "h", "arms": 1, "insulators": "#e9e4d6"},
+         "A Stobie pole, two steel beams with concrete poured between them, is South Australia's "
+         "(Adelaide's) own pole.",
+         ["NZ", "ZA", "US"],
+         "New Zealand and South Africa use wooden or plain concrete poles."),
+    plate("plate-us-tx", "US", 1,
+          {"bg": "#ffffff", "text": "ABC-1234", "header": "TEXAS", "shape": "short"},
+          "American plates are short and wide and name their state at the top; Texas uses three "
+          "letters, a dash and four digits.",
+          ["MX", "CA", "PR"],
+          "Mexican plates name a Mexican state; Puerto Rico's say PUERTO RICO."),
+]
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"
