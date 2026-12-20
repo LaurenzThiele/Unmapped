@@ -11773,6 +11773,91 @@
     "NO"
    ],
    "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "scene-bm-roofs",
+   "type": "scene",
+   "country": "BM",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-bm-roofs.jpg",
+    "credit": "Acroterion",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg"
+   },
+   "tip": "Look for white roofs built in steps, like a staircase running down each slope: Bermuda's limestone roofs are whitewashed and stepped to catch rainwater, and almost every house has one, over pastel walls.",
+   "confuse": "Greek islands have white houses too, but with flat roofs or domes; Caribbean islands use corrugated metal or shingle roofs, never the white stepped slopes.",
+   "distractors": [
+    "GR",
+    "MT",
+    "PR"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-cw-gables",
+   "type": "scene",
+   "country": "CW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-cw-gables.jpg",
+    "credit": "Martin Falbisoner",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Facades_of_Handelskade,_Willemstad,_Cura%C3%A7ao_-_February_2020.jpg"
+   },
+   "tip": "Look for curly Dutch gables and orange tiled roofs on houses painted bright yellow, blue, green and pink in the tropical sun: Willemstad's colonial waterfront is Curaçao.",
+   "confuse": "Amsterdam's canal houses have the same gables, but in dark brick rather than bright paint; Aruba has a few Dutch-style buildings, not Willemstad's long rows.",
+   "distractors": [
+    "NL",
+    "DK",
+    "PR"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "plate-cw",
+   "type": "plate",
+   "country": "CW",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "B 26-41",
+    "header": "CURAÇAO",
+    "shape": "short"
+   },
+   "tip": "Curaçao's plates are white with CURAÇAO across the top beside the island's flag, then a letter and digits split by a dash; many show the Willemstad waterfront along the bottom.",
+   "confuse": "Dutch plates are long and yellow with an NL strip; this short white one names the island.",
+   "distractors": [
+    "NL",
+    "DO",
+    "PR"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-mp",
+   "type": "plate",
+   "country": "MP",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "ABK 512",
+    "header": "HAFA ADAI",
+    "textColor": "#1d2f7a",
+    "shape": "short"
+   },
+   "tip": "Northern Mariana Islands plates greet you with HAFA ADAI (the Chamorro hello) across the top, have dark blue characters over a latte-stone seal, and read C.N.M.I.-U.S.A. along the bottom.",
+   "confuse": "Guam's plates say GUAM U.S.A. on top and Tano Y Chamorro below, with no Hafa Adai.",
+   "distractors": [
+    "GU",
+    "AS",
+    "US"
+   ],
+   "prompt": "Whose licence plate is this?"
   }
  ],
  "retired": [

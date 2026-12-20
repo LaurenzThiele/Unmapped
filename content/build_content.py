@@ -3811,6 +3811,44 @@ CLUES += [
           "Danish plates have EU stars and a red border; Iceland's have IS."),
 ]
 
+# Americas, Caribbean & Pacific: a scenery photo or a plate where one feature names the place
+CLUES += [
+    dict(id="scene-bm-roofs", type="scene", country="BM", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-bm-roofs.jpg", "credit": "Acroterion",
+                 "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg"},
+         tip="Look for white roofs built in steps, like a staircase running down each slope: "
+             "Bermuda's limestone roofs are whitewashed and stepped to catch rainwater, and almost "
+             "every house has one, over pastel walls.",
+         confuse="Greek islands have white houses too, but with flat roofs or domes; Caribbean "
+                 "islands use corrugated metal or shingle roofs, never the white stepped slopes.",
+         distractors=["GR", "MT", "PR"]),
+    dict(id="scene-cw-gables", type="scene", country="CW", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-cw-gables.jpg", "credit": "Martin Falbisoner",
+                 "license": "CC BY-SA 4.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Facades_of_Handelskade,_Willemstad,_Cura%C3%A7ao_-_February_2020.jpg"},
+         tip="Look for curly Dutch gables and orange tiled roofs on houses painted bright yellow, "
+             "blue, green and pink in the tropical sun: Willemstad's colonial waterfront is Curaçao.",
+         confuse="Amsterdam's canal houses have the same gables, but in dark brick rather than "
+                 "bright paint; Aruba has a few Dutch-style buildings, not Willemstad's long rows.",
+         distractors=["NL", "DK", "PR"]),
+    plate("plate-cw", "CW", 1,
+          {"bg": "#ffffff", "text": "B 26-41", "header": "CURAÇAO", "shape": "short"},
+          "Curaçao's plates are white with CURAÇAO across the top beside the island's flag, then "
+          "a letter and digits split by a dash; many show the Willemstad waterfront along the "
+          "bottom.",
+          ["NL", "DO", "PR"],
+          "Dutch plates are long and yellow with an NL strip; this short white one names the island."),
+    plate("plate-mp", "MP", 2,
+          {"bg": "#ffffff", "text": "ABK 512", "header": "HAFA ADAI", "textColor": "#1d2f7a",
+           "shape": "short"},
+          "Northern Mariana Islands plates greet you with HAFA ADAI (the Chamorro hello) across "
+          "the top, have dark blue characters over a latte-stone seal, and read C.N.M.I.-U.S.A. "
+          "along the bottom.",
+          ["GU", "AS", "US"],
+          "Guam's plates say GUAM U.S.A. on top and Tano Y Chamorro below, with no Hafa Adai."),
+]
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"
