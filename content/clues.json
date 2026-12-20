@@ -10646,6 +10646,114 @@
     "MX"
    ],
    "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "car-ke-snorkel",
+   "type": "car",
+   "country": "KE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "snorkel": true,
+    "land": "#b98a5e"
+   },
+   "tip": "A black snorkel (raised air intake) rising at the front right corner of the camera car is the famous Kenya meta; it shows in much of Kenya's Gen 3 coverage.",
+   "confuse": "Mongolia's car can have a snorkel too, but it drives on steppe tracks with a loaded roof rack; Uganda and Tanzania have no snorkel.",
+   "distractors": [
+    "UG",
+    "TZ",
+    "RW"
+   ],
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-ng-follow",
+   "type": "car",
+   "country": "NG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "view": "back",
+    "follow": "#e8e8e4"
+   },
+   "tip": "In much of Nigeria a police escort car follows the camera car; look back down the road and it is often right there.",
+   "confuse": "Kenya sometimes has a grey SUV following too, but its own car shows a snorkel.",
+   "distractors": [
+    "GH",
+    "SN",
+    "UG"
+   ],
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "pole-jp-sleeve",
+   "type": "pole",
+   "country": "JP",
+   "difficulty": 1,
+   "visual": {
+    "kind": "pole",
+    "material": "concrete",
+    "section": "round",
+    "arms": 2,
+    "insulators": "#e9e4d6",
+    "sleeve": [
+     "#f2c500",
+     "#111111"
+    ],
+    "transformer": true
+   },
+   "tip": "Japanese utility poles are grey concrete, busy with wires and transformers, and often wear a yellow-and-black striped guard at their foot.",
+   "confuse": "Korean poles are similar grey concrete but usually without the striped guard.",
+   "distractors": [
+    "KR",
+    "TW",
+    "TH"
+   ],
+   "prompt": "Where do utility poles look like this?"
+  },
+  {
+   "id": "pole-au-stobie",
+   "type": "pole",
+   "country": "AU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "pole",
+    "material": "metal",
+    "section": "h",
+    "arms": 1,
+    "insulators": "#e9e4d6"
+   },
+   "tip": "A Stobie pole, two steel beams with concrete poured between them, is South Australia's (Adelaide's) own pole.",
+   "confuse": "New Zealand and South Africa use wooden or plain concrete poles.",
+   "distractors": [
+    "NZ",
+    "ZA",
+    "US"
+   ],
+   "prompt": "Where do utility poles look like this?"
+  },
+  {
+   "id": "plate-us-tx",
+   "type": "plate",
+   "country": "US",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "ABC-1234",
+    "header": "TEXAS",
+    "shape": "short"
+   },
+   "tip": "American plates are short and wide and name their state at the top; Texas uses three letters, a dash and four digits.",
+   "confuse": "Mexican plates name a Mexican state; Puerto Rico's say PUERTO RICO.",
+   "distractors": [
+    "MX",
+    "CA",
+    "PR"
+   ],
+   "prompt": "Whose licence plate is this?"
   }
  ],
  "retired": [
