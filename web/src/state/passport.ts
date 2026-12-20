@@ -1,15 +1,12 @@
 /**
- * Passport stamps: a country is stamped once every one of its clues has been answered right
- * (its latest answer in the clue book is right). A stamp, once earned, stays.
+ * Passport stamps: a country is stamped the first time it is found as the daily mystery.
+ * The stamp's rank comes from how many guesses it took (one guess is the top rank); finding
+ * the country again in fewer guesses upgrades it. A stamp, once earned, stays.
  */
 import { CONTENT, type Clue } from '../game/content';
-import type { State } from './storage';
-
-export interface Progress {
-  code: string;
-  learned: number;
-  total: number;
-}
+import { GAME } from '../game/config';
+import { candidates } from '../game/daily';
+import type { DayRecord, Stamp, State } from './storage';
 
 let byCountry: Map<string, Clue[]> | null = null;
 export function cluesOf(code: string): Clue[] {
@@ -24,30 +21,51 @@ export function cluesOf(code: string): Clue[] {
   return byCountry.get(code) ?? [];
 }
 
-export const learned = (state: State, clue: Clue): boolean => {
-  const e = state.book[clue.id];
-  return !!e && e.seen > 0 && !e.due;
-};
+/** Every country that can be a daily mystery, so every stamp there is to collect. */
+export const collectable = (): string[] => candidates();
 
-export function progress(state: State, code: string): Progress {
-  const clues = cluesOf(code);
-  return { code, learned: clues.filter((c) => learned(state, c)).length, total: clues.length };
+/** Days on which ``code`` was the mystery, oldest first. */
+export function daysOf(state: State, code: string): DayRecord[] {
+  return Object.values(state.daily)
+    .filter((d) => d.country === code && d.done)
+    .sort((a, b) => a.n - b.n);
 }
 
-export function allProgress(state: State): Progress[] {
-  return Object.keys(CONTENT.countries).map((code) => progress(state, code));
+export interface Rank {
+  /** 1 (found with the first guess) to GAME.guesses */
+  level: number;
+  name: string;
+  /** stamp ink, a CSS colour token suffix */
+  ink: string;
 }
 
-/** Award stamps for every country now fully learned; returns the newly stamped codes. */
-export function awardStamps(state: State, date: string): string[] {
-  const fresh: string[] = [];
-  for (const p of allProgress(state)) {
-    if (p.total > 0 && p.learned === p.total && !state.stamps[p.code]) {
-      state.stamps[p.code] = date;
-      fresh.push(p.code);
-    }
+/** One rank per number of guesses needed (GAME.guesses of them): index 0 is a find with the first guess. */
+export const RANKS: readonly Rank[] = [
+  { level: 1, name: 'Local', ink: 'gold' },
+  { level: 2, name: 'Insider', ink: 'red' },
+  { level: 3, name: 'Explorer', ink: 'violet' },
+  { level: 4, name: 'Traveller', ink: 'blue' },
+  { level: 5, name: 'Tourist', ink: 'green' },
+];
+
+export const rankOf = (guesses: number): Rank => RANKS[Math.min(GAME.guesses, RANKS.length, Math.max(1, guesses)) - 1];
+
+export type StampResult = { kind: 'new'; rank: Rank } | { kind: 'upgrade'; rank: Rank; from: Rank } | { kind: 'kept'; rank: Rank } | null;
+
+/** Stamp a found mystery, or upgrade its stamp when this find took fewer guesses. */
+export function stampFound(state: State, rec: DayRecord, date: string): StampResult {
+  if (!rec.found || !rec.country) return null;
+  const k = rec.guesses.length;
+  const old: Stamp | undefined = state.stamps[rec.country];
+  if (!old) {
+    state.stamps[rec.country] = { date, guesses: k };
+    return { kind: 'new', rank: rankOf(k) };
   }
-  return fresh;
+  if (k < old.guesses) {
+    state.stamps[rec.country] = { date: old.date, guesses: k };
+    return { kind: 'upgrade', rank: rankOf(k), from: rankOf(old.guesses) };
+  }
+  return { kind: 'kept', rank: rankOf(old.guesses) };
 }
 
 /** Local calendar date as YYYY-MM-DD. */

@@ -1,20 +1,23 @@
-import { GAME, MAX_DAY_SCORE } from './config';
+import { GAME } from './config';
+import { ARROWS, formatKm, octant, warmth, type Judged } from './daily';
 
 export type Palette = 'standard' | 'colourblind';
 
-const SQUARES: Record<Palette, { first: string; second: string; wrong: string }> = {
-  standard: { first: '🟩', second: '🟨', wrong: '🟥' },
-  colourblind: { first: '🟦', second: '🟨', wrong: '⬛' },
+const SQUARES: Record<Palette, { hit: string; warm: string; cold: string }> = {
+  standard: { hit: '🟩', warm: '🟨', cold: '🟥' },
+  colourblind: { hit: '🟦', warm: '🟨', cold: '⬛' },
 };
 
-/** Green for a right first guess, yellow for a right second guess, red for a miss. */
-export function square(a: { correct: boolean; guesses: readonly string[] }, palette: Palette = 'standard'): string {
+/** Green for the answer, yellow for a guess within about 2,000 km, red for one further away. */
+export function square(g: Judged, palette: Palette = 'standard'): string {
   const s = SQUARES[palette];
-  if (!a.correct) return s.wrong;
-  return a.guesses.length > 1 ? s.second : s.first;
+  if (g.hit) return s.hit;
+  return warmth(g.km) >= 0.6 ? s.warm : s.cold;
 }
 
-export function shareText(n: number, answers: { correct: boolean; guesses: readonly string[]; points: number }[], palette: Palette = 'standard'): string {
-  const total = answers.reduce((t, a) => t + a.points, 0);
-  return [`Unmapped #${n}: ${total}/${MAX_DAY_SCORE}`, answers.map((a) => square(a, palette)).join(''), GAME.share_url].join('\n');
+/** The share text: guesses, each with direction and distance, never the answer. */
+export function shareText(n: number, guesses: readonly Judged[], found: boolean, palette: Palette = 'standard'): string {
+  const head = `Unmapped #${n} 🚐 ${found ? guesses.length : 'X'}/${GAME.guesses}`;
+  const rows = guesses.map((g) => (g.hit ? square(g, palette) : `${square(g, palette)} ${ARROWS[octant(g.deg)]} ${formatKm(g.km)}`));
+  return [head, ...rows, GAME.share_url].join('\n');
 }

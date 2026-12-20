@@ -6,10 +6,6 @@ export default defineConfig({
     target: 'es2022',
     sourcemap: false,
     chunkSizeWarningLimit: 1200,
-    rollupOptions: {
-      // mystery.html: the mystery-country prototype, served next to the game for trying out
-      input: { main: 'index.html', mystery: 'mystery.html' },
-    },
   },
   test: {
     environment: 'jsdom',

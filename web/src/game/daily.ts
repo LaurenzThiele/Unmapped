@@ -1,143 +1,122 @@
+/**
+ * The daily mystery: one country a day, its clues shown one at a time. A wrong guess tells the
+ * distance and direction from the guess to the answer and reveals the next clue.
+ */
 import { GAME } from './config';
+import geoRaw from '../generated/geo.json';
 import { CONTENT, type Clue } from './content';
 import { rng, shuffle } from './rng';
 
-const SEED = 'unmapped-v2';
+export interface Geo {
+  lat: number;
+  lon: number;
+}
+export const GEO = geoRaw as Record<string, Geo>;
 
-/** A clue is never asked again within this many days. */
-const MIN_GAP = 14;
-/** A country is not asked again within this many days, when the pool allows. */
-const COUNTRY_GAP = 3;
+const SEED = 'mystery-v1';
+/** A country is not the mystery again within this many days, even across the end of a cycle. */
+const REST = 30;
 
-const SIGN_LIKE = new Set(['script', 'sign']);
+// ------------------------------------------------------------------ schedule
+
+/** Countries that can be the mystery: enough clues and a known position. */
+export function candidates(clues: readonly Clue[] = CONTENT.clues): string[] {
+  const count = new Map<string, number>();
+  for (const c of clues) count.set(c.country, (count.get(c.country) ?? 0) + 1);
+  return [...count.entries()]
+    .filter(([cc, k]) => k >= GAME.min_clues && GEO[cc])
+    .map(([cc]) => cc)
+    .sort();
+}
+
+const schedules = new WeakMap<readonly Clue[], string[]>();
 
 /**
- * The daily schedule, planned day by day from day 1.
- *
- * Each difficulty level keeps one seeded queue per clue type, so every type cycles through its
- * own clues: a clue comes back only once the rest of its level and type has been used, and never
- * within MIN_GAP days. A type with many clues (text on signs) cycles more slowly than one with
- * few (roads), which is what lets every day mix types.
- *
- * A day holds at most GAME.max_per_type clues of one type, at most GAME.max_signs that look like
- * signs, never one country twice, and rests a country for COUNTRY_GAP days when it can. Each
- * round tries types in a day-seeded order weighted by how many unused clues each type has, and the
- * search steps back to an earlier round when a later one has nothing that fits.
+ * The mystery country of day ``n``. Each cycle is a seeded shuffle of all candidates, so every
+ * country comes up once before any repeats; at the seam between cycles a country that was the
+ * mystery in the last REST days is moved further back.
  */
-interface Schedule {
-  days: Clue[][];
-  /** key `${level}:${type}` */
-  pools: Map<string, Clue[]>;
-  queues: Map<string, Clue[]>;
-  cycles: Map<string, number>;
-  lastDay: Map<string, number>;
-  lastCountry: Map<string, number>;
-}
-
-const schedules = new WeakMap<readonly Clue[], Schedule>();
-
-function schedule(clues: readonly Clue[]): Schedule {
-  let s = schedules.get(clues);
-  if (!s) {
-    const pools = new Map<string, Clue[]>();
-    for (const level of new Set(GAME.ramp)) {
-      const pool = clues.filter((c) => c.difficulty === level).sort((a, b) => a.id.localeCompare(b.id));
-      if (!pool.length) throw new Error(`no clues of difficulty ${level}`);
-      for (const c of pool) {
-        const key = `${level}:${c.type}`;
-        pools.set(key, [...(pools.get(key) ?? []), c]);
-      }
-    }
-    s = { days: [], pools, queues: new Map(), cycles: new Map(), lastDay: new Map(), lastCountry: new Map() };
-    schedules.set(clues, s);
-  }
-  return s;
-}
-
-/** The queue of one level and type, topped up with its next seeded cycle when it runs low. */
-function queue(s: Schedule, key: string): Clue[] {
-  const q = s.queues.get(key) ?? [];
-  s.queues.set(key, q);
-  const pool = s.pools.get(key)!;
-  // keep at least half a cycle (and up to 8 clues) ahead, so there is room to choose
-  if (q.length < Math.min(8, Math.ceil(pool.length / 2))) {
-    const cycle = s.cycles.get(key) ?? 0;
-    s.cycles.set(key, cycle + 1);
-    q.push(...shuffle(pool, rng(`${SEED}:${key}:${cycle}`)));
-  }
-  return q;
-}
-
-/** Whether adding ``c`` keeps the day's mix of clue types within the limits. */
-function mixes(picked: readonly Clue[], c: Clue): boolean {
-  if (picked.filter((p) => p.type === c.type).length >= GAME.max_per_type) return false;
-  if (SIGN_LIKE.has(c.type) && picked.filter((p) => SIGN_LIKE.has(p.type)).length >= GAME.max_signs) return false;
-  return true;
-}
-
-type Rule = (s: Schedule, d: number, picked: readonly Clue[], c: Clue) => boolean;
-
-const apart = (picked: readonly Clue[], c: Clue): boolean => !picked.some((p) => p.country === c.country || p.id === c.id);
-const fresh = (s: Schedule, d: number, c: Clue): boolean => d - (s.lastDay.get(c.id) ?? -Infinity) > MIN_GAP;
-const rested = (s: Schedule, d: number, c: Clue): boolean => d - (s.lastCountry.get(c.country) ?? -Infinity) > COUNTRY_GAP;
-
-/** The rules, strictest first; a day uses the first one it can be filled under. */
-const RULES: Rule[] = [
-  (s, d, p, c) => apart(p, c) && fresh(s, d, c) && mixes(p, c) && rested(s, d, c),
-  (s, d, p, c) => apart(p, c) && fresh(s, d, c) && mixes(p, c),
-  (s, d, p, c) => apart(p, c) && fresh(s, d, c),
-  (_s, _d, p, c) => apart(p, c),
-];
-
-/** Clues of a level and type not yet asked in its current cycle (at least 1). */
-function unused(s: Schedule, key: string, pool: readonly Clue[]): number {
-  const q = s.queues.get(key);
-  return Math.max(1, q ? Math.min(q.length, pool.length) : pool.length);
-}
-
-/** Types of a level in a day-seeded order, each drawn with weight = its clues not yet used this cycle. */
-function typeOrder(s: Schedule, level: number, d: number, slot: number): string[] {
-  const random = rng(`${SEED}:day:${d}:${slot}`);
-  return [...s.pools.entries()]
-    .filter(([key]) => key.startsWith(`${level}:`))
-    .map(([key, pool]) => ({ key, k: -Math.log(1 - random()) / unused(s, key, pool) }))
-    .sort((a, b) => a.k - b.k)
-    .map((t) => t.key);
-}
-
-function planDay(s: Schedule, d: number): Clue[] {
-  const orders = GAME.ramp.map((level, slot) => typeOrder(s, level, d, slot));
-  const search = (rule: Rule, i: number, picked: Clue[]): Clue[] | null => {
-    if (i === GAME.ramp.length) return picked;
-    for (const key of orders[i]) {
-      const c = queue(s, key).find((x) => rule(s, d, picked, x));
-      if (!c) continue;
-      const done = search(rule, i + 1, [...picked, c]);
-      if (done) return done;
-    }
-    return null;
-  };
-  let day: Clue[] | null = null;
-  for (const rule of RULES) if ((day = search(rule, 0, []))) break;
-  if (!day) throw new Error(`could not plan day ${d}`);
-  for (const c of day) {
-    const q = queue(s, `${c.difficulty}:${c.type}`);
-    q.splice(q.indexOf(c), 1);
-    s.lastDay.set(c.id, d);
-    s.lastCountry.set(c.country, d);
-  }
-  return day;
-}
-
-/** The clues of daily puzzle ``n`` (see Schedule for the rules). */
-export function dailyClues(n: number, clues: readonly Clue[] = CONTENT.clues): Clue[] {
-  const s = schedule(clues);
+export function mysteryOf(n: number, clues: readonly Clue[] = CONTENT.clues): string {
+  const pool = candidates(clues);
+  if (!pool.length) throw new Error('no country has enough clues for a daily mystery');
+  let days = schedules.get(clues);
+  if (!days) schedules.set(clues, (days = []));
   const day = Math.max(1, Math.floor(n));
-  while (s.days.length < day) s.days.push(planDay(s, s.days.length + 1));
-  return s.days[day - 1];
+  while (days.length < day) {
+    const cycle = Math.floor(days.length / pool.length);
+    const order = shuffle(pool, rng(`${SEED}:${cycle}`));
+    const recent = new Set(days.slice(-Math.min(REST, pool.length - 1)));
+    const fresh = order.filter((cc) => !recent.has(cc));
+    days.push(...fresh, ...order.filter((cc) => recent.has(cc)));
+  }
+  return days[day - 1];
 }
 
-/** Points for an answer: 2 on the first guess, 1 on the second, 0 for a miss. */
+/**
+ * The clues of a country in the order they are shown: hardest first, never the same type
+ * twice in a row when it can be helped, at most GAME.guesses of them. Fixed per day.
+ */
+export function revealOrder(code: string, n: number, clues: readonly Clue[] = CONTENT.clues): Clue[] {
+  const own = shuffle(
+    clues.filter((c) => c.country === code),
+    rng(`${SEED}:clues:${n}`),
+  ).sort((a, b) => b.difficulty - a.difficulty);
+  const out: Clue[] = [];
+  while (own.length) {
+    const i = own.findIndex((c) => c.type !== out[out.length - 1]?.type);
+    out.push(...own.splice(Math.max(0, i), 1));
+  }
+  return out.slice(0, GAME.guesses);
+}
+
+// ------------------------------------------------------------------ distance and direction
+
+const rad = (d: number): number => (d * Math.PI) / 180;
+
+export function distanceKm(a: Geo, b: Geo): number {
+  const dLat = rad(b.lat - a.lat);
+  const dLon = rad(b.lon - a.lon);
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(x)));
+}
+
+/** Initial great-circle bearing from a to b, degrees clockwise from north. */
+export function bearing(a: Geo, b: Geo): number {
+  const y = Math.sin(rad(b.lon - a.lon)) * Math.cos(rad(b.lat));
+  const x = Math.cos(rad(a.lat)) * Math.sin(rad(b.lat)) - Math.sin(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.cos(rad(b.lon - a.lon));
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+
+export const ARROWS = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
+export const COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+export const octant = (deg: number): number => Math.round(deg / 45) % 8;
+
+/** How close a guess is: 1 right there, 0 on the other side of the world. */
+export const warmth = (km: number): number => Math.max(0, 1 - km / 12000) ** 1.6;
+
+export interface Judged {
+  code: string;
+  hit: boolean;
+  km: number;
+  deg: number;
+}
+
+export function judge(code: string, answer: string): Judged {
+  const a = GEO[code];
+  const b = GEO[answer];
+  if (code === answer) return { code, hit: true, km: 0, deg: 0 };
+  // neighbours share a border, so a distance between their middles of under 50 km is not shown as 0
+  if (!a || !b) return { code, hit: false, km: NaN, deg: NaN };
+  return { code, hit: false, km: Math.max(50, distanceKm(a, b)), deg: bearing(a, b) };
+}
+
+export function formatKm(km: number): string {
+  if (!Number.isFinite(km)) return '?';
+  const r = km < 1000 ? Math.round(km / 10) * 10 : Math.round(km / 100) * 100;
+  return `${r.toLocaleString('en-GB')} km`;
+}
+
+/** Practice: points for an answer, 2 on the first guess, 1 on the second, 0 for a miss. */
 export function points(correct: boolean, guesses: number): number {
   if (!correct) return GAME.points.wrong;
   return guesses > 1 ? GAME.points.second : GAME.points.first;

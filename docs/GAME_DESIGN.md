@@ -1,49 +1,60 @@
-# Unmapped v2: game design
+# Unmapped: game design
 
 A free daily game that trains the clues GeoGuessr players use to tell countries apart:
-scripts, licence plates, road signs, road lines, driving side, bollards. A road trip of five
-stops a day, each one teaching something you can use in your next GeoGuessr game.
+scripts, licence plates, road signs, road lines, bollards. Each day one mystery country hides
+behind five of its roadside clues.
 
 v1 (guess an admin district from climate charts and land cover) was too hard and taught
-nothing anyone could reuse. v2 is built around three rules:
+nothing anyone could reuse. v2 (five single clues a day, two tries each) taught well but
+played like flashcards. v3 keeps v2's clues and tips and turns the day into one puzzle with
+a payoff:
 
-1. **Every round is winnable.** You type a country and pick it from a list, with two tries,
-   never pin a blank map. Every clue points to one country from its picture alone.
-2. **Every round teaches.** Right or wrong, you get a tip card that explains the clue in
-   one or two sentences and names the look-alikes.
-3. **The wrong answers are the lesson.** The tip card names the countries people actually
-   confuse (Czechia vs Slovakia, Thailand vs Cambodia, Norway vs Sweden) and how to tell them
-   apart.
+1. **One country, step by step.** The day starts with the hardest clue. Each wrong guess
+   reveals the next one, so the day gets easier the longer it runs.
+2. **Every guess gets you closer.** A wrong guess shows the distance and direction to the
+   mystery country, so even a wild first guess is useful.
+3. **Every day teaches.** Afterwards every clue of the country is explained: how to spot it
+   and what it gets confused with.
+4. **The passport collects what you found.** Each country found gets a stamp, ranked by how
+   few guesses it took.
 
-## 1. A round
+## 1. A day
 
-1. A clue card: one illustration (a plate, a sign, a road from above, a street sign in a
-   script, a bollard) with a short prompt ("Whose plate is this?").
-2. A box to type the country, suggesting matches from all 232 inhabited countries and territories on
-   the map (with aliases such as USA, UK, Holland), each with its flag.
-3. Two tries. After a wrong first guess it says so and leaves one more. "I don't know" ends
-   the round. There are no hints.
-4. After answering: correct/wrong, the tip card ("How to spot it", "Don't confuse with"),
-   a small world map with the country highlighted, and a link to the country's
-   [Plonk It](https://www.plonkit.net) guide.
+- One mystery country, the same for everyone on a given date, seeded by the date (works
+  offline, no server). Every country with at least five clues comes up once per cycle before
+  any repeats, and never twice within 30 days.
+- Five guesses. Type a country and pick it from the list (all 232 inhabited countries and
+  territories on the map, with aliases such as USA, UK, Holland, each with its flag).
+- The clues come hardest first and avoid the same type twice in a row. A miss shows:
+  the distance (great-circle, between country centres), an arrow towards the answer
+  (8 directions), a warmth bar, and the next clue. There are no text hints: the clues and
+  the distance are the whole game.
+- Earlier clues stay one tap away on the road at the top.
+- Share: `Unmapped #12 🚐 3/5`, then one row per guess with a square, an arrow and the
+  distance: 🟩 found, 🟨 within about 2,000 km, 🟥 further. Colour-blind set 🟦🟨⬛. The
+  share text never names the country.
+- Streaks count days played; stats show the guesses needed per day.
 
-## 2. A day
+## 2. The passport
 
-- Five stops on a road, with a camper van at the current one, ordered by difficulty: easy, easy, medium, medium, hard.
-- The same five clues for everyone on a given date (seeded by the date, so it works offline
-  and needs no server).
-- Score: 2 points right first time, 1 on the second try, 0 for a miss; best day 10.
-- Share: `Unmapped #12: 8/10` and a row of 🟩 (first try) 🟨 (second try) 🟥 (missed).
-- Streaks and stats are kept from v1.
+- A stamp for every country found as the daily mystery. Its ink and name show its rank:
 
-## 3. Beyond the daily
+  | Guesses | Rank |
+  |---|---|
+  | 1 | Local |
+  | 2 | Insider |
+  | 3 | Explorer |
+  | 4 | Traveller |
+  | 5 | Tourist |
 
-- **Practice:** endless rounds, optionally filtered by clue type (plates, scripts, signs,
-  roads) or continent.
-- **Passport:** the achievements page. A country is stamped once every one of its clues has
-  been answered right (latest answer right). Shows the stamps, a world map in stamp inks, the
-  countries closest to a stamp, and every country with its clues and tips. Clues you got
-  wrong come back sooner in practice (simple spaced repetition).
+- Finding the same country again in fewer guesses raises the rank; a stamp never goes down.
+- A world map coloured in rank inks, a tally per rank, and the countries still to find by
+  continent. A stamp opens the country's clues with their tips.
+
+## 3. Practice
+
+Endless single clues, two tries each, optionally filtered by clue type. Clues you got wrong
+come back sooner (simple spaced repetition). Practice does not stamp the passport.
 
 ## 4. Clue types (first release)
 

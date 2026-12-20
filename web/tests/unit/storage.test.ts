@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CURRENT_VERSION, emptyState, migrate, openStore, recordInBook, STORAGE_KEY } from '../../src/state/storage';
+import { CURRENT_VERSION, emptyState, migrate, MIGRATIONS, openStore, recordInBook, STORAGE_KEY } from '../../src/state/storage';
 import { computeStats, streaks } from '../../src/state/stats';
 
 function memory(init: Record<string, string> = {}): Storage {
@@ -44,14 +44,31 @@ describe('storage', () => {
       book: { a: { seen: 1, correct: 1, last: 'd4', due: false } },
       tutorialSeen: true,
     };
-    const s = migrate(v3);
+    const s = migrate(v3, MIGRATIONS, 4);
     expect(s.version).toBe(4);
-    const d = s.daily[4];
+    const d = s.daily[4] as unknown as { first: unknown; answers: { guesses: string[]; correct: boolean; points: number }[] };
     expect(d.first).toBeNull();
     expect(d.answers.map((x) => [x.guesses.length, x.correct, x.points])).toEqual([[1, true, 2], [2, true, 1], [1, false, 0]]);
     expect(s.stamps).toEqual({});
     expect(s.book).toEqual(v3.book);
     expect(s.tutorialSeen).toBe(true);
+  });
+  it('migrates v4 five-stop days to streak-only days and starts the stamps again', () => {
+    const v4 = {
+      version: 4,
+      settings: { theme: 'dark', sound: false, palette: 'standard' },
+      daily: { 4: { n: 4, done: true, first: null, answers: [] }, 5: { n: 5, done: false, first: null, answers: [] } },
+      practice: { played: 3, correct: 2 },
+      book: { a: { seen: 1, correct: 1, last: 'd4', due: false } },
+      stamps: { DK: '2026-12-18' },
+      tutorialSeen: true,
+    };
+    const s = migrate(v4);
+    expect(s.version).toBe(5);
+    expect(s.daily).toEqual({ 4: { n: 4, country: '', guesses: [], done: true, found: false, legacy: true } });
+    expect(s.stamps).toEqual({});
+    expect(s.book).toEqual(v4.book);
+    expect(s.practice).toEqual(v4.practice);
   });
   it('keeps corrupt saves aside and starts fresh', () => {
     const mem = memory({ [STORAGE_KEY]: '{oops' });
@@ -91,18 +108,22 @@ describe('stats', () => {
     expect(streaks([1, 2, 3, 5, 6], 6)).toEqual({ streak: 2, maxStreak: 3 });
     expect(streaks([1, 2], 5)).toEqual({ streak: 0, maxStreak: 2 });
   });
-  it('summarises finished days and accuracy by clue type', () => {
+  it('summarises found mysteries, guesses needed, and practice accuracy by clue type', () => {
     const st = emptyState();
-    const a = (clue: string, correct: boolean, second: boolean, p: number) => ({ clue, guesses: second ? ['XX', 'YY'] : ['XX'], correct, points: p });
-    st.daily[1] = { n: 1, done: true, first: null, answers: [a('script-kr', true, false, 2), a('plate-nl', true, true, 1), a('script-th', false, false, 0), a('script-jp', true, false, 2), a('sign-us-diamond', true, false, 2)] };
-    st.daily[2] = { n: 2, done: false, first: null, answers: [] };
-    for (const x of st.daily[1].answers) recordInBook(st, x, 'd1');
-    const s = computeStats(st, 2);
-    expect(s.played).toBe(1);
-    expect(s.best).toBe(7);
-    expect(s.histogram[7]).toBe(1);
-    expect(s.streak).toBe(1);
-    expect(s.byType.script).toEqual({ seen: 3, correct: 2 });
-    expect(s.byType.plate).toEqual({ seen: 1, correct: 1 });
+    st.daily[1] = { n: 1, country: '', guesses: [], done: true, found: false, legacy: true };
+    st.daily[2] = { n: 2, country: 'DK', guesses: ['SE', 'NO', 'DK'], done: true, found: true };
+    st.daily[3] = { n: 3, country: 'JP', guesses: ['CN', 'KR', 'TW', 'VN', 'TH', 'PH'], done: true, found: false };
+    st.daily[4] = { n: 4, country: 'FR', guesses: ['FR'], done: true, found: true };
+    st.daily[5] = { n: 5, country: 'DE', guesses: [], done: false, found: false };
+    recordInBook(st, { clue: 'script-kr', guesses: ['KR'], correct: true, points: 2 }, 'p1');
+    recordInBook(st, { clue: 'plate-nl', guesses: ['BE', 'LU'], correct: false, points: 0 }, 'p2');
+    const s = computeStats(st, 5);
+    expect(s.played).toBe(3);
+    expect(s.found).toBe(2);
+    expect(s.distribution).toEqual([1, 0, 1, 0, 0]);
+    expect(s.missed).toBe(1);
+    expect(s.streak).toBe(4); // the legacy day counts for the streak
+    expect(s.byType.script).toEqual({ seen: 1, correct: 1 });
+    expect(s.byType.plate).toEqual({ seen: 1, correct: 0 });
   });
 });

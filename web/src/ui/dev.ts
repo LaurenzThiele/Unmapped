@@ -1,5 +1,5 @@
 /**
- * Development tools: skip to the next daily trip without waiting for midnight.
+ * Development tools: skip to the next daily mystery without waiting for midnight.
  * Shown on every build while GAME.dev_tools is on (turn it off for launch), and in `npm run dev`.
  * `?dev=off` in the address hides them in that browser, `?dev` shows them again. The skipped
  * days live in their own localStorage key, apart from the game's saved state.
@@ -55,7 +55,7 @@ export const dayOffset = (): number => (devEnabled() ? (read()?.offset ?? 0) : 0
 export function devBar(ctx: Ctx): HTMLElement | null {
   if (!devEnabled()) return null;
   const offset = dayOffset();
-  const skip = h('button', { class: 'btn btn-ghost dev-btn', type: 'button' }, 'Skip to next trip');
+  const skip = h('button', { class: 'btn btn-ghost dev-btn', type: 'button' }, 'Skip to next mystery');
   skip.addEventListener('click', () => {
     write(offset + 1);
     ctx.navigate('#/');
