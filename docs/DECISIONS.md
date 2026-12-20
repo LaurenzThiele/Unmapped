@@ -130,3 +130,9 @@ The originals are listed under "Optional upgrades" in the README.
 - **Decision:** with typed answers, a clue must point to one country from its picture alone. Clues whose picture is shared by another country, or whose text fits another country equally well (Swahili for Kenya and Tanzania, Portuguese words for Portugal and Brazil, Malay for Malaysia and Brunei), are kept out of the game in `RETIRED` with a reason each. The content build fails if one picture stands for two countries.
 - **Alternatives:** accepting several answers per clue; keeping options for those clues only.
 - **Reason:** both alternatives make the clue teach less. Retired clues stay in the source, so they can come back with a more specific picture (for example a Commons photo for driving side). 365 clues are active across 90 countries; Botswana and Eswatini have one each, because no further clue for them could be confirmed. Of the 43 further countries with a Plonk It guide that were considered, 11 were added (4 clues each); the rest were left out until 4 clues each can be confirmed, or because every picture would be shared with a neighbour (Curaçao and Aruba, Guam and the Northern Marianas).
+
+## D26: every daily trip mixes clue types
+
+Day #5 came out as five sign pictures, because most clues are text on signs and the daily picker only kept countries apart. Now a trip holds at most two clues of one type and at most three that look like signs (script and sign clues), so every trip has at least two plates, roads or bollards. The picker still walks each difficulty level's seeded order and takes the first clue that fits, so the whole pool is still used before clues repeat. This reshuffled the days from #5 on.
+
+The dev tools ("Skip to next trip") are now on for every build while `GAME.dev_tools` is true; `?dev=off` hides them in one browser. Turn the flag off for launch.

@@ -136,12 +136,10 @@ test('settings switch to dark mode and colour-blind squares', async ({ page }) =
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'colourblind');
 });
 
-test('dev tools skip to the next trip and back, only after ?dev', async ({ page }) => {
+test('dev tools skip to the next trip and back; ?dev=off hides them', async ({ page }) => {
   await page.clock.setFixedTime(DAY_TWO);
   await page.addInitScript(seenTutorial);
   await page.goto('./');
-  await expect(page.locator('.dev-bar')).toHaveCount(0);
-  await page.goto('./?dev#/');
   await expect(page.locator('.day-no')).toHaveText('#2');
   await page.getByRole('button', { name: 'Skip to next trip' }).click();
   await expect(page.locator('.day-no')).toHaveText('#3');
@@ -152,6 +150,9 @@ test('dev tools skip to the next trip and back, only after ?dev', async ({ page 
   await expect(page.locator('.day-no')).toHaveText('#2');
   await page.goto('./?dev=off#/');
   await expect(page.locator('.dev-bar')).toHaveCount(0);
+  await expect(page.locator('.day-no')).toHaveText('#2');
+  await page.goto('./?dev#/');
+  await expect(page.locator('.dev-bar')).toHaveCount(1);
 });
 
 test('a trip saved before some of its clues were retired still shows all five stops', async ({ page }) => {
