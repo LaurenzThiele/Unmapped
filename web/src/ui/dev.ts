@@ -1,26 +1,35 @@
 /**
  * Development tools: skip to the next daily trip without waiting for midnight.
- * Shown in `npm run dev`, or on any build after opening it once with `?dev` in the address
- * (`?dev=off` hides them again). The skipped days live in their own localStorage key, apart
- * from the game's saved state.
+ * Shown on every build while GAME.dev_tools is on (turn it off for launch), and in `npm run dev`.
+ * `?dev=off` in the address hides them in that browser, `?dev` shows them again. The skipped
+ * days live in their own localStorage key, apart from the game's saved state.
  */
+import { GAME } from '../game/config';
 import { h } from '../lib/dom';
 import type { Ctx } from './context';
 
 const KEY = 'unmapped:dev';
 
-function read(): { offset: number } | null {
+interface DevState {
+  offset: number;
+  /** hidden with ?dev=off */
+  off?: boolean;
+}
+
+function read(): DevState | null {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { offset: Number(JSON.parse(raw).offset) || 0 } : null;
+    if (!raw) return null;
+    const v = JSON.parse(raw);
+    return { offset: Number(v.offset) || 0, off: v.off === true };
   } catch {
     return null;
   }
 }
 
-function write(offset: number): void {
+function write(offset: number, off = false): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ offset }));
+    localStorage.setItem(KEY, JSON.stringify(off ? { offset, off } : { offset }));
   } catch (err) {
     console.warn('unmapped: could not save dev settings', err);
   }
@@ -30,11 +39,15 @@ function write(offset: number): void {
 export function initDev(): void {
   const q = new URLSearchParams(location.search).get('dev');
   if (q === null) return;
-  if (q === 'off' || q === '0') localStorage.removeItem(KEY);
-  else if (!read()) write(0);
+  if (q === 'off' || q === '0') write(0, true);
+  else write(read()?.offset ?? 0);
 }
 
-export const devEnabled = (): boolean => import.meta.env.DEV || read() !== null;
+export function devEnabled(): boolean {
+  const s = read();
+  if (s?.off) return false;
+  return import.meta.env.DEV || GAME.dev_tools || s !== null;
+}
 
 /** Days skipped ahead of the real calendar. */
 export const dayOffset = (): number => (devEnabled() ? (read()?.offset ?? 0) : 0);

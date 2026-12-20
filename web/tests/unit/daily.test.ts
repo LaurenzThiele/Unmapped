@@ -15,6 +15,13 @@ describe('daily selection', () => {
       expect(new Set(day.map((c) => c.country)).size).toBe(GAME.rounds);
     }
   });
+  it('mixes clue types: at most two of a type, at most three that look like signs', () => {
+    for (let n = 1; n <= 730; n++) {
+      const types = dailyClues(n).map((c) => c.type);
+      for (const t of new Set(types)) expect(types.filter((x) => x === t).length, `day ${n}: ${types}`).toBeLessThanOrEqual(GAME.max_per_type);
+      expect(types.filter((t) => t === 'script' || t === 'sign').length, `day ${n}: ${types}`).toBeLessThanOrEqual(GAME.max_signs);
+    }
+  });
   it('differs from day to day and uses the whole pool before repeating', () => {
     expect(dailyClues(1).map((c) => c.id)).not.toEqual(dailyClues(2).map((c) => c.id));
     const levelOne = CONTENT.clues.filter((c) => c.difficulty === 1).length;
