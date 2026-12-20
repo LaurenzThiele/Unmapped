@@ -33,7 +33,7 @@ describe('clue content', () => {
     }
   });
   it('renders every clue (all text outlines are built)', () => {
-    for (const c of CONTENT.clues) expect(renderVisual(c.visual, c.id), c.id).toMatch(/^<svg/);
+    for (const c of CONTENT.clues) expect(renderVisual(c.visual, c.id), c.id).toMatch(/^(<svg|<figure class="clue-photo">)/);
   });
   it('keeps the answer out of the drawing’s accessible label', () => {
     for (const c of CONTENT.clues) {

@@ -2700,19 +2700,6 @@ CLUES += [
         "and it is often right there.",
         ["GH", "SN", "UG"],
         "Kenya sometimes has a grey SUV following too, but its own car shows a snorkel."),
-    pole("pole-jp-sleeve", "JP", 1,
-         {"material": "concrete", "section": "round", "arms": 2, "insulators": "#e9e4d6",
-          "sleeve": ["#f2c500", "#111111"], "transformer": True},
-         "Japanese utility poles are grey concrete, busy with wires and transformers, and often "
-         "wear a yellow-and-black striped guard at their foot.",
-         ["KR", "TW", "TH"],
-         "Korean poles are similar grey concrete but usually without the striped guard."),
-    pole("pole-au-stobie", "AU", 2,
-         {"material": "metal", "section": "h", "arms": 1, "insulators": "#e9e4d6"},
-         "A Stobie pole, two steel beams with concrete poured between them, is South Australia's "
-         "(Adelaide's) own pole.",
-         ["NZ", "ZA", "US"],
-         "New Zealand and South Africa use wooden or plain concrete poles."),
     plate("plate-us-tx", "US", 1,
           {"bg": "#ffffff", "text": "ABC-1234", "header": "TEXAS", "shape": "short"},
           "American plates are short and wide and name their state at the top; Texas uses three "
@@ -2748,13 +2735,6 @@ CLUES += [
              "other European country uses yellow posts like these.",
          confuse="Norway, Sweden and the Faroes use white or black-and-white posts.",
          distractors=["NO", "FO", "SE"]),
-    pole("pole-hu-holes", "HU", 2,
-         {"material": "concrete", "section": "holes", "arms": 1, "insulators": "#e9e4d6"},
-         "Hungary's grey concrete poles have a column of holes running up almost their whole "
-         "length, usually with no paint or plate on them.",
-         ["RO", "PL", "SK"],
-         "Romania's holed poles are painted white at the foot and often carry a yellow plate; "
-         "in Poland the holes stop well above the ground."),
     pole("pole-ro-holes", "RO", 3,
          {"material": "concrete", "section": "holes", "arms": 1, "insulators": "#e9e4d6",
           "bands": [{"top": 0.8, "height": 0.2, "color": "#f4f4ee"}],
@@ -3592,6 +3572,37 @@ def data_clues() -> list:
 
 CLUES += data_clues()
 
+CLUES += [
+    # ================================================================ Utility poles (photos)
+    dict(id="pole-jp-sleeve", type="pole", country="JP", difficulty=1,
+         visual={"kind": "photo", "src": "photos/pole-jp-sleeve.jpg", "credit": "Mti",
+                 "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Shigeru_Mizuki_Road_No,4.JPG"},
+         tip="Japanese utility poles are grey concrete, busy with wires and boxes, and many wear "
+             "yellow-and-black stripes near their foot.",
+         confuse="South Korean and Taiwanese poles are also grey concrete, but the striped band "
+                 "at the foot is the Japanese giveaway.",
+         distractors=["KR", "TW", "TH"]),
+    dict(id="pole-au-stobie", type="pole", country="AU", difficulty=2,
+         visual={"kind": "photo", "src": "photos/pole-au-stobie.jpg", "credit": "Nick-D",
+                 "license": "CC BY-SA 4.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Stobie_Pole_in_Norwood_September_2025.jpg"},
+         tip="A Stobie pole: two steel I-beams joined by concrete poured between them. They stand "
+             "all over South Australia (Adelaide) and almost nowhere else.",
+         confuse="New Zealand and the rest of Australia use wooden or plain concrete poles, with "
+                 "no steel edges.",
+         distractors=["NZ", "ZA", "US"]),
+    dict(id="pole-hu-holes", type="pole", country="HU", difficulty=2,
+         visual={"kind": "photo", "src": "photos/pole-hu-holes.jpg", "credit": "Globetrotter19",
+                 "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Villanyszerelés_a_81-es_főút_mentén,_2019_Ászár.jpg"},
+         tip="Hungary's grey concrete poles have a column of oval holes running up most of their "
+             "length, so you can see through them.",
+         confuse="Slovakia, Austria and Croatia mostly use solid concrete or wooden poles; western "
+                 "Romania has some holed poles too, but nowhere are they as common as in Hungary.",
+         distractors=["RO", "SK", "PL"]),
+]
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"
@@ -3636,6 +3647,10 @@ RETIRED = {
     "script-ch-strasse": "'-strasse' without ß also fits Liechtenstein",
     "script-ca-bienvenue": "French-English welcome signs also fit Cameroon",
 }
+RETIRED.update({
+    "pole-ro-holes": "Romania's holed concrete poles look like Hungary's; the painted foot and "
+                     "yellow plate are not a confirmed Romanian meta",
+})
 
 
 def build() -> dict:
