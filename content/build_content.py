@@ -438,12 +438,6 @@ CLUES = [
          ["GB", "FR", "DE"],
          "In Europe nearly all lines are white."),
     # ---------------------------------------------------------------- bollards
-    dict(id="bollard-pl", type="bollard", country="PL", difficulty=3,
-         visual={"kind": "bollard", "body": "#f7f7f2", "cap": None,
-                 "bands": [{"top": 0.14, "height": 0.12, "color": "#d1001f"}]},
-         tip="Polish bollards are white with a red band that wraps all the way around.",
-         confuse="Czech, Slovak and German bollards are also white, but their band is black.",
-         distractors=["CZ", "DE", "SK"]),
 ]
 
 
@@ -2178,14 +2172,6 @@ CLUES += [
          "Thai script painted on the road (หยุด, stop) with traffic keeping left: Thailand.",
          ["LA", "KH", "MY"],
          "Laos and Cambodia drive on the right; Malaysia paints Malay words."),
-    dict(id="bollard-de", type="bollard", country="DE", difficulty=2,
-         visual={"kind": "bollard", "body": "#f7f7f2", "cap": None, "shape": "slant",
-                 "bands": [{"top": 0.0, "height": 0.2, "color": "#15191b", "slant": True}],
-                 "reflectors": [{"shape": "rect", "color": "#f4f4ee", "y": 0.14}]},
-         tip="German bollards are white with a sloping top and a black band near the top that "
-             "holds a white reflector.",
-         confuse="Polish bollards have a red band instead of a black one.",
-         distractors=["PL", "NL", "DK"]),
 ]
 
 
@@ -2723,31 +2709,6 @@ CLUES += [
 
 CLUES += [
     # ================================================================ European metas: bollards and poles
-    dict(id="bollard-at", type="bollard", country="AT", difficulty=2,
-         visual={"kind": "bollard", "body": "#f7f7f2", "cap": None,
-                 "bands": [{"top": 0.0, "height": 0.24, "color": "#15191b"}],
-                 "reflectors": [{"shape": "rect", "color": "#7a1622", "y": 0.12}]},
-         tip="Austrian bollards are white with a black top section; the reflector in it is a "
-             "dark red (sometimes almost black) strip rather than a bright one.",
-         confuse="German bollards slope towards the road and carry a white reflector in their "
-                 "black band.",
-         distractors=["DE", "CH", "SI"]),
-    dict(id="bollard-dk", type="bollard", country="DK", difficulty=2,
-         visual={"kind": "bollard", "body": "#f7f7f2", "cap": None,
-                 "bands": [{"top": 0.04, "height": 0.05, "color": "#e0601a"}],
-                 "reflectors": [{"shape": "rect", "color": "#f2c500", "y": 0.22}]},
-         tip="Danish bollards are white with a yellow reflector near the top and a thin dark "
-             "orange stripe above it.",
-         confuse="Belgium has similar white posts with a yellow reflector, but without the orange "
-                 "stripe.",
-         distractors=["BE", "NL", "DE"]),
-    dict(id="bollard-is", type="bollard", country="IS", difficulty=1,
-         visual={"kind": "bollard", "body": "#f2c500", "cap": None, "bands": [],
-                 "reflectors": [{"shape": "rect", "color": "#f4f4ee", "y": 0.14}]},
-         tip="Iceland lines its rural roads with yellow bollards carrying a white reflector; no "
-             "other European country uses yellow posts like these.",
-         confuse="Norway, Sweden and the Faroes use white or black-and-white posts.",
-         distractors=["NO", "FO", "SE"]),
     pole("pole-hu-holes", "HU", 2,
          {"material": "concrete", "section": "holes", "arms": 1, "insulators": "#e9e4d6"},
          "Hungary's grey concrete poles have a column of holes running up almost their whole "
@@ -3591,6 +3552,46 @@ def data_clues() -> list:
 
 
 CLUES += data_clues()
+
+CLUES += [
+    # ================================================================ bollards: Commons photos
+    dict(id="bollard-de", type="bollard", country="DE", difficulty=2,
+         visual={"kind": "photo", "src": "photos/bollard-de.jpg", "credit": "UuMUfQ", "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Lauterbach_Rudlos_Delineator_Integrated_Snow_Pole_in.png"},
+         tip="German bollards are white with a top that slopes towards the road and a black band, "
+             "cut at the same slant, holding a narrow white reflector.",
+         confuse="Austrian posts have a flat black cap instead of a slanted band; Polish ones have "
+                 "a red band.",
+         distractors=["AT", "PL", "NL"]),
+    dict(id="bollard-at", type="bollard", country="AT", difficulty=2,
+         visual={"kind": "photo", "src": "photos/bollard-at.jpg", "credit": "Karl Gruber", "license": "CC BY-SA 4.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Leitpflock_mit_Schneestange.jpg"},
+         tip="Austrian bollards are white with a short, flat black cap on top and a thin "
+             "reflector strip on the white body below it.",
+         confuse="German bollards have a slanted top and their reflector sits inside a black band.",
+         distractors=["DE", "CH", "SI"]),
+    dict(id="bollard-pl", type="bollard", country="PL", difficulty=2,
+         visual={"kind": "photo", "src": "photos/bollard-pl.jpg", "credit": "Julo", "license": "Public domain",
+                 "source": "https://commons.wikimedia.org/wiki/File:Droga933-Oswiecim-Chrzanow90.0km.jpg"},
+         tip="Polish bollards are white with a red band near the top holding a red reflector; "
+             "many also carry the road number and kilometre painted on them.",
+         confuse="German, Czech and Slovak bollards are also white, but their band is black.",
+         distractors=["CZ", "DE", "SK"]),
+    dict(id="bollard-dk", type="bollard", country="DK", difficulty=2,
+         visual={"kind": "photo", "src": "photos/bollard-dk.jpg", "credit": "Villy Fink Isaksen", "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Kantpæl_ved_Løgten.jpg"},
+         tip="Danish bollards are white with a slanted top, a red-orange stripe across it and a "
+             "large yellow reflector below.",
+         confuse="German bollards slope too, but carry a black band with a white reflector.",
+         distractors=["DE", "NL", "SE"]),
+    dict(id="bollard-is", type="bollard", country="IS", difficulty=1,
+         visual={"kind": "photo", "src": "photos/bollard-is.jpg", "credit": "Szilas", "license": "CC BY 4.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:2014-08-01_Iceland_38.jpg"},
+         tip="Iceland lines its roads with thin yellow posts on both sides; no other European "
+             "country uses yellow bollards like these.",
+         confuse="Norway, Sweden and the Faroes use white or black posts.",
+         distractors=["NO", "FO", "SE"]),
+]
 
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
