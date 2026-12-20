@@ -66,7 +66,7 @@ come back sooner (simple spaced repetition). Practice does not stamp the passpor
 | Sign | road sign drawing | Japanese inverted-triangle stop sign; Mexican ALTO |
 | Driving side | road from above with traffic | retired for now: the same picture fits every left-driving country |
 | Road lines | road from above | mostly retired for now: several countries share each pattern |
-| Bollard | roadside post drawing | Poland's red band wrapping round a white post |
+| Bollard | Commons photo of a roadside post | Poland's red band wrapping round a white post |
 | Camera car | the edge of the Street View car seen from its own camera | a snorkel, a roof rack, tape or a follow car (the "car meta") |
 | Pole | Commons photo of a utility pole | concrete poles with holes; striped sleeves at the foot of a pole |
 | Scenery | Commons photo of a street or landscape | only where one named feature gives the country away: Bermuda's white stepped roofs, Faroese turf roofs |
