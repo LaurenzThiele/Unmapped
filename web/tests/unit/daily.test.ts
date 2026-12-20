@@ -4,6 +4,9 @@ import { CONTENT } from '../../src/game/content';
 import { bearing, candidates, distanceKm, formatKm, GEO, judge, mysteryOf, octant, points, revealOrder } from '../../src/game/daily';
 
 describe('daily mystery schedule', () => {
+  it('needs a clue for every guess', () => {
+    expect(GAME.min_clues).toBeGreaterThanOrEqual(GAME.guesses);
+  });
   const pool = candidates();
   it('only picks countries with enough clues and a known position', () => {
     expect(pool.length).toBeGreaterThan(50);

@@ -4,7 +4,7 @@ export const GAME = {
   /** guesses for the daily mystery country; each wrong one reveals the next clue */
   guesses: 5,
   /** a country needs this many clues to be a daily mystery */
-  min_clues: 4,
+  min_clues: 5,
   /** practice: guesses allowed per clue */
   tries: 2,
   /** practice: points for a right answer on the first or second guess, or none */

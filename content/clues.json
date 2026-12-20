@@ -8420,6 +8420,1463 @@
     "DK"
    ],
    "prompt": "Whose roadside bollard is this?"
+  },
+  {
+   "id": "script-ae-sharjah",
+   "type": "script",
+   "country": "AE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "الشارقة",
+     "Sharjah"
+    ]
+   },
+   "tip": "Sharjah is one of the seven emirates; signs naming an emirate (Sharjah, Ajman, Ras Al Khaimah, Fujairah) in Arabic and English mean the UAE.",
+   "confuse": "Jordan's Arabic-English signs name places like Amman, Zarqa or Irbid.",
+   "distractors": [
+    "JO",
+    "TN",
+    "IL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-al-deshmoret",
+   "type": "script",
+   "country": "AL",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Bulevardi Dëshmorët e Kombit"
+    ]
+   },
+   "tip": "'Bulevardi' with ë is Albanian; the Boulevard of the Martyrs of the Nation is Tirana's grand central avenue.",
+   "confuse": "Croatian has č and ž, not ë; Romanian writes 'Bulevardul'.",
+   "distractors": [
+    "MK",
+    "HR",
+    "RO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ar-mendoza",
+   "type": "script",
+   "country": "AR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Provincia de Mendoza"
+    ]
+   },
+   "tip": "Argentina is split into provinces; Mendoza, at the foot of the Andes, is one of them.",
+   "confuse": "Chile has regions, Uruguay departments, Peru regions.",
+   "distractors": [
+    "CL",
+    "UY",
+    "PE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-au-shire",
+   "type": "script",
+   "country": "AU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Shire of Broome"
+    ]
+   },
+   "tip": "'Shire' is a kind of local council in Australia (Shire of Broome, Sutherland Shire).",
+   "confuse": "New Zealand has district and city councils; England's shires are counties.",
+   "distractors": [
+    "NZ",
+    "GB",
+    "US"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bd-mohasorok",
+   "type": "script",
+   "country": "BD",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "ঢাকা চট্টগ্রাম মহাসড়ক",
+     "Dhaka-Chattogram Highway"
+    ]
+   },
+   "tip": "The Dhaka-Chattogram highway is Bangladesh's main road; Bengali on a road sign plus a Bangladeshi city settles it.",
+   "confuse": "West Bengal in India also writes Bengali, but its signs name Indian towns such as Kolkata.",
+   "distractors": [
+    "IN",
+    "LK",
+    "TH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-be-wvl",
+   "type": "script",
+   "country": "BE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Provincie West-Vlaanderen"
+    ]
+   },
+   "tip": "West Flanders is a Belgian province; Belgian provinces are signed in Dutch in Flanders.",
+   "confuse": "The Netherlands has provinces too, but no Flanders.",
+   "distractors": [
+    "NL",
+    "DE",
+    "FR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bg-oblast",
+   "type": "script",
+   "country": "BG",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Област Бургас"
+    ]
+   },
+   "tip": "'Област' (province) without a soft sign is Bulgarian; Burgas is on the Black Sea.",
+   "confuse": "Russian and Ukrainian write 'область'; Serbia has 'округ' districts.",
+   "distractors": [
+    "RU",
+    "RS",
+    "UA"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bo-departamental",
+   "type": "script",
+   "country": "BO",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Gobierno Autónomo Departamental",
+     "de Potosí"
+    ]
+   },
+   "tip": "Bolivia's nine departments are run by a 'Gobierno Autónomo Departamental'.",
+   "confuse": "Peru and Chile have a 'Gobierno Regional' instead.",
+   "distractors": [
+    "PE",
+    "AR",
+    "CL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "sign-br-lombada",
+   "type": "sign",
+   "country": "BR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffd200",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "LOMBADA",
+      "size": 46
+     }
+    ]
+   },
+   "tip": "'Lombada' is the Brazilian word for a speed bump; you see it on yellow signs all over Brazil.",
+   "confuse": "Mexico writes 'TOPE'; Argentina 'Lomo de burro'.",
+   "distractors": [
+    "PT",
+    "MX",
+    "AR"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "script-bt-dzongkhag",
+   "type": "script",
+   "country": "BT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Paro Dzongkhag"
+    ]
+   },
+   "tip": "Bhutan's districts are 'dzongkhags'; Paro is home to the country's airport.",
+   "confuse": "India has districts, Bangladesh upazilas.",
+   "distractors": [
+    "IN",
+    "BD",
+    "LK"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-by-voblasts",
+   "type": "script",
+   "country": "BY",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Мінская вобласць"
+    ]
+   },
+   "tip": "Belarusian adds a в before words starting with о ('вобласць', region) and uses і.",
+   "confuse": "Russian writes 'Минская область'; Ukrainian 'область'.",
+   "distractors": [
+    "RU",
+    "UA",
+    "KZ"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ca-concession",
+   "type": "script",
+   "country": "CA",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Concession Rd 6"
+    ]
+   },
+   "tip": "Rural Ontario is laid out in 'concessions': numbered Concession Roads are Canadian.",
+   "confuse": "US rural roads are usually 'County Road' plus a number.",
+   "distractors": [
+    "US",
+    "AU",
+    "GB"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ch-bern",
+   "type": "script",
+   "country": "CH",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Kanton Bern",
+     "Canton de Berne"
+    ]
+   },
+   "tip": "Switzerland is divided into cantons; Bern signs in German and French.",
+   "confuse": "Germany has 'Länder' and 'Landkreise', Austria 'Bundesländer'.",
+   "distractors": [
+    "DE",
+    "AT",
+    "FR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cl-valparaiso",
+   "type": "script",
+   "country": "CL",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Región de Valparaíso"
+    ]
+   },
+   "tip": "Chile is divided into numbered regions with names like Valparaíso, Biobío and Araucanía.",
+   "confuse": "Argentina has provinces; Uruguay departments.",
+   "distractors": [
+    "AR",
+    "PE",
+    "UY"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "sign-cn-g318",
+   "type": "sign",
+   "country": "CN",
+   "difficulty": 3,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#c8102e",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "G318",
+      "size": 60
+     }
+    ]
+   },
+   "tip": "China's national roads (国道) are numbered G plus three digits, in white on red; expressways are green.",
+   "confuse": "Taiwan's provincial highways use a plum-blossom shield.",
+   "distractors": [
+    "TW",
+    "JP",
+    "KR"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "script-co-antioquia",
+   "type": "script",
+   "country": "CO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Gobernación de Antioquia"
+    ]
+   },
+   "tip": "Antioquia, around Medellín, is one of Colombia's departments.",
+   "confuse": "Mexico has states, Peru regions, Argentina provinces.",
+   "distractors": [
+    "MX",
+    "PE",
+    "AR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-cy-pafos",
+   "type": "script",
+   "country": "CY",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Πάφος",
+     "Pafos"
+    ]
+   },
+   "tip": "Pafos (Paphos), on the west coast, is a Cypriot town; Greek with English points to Greece or Cyprus, and the name decides.",
+   "confuse": "Greek place names like Patra or Volos mean Greece.",
+   "distractors": [
+    "GR",
+    "TR",
+    "BG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-dk-pladsen",
+   "type": "script",
+   "country": "DK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Rådhuspladsen"
+    ]
+   },
+   "tip": "'-plads' or '-pladsen' (square) is Danish.",
+   "confuse": "Norwegian writes '-plass', Swedish '-plats'.",
+   "distractors": [
+    "NO",
+    "SE",
+    "NL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ee-maakond",
+   "type": "script",
+   "country": "EE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Harju maakond"
+    ]
+   },
+   "tip": "'Maakond' (county) is Estonian; Harju is the county around Tallinn.",
+   "confuse": "Finnish says 'maakunta', Latvian 'novads'.",
+   "distractors": [
+    "FI",
+    "LV",
+    "LT"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-es-madrid",
+   "type": "script",
+   "country": "ES",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Comunidad de Madrid"
+    ]
+   },
+   "tip": "Spain is divided into autonomous communities; Madrid is one of them.",
+   "confuse": "Mexico has a Mexico City, but no 'Comunidad de Madrid'.",
+   "distractors": [
+    "PT",
+    "IT",
+    "MX"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-fi-asema",
+   "type": "script",
+   "country": "FI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Rautatieasema"
+    ]
+   },
+   "tip": "'Rautatieasema' is Finnish for railway station: long words with double letters.",
+   "confuse": "Estonian says 'raudteejaam'.",
+   "distractors": [
+    "EE",
+    "SE",
+    "HU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-fo-kommuna",
+   "type": "script",
+   "country": "FO",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Tórshavnar kommuna"
+    ]
+   },
+   "tip": "Faroese councils are 'kommuna'; Tórshavn is the capital of the Faroe Islands.",
+   "confuse": "Norwegian and Danish write 'kommune'; Iceland has 'sveitarfélag'.",
+   "distractors": [
+    "IS",
+    "NO",
+    "DK"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-fr-kemper",
+   "type": "script",
+   "country": "FR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Quimper",
+     "Kemper"
+    ]
+   },
+   "tip": "French with a Breton name underneath: Brittany in western France.",
+   "confuse": "Belgium pairs French with Dutch; Switzerland with German.",
+   "distractors": [
+    "BE",
+    "CA",
+    "CH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gh-ama",
+   "type": "script",
+   "country": "GH",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Accra Metropolitan Assembly"
+    ]
+   },
+   "tip": "Ghana's local councils are Metropolitan, Municipal or District Assemblies.",
+   "confuse": "Nigeria has Local Government Areas; Kenya has counties.",
+   "distractors": [
+    "NG",
+    "KE",
+    "UG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gl-qeqqata",
+   "type": "script",
+   "country": "GL",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Qeqqata Kommunia"
+    ]
+   },
+   "tip": "Greenland's municipalities are 'Kommunia' or 'Kommuneqarfik', with names full of q.",
+   "confuse": "Faroese councils are 'kommuna', Danish ones 'kommune'.",
+   "distractors": [
+    "IS",
+    "FO",
+    "DK"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gr-thessaloniki",
+   "type": "script",
+   "country": "GR",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Θεσσαλονίκη",
+     "Thessaloniki"
+    ]
+   },
+   "tip": "Thessaloniki, Greece's second city: Greek with Latin letters underneath.",
+   "confuse": "Cyprus writes Greek too, but its towns are Lefkosia, Lemesos, Larnaka and Pafos.",
+   "distractors": [
+    "CY",
+    "BG",
+    "MK"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-hr-cestarina",
+   "type": "script",
+   "country": "HR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Naplata cestarine"
+    ]
+   },
+   "tip": "'Cestarina' (road toll) is the Croatian word; tolls on the motorways are 'naplata cestarine'.",
+   "confuse": "Serbia says 'putarina'; Slovenia uses a vignette ('vinjeta') and 'cestnina'.",
+   "distractors": [
+    "RS",
+    "SI",
+    "ME"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-is-blindhaed",
+   "type": "script",
+   "country": "IS",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Blindhæð"
+    ]
+   },
+   "tip": "'Blindhæð' (blind summit) is Icelandic; these warnings are all over Iceland's hilly roads.",
+   "confuse": "Faroese also has ð, but uses ø, which Icelandic never does; Norwegian and Danish have no ð.",
+   "distractors": [
+    "FO",
+    "NO",
+    "DK"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-id-kecamatan",
+   "type": "script",
+   "country": "ID",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Kantor Kecamatan"
+    ]
+   },
+   "tip": "A 'kecamatan' is an Indonesian district; 'kantor' means office.",
+   "confuse": "Malaysia's districts are 'daerah' and its offices 'pejabat'.",
+   "distractors": [
+    "MY",
+    "PH",
+    "TH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-in-bh",
+   "type": "plate",
+   "country": "IN",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "22 BH 1234 AA"
+   },
+   "tip": "India's Bharat series plates have BH in the middle in place of a state code, after the two-digit year.",
+   "confuse": "Bangladeshi plates are in Bengali; Sri Lankan ones start with a province code.",
+   "distractors": [
+    "BD",
+    "LK",
+    "TH"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-il-telaviv",
+   "type": "script",
+   "country": "IL",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "תל אביב-יפו",
+     "Tel Aviv-Yafo"
+    ]
+   },
+   "tip": "Hebrew letters, square and separate, and Tel Aviv-Yafo: Israel.",
+   "confuse": "Arabic letters join up; Jordan's signs have no Hebrew.",
+   "distractors": [
+    "JO",
+    "AE",
+    "TR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-jo-aqaba",
+   "type": "script",
+   "country": "JO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "العقبة",
+     "Aqaba"
+    ]
+   },
+   "tip": "Aqaba, Jordan's only port, on the Red Sea, signed in Arabic and English.",
+   "confuse": "Israel's Eilat sits next door, but its signs add Hebrew.",
+   "distractors": [
+    "AE",
+    "TN",
+    "IL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ke-county",
+   "type": "script",
+   "country": "KE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Nairobi City County"
+    ]
+   },
+   "tip": "Kenya is divided into 47 counties; county governments sign in English.",
+   "confuse": "Tanzania has regions ('mkoa'); Uganda districts.",
+   "distractors": [
+    "UG",
+    "TZ",
+    "NG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-kg-oblusu",
+   "type": "script",
+   "country": "KG",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Ысык-Көл облусу"
+    ]
+   },
+   "tip": "'Облусу' (region) is Kyrgyz; Issyk-Kul is the big lake in eastern Kyrgyzstan.",
+   "confuse": "Kazakh writes 'облысы'.",
+   "distractors": [
+    "KZ",
+    "MN",
+    "RU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-kh-phnompenh",
+   "type": "script",
+   "country": "KH",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "ភ្នំពេញ",
+     "Phnom Penh"
+    ]
+   },
+   "tip": "Khmer letters with curls on top, and the capital Phnom Penh: Cambodia.",
+   "confuse": "Thai and Lao letters are rounder, without the little curls.",
+   "distractors": [
+    "TH",
+    "LA",
+    "VN"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-kz-oblysy",
+   "type": "script",
+   "country": "KZ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Қарағанды облысы"
+    ]
+   },
+   "tip": "'Облысы' (region) with қ and ғ is Kazakh.",
+   "confuse": "Kyrgyz writes 'облусу'; Russian 'область'.",
+   "distractors": [
+    "RU",
+    "KG",
+    "MN"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-la-luangprabang",
+   "type": "script",
+   "country": "LA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "ຫຼວງພະບາງ"
+    ]
+   },
+   "tip": "Luang Prabang, the old royal town of Laos, written in round, simple Lao letters.",
+   "confuse": "Thai letters each start with a small loop.",
+   "distractors": [
+    "TH",
+    "KH",
+    "LK"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-lk-sri",
+   "type": "plate",
+   "country": "LK",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "19 ශ්‍රී 1234"
+   },
+   "tip": "Older Sri Lankan plates have the Sinhala letter ශ්‍රී (Sri) between two numbers.",
+   "confuse": "Bangladeshi plates are in Bengali, with a top line.",
+   "distractors": [
+    "IN",
+    "BD",
+    "TH"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-lt-savivaldybe",
+   "type": "script",
+   "country": "LT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Kauno miesto savivaldybė"
+    ]
+   },
+   "tip": "'Savivaldybė' (municipality) with ė is Lithuanian; Kaunas is the second city.",
+   "confuse": "Latvian councils are 'novads' or 'pilsēta'.",
+   "distractors": [
+    "LV",
+    "PL",
+    "EE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-lu-gemeng",
+   "type": "script",
+   "country": "LU",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Commune de Hesperange",
+     "Gemeng Hesper"
+    ]
+   },
+   "tip": "'Gemeng' is Luxembourgish for commune, shown under the French name.",
+   "confuse": "Belgium's bilingual signs pair French with Dutch ('Gemeente').",
+   "distractors": [
+    "FR",
+    "BE",
+    "DE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-lv-novads",
+   "type": "script",
+   "country": "LV",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Siguldas novads"
+    ]
+   },
+   "tip": "'Novads' (municipality) is Latvian.",
+   "confuse": "Lithuanian writes 'savivaldybė', Estonian 'vald'.",
+   "distractors": [
+    "LT",
+    "EE",
+    "PL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-me-dobrodosli",
+   "type": "script",
+   "country": "ME",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Dobrodošli u Crnu Goru"
+    ]
+   },
+   "tip": "'Crna Gora' is Montenegro's own name: this sign welcomes you to Montenegro.",
+   "confuse": "Croatia welcomes you to 'Hrvatska', Serbia to 'Srbija'.",
+   "distractors": [
+    "RS",
+    "HR",
+    "AL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mg-renivohitra",
+   "type": "script",
+   "country": "MG",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Antananarivo Renivohitra"
+    ]
+   },
+   "tip": "'Renivohitra' (capital) is Malagasy; Antananarivo is the capital of Madagascar.",
+   "confuse": "Swahili and Wolof look nothing like these long Malagasy words.",
+   "distractors": [
+    "SN",
+    "TZ",
+    "KE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mk-dobredojdovte",
+   "type": "script",
+   "country": "MK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Добредојдовте"
+    ]
+   },
+   "tip": "'Добредојдовте' (welcome) with ј is Macedonian.",
+   "confuse": "Serbian says 'Добродошли', Bulgarian 'Добре дошли'.",
+   "distractors": [
+    "RS",
+    "BG",
+    "RU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mn-hot",
+   "type": "script",
+   "country": "MN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Улаанбаатар хот"
+    ]
+   },
+   "tip": "'Хот' means city in Mongolian; Ulaanbaatar has its double vowel 'аа'.",
+   "confuse": "Kazakh writes 'қаласы', Kyrgyz 'шаары'.",
+   "distractors": [
+    "RU",
+    "KZ",
+    "KG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mo-praiagrande",
+   "type": "script",
+   "country": "MO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "南灣大馬路",
+     "Avenida da Praia Grande"
+    ]
+   },
+   "tip": "Traditional Chinese with a Portuguese 'Avenida' underneath: Macau.",
+   "confuse": "Hong Kong pairs Chinese with English.",
+   "distractors": [
+    "HK",
+    "TW",
+    "PT"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mt-belt",
+   "type": "script",
+   "country": "MT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Belt Valletta"
+    ]
+   },
+   "tip": "'Belt' means city in Maltese; Valletta is Malta's capital.",
+   "confuse": "Italian would say 'Città'.",
+   "distractors": [
+    "IT",
+    "GR",
+    "HR"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-my-dbkl",
+   "type": "script",
+   "country": "MY",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Dewan Bandaraya Kuala Lumpur"
+    ]
+   },
+   "tip": "'Dewan Bandaraya' (city hall) is Malay; Kuala Lumpur is Malaysia's capital.",
+   "confuse": "Indonesia's city governments are 'Pemerintah Kota'.",
+   "distractors": [
+    "ID",
+    "SG",
+    "PH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-na-windhoek",
+   "type": "script",
+   "country": "NA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "City of Windhoek"
+    ]
+   },
+   "tip": "Windhoek, with its German-looking name, is the capital of Namibia.",
+   "confuse": "Botswana's capital is Gaborone; South Africa's city councils are 'Metropolitan Municipality'.",
+   "distractors": [
+    "BW",
+    "ZA",
+    "KE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ng-lagos",
+   "type": "script",
+   "country": "NG",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Lagos",
+     "Centre of Excellence"
+    ]
+   },
+   "tip": "'Centre of Excellence' is Lagos State's slogan, written on its plates and signs.",
+   "confuse": "Ghana's capital is Accra; Senegal signs in French.",
+   "distractors": [
+    "GH",
+    "KE",
+    "SN"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-nl-gemeente",
+   "type": "script",
+   "country": "NL",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Gemeente Amsterdam"
+    ]
+   },
+   "tip": "'Gemeente' (municipality) is Dutch; Amsterdam is the Dutch capital.",
+   "confuse": "Flemish towns in Belgium are 'gemeente' too, but not Amsterdam.",
+   "distractors": [
+    "BE",
+    "DE",
+    "DK"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-no-bomstasjon",
+   "type": "script",
+   "country": "NO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Bomstasjon"
+    ]
+   },
+   "tip": "'Bomstasjon' (toll station) is Norwegian; Norway's roads are full of them.",
+   "confuse": "Swedish says 'Betalstation'.",
+   "distractors": [
+    "SE",
+    "DK",
+    "FI"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-nz-otautahi",
+   "type": "script",
+   "country": "NZ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Ōtautahi",
+     "Christchurch"
+    ]
+   },
+   "tip": "New Zealand cities have Māori names, with macrons, on bilingual signs: Ōtautahi is Christchurch.",
+   "confuse": "Australia's town signs are in English only.",
+   "distractors": [
+    "AU",
+    "GB",
+    "IE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-pe-regional",
+   "type": "script",
+   "country": "PE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Gobierno Regional Cusco"
+    ]
+   },
+   "tip": "Peru's regions each have a 'Gobierno Regional'; Cusco is one of them.",
+   "confuse": "Bolivia has departmental governments; Colombia a 'Gobernación'.",
+   "distractors": [
+    "CL",
+    "CO",
+    "BO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ph-lungsod",
+   "type": "script",
+   "country": "PH",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Lungsod ng Maynila"
+    ]
+   },
+   "tip": "'Lungsod ng' (city of) is Filipino; Maynila is Manila.",
+   "confuse": "Indonesian says 'Kota', Malay 'Bandar'.",
+   "distractors": [
+    "ID",
+    "MY",
+    "MX"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-pt-old",
+   "type": "plate",
+   "country": "PT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "12-AB-34",
+    "left": {
+     "color": "#0b3d91",
+     "label": "P",
+     "eu": true
+    },
+    "right": {
+     "color": "#f2c500",
+     "label": "06"
+    }
+   },
+   "tip": "Portuguese plates from 2005 to 2020 read two digits, two letters, two digits, with the year in a yellow strip on the right.",
+   "confuse": "French and Italian plates have a blue right-hand strip.",
+   "distractors": [
+    "ES",
+    "FR",
+    "IT"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-ro-primaria",
+   "type": "script",
+   "country": "RO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Primăria Municipiului Brașov"
+    ]
+   },
+   "tip": "'Primăria' (town hall) with ă and ș is Romanian; Brașov is in Transylvania.",
+   "confuse": "Hungarian town halls are 'Polgármesteri Hivatal'.",
+   "distractors": [
+    "HU",
+    "IT",
+    "AL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-rs-autoput",
+   "type": "script",
+   "country": "RS",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Аутопут",
+     "Београд – Ниш"
+    ]
+   },
+   "tip": "'Аутопут' (motorway) is Serbian; Macedonian writes 'автопат'.",
+   "confuse": "Bulgarian says 'автомагистрала'.",
+   "distractors": [
+    "MK",
+    "BG",
+    "RU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-rw",
+   "type": "plate",
+   "country": "RW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "RAD 123 A"
+   },
+   "tip": "Rwandan registrations start with R (RAA, RAB, RAD and so on).",
+   "confuse": "Ugandan plates start with U, Kenyan ones with K, Tanzanian with T.",
+   "distractors": [
+    "UG",
+    "KE",
+    "TZ"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-se-lan",
+   "type": "script",
+   "country": "SE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Västra Götalands län"
+    ]
+   },
+   "tip": "'Län' (county) is Swedish.",
+   "confuse": "Norway has 'fylke'; Finland's regions are 'maakunta'.",
+   "distractors": [
+    "NO",
+    "DK",
+    "FI"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sg-erp",
+   "type": "script",
+   "country": "SG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "ERP",
+     "Electronic Road Pricing"
+    ]
+   },
+   "tip": "ERP gantries charge drivers on Singapore's busy roads.",
+   "confuse": "Malaysia's tolls are 'Tol' plazas.",
+   "distractors": [
+    "MY",
+    "HK",
+    "ID"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-si-avtocesta",
+   "type": "script",
+   "country": "SI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Avtocesta A1"
+    ]
+   },
+   "tip": "'Avtocesta' (motorway) with a v is Slovenian.",
+   "confuse": "Croatian writes 'autocesta', Serbian 'autoput', Slovak 'diaľnica'.",
+   "distractors": [
+    "HR",
+    "RS",
+    "SK"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sk-dialnica",
+   "type": "script",
+   "country": "SK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Diaľnica D1"
+    ]
+   },
+   "tip": "'Diaľnica' (motorway) with ľ is Slovak.",
+   "confuse": "Czech writes 'dálnice', Polish 'autostrada'.",
+   "distractors": [
+    "CZ",
+    "SI",
+    "PL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sn-thies",
+   "type": "script",
+   "country": "SN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Région de Thiès"
+    ]
+   },
+   "tip": "Thiès is one of Senegal's regions, east of Dakar.",
+   "confuse": "Ghana's regions are signed in English; Tunisia adds Arabic.",
+   "distractors": [
+    "GH",
+    "NG",
+    "TN"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-tn-sfax",
+   "type": "script",
+   "country": "TN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "ولاية صفاقس",
+     "Gouvernorat de Sfax"
+    ]
+   },
+   "tip": "Arabic with French: 'Gouvernorat' (ولاية) is Tunisia's province; Sfax is its second city.",
+   "confuse": "Jordan's governorates are signed in English, not French.",
+   "distractors": [
+    "JO",
+    "AE",
+    "IL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "road-tw-scooter",
+   "type": "road",
+   "country": "TW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "right",
+    "centre": "yellow-double",
+    "edge": "white-solid",
+    "text": "機車待轉"
+   },
+   "tip": "'機車待轉' marks a box where scooters wait to turn left in two steps: Taiwan.",
+   "confuse": "Japan drives on the left; Korea paints Hangul.",
+   "distractors": [
+    "JP",
+    "KR",
+    "CN"
+   ],
+   "prompt": "Which country has road lines like these?"
+  },
+  {
+   "id": "script-tz-jiji",
+   "type": "script",
+   "country": "TZ",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Jiji la Dodoma"
+    ]
+   },
+   "tip": "'Jiji' (city) is Swahili; Dodoma is Tanzania's capital.",
+   "confuse": "Kenya's cities sign in English, as county governments.",
+   "distractors": [
+    "KE",
+    "UG",
+    "RW"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ua-oblast",
+   "type": "script",
+   "country": "UA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Львівська область"
+    ]
+   },
+   "tip": "Ukrainian: 'Львівська' with і (Russian writes 'Львовская').",
+   "confuse": "Belarusian writes 'вобласць'.",
+   "distractors": [
+    "RU",
+    "BY",
+    "BG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ug-kcca",
+   "type": "script",
+   "country": "UG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Kampala Capital City Authority"
+    ]
+   },
+   "tip": "KCCA runs Uganda's capital, Kampala.",
+   "confuse": "Nairobi is run by a county government.",
+   "distractors": [
+    "KE",
+    "TZ",
+    "RW"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-uy-interbalnearia",
+   "type": "script",
+   "country": "UY",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Ruta Interbalnearia"
+    ]
+   },
+   "tip": "The Interbalnearia runs along the coast east of Montevideo, through Uruguay's beach towns.",
+   "confuse": "Argentina's routes are 'Ruta Nacional' or 'Ruta Provincial'.",
+   "distractors": [
+    "AR",
+    "CL",
+    "PE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-za-ethekwini",
+   "type": "script",
+   "country": "ZA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "eThekwini Municipality"
+    ]
+   },
+   "tip": "eThekwini is the Zulu name for Durban's metro: Zulu names with a lowercase prefix (eThekwini, KwaZulu) are South African.",
+   "confuse": "Namibia and Botswana don't use Zulu names.",
+   "distractors": [
+    "NA",
+    "BW",
+    "KE"
+   ],
+   "prompt": "Which country's street sign is this?"
   }
  ],
  "retired": [
