@@ -131,6 +131,11 @@
    "continent": "Europe",
    "plonkit": "estonia"
   },
+  "EG": {
+   "name": "Egypt",
+   "continent": "Africa",
+   "plonkit": "egypt"
+  },
   "ES": {
    "name": "Spain",
    "continent": "Europe",
@@ -160,6 +165,11 @@
    "name": "Ghana",
    "continent": "Africa",
    "plonkit": "ghana"
+  },
+  "GI": {
+   "name": "Gibraltar",
+   "continent": "Europe",
+   "plonkit": "gibraltar"
   },
   "GL": {
    "name": "Greenland",
@@ -201,10 +211,20 @@
    "continent": "Asia",
    "plonkit": "israel-west-bank"
   },
+  "IM": {
+   "name": "Isle of Man",
+   "continent": "Europe",
+   "plonkit": "isle-of-man"
+  },
   "IN": {
    "name": "India",
    "continent": "Asia",
    "plonkit": "india"
+  },
+  "IQ": {
+   "name": "Iraq",
+   "continent": "Asia",
+   "plonkit": "iraq"
   },
   "IS": {
    "name": "Iceland",
@@ -215,6 +235,11 @@
    "name": "Italy",
    "continent": "Europe",
    "plonkit": "italy"
+  },
+  "JE": {
+   "name": "Jersey",
+   "continent": "Europe",
+   "plonkit": "jersey"
   },
   "JO": {
    "name": "Jordan",
@@ -256,10 +281,25 @@
    "continent": "Asia",
    "plonkit": "laos"
   },
+  "LB": {
+   "name": "Lebanon",
+   "continent": "Asia",
+   "plonkit": "lebanon"
+  },
+  "LI": {
+   "name": "Liechtenstein",
+   "continent": "Europe",
+   "plonkit": "liechtenstein"
+  },
   "LK": {
    "name": "Sri Lanka",
    "continent": "Asia",
    "plonkit": "sri-lanka"
+  },
+  "LS": {
+   "name": "Lesotho",
+   "continent": "Africa",
+   "plonkit": "lesotho"
   },
   "LT": {
    "name": "Lithuania",
@@ -276,6 +316,11 @@
    "continent": "Europe",
    "plonkit": "latvia"
   },
+  "MC": {
+   "name": "Monaco",
+   "continent": "Europe",
+   "plonkit": "monaco"
+  },
   "ME": {
    "name": "Montenegro",
    "continent": "Europe",
@@ -290,6 +335,11 @@
    "name": "North Macedonia",
    "continent": "Europe",
    "plonkit": "north-macedonia"
+  },
+  "ML": {
+   "name": "Mali",
+   "continent": "Africa",
+   "plonkit": "mali"
   },
   "MN": {
    "name": "Mongolia",
@@ -346,6 +396,11 @@
    "continent": "Oceania",
    "plonkit": "new-zealand"
   },
+  "OM": {
+   "name": "Oman",
+   "continent": "Asia",
+   "plonkit": "oman"
+  },
   "PE": {
    "name": "Peru",
    "continent": "South America",
@@ -380,6 +435,11 @@
    "name": "Qatar",
    "continent": "Asia",
    "plonkit": "qatar"
+  },
+  "RE": {
+   "name": "Réunion",
+   "continent": "Africa",
+   "plonkit": "reunion"
   },
   "RO": {
    "name": "Romania",
@@ -416,15 +476,30 @@
    "continent": "Europe",
    "plonkit": "slovenia"
   },
+  "SJ": {
+   "name": "Svalbard",
+   "continent": "Europe",
+   "plonkit": "svalbard"
+  },
   "SK": {
    "name": "Slovakia",
    "continent": "Europe",
    "plonkit": "slovakia"
   },
+  "SM": {
+   "name": "San Marino",
+   "continent": "Europe",
+   "plonkit": "san-marino"
+  },
   "SN": {
    "name": "Senegal",
    "continent": "Africa",
    "plonkit": "senegal"
+  },
+  "ST": {
+   "name": "São Tomé and Príncipe",
+   "continent": "Africa",
+   "plonkit": "sao-tome-and-principe"
   },
   "SZ": {
    "name": "Eswatini",
@@ -10644,6 +10719,1718 @@
     "PR",
     "CO",
     "MX"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-gi",
+   "type": "plate",
+   "country": "GI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "G 1234 A",
+    "left": {
+     "color": "#0b3d91",
+     "label": "GBZ"
+    }
+   },
+   "tip": "Gibraltar plates start with G, then four digits and a letter, with GBZ in the blue band on the left.",
+   "confuse": "UK plates read like AB12 CDE; Spanish ones are four digits and three letters.",
+   "distractors": [
+    "GB",
+    "ES",
+    "MT"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-gi-europa",
+   "type": "script",
+   "country": "GI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Europa Point"
+    ]
+   },
+   "tip": "Europa Point is the southern tip of Gibraltar, looking across the strait to Africa.",
+   "confuse": "Spain's southern tip is Tarifa (Punta de Tarifa).",
+   "distractors": [
+    "ES",
+    "GB",
+    "MT"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gi-catalan",
+   "type": "script",
+   "country": "GI",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Catalan Bay"
+    ]
+   },
+   "tip": "Catalan Bay is a fishing village on the east side of the Rock of Gibraltar; an English name with 'Catalan' in it.",
+   "confuse": "In Spain it would be 'Bahía' or 'Cala', never 'Bay'.",
+   "distractors": [
+    "ES",
+    "MT",
+    "GB"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gi-devils",
+   "type": "script",
+   "country": "GI",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Devil's Tower Road"
+    ]
+   },
+   "tip": "Devil's Tower Road runs along the north face of the Rock, by the border with Spain.",
+   "confuse": "Gibraltar's English signs sit on roads where traffic keeps right, unlike the UK.",
+   "distractors": [
+    "GB",
+    "MT",
+    "IE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-gi-casemates",
+   "type": "script",
+   "country": "GI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Grand Casemates Square"
+    ]
+   },
+   "tip": "Grand Casemates Square, inside the old British barracks, is the main square of Gibraltar town.",
+   "confuse": "Valletta's main squares are named in Maltese and English, like Pjazza San Ġorġ.",
+   "distractors": [
+    "MT",
+    "GB",
+    "CY"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-im",
+   "type": "plate",
+   "country": "IM",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "CMN 123",
+    "left": {
+     "color": "#c8102e",
+     "label": "GBM"
+    }
+   },
+   "tip": "Manx registrations contain MN (for Mann); the side band is often the red Manx flag with GBM, the island's vehicle code.",
+   "confuse": "UK plates follow AB12 CDE; Jersey's start with J.",
+   "distractors": [
+    "GB",
+    "IE",
+    "JE"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-im-doolish",
+   "type": "script",
+   "country": "IM",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Douglas",
+     "Doolish"
+    ]
+   },
+   "tip": "Manx Gaelic names under English ones: Doolish is Douglas, the island's capital.",
+   "confuse": "Irish signs would read Dúglas, with an accent; Manx spelling follows English sounds.",
+   "distractors": [
+    "IE",
+    "GB",
+    "JE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-im-rhumsaa",
+   "type": "script",
+   "country": "IM",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Ramsey",
+     "Rhumsaa"
+    ]
+   },
+   "tip": "Rhumsaa is the Manx name of Ramsey, the island's northern town; Manx spells with doubled vowels like aa and ee.",
+   "confuse": "Scottish Gaelic and Irish do not double vowels; they use accents.",
+   "distractors": [
+    "GB",
+    "IE",
+    "FO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-im-peel",
+   "type": "script",
+   "country": "IM",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Peel",
+     "Purt ny h-Inshey"
+    ]
+   },
+   "tip": "Purt ny h-Inshey, 'port of the island', is the Manx name of Peel on the west coast.",
+   "confuse": "Irish spelling would use accents like á and í; Manx has none.",
+   "distractors": [
+    "IE",
+    "GB",
+    "JE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-im-castletown",
+   "type": "script",
+   "country": "IM",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Castletown",
+     "Balley Chashtal"
+    ]
+   },
+   "tip": "Balley Chashtal is Castletown, the old Manx capital; 'balley' is the Manx word for town, where Irish writes 'baile'.",
+   "confuse": "Irish names begin Baile, not Balley.",
+   "distractors": [
+    "IE",
+    "GB",
+    "JE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-je",
+   "type": "plate",
+   "country": "JE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "J 12345"
+   },
+   "tip": "Jersey plates are a J followed by digits only.",
+   "confuse": "Guernsey's plates are digits alone; UK plates follow AB12 CDE.",
+   "distractors": [
+    "GB",
+    "IM",
+    "GI"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-je-helier",
+   "type": "script",
+   "country": "JE",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "St Helier"
+    ]
+   },
+   "tip": "St Helier is Jersey's capital and its largest parish.",
+   "confuse": "Guernsey's capital is St Peter Port.",
+   "distractors": [
+    "GB",
+    "FR",
+    "IM"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-je-brelade",
+   "type": "script",
+   "country": "JE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "St Brelade's Bay"
+    ]
+   },
+   "tip": "St Brelade is a Jersey parish on the island's south-west corner, with its long bay.",
+   "confuse": "French places would be written Saint-Brélade, with a hyphen.",
+   "distractors": [
+    "GB",
+    "FR",
+    "IM"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-je-grouville",
+   "type": "script",
+   "country": "JE",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Parish of Grouville"
+    ]
+   },
+   "tip": "Grouville is one of Jersey's twelve parishes, on the island's east coast.",
+   "confuse": "Guernsey's parishes include Castel, Vale and Torteval, but not Grouville.",
+   "distractors": [
+    "FR",
+    "GB",
+    "IM"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-je-orgueil",
+   "type": "script",
+   "country": "JE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Mont Orgueil"
+    ]
+   },
+   "tip": "Mont Orgueil is the castle above Gorey harbour on Jersey's east coast.",
+   "confuse": "Guernsey's harbour castle is Castle Cornet.",
+   "distractors": [
+    "FR",
+    "GB",
+    "IM"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-li",
+   "type": "plate",
+   "country": "LI",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#111418",
+    "text": "FL 12345",
+    "textColor": "#ffffff"
+   },
+   "tip": "Liechtenstein plates are black with white letters and start with FL.",
+   "confuse": "Swiss plates are white with black letters and a canton code like ZH.",
+   "distractors": [
+    "CH",
+    "AT",
+    "DE"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-li-vaduz",
+   "type": "script",
+   "country": "LI",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Vaduz"
+    ]
+   },
+   "tip": "Vaduz is the capital of Liechtenstein, on the Rhine across from Switzerland.",
+   "confuse": "Switzerland's capital is Bern; Austria's Vorarlberg towns are Feldkirch and Bregenz.",
+   "distractors": [
+    "CH",
+    "AT",
+    "LU"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-li-schaan",
+   "type": "script",
+   "country": "LI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Schaan"
+    ]
+   },
+   "tip": "Schaan, just north of Vaduz, is Liechtenstein's largest town.",
+   "confuse": "Across the Rhine, Swiss towns are Buchs and Sargans.",
+   "distractors": [
+    "CH",
+    "AT",
+    "DE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-li-triesenberg",
+   "type": "script",
+   "country": "LI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Triesenberg"
+    ]
+   },
+   "tip": "Triesenberg is the Liechtenstein village on the hillside above Vaduz and Triesen.",
+   "confuse": "Austrian mountain villages nearby are in the Montafon or Walgau.",
+   "distractors": [
+    "CH",
+    "AT",
+    "DE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-li-balzers",
+   "type": "script",
+   "country": "LI",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Balzers"
+    ]
+   },
+   "tip": "Balzers, under Gutenberg Castle, is Liechtenstein's southernmost village.",
+   "confuse": "Switzerland's town over the border to the south is Maienfeld.",
+   "distractors": [
+    "CH",
+    "AT",
+    "DE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-mc",
+   "type": "plate",
+   "country": "MC",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "A123",
+    "textColor": "#1c3f94"
+   },
+   "tip": "Monaco plates are short and white, with blue characters and the princely coat of arms.",
+   "confuse": "French plates have black letters and blue strips at both ends; Belgian letters are red.",
+   "distractors": [
+    "FR",
+    "IT",
+    "BE"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-mc-montecarlo",
+   "type": "script",
+   "country": "MC",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Monte-Carlo"
+    ]
+   },
+   "tip": "Monte-Carlo is the district of Monaco around the casino.",
+   "confuse": "Nice and Menton next door are French.",
+   "distractors": [
+    "FR",
+    "IT",
+    "SM"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mc-monacoville",
+   "type": "script",
+   "country": "MC",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Monaco-Ville"
+    ]
+   },
+   "tip": "Monaco-Ville is the old town on the Rock of Monaco, around the Prince's Palace.",
+   "confuse": "France's border towns next door are Beausoleil and Cap-d'Ail.",
+   "distractors": [
+    "FR",
+    "IT",
+    "SM"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mc-larvotto",
+   "type": "script",
+   "country": "MC",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Plage du Larvotto"
+    ]
+   },
+   "tip": "Larvotto is Monaco's public beach, at the eastern end of Monte-Carlo.",
+   "confuse": "The French beaches next door belong to Roquebrune-Cap-Martin.",
+   "distractors": [
+    "FR",
+    "IT",
+    "BE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-mc-grace",
+   "type": "script",
+   "country": "MC",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Avenue Princesse Grace"
+    ]
+   },
+   "tip": "Monaco's seafront avenue is named after Princess Grace, the American-born wife of Prince Rainier III.",
+   "confuse": "The French Riviera's seafronts next door have names like Promenade des Anglais.",
+   "distractors": [
+    "FR",
+    "IT",
+    "US"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sm-rsm",
+   "type": "script",
+   "country": "SM",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Repubblica di San Marino"
+    ]
+   },
+   "tip": "Italian words naming San Marino: the small republic entirely inside Italy.",
+   "confuse": "Italian signs say Repubblica Italiana, or just the town name.",
+   "distractors": [
+    "IT",
+    "MC",
+    "CH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sm-borgo",
+   "type": "script",
+   "country": "SM",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Borgo Maggiore"
+    ]
+   },
+   "tip": "Borgo Maggiore is the market town of San Marino at the foot of Monte Titano.",
+   "confuse": "Not an Italian comune; Italian towns near the border are Rimini and Novafeltria.",
+   "distractors": [
+    "IT",
+    "MC",
+    "CH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sm-domagnano",
+   "type": "script",
+   "country": "SM",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Domagnano"
+    ]
+   },
+   "tip": "Domagnano is one of San Marino's nine castelli (municipalities).",
+   "confuse": "Not an Italian comune; the Italian towns around the border are in Rimini province.",
+   "distractors": [
+    "IT",
+    "MC",
+    "CH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sm-faetano",
+   "type": "script",
+   "country": "SM",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Castello di Faetano"
+    ]
+   },
+   "tip": "San Marino's nine municipalities are called castelli; Faetano is one of them.",
+   "confuse": "Italian municipalities are called 'comune'.",
+   "distractors": [
+    "IT",
+    "MC",
+    "CH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sm-montegiardino",
+   "type": "script",
+   "country": "SM",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Montegiardino"
+    ]
+   },
+   "tip": "Montegiardino is San Marino's smallest castello, in the south of the republic.",
+   "confuse": "Not an Italian comune: Montegiardino is a San Marino castello.",
+   "distractors": [
+    "IT",
+    "MC",
+    "CH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "sign-sj-bear",
+   "type": "sign",
+   "country": "SJ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "fg": "#15191b",
+    "rows": [
+     {
+      "text": "Gjelder hele",
+      "size": 40
+     },
+     {
+      "text": "Svalbard",
+      "size": 46
+     }
+    ]
+   },
+   "tip": "This plate sits under the triangle with a polar bear outside Longyearbyen: the bear warning applies to all of Svalbard.",
+   "confuse": "Mainland Norway's triangles show moose and reindeer, not polar bears.",
+   "distractors": [
+    "NO",
+    "IS",
+    "GL"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "script-sj-longyearbyen",
+   "type": "script",
+   "country": "SJ",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Longyearbyen"
+    ]
+   },
+   "tip": "Longyearbyen, named after an American mine owner, is Svalbard's main town.",
+   "confuse": "Greenland's towns have Greenlandic names like Nuuk and Sisimiut.",
+   "distractors": [
+    "NO",
+    "GL",
+    "IS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sj-nyalesund",
+   "type": "script",
+   "country": "SJ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Ny-Ålesund"
+    ]
+   },
+   "tip": "Ny-Ålesund is Svalbard's research settlement, one of the northernmost in the world.",
+   "confuse": "Mainland Norway has Ålesund; 'Ny-' (new) is the Svalbard mining town.",
+   "distractors": [
+    "NO",
+    "GL",
+    "IS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sj-barentsburg",
+   "type": "script",
+   "country": "SJ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Баренцбург"
+    ]
+   },
+   "tip": "Barentsburg, written in Russian, is the Russian mining settlement on Svalbard.",
+   "confuse": "There is no Barentsburg in Russia itself; the Barents Sea coast towns are Murmansk and Teriberka.",
+   "distractors": [
+    "RU",
+    "NO",
+    "UA"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sj-adventdalen",
+   "type": "script",
+   "country": "SJ",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Adventdalen"
+    ]
+   },
+   "tip": "Adventdalen is the wide valley just east of Longyearbyen, on Svalbard.",
+   "confuse": "Mainland Norwegian valleys end in -dalen too, but Advent is Svalbard's.",
+   "distractors": [
+    "NO",
+    "IS",
+    "GL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bw-gaborone",
+   "type": "script",
+   "country": "BW",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Gaborone City Council"
+    ]
+   },
+   "tip": "Gaborone is the capital of Botswana.",
+   "confuse": "South Africa's cities are 'Metropolitan Municipality'; Namibia's capital is Windhoek.",
+   "distractors": [
+    "ZA",
+    "NA",
+    "SZ"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bw-molepolole",
+   "type": "script",
+   "country": "BW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Molepolole"
+    ]
+   },
+   "tip": "Molepolole is a large Setswana village north-west of Gaborone.",
+   "confuse": "Setswana is also spoken in South Africa's North West, but Molepolole is in Botswana.",
+   "distractors": [
+    "ZA",
+    "NA",
+    "LS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bw-mahalapye",
+   "type": "script",
+   "country": "BW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Mahalapye"
+    ]
+   },
+   "tip": "Mahalapye is on Botswana's A1 road between Gaborone and Francistown.",
+   "confuse": "Not a South African town; the A1 is Botswana's main north-south road.",
+   "distractors": [
+    "ZA",
+    "NA",
+    "SZ"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-bw-francistown",
+   "type": "script",
+   "country": "BW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Francistown"
+    ]
+   },
+   "tip": "Francistown, Botswana's second city, sits near the border with Zimbabwe.",
+   "confuse": "Not in South Africa; Francistown is in north-east Botswana.",
+   "distractors": [
+    "ZA",
+    "NA",
+    "KE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sz-mbabane",
+   "type": "script",
+   "country": "SZ",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Mbabane"
+    ]
+   },
+   "tip": "Mbabane is the capital of Eswatini.",
+   "confuse": "Lesotho's capital is Maseru; Botswana's is Gaborone.",
+   "distractors": [
+    "ZA",
+    "BW",
+    "LS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sz-manzini",
+   "type": "script",
+   "country": "SZ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Manzini"
+    ]
+   },
+   "tip": "Manzini is Eswatini's largest town, in the middle of the country.",
+   "confuse": "Not a South African town; Manzini is between Mbabane and Siteki.",
+   "distractors": [
+    "ZA",
+    "BW",
+    "LS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sz-siteki",
+   "type": "script",
+   "country": "SZ",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Siteki"
+    ]
+   },
+   "tip": "Siteki is a town on the Lubombo plateau in eastern Eswatini.",
+   "confuse": "Not South African; across the mountains to the east is Mozambique.",
+   "distractors": [
+    "ZA",
+    "BW",
+    "LS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-sz-matsapha",
+   "type": "script",
+   "country": "SZ",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Matsapha"
+    ]
+   },
+   "tip": "Matsapha is Eswatini's industrial town between Mbabane and Manzini.",
+   "confuse": "Not South African; Matsapha lies between Mbabane and Manzini.",
+   "distractors": [
+    "ZA",
+    "BW",
+    "LS"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ls-maseru",
+   "type": "script",
+   "country": "LS",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Maseru"
+    ]
+   },
+   "tip": "Maseru is the capital of Lesotho, on the border river with South Africa.",
+   "confuse": "Eswatini's capital is Mbabane; Botswana's is Gaborone.",
+   "distractors": [
+    "ZA",
+    "SZ",
+    "BW"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ls-mohales",
+   "type": "script",
+   "country": "LS",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Mohale's Hoek"
+    ]
+   },
+   "tip": "Mohale's Hoek is a district town in southern Lesotho.",
+   "confuse": "'Hoek' sounds Afrikaans, but Mohale was a Basotho chief: the town is in Lesotho.",
+   "distractors": [
+    "ZA",
+    "SZ",
+    "NA"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ls-qachas",
+   "type": "script",
+   "country": "LS",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Qacha's Nek"
+    ]
+   },
+   "tip": "Qacha's Nek is a district town on Lesotho's south-eastern border.",
+   "confuse": "Not South African; the border post leads to the Eastern Cape.",
+   "distractors": [
+    "ZA",
+    "SZ",
+    "BW"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ls-teyateyaneng",
+   "type": "script",
+   "country": "LS",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Teyateyaneng"
+    ]
+   },
+   "tip": "Teyateyaneng, north of Maseru, is the capital of Lesotho's Berea district.",
+   "confuse": "Sesotho is also spoken in South Africa's Free State, but this town is in Lesotho.",
+   "distractors": [
+    "ZA",
+    "SZ",
+    "BW"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ls-moshoeshoe",
+   "type": "script",
+   "country": "LS",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Moshoeshoe I",
+     "International Airport"
+    ]
+   },
+   "tip": "Lesotho spells its founding king Moshoeshoe, with 'oe'; its airport near Maseru is named after him.",
+   "confuse": "South African Sesotho spells the name Moshweshwe, with 'w'.",
+   "distractors": [
+    "ZA",
+    "SZ",
+    "BW"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ml-bamako",
+   "type": "script",
+   "country": "ML",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "District de Bamako"
+    ]
+   },
+   "tip": "Bamako is the capital of Mali, on the Niger river.",
+   "confuse": "Senegal's capital is Dakar.",
+   "distractors": [
+    "SN",
+    "GH",
+    "NG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ml-segou",
+   "type": "script",
+   "country": "ML",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Ségou"
+    ]
+   },
+   "tip": "Ségou is a Malian city on the Niger downstream from Bamako.",
+   "confuse": "Senegal's inland towns are names like Thiès and Kaolack.",
+   "distractors": [
+    "SN",
+    "TN",
+    "GH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ml-sikasso",
+   "type": "script",
+   "country": "ML",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Sikasso"
+    ]
+   },
+   "tip": "Sikasso is the main town of southern Mali, near Burkina Faso and Côte d'Ivoire.",
+   "confuse": "Not in Senegal; Sikasso is in Mali's far south.",
+   "distractors": [
+    "SN",
+    "GH",
+    "NG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ml-koulikoro",
+   "type": "script",
+   "country": "ML",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Koulikoro"
+    ]
+   },
+   "tip": "Koulikoro is a Malian town on the Niger, just downstream from Bamako.",
+   "confuse": "Not in Senegal; Koulikoro gives its name to a Malian region.",
+   "distractors": [
+    "SN",
+    "GH",
+    "NG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-ml-mopti",
+   "type": "script",
+   "country": "ML",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Mopti"
+    ]
+   },
+   "tip": "Mopti is Mali's river port where the Bani meets the Niger.",
+   "confuse": "Not in Senegal; Mopti is in central Mali.",
+   "distractors": [
+    "SN",
+    "GH",
+    "NG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-st-stp",
+   "type": "script",
+   "country": "ST",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "República Democrática",
+     "de São Tomé e Príncipe"
+    ]
+   },
+   "tip": "Portuguese words naming São Tomé and Príncipe, the island state in the Gulf of Guinea.",
+   "confuse": "Portugal and Brazil sign as República Portuguesa and Brasil.",
+   "distractors": [
+    "PT",
+    "BR",
+    "GH"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-st-mezochi",
+   "type": "script",
+   "country": "ST",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Distrito de Mé-Zóchi"
+    ]
+   },
+   "tip": "Mé-Zóchi is a district of São Tomé island, inland from the capital.",
+   "confuse": "Portugal's divisions are concelhos and freguesias; Brazil's are municípios.",
+   "distractors": [
+    "PT",
+    "BR",
+    "MG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-st-lobata",
+   "type": "script",
+   "country": "ST",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Distrito de Lobata"
+    ]
+   },
+   "tip": "Lobata is a district on the north coast of São Tomé island.",
+   "confuse": "Portugal's divisions are concelhos and freguesias; Brazil's are municípios.",
+   "distractors": [
+    "PT",
+    "BR",
+    "MG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-st-lemba",
+   "type": "script",
+   "country": "ST",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Distrito de Lembá"
+    ]
+   },
+   "tip": "Lembá is the district on São Tomé island's rainy west coast.",
+   "confuse": "Portugal's divisions are concelhos and freguesias; Brazil's are municípios.",
+   "distractors": [
+    "PT",
+    "BR",
+    "MG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-st-caogrande",
+   "type": "script",
+   "country": "ST",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Pico Cão Grande"
+    ]
+   },
+   "tip": "Pico Cão Grande, a needle of volcanic rock, rises from the forest in southern São Tomé.",
+   "confuse": "Cão Grande (big dog) is São Tomé's own peak; no Portuguese or Brazilian one has the name.",
+   "distractors": [
+    "PT",
+    "BR",
+    "MG"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-re",
+   "type": "plate",
+   "country": "RE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "AB-123-CD",
+    "left": {
+     "color": "#0b3d91",
+     "label": "F",
+     "eu": true
+    },
+    "right": {
+     "color": "#0b3d91",
+     "label": "974"
+    }
+   },
+   "tip": "A French plate with 974 in the right-hand strip: the department number of Réunion.",
+   "confuse": "Mainland French departments are two digits (75, 13); overseas ones have three, 97x.",
+   "distractors": [
+    "FR",
+    "MG",
+    "BE"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-re-cilaos",
+   "type": "script",
+   "country": "RE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Cilaos"
+    ]
+   },
+   "tip": "Cilaos is the mountain village in one of Réunion's three volcanic cirques.",
+   "confuse": "Not a French mainland commune; Cilaos is at the end of Réunion's road of 400 bends.",
+   "distractors": [
+    "FR",
+    "MG",
+    "BE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-re-salazie",
+   "type": "script",
+   "country": "RE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Salazie"
+    ]
+   },
+   "tip": "Salazie is Réunion's green, rainy cirque on the east side of the island.",
+   "confuse": "Not a French mainland commune; Salazie is in Réunion's interior.",
+   "distractors": [
+    "FR",
+    "MG",
+    "BE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-re-tamarins",
+   "type": "script",
+   "country": "RE",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Route des Tamarins"
+    ]
+   },
+   "tip": "The Route des Tamarins is Réunion's expressway along the hills of the west coast.",
+   "confuse": "Mainland France numbers its expressways (A or N); this named road is Réunion's.",
+   "distractors": [
+    "FR",
+    "MG",
+    "BE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-re-tampon",
+   "type": "script",
+   "country": "RE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "Le Tampon"
+    ]
+   },
+   "tip": "Le Tampon is a town in Réunion's southern highlands, above Saint-Pierre.",
+   "confuse": "Not a commune of mainland France; Le Tampon is on the road to the volcano.",
+   "distractors": [
+    "FR",
+    "MG",
+    "BE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "plate-eg",
+   "type": "plate",
+   "country": "EG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "ب ص ١٢٣",
+    "top": {
+     "color": "#6aa9de",
+     "label": "EGYPT  مصر"
+    }
+   },
+   "tip": "Egyptian plates have a coloured band at the top (light blue for private cars) reading EGYPT and مصر, over Arabic letters and digits.",
+   "confuse": "Jordan's plates are digits only; UAE plates name the emirate.",
+   "distractors": [
+    "JO",
+    "AE",
+    "TN"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "script-eg-cairo",
+   "type": "script",
+   "country": "EG",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "القاهرة",
+     "Cairo"
+    ]
+   },
+   "tip": "Al-Qahira, Cairo, the capital of Egypt.",
+   "confuse": "Amman is Jordan's capital, Tunis Tunisia's.",
+   "distractors": [
+    "JO",
+    "AE",
+    "TN"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-eg-alex",
+   "type": "script",
+   "country": "EG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "الإسكندرية",
+     "Alexandria"
+    ]
+   },
+   "tip": "Al-Iskandariyya, Alexandria, Egypt's city on the Mediterranean.",
+   "confuse": "Not in Tunisia: Alexandria is on Egypt's coast west of the Nile delta.",
+   "distractors": [
+    "JO",
+    "TN",
+    "AE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-eg-aswan",
+   "type": "script",
+   "country": "EG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "أسوان",
+     "Aswan"
+    ]
+   },
+   "tip": "Aswan, on the Nile in the far south of Egypt, by the High Dam.",
+   "confuse": "Not in Jordan or Tunisia: Aswan is upstream on Egypt's Nile.",
+   "distractors": [
+    "JO",
+    "TN",
+    "AE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-eg-luxor",
+   "type": "script",
+   "country": "EG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "الأقصر",
+     "Luxor"
+    ]
+   },
+   "tip": "Al-Uqsur, Luxor, the Nile city of ancient Thebes in Upper Egypt.",
+   "confuse": "Not in Jordan or Tunisia: Luxor is on Egypt's Nile.",
+   "distractors": [
+    "JO",
+    "TN",
+    "AE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-iq-hewler",
+   "type": "script",
+   "country": "IQ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "هەولێر",
+     "Erbil"
+    ]
+   },
+   "tip": "Kurdish (Sorani) in Arabic letters, with ێ and ە that Arabic lacks: Hewlêr, the Kurdish name of Erbil, capital of Iraq's Kurdistan Region.",
+   "confuse": "Turkey writes Kurdish in Latin letters, and Iran's signs are in Persian.",
+   "distractors": [
+    "TR",
+    "JO",
+    "AE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-iq-slemani",
+   "type": "script",
+   "country": "IQ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "سلێمانی",
+     "Sulaymaniyah"
+    ]
+   },
+   "tip": "Slêmanî, Sulaymaniyah: a city in Iraqi Kurdistan, written with the Kurdish letter ێ.",
+   "confuse": "Arabic would write السليمانية; the ێ is Kurdish.",
+   "distractors": [
+    "TR",
+    "JO",
+    "AE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-iq-duhok",
+   "type": "script",
+   "country": "IQ",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "دهۆک",
+     "Duhok"
+    ]
+   },
+   "tip": "Duhok, in the north of Iraqi Kurdistan; ۆ (a 'w' with a hat) is a Kurdish letter.",
+   "confuse": "Arabic writes Dahuk as دهوك, without the hat.",
+   "distractors": [
+    "TR",
+    "JO",
+    "AE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-iq-krg",
+   "type": "script",
+   "country": "IQ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "هەرێمی کوردستان",
+     "Kurdistan Region"
+    ]
+   },
+   "tip": "'Herêmî Kurdistan', the Kurdistan Region: the self-governing north of Iraq.",
+   "confuse": "Turkey's Kurdish areas have no regional government or Kurdish-script signs.",
+   "distractors": [
+    "TR",
+    "JO",
+    "AE"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-iq-baghdad",
+   "type": "script",
+   "country": "IQ",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "بغداد",
+     "Baghdad"
+    ]
+   },
+   "tip": "Baghdad, the capital of Iraq, on Arabic and English signs.",
+   "confuse": "Jordan's capital is Amman; Qatar's is Doha.",
+   "distractors": [
+    "JO",
+    "AE",
+    "QA"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-lb-beyrouth",
+   "type": "script",
+   "country": "LB",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "بيروت",
+     "Beyrouth"
+    ]
+   },
+   "tip": "Beirut written the French way, Beyrouth, under Arabic: Lebanese signs often pair Arabic with French.",
+   "confuse": "Jordan pairs Arabic with English; Tunisia's capital is Tunis.",
+   "distractors": [
+    "JO",
+    "TN",
+    "IL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-lb-jounieh",
+   "type": "script",
+   "country": "LB",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "جونيه",
+     "Jounieh"
+    ]
+   },
+   "tip": "Jounieh is the Lebanese coastal city on the bay north of Beirut.",
+   "confuse": "Not Jordanian or Israeli: Jounieh is on Lebanon's coast.",
+   "distractors": [
+    "JO",
+    "TN",
+    "IL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-lb-zahle",
+   "type": "script",
+   "country": "LB",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "زحلة",
+     "Zahlé"
+    ]
+   },
+   "tip": "Zahlé, with a French accent on the e, is the main town of Lebanon's Bekaa valley.",
+   "confuse": "Not in Tunisia: Zahlé is in eastern Lebanon.",
+   "distractors": [
+    "JO",
+    "TN",
+    "IL"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-lb-jbeil",
+   "type": "script",
+   "country": "LB",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "جبيل",
+     "Jbeil"
+    ]
+   },
+   "tip": "Jbeil is the Arabic name of Byblos, the ancient port north of Beirut.",
+   "confuse": "Israel's ancient ports are Jaffa and Caesarea.",
+   "distractors": [
+    "JO",
+    "IL",
+    "TN"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-lb-baabda",
+   "type": "script",
+   "country": "LB",
+   "difficulty": 3,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "بعبدا",
+     "Baabda"
+    ]
+   },
+   "tip": "Baabda, in the hills above Beirut, is home to Lebanon's presidential palace.",
+   "confuse": "Not Jordanian: Baabda is a Lebanese district town.",
+   "distractors": [
+    "JO",
+    "IL",
+    "TN"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-om-muscat",
+   "type": "script",
+   "country": "OM",
+   "difficulty": 1,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "مسقط",
+     "Muscat"
+    ]
+   },
+   "tip": "Muscat is the capital of Oman.",
+   "confuse": "Doha is Qatar's capital, Abu Dhabi the UAE's.",
+   "distractors": [
+    "AE",
+    "QA",
+    "JO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-om-nizwa",
+   "type": "script",
+   "country": "OM",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "نزوى",
+     "Nizwa"
+    ]
+   },
+   "tip": "Nizwa, with its round fort, is the old capital of Oman's interior.",
+   "confuse": "Not in the UAE: Nizwa is in Oman's mountains, south-west of Muscat.",
+   "distractors": [
+    "AE",
+    "QA",
+    "JO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-om-salalah",
+   "type": "script",
+   "country": "OM",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "صلالة",
+     "Salalah"
+    ]
+   },
+   "tip": "Salalah is the city of Oman's far south, in Dhofar.",
+   "confuse": "Not in the UAE or Qatar: Salalah is near Yemen.",
+   "distractors": [
+    "AE",
+    "QA",
+    "JO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-om-sohar",
+   "type": "script",
+   "country": "OM",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "صحار",
+     "Sohar"
+    ]
+   },
+   "tip": "Sohar is Oman's port city on the Batinah coast north-west of Muscat.",
+   "confuse": "Not in the UAE: Sohar is south of the border, on Oman's coast.",
+   "distractors": [
+    "AE",
+    "QA",
+    "JO"
+   ],
+   "prompt": "Which country's street sign is this?"
+  },
+  {
+   "id": "script-om-qaboos",
+   "type": "script",
+   "country": "OM",
+   "difficulty": 2,
+   "visual": {
+    "kind": "script",
+    "lines": [
+     "شارع السلطان قابوس",
+     "Sultan Qaboos Street"
+    ]
+   },
+   "tip": "Sultan Qaboos Street is Muscat's main road, named after the sultan who ruled Oman from 1970 to 2020.",
+   "confuse": "UAE roads honour Sheikh Zayed; Qatar's honour its emirs.",
+   "distractors": [
+    "AE",
+    "QA",
+    "JO"
    ],
    "prompt": "Which country's street sign is this?"
   }
