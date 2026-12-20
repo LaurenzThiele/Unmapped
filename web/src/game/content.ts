@@ -1,6 +1,6 @@
 import raw from '../../../content/clues.json';
 
-export type ClueType = 'script' | 'plate' | 'sign' | 'drive' | 'road' | 'bollard' | 'car' | 'pole' | 'domain' | 'phone' | 'currency';
+export type ClueType = 'script' | 'plate' | 'sign' | 'drive' | 'road' | 'bollard' | 'car' | 'pole' | 'domain' | 'phone' | 'currency' | 'scene';
 
 export interface PlateStrip {
   color: string;
@@ -184,6 +184,7 @@ export const CLUE_TYPE_LABEL: Record<ClueType, string> = {
   domain: 'Web domains',
   phone: 'Phone numbers',
   currency: 'Currencies',
+  scene: 'Scenery',
 };
 
 /** Any clue by id, including retired ones (old saved answers may point at them). */

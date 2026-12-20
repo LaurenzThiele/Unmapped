@@ -69,6 +69,7 @@ PROMPTS = {
     "domain": "Which country's web address is on this shop sign?",
     "phone": "Which country's phone number is on this billboard?",
     "currency": "Which country's prices are these?",
+    "scene": "Which country has scenery like this?",
 }
 
 

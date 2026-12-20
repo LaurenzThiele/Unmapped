@@ -1463,6 +1463,17 @@ html {
   font: 800 22px var(--display);
   color: var(--ink);
 }
+.badge-list {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.badge-go {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  font: 800 18px var(--display);
+  color: var(--ink);
+  text-decoration: none;
+  padding: 4px 6px;
+}
 .rank-chip.is-empty {
   border-style: dashed;
   opacity: 0.6;
@@ -1818,6 +1829,16 @@ html {
   height: 100%;
   width: calc(max(0.04, var(--w)) * 100%);
   background: var(--heat);
+}
+.g-row.is-skip {
+  display: block;
+  padding: 8px 12px;
+  background: transparent;
+  border-style: dashed;
+  color: var(--muted);
+}
+.g-row.is-skip .g-name {
+  font-weight: 500;
 }
 .g-row.is-hit {
   border: 2px solid var(--good);

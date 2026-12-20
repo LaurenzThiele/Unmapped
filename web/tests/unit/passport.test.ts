@@ -37,3 +37,19 @@ describe('passport', () => {
     expect(isoDay(new Date(2026, 0, 5))).toBe('2026-01-05');
   });
 });
+
+describe('practice badges', () => {
+  it('count a clue as learned when its latest answer was right, and award a badge per type', async () => {
+    const { practiceProgress, BADGES } = await import('../../src/state/passport');
+    const { CONTENT } = await import('../../src/game/content');
+    const st = emptyState();
+    expect(practiceProgress(st).every((r) => r.learned === 0 && r.badge === null)).toBe(true);
+    const plates = CONTENT.clues.filter((c) => c.type === 'plate');
+    st.book[plates[0].id] = { seen: 1, correct: 1, last: 'p1', due: false };
+    st.book[plates[1].id] = { seen: 2, correct: 1, last: 'p2', due: true };
+    const row = practiceProgress(st).find((r) => r.type === 'plate')!;
+    expect(row).toMatchObject({ learned: 1, total: plates.length, badge: BADGES[0] });
+    for (const c of plates) st.book[c.id] = { seen: 1, correct: 1, last: 'p3', due: false };
+    expect(practiceProgress(st).find((r) => r.type === 'plate')!.badge!.name).toBe('Master');
+  });
+});

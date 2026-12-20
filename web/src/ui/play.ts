@@ -6,7 +6,7 @@
 import { GAME } from '../game/config';
 import { CLUE_TYPE_LABEL, country, type Clue } from '../game/content';
 import { exactPlace, placeName, suggest, type Place } from '../game/countries';
-import { COMPASS, formatKm, judge, mysteryOf, octant, revealOrder, warmth, type Judged } from '../game/daily';
+import { COMPASS, SKIP, formatKm, judge, mysteryOf, octant, revealOrder, warmth, type Judged } from '../game/daily';
 import { formatCountdown, formatDate, msUntilLocalMidnight, puzzleDate } from '../game/dates';
 import { shareText } from '../game/share';
 import { clear, h } from '../lib/dom';
@@ -51,6 +51,7 @@ async function share(text: string): Promise<void> {
 
 /** A row of the guess log: flag, name, distance, a compass arrow and a heat bar. */
 function guessRow(g: Judged): HTMLElement {
+  if (g.code === SKIP) return h('li', { class: 'g-row is-skip' }, h('span', { class: 'g-name' }, 'Skipped to the next clue'));
   const w = Number.isFinite(g.km) ? warmth(g.km) : 0;
   const dir = COMPASS[octant(g.deg)] ?? '';
   return h(
@@ -73,7 +74,7 @@ function guessMap(guesses: readonly Judged[], answer: string, reveal: boolean): 
     .then((wd) => {
       const svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('viewBox', `0 10 ${wd.w} ${wd.h - 10}`);
-      const byCode = new Map(guesses.map((g) => [g.code, g]));
+      const byCode = new Map(guesses.filter((g) => g.code !== SKIP).map((g) => [g.code, g]));
       for (const [code, c] of Object.entries(wd.countries)) {
         const p = document.createElementNS(NS, 'path');
         p.setAttribute('d', c.d);
@@ -191,14 +192,14 @@ export function renderPlay(root: HTMLElement, ctx: Ctx): () => void {
   const list = h('ul', { id: `${id}-list`, class: 'sugg', role: 'listbox', 'aria-label': 'Countries', hidden: true });
   const status = h('p', { class: 'guess-status', role: 'status' });
   const left = h('p', { class: 'tries' });
-  const giveUp = h('button', { class: 'btn-link skip', type: 'button' }, 'Give up');
+  const nextClue = h('button', { class: 'btn-link skip', type: 'button' }, 'Show next clue');
   const form = h(
     'form',
     { class: 'guess', autocomplete: 'off' },
     h('label', { class: 'sr-only', for: id }, 'Your guess: a country'),
     h('div', { class: 'guess-box' }, input, list),
     status,
-    h('div', { class: 'guess-foot' }, left, giveUp),
+    h('div', { class: 'guess-foot' }, left, nextClue),
   );
 
   root.append(
@@ -230,7 +231,7 @@ export function renderPlay(root: HTMLElement, ctx: Ctx): () => void {
 
   const drawLeft = (): void => {
     const l = GAME.guesses - rec.guesses.length;
-    left.textContent = rec.guesses.length ? `${l} guess${l === 1 ? '' : 'es'} left` : `${GAME.guesses} guesses. Each miss shows how far off you are and opens the next clue, while there are clues left.`;
+    left.textContent = `${l} guess${l === 1 ? '' : 'es'} left`;
   };
 
   const drawLog = (): void => {
@@ -251,7 +252,7 @@ export function renderPlay(root: HTMLElement, ctx: Ctx): () => void {
   };
 
   const guess = (code: string): void => {
-    if (rec.guesses.includes(code)) {
+    if (code !== SKIP && rec.guesses.includes(code)) {
       status.textContent = 'You already tried that one.';
       return;
     }
@@ -260,7 +261,7 @@ export function renderPlay(root: HTMLElement, ctx: Ctx): () => void {
     ctx.store.save();
     if (code === answer) return finish(true);
     if (rec.guesses.length >= GAME.guesses) return finish(false);
-    play('bad');
+    if (code !== SKIP) play('bad');
     drawLog();
     drawLeft();
     showClue(Math.min(rec.guesses.length, clues.length - 1));
@@ -316,20 +317,17 @@ export function renderPlay(root: HTMLElement, ctx: Ctx): () => void {
     const pick = active >= 0 && !list.hidden ? items[active] : exactPlace(input.value);
     close();
     if (!pick) {
+      // Enter on an empty box passes to the next clue, like the button
       if (input.value.trim()) status.textContent = 'Pick a country from the list.';
+      else guess(SKIP);
       return;
     }
     input.value = '';
     guess(pick.code);
   });
-  let armed = false;
-  giveUp.addEventListener('click', () => {
-    if (!armed) {
-      armed = true;
-      giveUp.textContent = 'Sure? Tap again';
-      return;
-    }
-    finish(false);
+  nextClue.addEventListener('click', () => {
+    guess(SKIP);
+    input.focus();
   });
 
   drawLog();

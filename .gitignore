@@ -25,3 +25,6 @@ web/coverage/
 .env
 # fonts downloaded to outline clue text (see web/scripts/outline-text.mjs)
 web/.font-cache/
+
+# agent working copies
+/.claude/worktrees/

@@ -1,6 +1,7 @@
 /** The day's mystery as a road trip: one stop per clue, a camper van at the current one, the flag of each wrong guess. */
 import { GAME } from '../game/config';
 import { placeName } from '../game/countries';
+import { SKIP } from '../game/daily';
 import { h } from '../lib/dom';
 import { flagImg } from './flag';
 
@@ -32,9 +33,9 @@ export function road(o: {
   const stops = Array.from({ length: GAME.guesses }, (_, i) => {
     const g = o.guesses[i];
     const hit = g === o.answer;
-    const label = g ? `Clue ${i + 1}: you said ${placeName(g)}${hit ? ', right' : ''}` : `Clue ${i + 1}${i === now ? ', you are here' : ''}`;
+    const label = g === SKIP ? `Clue ${i + 1}: skipped` : g ? `Clue ${i + 1}: you said ${placeName(g)}${hit ? ', right' : ''}` : `Clue ${i + 1}${i === now ? ', you are here' : ''}`;
     const cls = g ? `stop done ${hit ? 's-good' : 's-bad'}` : `stop${i === now ? ' now' : ''}`;
-    const inner = g ? flagImg(g, 'stop-flag') : h('span', {}, i < o.clues ? String(i + 1) : '?');
+    const inner = g === SKIP ? h('span', {}, '–') : g ? flagImg(g, 'stop-flag') : h('span', {}, i < o.clues ? String(i + 1) : '?');
     const open = o.onPick && i < o.clues && (g || i === now || o.done) ? o.onPick : null;
     const body = open ? h('button', { class: 'stop-btn', type: 'button', 'aria-label': `Show clue ${i + 1}` }, inner) : inner;
     if (open) body.addEventListener('click', () => open(i));

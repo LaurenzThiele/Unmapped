@@ -73,3 +73,42 @@ export function isoDay(d: Date): string {
   const p = (n: number): string => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
+
+/** Practice badges, one per clue type: the share of that type's clues you have learned. */
+export interface Badge {
+  name: string;
+  ink: Rank['ink'];
+  /** share of the type's clues learned to earn it */
+  min: number;
+}
+export const BADGES: readonly Badge[] = [
+  { name: 'Novice', ink: 'green', min: 0 },
+  { name: 'Spotter', ink: 'blue', min: 0.25 },
+  { name: 'Expert', ink: 'violet', min: 0.6 },
+  { name: 'Master', ink: 'gold', min: 1 },
+];
+
+/** A clue counts as learned once your latest answer to it was right. */
+export const learned = (state: State, id: string): boolean => {
+  const e = state.book[id];
+  return !!e && e.correct > 0 && !e.due;
+};
+
+export interface TypeProgress {
+  type: Clue['type'];
+  learned: number;
+  total: number;
+  /** null until the first clue of the type is learned */
+  badge: Badge | null;
+}
+
+export function practiceProgress(state: State): TypeProgress[] {
+  const byType = new Map<Clue['type'], Clue[]>();
+  for (const c of CONTENT.clues) byType.set(c.type, [...(byType.get(c.type) ?? []), c]);
+  return [...byType].map(([type, clues]) => {
+    const n = clues.filter((c) => learned(state, c.id)).length;
+    const share = n / clues.length;
+    const badge = n ? [...BADGES].reverse().find((b) => share >= b.min) ?? null : null;
+    return { type, learned: n, total: clues.length, badge };
+  });
+}

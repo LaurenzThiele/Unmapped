@@ -1,5 +1,5 @@
 import { GAME } from './config';
-import { ARROWS, formatKm, octant, warmth, type Judged } from './daily';
+import { ARROWS, SKIP, formatKm, octant, warmth, type Judged } from './daily';
 
 export type Palette = 'standard' | 'colourblind';
 
@@ -18,6 +18,6 @@ export function square(g: Judged, palette: Palette = 'standard'): string {
 /** The share text: guesses, each with direction and distance, never the answer. */
 export function shareText(n: number, guesses: readonly Judged[], found: boolean, palette: Palette = 'standard'): string {
   const head = `Unmapped #${n} 🚐 ${found ? guesses.length : 'X'}/${GAME.guesses}`;
-  const rows = guesses.map((g) => (g.hit ? square(g, palette) : `${square(g, palette)} ${ARROWS[octant(g.deg)]} ${formatKm(g.km)}`));
+  const rows = guesses.map((g) => (g.code === SKIP ? '⬜ skipped' : g.hit ? square(g, palette) : `${square(g, palette)} ${ARROWS[octant(g.deg)]} ${formatKm(g.km)}`));
   return [head, ...rows, GAME.share_url].join('\n');
 }
