@@ -75,7 +75,14 @@ function showCountry(state: State, code: string): void {
       { class: 'book-grid' },
       ...clues.map((c) => {
         const e = state.book[c.id];
-        if (!e) return h('li', { class: 'book-item locked' }, h('span', { class: 'book-lock' }, '?'), h('span', { class: 'book-name' }, `${CLUE_TYPE_LABEL[c.type]}, not met yet`));
+        if (!e)
+          return h(
+            'li',
+            { class: 'book-item locked' },
+            h('span', { class: 'book-art book-lock', 'aria-hidden': 'true' }, '?'),
+            h('span', { class: 'book-name' }, CLUE_TYPE_LABEL[c.type]),
+            h('span', { class: 'book-score' }, 'Not met yet'),
+          );
         const btn = h(
           'button',
           { class: `book-item${e.due ? ' due' : ''}` },
