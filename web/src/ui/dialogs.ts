@@ -14,7 +14,7 @@ export function showHelp(ctx: Ctx, firstTime = false): void {
   const body = h(
     'div',
     { class: 'howto' },
-    h('p', {}, 'Every day there is ', h('b', {}, 'one mystery country'), '. You find it from the roadside clues GeoGuessr players use: the script on a sign, a number plate, a road sign, the lines on the road.'),
+    h('p', {}, 'Every day there is ', h('b', {}, 'one mystery country'), '. You find it from the clues GeoGuessr players use: the Street View car, utility poles, bollards, number plates, road signs, the lines on the road and the script on a sign.'),
     h(
       'ol',
       {},
