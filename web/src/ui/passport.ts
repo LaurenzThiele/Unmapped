@@ -148,7 +148,6 @@ export function renderPassport(root: HTMLElement, ctx: Ctx): () => void {
     stamped.length
       ? h('div', { class: 'stamp-page' }, ...stamped.map(([code, st]) => stampBtn(code, st)))
       : h('p', { class: 'empty' }, 'No stamps yet. Find today’s mystery country to get your first one.'),
-    ...practiceBadges(state),
     todo.length ? h('h2', {}, `Still to find (${todo.length})`) : null,
     ...continents
       .map((cont) => [
@@ -156,6 +155,7 @@ export function renderPassport(root: HTMLElement, ctx: Ctx): () => void {
         h('ul', { class: 'todo-list' }, ...todo.filter((cc) => country(cc).continent === cont).map((cc) => h('li', { class: 'todo' }, flagImg(cc), h('span', {}, country(cc).name)))),
       ])
       .flat(),
+    ...practiceBadges(state),
   );
   root.append(page);
   return () => undefined;

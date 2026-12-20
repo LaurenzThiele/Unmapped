@@ -48,19 +48,20 @@ export function showStats(ctx: Ctx): void {
   const histo = h(
     'div',
     { class: 'histo', 'aria-label': 'Guesses needed' },
-    ...rows.map(([label, count]) => h('div', { class: 'histo-row' }, h('span', { class: 'num' }, label), h('div', { class: `histo-bar${count ? '' : ' empty'}`, style: `width:${Math.max(8, (count / max) * 100)}%` }, String(count)))),
+    ...rows.map(([label, count]) => h('div', { class: `histo-row${label === 'X' ? ' is-x' : ''}` }, h('span', { class: 'num' }, label), h('div', { class: `histo-bar${count ? '' : ' empty'}`, style: `width:${Math.max(8, (count / max) * 100)}%` }, String(count)))),
   );
   const types = Object.entries(s.byType) as [ClueType, { seen: number; correct: number }][];
   const pr = ctx.store.state.practice;
   const body = h(
     'div',
-    {},
+    { class: 'stats-body' },
     h('div', { class: 'stat-grid' }, cell(s.played, 'Played'), cell(s.played ? `${Math.round((s.found / s.played) * 100)}%` : '0%', 'Found'), cell(s.streak, 'Streak'), cell(s.maxStreak, 'Max streak')),
     h('h3', {}, 'Guesses needed'),
     s.played ? histo : h('p', { class: 'fineprint' }, 'Play a daily mystery to start your stats.'),
     types.length
       ? [
           h('h3', {}, 'Practice by clue type'),
+          h('p', { class: 'fineprint' }, `${pr.correct} of ${pr.played} practice clues right.`),
           h(
             'div',
             { class: 'type-stats' },
@@ -76,7 +77,6 @@ export function showStats(ctx: Ctx): void {
           ),
         ]
       : null,
-    h('p', { class: 'fineprint' }, `Practice: ${pr.correct} right out of ${pr.played}.`),
   );
   openModal('Statistics', body);
 }
