@@ -117,7 +117,22 @@ export type Visual =
   /** a roadside billboard with a phone number */
   | { kind: 'phone'; number: string }
   /** a price board */
-  | { kind: 'currency'; price: string };
+  | { kind: 'currency'; price: string }
+  /**
+   * A photo from Wikimedia Commons, stored in public/photos. Every clue of a type is a photo
+   * or none is (the build checks), so a type looks the same on every day.
+   */
+  | {
+      kind: 'photo';
+      /** path under public/, e.g. photos/bollard-at.jpg */
+      src: string;
+      /** author as Commons credits them */
+      credit: string;
+      /** e.g. "CC BY-SA 4.0" or "Public domain" */
+      license: string;
+      /** the Commons file page */
+      source: string;
+    };
 
 /**
  * Road line styles: dashed, short (short dashes, long gaps), long (long dashes, short gaps),

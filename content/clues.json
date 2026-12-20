@@ -8102,8 +8102,8 @@
    "confuse": "Big brands use .com everywhere; only local businesses show the country ending.",
    "distractors": [
     "RW",
-    "UG",
-    "KE"
+    "KE",
+    "UG"
    ],
    "prompt": "Which country's web address is on this shop sign?"
   },
@@ -10280,8 +10280,8 @@
    "confuse": "Numbers on billboards often leave the code out; look for it on van and shop signs.",
    "distractors": [
     "RW",
-    "UG",
-    "KE"
+    "KE",
+    "UG"
    ],
    "prompt": "Which country's phone number is on this billboard?"
   },
@@ -11252,8 +11252,8 @@
    "confuse": "Euro, dollar and pound prices fit many countries; local signs like this one fit one.",
    "distractors": [
     "RW",
-    "UG",
-    "KE"
+    "KE",
+    "UG"
    ],
    "prompt": "Which country's prices are these?"
   },

@@ -419,6 +419,16 @@ function priceBoard(v: Extract<Visual, { kind: 'currency' }>): string {
   return body;
 }
 
+const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
+
+/** A Commons photo with its credit. The file page is linked from the credits page, not here: its name often gives the answer away. */
+function photo(v: Extract<Visual, { kind: 'photo' }>, label: string): string {
+  return (
+    `<figure class="clue-photo"><img src="${import.meta.env.BASE_URL}${esc(v.src)}" alt="${esc(label)}" width="800" height="520" decoding="async"/>` +
+    `<figcaption>Photo: ${esc(v.credit)}, ${esc(v.license)}, via Wikimedia Commons</figcaption></figure>`
+  );
+}
+
 export function renderVisual(v: Visual, label: string): string {
   switch (v.kind) {
     case 'plate':
@@ -441,5 +451,7 @@ export function renderVisual(v: Visual, label: string): string {
       return svg(billboard(v), label);
     case 'currency':
       return svg(priceBoard(v), label);
+    case 'photo':
+      return photo(v, label);
   }
 }
