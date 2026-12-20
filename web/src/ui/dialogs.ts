@@ -1,7 +1,8 @@
-import { MAX_DAY_SCORE } from '../game/config';
+import { GAME } from '../game/config';
 import { CLUE_TYPE_LABEL, type ClueType } from '../game/content';
 import { square } from '../game/share';
 import { h } from '../lib/dom';
+import { RANKS } from '../state/passport';
 import { computeStats } from '../state/stats';
 import { STORAGE_KEY, type Settings } from '../state/storage';
 import type { Ctx } from './context';
@@ -9,21 +10,27 @@ import { openModal } from './modal';
 
 export function showHelp(ctx: Ctx, firstTime = false): void {
   const pal = ctx.store.state.settings.palette;
+  const sq = (hit: boolean, km: number): string => square({ code: '', hit, km, deg: 0 }, pal);
   const body = h(
     'div',
     { class: 'howto' },
-    h('p', {}, 'Each day is a road trip of ', h('b', {}, 'five stops'), '. At each one you see a roadside clue of the kind GeoGuessr players use: the script on a sign, a number plate, a road sign, the lines on the road.'),
+    h('p', {}, 'Every day there is ', h('b', {}, 'one mystery country'), '. You find it from the roadside clues GeoGuessr players use: the script on a sign, a number plate, a road sign, the lines on the road.'),
     h(
       'ol',
       {},
-      h('li', {}, h('b', {}, 'Look. '), 'Each stop shows one clue and asks a question about it.'),
-      h('li', {}, h('b', {}, 'Type. '), 'Start typing a country and pick it from the list. You have two tries.'),
-      h('li', {}, h('b', {}, 'Learn. '), 'The tip card tells you how to spot the clue, what it gets confused with, and links to the country’s guide.'),
+      h('li', {}, h('b', {}, 'Look. '), 'You start with one clue, the hardest one.'),
+      h('li', {}, h('b', {}, 'Guess. '), 'Type a country and pick it from the list.'),
+      h('li', {}, h('b', {}, 'Get closer. '), `A wrong guess shows how far away and in which direction the mystery country is, and opens the next clue. You have ${GAME.guesses} guesses.`),
     ),
-    h('p', {}, `Right first time scores 2, right on the second try 1. The best day is ${MAX_DAY_SCORE}. Stops get harder as the day goes on.`),
-    h('p', {}, `Share squares: ${square({ correct: true, guesses: ['x'] }, pal)} right first time, ${square({ correct: true, guesses: ['x', 'y'] }, pal)} right on the second try, ${square({ correct: false, guesses: [] }, pal)} missed.`),
-    h('p', {}, 'Your ', h('b', {}, 'passport'), ' collects a stamp for every country whose clues you have all answered right. Practice brings back the ones you missed.'),
-    h('p', { class: 'fineprint' }, 'A new trip starts at your local midnight. No account, no ads, no tracking: your progress stays in this browser.'),
+    h(
+      'p',
+      {},
+      'Each country you find gets a stamp in your ',
+      h('b', {}, 'passport'),
+      `. Its rank depends on how many guesses you needed: ${RANKS.map((r) => `${r.name} (${r.level})`).join(', ')}. Afterwards every clue of the day is explained: how to spot it and what it gets confused with.`,
+    ),
+    h('p', {}, `Share squares: ${sq(true, 0)} found it, ${sq(false, 500)} within about 2,000 km, ${sq(false, 8000)} further away.`),
+    h('p', { class: 'fineprint' }, 'A new mystery starts at your local midnight. Practice drills single clues as long as you like. No account, no ads, no tracking: your progress stays in this browser.'),
     firstTime ? h('button', { class: 'btn btn-primary btn-block', onclick: () => document.querySelector<HTMLDialogElement>('dialog.modal')?.close() }, 'Let’s play') : null,
   );
   openModal('How to play', body);
@@ -35,28 +42,25 @@ export function showHelp(ctx: Ctx, firstTime = false): void {
 
 export function showStats(ctx: Ctx): void {
   const s = computeStats(ctx.store.state, ctx.today);
-  const max = Math.max(1, ...s.histogram);
+  const rows: [string, number][] = [...s.distribution.map((v, i): [string, number] => [String(i + 1), v]), ['X', s.missed]];
+  const max = Math.max(1, ...rows.map(([, v]) => v));
   const cell = (v: string | number, label: string): HTMLElement => h('div', {}, h('b', {}, String(v)), h('span', {}, label));
   const histo = h(
     'div',
-    { class: 'histo', 'aria-label': 'Daily scores' },
-    ...s.histogram
-      .map((count, i) =>
-        h('div', { class: 'histo-row' }, h('span', { class: 'num' }, String(i)), h('div', { class: `histo-bar${count ? '' : ' empty'}`, style: `width:${Math.max(8, (count / max) * 100)}%` }, String(count))),
-      )
-      .reverse(),
+    { class: 'histo', 'aria-label': 'Guesses needed' },
+    ...rows.map(([label, count]) => h('div', { class: 'histo-row' }, h('span', { class: 'num' }, label), h('div', { class: `histo-bar${count ? '' : ' empty'}`, style: `width:${Math.max(8, (count / max) * 100)}%` }, String(count)))),
   );
   const types = Object.entries(s.byType) as [ClueType, { seen: number; correct: number }][];
   const pr = ctx.store.state.practice;
   const body = h(
     'div',
     {},
-    h('div', { class: 'stat-grid' }, cell(s.played, 'Played'), cell(s.average, 'Average'), cell(s.best, 'Best'), cell(s.streak, 'Streak'), cell(s.maxStreak, 'Max streak')),
-    h('h3', {}, `Daily scores (out of ${MAX_DAY_SCORE})`),
-    s.played ? histo : h('p', { class: 'fineprint' }, 'Finish a daily puzzle to start your stats.'),
+    h('div', { class: 'stat-grid' }, cell(s.played, 'Played'), cell(s.played ? `${Math.round((s.found / s.played) * 100)}%` : '0%', 'Found'), cell(s.streak, 'Streak'), cell(s.maxStreak, 'Max streak')),
+    h('h3', {}, 'Guesses needed'),
+    s.played ? histo : h('p', { class: 'fineprint' }, 'Play a daily mystery to start your stats.'),
     types.length
       ? [
-          h('h3', {}, 'By clue type'),
+          h('h3', {}, 'Practice by clue type'),
           h(
             'div',
             { class: 'type-stats' },

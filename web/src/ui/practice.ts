@@ -2,7 +2,6 @@
 import { CLUE_TYPE_LABEL, CONTENT, type Clue, type ClueType } from '../game/content';
 import { rng } from '../game/rng';
 import { clear, h } from '../lib/dom';
-import { awardStamps, isoDay } from '../state/passport';
 import { recordInBook, type State } from '../state/storage';
 import type { Ctx } from './context';
 import { renderRound } from './round';
@@ -60,7 +59,6 @@ export function renderPractice(root: HTMLElement, ctx: Ctx, type: ClueType | 'al
         streak = a.correct && a.guesses.length === 1 ? streak + 1 : 0;
         streakEl.textContent = streak ? `${streak} in a row` : '';
         recordInBook(st, a, `p${st.practice.played}`);
-        awardStamps(st, isoDay(new Date()));
         ctx.store.save();
       },
       next: {

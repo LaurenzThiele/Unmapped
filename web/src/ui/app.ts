@@ -8,7 +8,6 @@ import { renderPlay } from './play';
 import { dayOffset, initDev } from './dev';
 import { renderPassport } from './passport';
 import { renderPractice } from './practice';
-import { awardStamps, isoDay } from '../state/passport';
 import { CLUE_TYPE_LABEL, type ClueType } from '../game/content';
 import { ICONS } from './icons';
 import { setSound } from './sound';
@@ -40,8 +39,6 @@ function header(ctx: Ctx): HTMLElement {
 export function startApp(app: HTMLElement): void {
   initDev();
   const store = openStore();
-  // stamps already earned in the clue book (after an update that added them) are awarded now
-  if (!store.readOnly && awardStamps(store.state, isoDay(new Date())).length) store.save();
   const media = window.matchMedia?.('(prefers-color-scheme: dark)');
   const applySettings = (): void => {
     const st = store.state.settings;

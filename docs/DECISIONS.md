@@ -139,3 +139,9 @@ The originals are listed under "Optional upgrades" in the README.
 ## 2026-12-20 · D27 · Dev tools on the live site during development
 - **Decision:** "Skip to next trip" shows on every build while `GAME.dev_tools` is true; `?dev=off` hides it in one browser. Turn the flag off for launch.
 - **Reason:** the owner tests on the deployed site, where the `?dev` switch alone was easy to miss.
+
+## 2026-12-20 · D28 · A daily mystery country replaces the five-stop trip
+- **Decision:** each day is one mystery country found from its clues: five guesses, hardest clue first, each miss shows distance and direction and reveals the next clue. No text hints. The passport stamps a country when it is found, with a rank from the guesses needed (Local, Insider, Explorer, Traveller, Tourist); a quicker find later raises it. Only countries with at least five clues can be the mystery. Practice keeps the single-clue drill. Supersedes D23 (stamps for knowing every clue) and D26 (the trip picker).
+- **Alternatives:** keeping five single clues with a better score screen; six guesses with text hints (region, driving side, first letter) once the clues ran out (built, then dropped at the owner's request).
+- **Reason:** the owner found the five-stop trip played like flashcards. One country with a narrowing search has a story, a near-miss and a result worth sharing, and the passport rewards finding rather than memorising. Five guesses means five clues per country, so countries with four clues need a fifth before they come back. Saves from the trip game keep their played days for the streak; old stamps are cleared because they meant something else.
+

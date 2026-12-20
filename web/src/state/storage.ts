@@ -5,7 +5,7 @@
 import type { Palette } from '../game/share';
 
 export const STORAGE_KEY = 'unmapped';
-export const CURRENT_VERSION = 4;
+export const CURRENT_VERSION = 5;
 
 export interface Settings {
   sound: boolean;
@@ -23,10 +23,14 @@ export interface Answer {
 
 export interface DayRecord {
   n: number;
-  answers: Answer[];
-  /** a wrong first guess in the current round, kept so a reload does not give it back */
-  first: { clue: string; guess: string } | null;
+  /** the day's mystery country (empty for a day played before the mystery format) */
+  country: string;
+  /** country codes guessed, in order */
+  guesses: string[];
   done: boolean;
+  found: boolean;
+  /** a day from the five-stop format: counts for the streak only */
+  legacy?: boolean;
 }
 
 export interface BookEntry {
@@ -38,14 +42,20 @@ export interface BookEntry {
   due: boolean;
 }
 
+/** A passport stamp: the local date (YYYY-MM-DD) the country was first found, and the fewest guesses it took. */
+export interface Stamp {
+  date: string;
+  guesses: number;
+}
+
 export interface State {
   version: number;
   settings: Settings;
   daily: Record<string, DayRecord>;
   practice: { played: number; correct: number };
   book: Record<string, BookEntry>;
-  /** passport stamps: country code -> local date (YYYY-MM-DD) it was earned */
-  stamps: Record<string, string>;
+  /** passport stamps: country code -> when it was first found and its best rank */
+  stamps: Record<string, Stamp>;
   tutorialSeen: boolean;
 }
 
@@ -75,6 +85,8 @@ export type Migration = (s: Raw) => Raw;
  * v3 → v4 (typed answers): an answer's pick becomes its one guess, a right answer after a
  * hint counts as a right second guess (same points), and the pending hint is dropped.
  * Stamps start empty and are awarded from the clue book on the next load.
+ * v4 → v5 (mystery country): finished five-stop days are kept for the streak only, unfinished
+ * ones are dropped, and stamps start again (a stamp now means the country was found).
  */
 export const MIGRATIONS: Record<number, Migration> = {
   1: (s) => {
@@ -98,6 +110,13 @@ export const MIGRATIONS: Record<number, Migration> = {
       daily[k] = { n: d.n, answers, first: null, done: !!d.done };
     }
     return { ...s, version: 4, daily, stamps: {} };
+  },
+  4: (s) => {
+    const daily: Record<string, Raw> = {};
+    for (const [k, d] of Object.entries<Raw>(s.daily ?? {})) {
+      if (d?.done) daily[k] = { n: d.n, country: '', guesses: [], done: true, found: false, legacy: true };
+    }
+    return { ...s, version: 5, daily, stamps: {} };
   },
 };
 

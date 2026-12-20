@@ -66,6 +66,7 @@
   --ink-green: #1d7a46;
   --ink-violet: #6b3fa0;
   --ink-orange: #d9480f;
+  --ink-gold: #946200;
   --started: #c9d3e3;
   --open: #e1e5ec;
   --land: #eceef2;
@@ -112,6 +113,7 @@
   --ink-green: #5fcf8a;
   --ink-violet: #b48cf0;
   --ink-orange: #ff8a4c;
+  --ink-gold: #f0c24b;
   --started: #3b4a6b;
   --open: #2a3348;
   --land: #232b3f;
@@ -999,7 +1001,7 @@ dialog.modal[open] {
 }
 
 /* ---------------------------------------------------------------- Ink & stamp */
-body {
+html {
   background-color: var(--bg);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 22px 22px;
@@ -1344,6 +1346,7 @@ body {
 .pm-stamped.ink-green { fill: var(--ink-green); }
 .pm-stamped.ink-violet { fill: var(--ink-violet); }
 .pm-stamped.ink-orange { fill: var(--ink-orange); }
+.pm-stamped.ink-gold { fill: var(--ink-gold); }
 .passport h2 {
   font-family: var(--display);
   font-size: 22px;
@@ -1384,6 +1387,63 @@ body {
 .stamp.ink-green { --ink: var(--ink-green); }
 .stamp.ink-violet { --ink: var(--ink-violet); }
 .stamp.ink-orange { --ink: var(--ink-orange); }
+.stamp.ink-gold { --ink: var(--ink-gold); }
+.stamp em {
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-top: 3px;
+  padding: 1px 5px;
+  border-top: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+}
+/* stamps by rank: one chip per rank, in its ink */
+.rank-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 6px;
+}
+.rank-chip {
+  --ink: var(--ink-red);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 6px;
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.rank-chip.ink-blue { --ink: var(--ink-blue); }
+.rank-chip.ink-green { --ink: var(--ink-green); }
+.rank-chip.ink-violet { --ink: var(--ink-violet); }
+.rank-chip.ink-gold { --ink: var(--ink-gold); }
+.rank-chip b {
+  color: var(--ink);
+  font: 800 13px var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.rank-chip span {
+  grid-row: 2;
+  font-size: 12px;
+  color: var(--muted);
+}
+.rank-chip strong {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  font: 800 22px var(--display);
+  color: var(--ink);
+}
+.rank-chip.is-empty {
+  border-style: dashed;
+  opacity: 0.6;
+}
 .stamp b {
   font-size: 28px;
   font-weight: 800;
@@ -1551,3 +1611,311 @@ body {
     max-height: max(160px, 42svh);
   }
 }
+.stop-btn {
+  all: unset;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.stop-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.stamp-btn {
+  all: unset;
+  cursor: pointer;
+  display: block;
+}
+.stamp-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.todo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.todo .flag {
+  width: 20px;
+  height: auto;
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+/* ---------------------------------------------------------------- daily mystery */
+.clue-card.flip {
+  animation: g-flip 420ms var(--ease);
+}
+@keyframes g-flip {
+  from {
+    transform: rotate(2deg) translateY(10px) scale(0.97);
+    opacity: 0;
+  }
+}
+.summary .g-log,
+.summary .g-map {
+  margin: 0;
+}
+.result-title {
+  margin: 0;
+}
+/* game screen: clue and map left; question, answer and guesses right (phones: one column) */
+.m-round {
+  display: grid;
+  gap: 14px;
+}
+.m-col {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.m-col .clue-prompt {
+  margin: 0;
+}
+@media (max-width: 859px) {
+  .m-col {
+    display: contents;
+  }
+  .m-round > .m-col > .clue-card {
+    order: 1;
+  }
+  .m-round .clue-prompt {
+    order: 3;
+  }
+  .m-round .guess {
+    order: 4;
+  }
+  .m-round .g-log {
+    order: 5;
+  }
+  .m-round .map-box {
+    order: 6;
+  }
+}
+@media (min-width: 860px) {
+  .m-round {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 40px;
+  }
+  .tip-pair {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clue-card.flip,
+  .g-row,
+  .result-stamp {
+    animation: none;
+  }
+}
+/* the guess log: newest on top, warmer = redder and fuller bar */
+.g-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.g-row {
+  --heat: color-mix(in oklab, var(--ink-blue), var(--stamp) calc(var(--w) * 100%));
+  display: grid;
+  grid-template-columns: auto 1fr auto 34px;
+  grid-template-rows: auto 6px;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 6px;
+  padding: 10px 12px 8px;
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  animation: g-in 320ms var(--ease);
+}
+@keyframes g-in {
+  from {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+}
+.g-row .flag {
+  width: 30px;
+  height: auto;
+}
+.g-name {
+  font-weight: 700;
+}
+.g-km {
+  font-weight: 800;
+  color: var(--heat);
+}
+.g-dir {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--heat);
+  color: var(--surface);
+  font-weight: 900;
+}
+.g-dir i {
+  font-style: normal;
+  display: block;
+  transform: rotate(var(--deg));
+  transition: transform 600ms var(--ease);
+}
+.g-heat {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--raised);
+  overflow: hidden;
+}
+.g-heat i {
+  display: block;
+  height: 100%;
+  width: calc(max(0.04, var(--w)) * 100%);
+  background: var(--heat);
+}
+.g-row.is-hit {
+  border: 2px solid var(--good);
+  background: var(--good-bg);
+}
+.g-row.is-hit .g-km {
+  color: var(--good);
+}
+.g-row.is-hit .g-dir {
+  background: transparent;
+}
+.g-row.is-hit .g-heat i {
+  background: var(--good);
+  width: 100%;
+}
+
+/* map of guesses */
+.g-map {
+  padding: 10px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.g-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.g-land {
+  fill: var(--land);
+  stroke: var(--bg);
+  stroke-width: 0.4;
+}
+:root[data-theme='dark'] .g-land {
+  fill: var(--raised-2);
+}
+.g-land.g-guess,
+:root[data-theme='dark'] .g-land.g-guess {
+  fill: color-mix(in oklab, var(--ink-blue), var(--stamp) calc(var(--w) * 100%));
+}
+.g-land.g-hit,
+:root[data-theme='dark'] .g-land.g-hit {
+  fill: var(--good);
+}
+
+/* result */
+.result {
+  position: relative;
+  padding: 22px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+.result-title {
+  margin: 0;
+  font: 800 clamp(1.6rem, 4vw, 2.4rem) / 1.05 var(--display);
+  letter-spacing: -0.02em;
+}
+.result p {
+  margin: 0;
+  color: var(--muted);
+}
+.result-stamp {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 3px double var(--stamp);
+  border-radius: 10px;
+  color: var(--stamp);
+  font: 800 1.1rem var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transform: rotate(-4deg);
+  animation: g-stamp 500ms var(--ease) both;
+}
+.result.is-found .result-stamp {
+  border-color: var(--good);
+  color: var(--good);
+}
+.result.rank-red .result-stamp { border-color: var(--ink-red); color: var(--ink-red); }
+.result.rank-violet .result-stamp { border-color: var(--ink-violet); color: var(--ink-violet); }
+.result.rank-blue .result-stamp { border-color: var(--ink-blue); color: var(--ink-blue); }
+.result.rank-green .result-stamp { border-color: var(--ink-green); color: var(--ink-green); }
+.result.rank-gold .result-stamp { border-color: var(--ink-gold); color: var(--ink-gold); }
+.result-stamp small {
+  font: 800 0.75rem var(--sans);
+  letter-spacing: 0.08em;
+  padding-left: 10px;
+  border-left: 2px solid currentColor;
+}
+.result-stamp .flag {
+  width: 36px;
+  height: auto;
+}
+@keyframes g-stamp {
+  from {
+    transform: rotate(-14deg) scale(1.8);
+    opacity: 0;
+  }
+}
+.share-text {
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--r-btn);
+  background: var(--raised);
+  font: 600 14px/1.5 ui-monospace, monospace;
+  white-space: pre-wrap;
+}
+.g-actions {
+  display: flex;
+  gap: 10px;
+}
+.tips-title {
+  margin: 8px 0 0;
+  font: 800 1.2rem var(--display);
+}
+.tip-pair {
+  display: grid;
+  gap: 10px;
+}
+
