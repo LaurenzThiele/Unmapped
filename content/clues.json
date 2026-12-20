@@ -11331,7 +11331,7 @@
    "id": "plate-do",
    "type": "plate",
    "country": "DO",
-   "difficulty": 2,
+   "difficulty": 1,
    "visual": {
     "kind": "plate",
     "bg": "#ffffff",
@@ -11352,7 +11352,7 @@
    "id": "plate-cr",
    "type": "plate",
    "country": "CR",
-   "difficulty": 2,
+   "difficulty": 1,
    "visual": {
     "kind": "plate",
     "bg": "#ffffff",
@@ -11374,7 +11374,7 @@
    "id": "plate-pa",
    "type": "plate",
    "country": "PA",
-   "difficulty": 2,
+   "difficulty": 1,
    "visual": {
     "kind": "plate",
     "bg": "#ffffff",
@@ -11395,7 +11395,7 @@
    "id": "plate-vi",
    "type": "plate",
    "country": "VI",
-   "difficulty": 3,
+   "difficulty": 1,
    "visual": {
     "kind": "plate",
     "bg": "#ffffff",
@@ -11416,7 +11416,7 @@
    "id": "plate-gu",
    "type": "plate",
    "country": "GU",
-   "difficulty": 3,
+   "difficulty": 1,
    "visual": {
     "kind": "plate",
     "bg": "#ffffff",
@@ -11437,7 +11437,7 @@
    "id": "plate-as",
    "type": "plate",
    "country": "AS",
-   "difficulty": 3,
+   "difficulty": 1,
    "visual": {
     "kind": "plate",
     "bg": "#ffffff",
