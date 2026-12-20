@@ -3585,7 +3585,7 @@ def data_clues() -> list:
         la1, lo1, la2, lo2 = map(math.radians, (A["lat"], A["lon"], B["lat"], B["lon"]))
         return math.acos(min(1, math.sin(la1) * math.sin(la2) + math.cos(la1) * math.cos(la2) * math.cos(lo1 - lo2)))
     for c in out:
-        near = sorted((x for x in in_game if x != c["country"]), key=lambda x: dist(c["country"], x))
+        near = sorted((x for x in sorted(in_game) if x != c["country"]), key=lambda x: dist(c["country"], x))
         c["distractors"] = near[:3]
     return out
 
