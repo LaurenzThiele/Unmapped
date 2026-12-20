@@ -3713,6 +3713,7 @@ CLUES += [
          ["IN", "BD", "AE"],
          "India numbers its highways NH 44 and so on; British M roads are signed in blue and in "
          "English only."),
+]
 
 # Europe: a fifth clue type (drawn signs, a road and a plate)
 CLUES += [

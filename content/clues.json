@@ -11222,7 +11222,6 @@
    "prompt": "Whose roadside bollard is this?"
   },
   {
-<<<<<<< HEAD
    "id": "script-us-fm",
    "type": "script",
    "country": "US",
@@ -11268,7 +11267,366 @@
    "id": "sign-pr-velocidad",
    "type": "sign",
    "country": "PR",
-=======
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "VELOCIDAD",
+      "size": 30
+     },
+     {
+      "text": "MAXIMA",
+      "size": 30
+     },
+     {
+      "text": "45",
+      "size": 64
+     }
+    ]
+   },
+   "tip": "A US-style white speed sign written in Spanish is Puerto Rico's: the layout is the American SPEED LIMIT sign, and the number is in miles per hour.",
+   "confuse": "Mexico and the rest of Latin America show speed limits in a red circle, in km/h.",
+   "distractors": [
+    "MX",
+    "US",
+    "DO"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-cl-lomo",
+   "type": "sign",
+   "country": "CL",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffd200",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "LOMO",
+      "size": 44
+     },
+     {
+      "text": "DE TORO",
+      "size": 44
+     }
+    ]
+   },
+   "tip": "Chileans call a speed bump a lomo de toro (bull's back), and warning signs say so in big black letters.",
+   "confuse": "Argentina says lomo de burro or lomada, Peru rompemuelles, Mexico tope.",
+   "distractors": [
+    "AR",
+    "PE",
+    "BO"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "plate-do",
+   "type": "plate",
+   "country": "DO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "A123456",
+    "header": "REP. DOMINICANA",
+    "shape": "short"
+   },
+   "tip": "Dominican plates read REP. DOMINICANA on top, then one letter for the vehicle class (A for a car, G for an SUV) and six digits.",
+   "confuse": "Puerto Rico's plates are three letters and three digits under PUERTO RICO; Guatemala's start with P and say GUATEMALA.",
+   "distractors": [
+    "PR",
+    "GT",
+    "CO"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-cr",
+   "type": "plate",
+   "country": "CR",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "BCD-123",
+    "header": "COSTA RICA",
+    "textColor": "#1d4fa0",
+    "shape": "short"
+   },
+   "tip": "Costa Rican plates are white with blue lettering, COSTA RICA across the top and a three-letter, three-digit serial (older ones have six digits).",
+   "confuse": "Panama's plates have two letters and four digits under PANAMÁ; Guatemala's say GUATEMALA.",
+   "distractors": [
+    "PA",
+    "GT",
+    "MX"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-pa",
+   "type": "plate",
+   "country": "PA",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "AB1234",
+    "header": "PANAMÁ",
+    "shape": "short"
+   },
+   "tip": "Panamanian plates are US-sized with PANAMÁ along the top and, since 2013, two letters followed by four digits (older cars keep six digits).",
+   "confuse": "Costa Rica uses three letters and three digits; Colombia's plates are yellow.",
+   "distractors": [
+    "CR",
+    "CO",
+    "GT"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-vi",
+   "type": "plate",
+   "country": "VI",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "TCK 123",
+    "header": "U.S. VIRGIN ISLANDS",
+    "shape": "short"
+   },
+   "tip": "US Virgin Islands plates say so on top, and the first letter of the serial tells the island: T for St Thomas, C for St Croix, J for St John.",
+   "confuse": "Puerto Rico's plates name Puerto Rico; Guam's say GUAM.",
+   "distractors": [
+    "PR",
+    "US",
+    "GU"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-gu",
+   "type": "plate",
+   "country": "GU",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "AB 1234",
+    "header": "GUAM",
+    "shape": "short"
+   },
+   "tip": "Guam's US-sized plates carry GUAM and the Chamorro slogan Tano Y Chamorro; the letters of the serial code the village of registration.",
+   "confuse": "Northern Mariana plates greet you with Hafa Adai and the CNMI seal instead.",
+   "distractors": [
+    "MP",
+    "AS",
+    "US"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-as",
+   "type": "plate",
+   "country": "AS",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "1234",
+    "header": "AMERICAN SAMOA",
+    "shape": "short"
+   },
+   "tip": "American Samoa's plates show Fatu Rock, the slogan Motu O Fiafiaga and the territory's name, with a short serial of just a few digits.",
+   "confuse": "Guam and Northern Mariana plates are US-sized too but carry their own names.",
+   "distractors": [
+    "GU",
+    "MP",
+    "US"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-ph",
+   "type": "plate",
+   "country": "PH",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "NBC 1234",
+    "header": "PHILIPPINES",
+    "shape": "short"
+   },
+   "tip": "Philippine car plates since 2014 are white with PHILIPPINES across the top and three letters then four digits.",
+   "confuse": "Indonesian plates start with a region letter before the digits (B 1234 XYZ); Malaysian plates are black with white letters.",
+   "distractors": [
+    "ID",
+    "MY",
+    "TH"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-kg",
+   "type": "plate",
+   "country": "KG",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "01 123 ABC"
+   },
+   "tip": "Kyrgyz plates open with a two-digit region code (01 is Bishkek), then three digits and three letters; a small flag and KG sit under the region code.",
+   "confuse": "Kazakhstan puts the region code at the end (123 ABC 02); Russia starts with a letter.",
+   "distractors": [
+    "KZ",
+    "RU",
+    "MN"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-lb",
+   "type": "plate",
+   "country": "LB",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "B 123456",
+    "left": {
+     "color": "#0b3d91",
+     "label": "لبنان"
+    }
+   },
+   "tip": "Lebanese plates are white with a blue strip on the left reading لبنان, no EU stars, and one Latin letter (B is Beirut) before up to six digits.",
+   "confuse": "Turkey's blue strip says TR; Jordanian plates have no strip and are digits only.",
+   "distractors": [
+    "JO",
+    "TR",
+    "IL"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-sz",
+   "type": "plate",
+   "country": "SZ",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "BSD 472 AM"
+   },
+   "tip": "Eswatini plates hide SD (for Swaziland) as the second and third letters, and end with a region letter: H, L, S or M (Manzini).",
+   "confuse": "South African and Botswanan plates have no SD inside the letters.",
+   "distractors": [
+    "ZA",
+    "BW",
+    "LS"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-ls",
+   "type": "plate",
+   "country": "LS",
+   "difficulty": 3,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "A 1234",
+    "textColor": "#1d4fa0"
+   },
+   "tip": "Lesotho's private plates are short: one or two letters and four digits, in blue on white.",
+   "confuse": "South Africa, Eswatini and Botswana print black characters and use longer numbers.",
+   "distractors": [
+    "ZA",
+    "SZ",
+    "BW"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "sign-lk-kandy",
+   "type": "sign",
+   "country": "LK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1f7a45",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "මහනුවර",
+      "size": 30
+     },
+     {
+      "text": "கண்டி",
+      "size": 26
+     },
+     {
+      "text": "Kandy",
+      "size": 30
+     }
+    ]
+   },
+   "tip": "Sri Lanka's direction signs on A and B roads are green and give every place in three scripts: Sinhala, Tamil and English.",
+   "confuse": "India's signs mix English with Hindi or a state script, never Sinhala.",
+   "distractors": [
+    "IN",
+    "BD",
+    "NP"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-pk-m2",
+   "type": "sign",
+   "country": "PK",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#1f7a45",
+    "border": "#ffffff",
+    "fg": "#ffffff",
+    "rows": [
+     {
+      "text": "M-2",
+      "size": 44
+     },
+     {
+      "text": "Islamabad",
+      "size": 30
+     },
+     {
+      "text": "اسلام آباد",
+      "size": 30
+     }
+    ]
+   },
+   "tip": "Pakistan's motorways are numbered M-1, M-2 and so on, written with a hyphen, and are signed in green with English and Urdu.",
+   "confuse": "India numbers its highways NH 44 and so on; British M roads are signed in blue and in English only.",
+   "distractors": [
+    "IN",
+    "BD",
+    "AE"
+   ],
+   "prompt": "Where would you see this sign?"
+  },
+  {
    "id": "road-no-buss",
    "type": "road",
    "country": "NO",
@@ -11294,36 +11652,10 @@
    "id": "sign-se-blue",
    "type": "sign",
    "country": "SE",
->>>>>>> worktree-agent-adf61a2564951ab76
    "difficulty": 2,
    "visual": {
     "kind": "sign",
     "shape": "rect",
-<<<<<<< HEAD
-    "bg": "#ffffff",
-    "border": "#15191b",
-    "rows": [
-     {
-      "text": "VELOCIDAD",
-      "size": 30
-     },
-     {
-      "text": "MAXIMA",
-      "size": 30
-     },
-     {
-      "text": "45",
-      "size": 64
-     }
-    ]
-   },
-   "tip": "A US-style white speed sign written in Spanish is Puerto Rico's: the layout is the American SPEED LIMIT sign, and the number is in miles per hour.",
-   "confuse": "Mexico and the rest of Latin America show speed limits in a red circle, in km/h.",
-   "distractors": [
-    "MX",
-    "US",
-    "DO"
-=======
     "bg": "#1d4fa0",
     "border": "#ffffff",
     "fg": "#ffffff",
@@ -11344,16 +11676,10 @@
     "NO",
     "FI",
     "DK"
->>>>>>> worktree-agent-adf61a2564951ab76
    ],
    "prompt": "Where would you see this sign?"
   },
   {
-<<<<<<< HEAD
-   "id": "sign-cl-lomo",
-   "type": "sign",
-   "country": "CL",
-=======
    "id": "sign-fi-bilingual",
    "type": "sign",
    "country": "FI",
@@ -11388,22 +11714,10 @@
    "id": "sign-ee-blue",
    "type": "sign",
    "country": "EE",
->>>>>>> worktree-agent-adf61a2564951ab76
    "difficulty": 2,
    "visual": {
     "kind": "sign",
     "shape": "rect",
-<<<<<<< HEAD
-    "bg": "#ffd200",
-    "border": "#15191b",
-    "rows": [
-     {
-      "text": "LOMO",
-      "size": 44
-     },
-     {
-      "text": "DE TORO",
-=======
     "bg": "#1d4fa0",
     "border": "#ffffff",
     "fg": "#ffffff",
@@ -11414,35 +11728,20 @@
      },
      {
       "text": "Võru",
->>>>>>> worktree-agent-adf61a2564951ab76
       "size": 44
      }
     ]
    },
-<<<<<<< HEAD
-   "tip": "Chileans call a speed bump a lomo de toro (bull's back), and warning signs say so in big black letters.",
-   "confuse": "Argentina says lomo de burro or lomada, Peru rompemuelles, Mexico tope.",
-   "distractors": [
-    "AR",
-    "PE",
-    "BO"
-=======
    "tip": "Estonian direction signs on main roads are blue; the letter õ (as in Võru) is used only in Estonian here.",
    "confuse": "Finnish has ä and ö but no õ; Latvian and Lithuanian use other accents (ā, ė, š).",
    "distractors": [
     "FI",
     "LV",
     "LT"
->>>>>>> worktree-agent-adf61a2564951ab76
    ],
    "prompt": "Where would you see this sign?"
   },
   {
-<<<<<<< HEAD
-   "id": "plate-do",
-   "type": "plate",
-   "country": "DO",
-=======
    "id": "sign-lv-blue",
    "type": "sign",
    "country": "LV",
@@ -11694,129 +11993,10 @@
    "id": "plate-fo",
    "type": "plate",
    "country": "FO",
->>>>>>> worktree-agent-adf61a2564951ab76
    "difficulty": 2,
    "visual": {
     "kind": "plate",
     "bg": "#ffffff",
-<<<<<<< HEAD
-    "text": "A123456",
-    "header": "REP. DOMINICANA",
-    "shape": "short"
-   },
-   "tip": "Dominican plates read REP. DOMINICANA on top, then one letter for the vehicle class (A for a car, G for an SUV) and six digits.",
-   "confuse": "Puerto Rico's plates are three letters and three digits under PUERTO RICO; Guatemala's start with P and say GUATEMALA.",
-   "distractors": [
-    "PR",
-    "GT",
-    "CO"
-   ],
-   "prompt": "Whose licence plate is this?"
-  },
-  {
-   "id": "plate-cr",
-   "type": "plate",
-   "country": "CR",
-   "difficulty": 2,
-   "visual": {
-    "kind": "plate",
-    "bg": "#ffffff",
-    "text": "BCD-123",
-    "header": "COSTA RICA",
-    "textColor": "#1d4fa0",
-    "shape": "short"
-   },
-   "tip": "Costa Rican plates are white with blue lettering, COSTA RICA across the top and a three-letter, three-digit serial (older ones have six digits).",
-   "confuse": "Panama's plates have two letters and four digits under PANAMÁ; Guatemala's say GUATEMALA.",
-   "distractors": [
-    "PA",
-    "GT",
-    "MX"
-   ],
-   "prompt": "Whose licence plate is this?"
-  },
-  {
-   "id": "plate-pa",
-   "type": "plate",
-   "country": "PA",
-   "difficulty": 2,
-   "visual": {
-    "kind": "plate",
-    "bg": "#ffffff",
-    "text": "AB1234",
-    "header": "PANAMÁ",
-    "shape": "short"
-   },
-   "tip": "Panamanian plates are US-sized with PANAMÁ along the top and, since 2013, two letters followed by four digits (older cars keep six digits).",
-   "confuse": "Costa Rica uses three letters and three digits; Colombia's plates are yellow.",
-   "distractors": [
-    "CR",
-    "CO",
-    "GT"
-   ],
-   "prompt": "Whose licence plate is this?"
-  },
-  {
-   "id": "plate-vi",
-   "type": "plate",
-   "country": "VI",
-   "difficulty": 3,
-   "visual": {
-    "kind": "plate",
-    "bg": "#ffffff",
-    "text": "TCK 123",
-    "header": "U.S. VIRGIN ISLANDS",
-    "shape": "short"
-   },
-   "tip": "US Virgin Islands plates say so on top, and the first letter of the serial tells the island: T for St Thomas, C for St Croix, J for St John.",
-   "confuse": "Puerto Rico's plates name Puerto Rico; Guam's say GUAM.",
-   "distractors": [
-    "PR",
-    "US",
-    "GU"
-   ],
-   "prompt": "Whose licence plate is this?"
-  },
-  {
-   "id": "plate-gu",
-   "type": "plate",
-   "country": "GU",
-   "difficulty": 3,
-   "visual": {
-    "kind": "plate",
-    "bg": "#ffffff",
-    "text": "AB 1234",
-    "header": "GUAM",
-    "shape": "short"
-   },
-   "tip": "Guam's US-sized plates carry GUAM and the Chamorro slogan Tano Y Chamorro; the letters of the serial code the village of registration.",
-   "confuse": "Northern Mariana plates greet you with Hafa Adai and the CNMI seal instead.",
-   "distractors": [
-    "MP",
-    "AS",
-    "US"
-   ],
-   "prompt": "Whose licence plate is this?"
-  },
-  {
-   "id": "plate-as",
-   "type": "plate",
-   "country": "AS",
-   "difficulty": 3,
-   "visual": {
-    "kind": "plate",
-    "bg": "#ffffff",
-    "text": "1234",
-    "header": "AMERICAN SAMOA",
-    "shape": "short"
-   },
-   "tip": "American Samoa's plates show Fatu Rock, the slogan Motu O Fiafiaga and the territory's name, with a short serial of just a few digits.",
-   "confuse": "Guam and Northern Mariana plates are US-sized too but carry their own names.",
-   "distractors": [
-    "GU",
-    "MP",
-    "US"
-=======
     "text": "AB 123",
     "left": {
      "color": "#0b3d91",
@@ -11830,7 +12010,6 @@
     "DK",
     "IS",
     "NO"
->>>>>>> worktree-agent-adf61a2564951ab76
    ],
    "prompt": "Whose licence plate is this?"
   }
