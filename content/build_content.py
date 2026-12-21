@@ -3811,6 +3811,135 @@ CLUES += [
           "Danish plates have EU stars and a red border; Iceland's have IS."),
 ]
 
+# Americas, Caribbean & Pacific: a scenery photo or a plate where one feature names the place
+CLUES += [
+    dict(id="scene-bm-roofs", type="scene", country="BM", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-bm-roofs.jpg", "credit": "Acroterion",
+                 "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg"},
+         tip="Look for white roofs built in steps, like a staircase running down each slope: "
+             "Bermuda's limestone roofs are whitewashed and stepped to catch rainwater, and almost "
+             "every house has one, over pastel walls.",
+         confuse="Greek islands have white houses too, but with flat roofs or domes; Caribbean "
+                 "islands use corrugated metal or shingle roofs, never the white stepped slopes.",
+         distractors=["GR", "MT", "PR"]),
+    dict(id="scene-cw-gables", type="scene", country="CW", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-cw-gables.jpg", "credit": "Martin Falbisoner",
+                 "license": "CC BY-SA 4.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Facades_of_Handelskade,_Willemstad,_Cura%C3%A7ao_-_February_2020.jpg"},
+         tip="Look for curly Dutch gables and orange tiled roofs on houses painted bright yellow, "
+             "blue, green and pink in the tropical sun: Willemstad's colonial waterfront is Curaçao.",
+         confuse="Amsterdam's canal houses have the same gables, but in dark brick rather than "
+                 "bright paint; Aruba has a few Dutch-style buildings, not Willemstad's long rows.",
+         distractors=["NL", "DK", "PR"]),
+    plate("plate-cw", "CW", 1,
+          {"bg": "#ffffff", "text": "B 26-41", "header": "CURAÇAO", "shape": "short"},
+          "Curaçao's plates are white with CURAÇAO across the top beside the island's flag, then "
+          "a letter and digits split by a dash; many show the Willemstad waterfront along the "
+          "bottom.",
+          ["NL", "DO", "PR"],
+          "Dutch plates are long and yellow with an NL strip; this short white one names the island."),
+    plate("plate-mp", "MP", 2,
+          {"bg": "#ffffff", "text": "ABK 512", "header": "HAFA ADAI", "textColor": "#1d2f7a",
+           "shape": "short"},
+          "Northern Mariana Islands plates greet you with HAFA ADAI (the Chamorro hello) across "
+          "the top, have dark blue characters over a latte-stone seal, and read C.N.M.I.-U.S.A. "
+          "along the bottom.",
+          ["GU", "AS", "US"],
+          "Guam's plates say GUAM U.S.A. on top and Tano Y Chamorro below, with no Hafa Adai."),
+]
+
+CLUES += [
+    # ================================================ scenery (photos): Europe and the North Atlantic
+    dict(id="scene-fo-turf", type="scene", country="FO", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-fo-turf.jpg", "credit": "briantoronto",
+                 "license": "CC BY-SA 4.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Saksun_house.jpg"},
+         tip="Look for grass (turf) roofs on black-tarred wooden houses, set on steep, completely "
+             "treeless green slopes. Faroese villages still build them.",
+         confuse="Norway has turf roofs too, but mostly on log cabins among trees; Iceland's turf "
+                 "houses are museum farms, and its ordinary houses are concrete with metal roofs.",
+         distractors=["IS", "NO", "GB"]),
+    dict(id="scene-mt-gallarija", type="scene", country="MT", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-mt-gallarija.jpg", "credit": "CEphoto, Uwe Aranas",
+                 "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Sliema_Malta_Colored-Balconies-01.jpg"},
+         tip="Look for gallariji: enclosed wooden balconies, each painted one strong colour, sitting "
+             "on stone brackets in front of pale limestone walls. Malta's streets are full of them.",
+         confuse="Spain has some glazed balconies (A Coruña's are white galleries across the whole "
+                 "front), but Malta's are single colourful boxes, one per floor, on honey-coloured stone.",
+         distractors=["IT", "ES", "CY"]),
+    dict(id="scene-gl-houses", type="scene", country="GL", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-gl-houses.jpg", "credit": "Adrian Boliston",
+                 "license": "CC BY 2.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Narsaq_Houses.jpg"},
+         tip="Look for wooden houses each painted one bright colour (blue, red, yellow), scattered "
+             "over bare rock or tundra with no trees, joined by gravel tracks instead of streets.",
+         confuse="Iceland and the Faroes are treeless too, but their houses line paved roads and "
+                 "Iceland's are concrete; Svalbard's stand in tight rows under flat-topped mountains.",
+         distractors=["IS", "FO", "SJ"]),
+    dict(id="scene-gi-rock", type="scene", country="GI", difficulty=1,
+         visual={"kind": "photo", "src": "photos/scene-gi-rock.jpg", "credit": "Nathan Harig",
+                 "license": "CC BY-SA 3.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Rock_of_Gibraltar_and_Gibraltar_Airport.jpg"},
+         tip="Look for the Rock: a huge pale limestone cliff rising straight out of the town. Its "
+             "sheer north face looms over the airport and most of Gibraltar's streets.",
+         confuse="The Rock is also visible from La Línea in Spain, just across the border, but there "
+                 "the plates and signs are Spanish.",
+         distractors=["ES", "GB", "MT"]),
+    dict(id="scene-si-kozolec", type="scene", country="SI", difficulty=2,
+         visual={"kind": "photo", "src": "photos/scene-si-kozolec.jpg", "credit": "Matjaž Mirt",
+                 "license": "CC BY 2.0",
+                 "source": "https://commons.wikimedia.org/wiki/File:Kozolec_(48073062276).jpg"},
+         tip="Look for a kozolec: a free-standing hayrack, a row of posts with horizontal bars under "
+             "its own little roof, standing alone in a field. They are a Slovenian hallmark.",
+         confuse="A few stand just over the border in Austrian Carinthia and Italian Friuli, but "
+                 "nowhere are they as common as in Slovenia.",
+         distractors=["AT", "HR", "IT"]),
+]
+
+def _scene(id, country, diff, src_file, credit, licence, tip, confuse, distractors):
+    """A scene photo whose one named feature gives the country away."""
+    return dict(id=id, type="scene", country=country, difficulty=diff,
+                visual={"kind": "photo", "src": f"photos/{id}.jpg", "credit": credit, "license": licence,
+                        "source": "https://commons.wikimedia.org/wiki/File:" + src_file.replace(" ", "_")},
+                tip=tip, confuse=confuse, distractors=distractors)
+
+
+# Africa, Middle East, Asia, Indian Ocean: scenes with one named feature, and Oman's plate.
+CLUES += [
+    _scene("scene-mg-baobabs", "MG", 2,
+           "Allée des Baobabs, 2026.jpg", "Felana RASOARIMANANA", "CC0",
+           "Look for very tall, straight, smooth grey-pink baobab trunks with a small flat crown of "
+           "branches only at the top: Grandidier's baobabs, found only in western Madagascar.",
+           "Baobabs on the African mainland (Senegal, Tanzania) and Australia's boab are squat and "
+           "bottle-shaped, branching low.",
+           ["TZ", "SN", "KE"]),
+    _scene("scene-sn-car-rapide", "SN", 2,
+           "Blessed Journey.jpg", "Ewien van Bergeijk - Kwant", "CC BY-SA 4.0",
+           "Look for a car rapide: an old blue-and-yellow minibus painted all over with patterns and "
+           "slogans, luggage rack on the roof and a ladder at the back, as in Dakar.",
+           "Mali's green sotrama minibuses are plain; Ghana's tro-tros are ordinary vans with "
+           "slogans only on the back window.",
+           ["GH", "ML", "NG"]),
+    _scene("scene-np-pagoda", "NP", 2,
+           "Nyatapola Temple and Bhairavnath Temple, Bhaktapur Durbar Square.jpg", "Safalphotos",
+           "CC BY-SA 4.0",
+           "Look for Newar pagoda temples: tiered roofs held up by carved wooden struts over a red "
+           "brick stepped plinth, on squares of brick houses with carved windows, as in the "
+           "Kathmandu Valley.",
+           "Chinese and Japanese pagodas have upturned roof corners and no brick plinth; Bhutan's "
+           "dzongs are whitewashed fortresses.",
+           ["BT", "IN", "CN"]),
+    plate("plate-om", "OM", 1,
+          {"bg": YELLOW_PLATE, "text": "91169 أ A عُمان"},
+          "Omani private plates are yellow, split into three boxes: digits, one or two letters in "
+          "Arabic and Latin, and the country name عُمان.",
+          ["AE", "QA", "IL"],
+          "UAE plates are white and name the emirate; Israel's yellow plates have no Arabic word."),
+]
+
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"

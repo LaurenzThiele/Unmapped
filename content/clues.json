@@ -11773,6 +11773,278 @@
     "NO"
    ],
    "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "scene-bm-roofs",
+   "type": "scene",
+   "country": "BM",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-bm-roofs.jpg",
+    "credit": "Acroterion",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bermuda_roof.jpg"
+   },
+   "tip": "Look for white roofs built in steps, like a staircase running down each slope: Bermuda's limestone roofs are whitewashed and stepped to catch rainwater, and almost every house has one, over pastel walls.",
+   "confuse": "Greek islands have white houses too, but with flat roofs or domes; Caribbean islands use corrugated metal or shingle roofs, never the white stepped slopes.",
+   "distractors": [
+    "GR",
+    "MT",
+    "PR"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-cw-gables",
+   "type": "scene",
+   "country": "CW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-cw-gables.jpg",
+    "credit": "Martin Falbisoner",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Facades_of_Handelskade,_Willemstad,_Cura%C3%A7ao_-_February_2020.jpg"
+   },
+   "tip": "Look for curly Dutch gables and orange tiled roofs on houses painted bright yellow, blue, green and pink in the tropical sun: Willemstad's colonial waterfront is Curaçao.",
+   "confuse": "Amsterdam's canal houses have the same gables, but in dark brick rather than bright paint; Aruba has a few Dutch-style buildings, not Willemstad's long rows.",
+   "distractors": [
+    "NL",
+    "DK",
+    "PR"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "plate-cw",
+   "type": "plate",
+   "country": "CW",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "B 26-41",
+    "header": "CURAÇAO",
+    "shape": "short"
+   },
+   "tip": "Curaçao's plates are white with CURAÇAO across the top beside the island's flag, then a letter and digits split by a dash; many show the Willemstad waterfront along the bottom.",
+   "confuse": "Dutch plates are long and yellow with an NL strip; this short white one names the island.",
+   "distractors": [
+    "NL",
+    "DO",
+    "PR"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "plate-mp",
+   "type": "plate",
+   "country": "MP",
+   "difficulty": 2,
+   "visual": {
+    "kind": "plate",
+    "bg": "#ffffff",
+    "text": "ABK 512",
+    "header": "HAFA ADAI",
+    "textColor": "#1d2f7a",
+    "shape": "short"
+   },
+   "tip": "Northern Mariana Islands plates greet you with HAFA ADAI (the Chamorro hello) across the top, have dark blue characters over a latte-stone seal, and read C.N.M.I.-U.S.A. along the bottom.",
+   "confuse": "Guam's plates say GUAM U.S.A. on top and Tano Y Chamorro below, with no Hafa Adai.",
+   "distractors": [
+    "GU",
+    "AS",
+    "US"
+   ],
+   "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "scene-fo-turf",
+   "type": "scene",
+   "country": "FO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-fo-turf.jpg",
+    "credit": "briantoronto",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Saksun_house.jpg"
+   },
+   "tip": "Look for grass (turf) roofs on black-tarred wooden houses, set on steep, completely treeless green slopes. Faroese villages still build them.",
+   "confuse": "Norway has turf roofs too, but mostly on log cabins among trees; Iceland's turf houses are museum farms, and its ordinary houses are concrete with metal roofs.",
+   "distractors": [
+    "IS",
+    "NO",
+    "GB"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-mt-gallarija",
+   "type": "scene",
+   "country": "MT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-mt-gallarija.jpg",
+    "credit": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sliema_Malta_Colored-Balconies-01.jpg"
+   },
+   "tip": "Look for gallariji: enclosed wooden balconies, each painted one strong colour, sitting on stone brackets in front of pale limestone walls. Malta's streets are full of them.",
+   "confuse": "Spain has some glazed balconies (A Coruña's are white galleries across the whole front), but Malta's are single colourful boxes, one per floor, on honey-coloured stone.",
+   "distractors": [
+    "IT",
+    "ES",
+    "CY"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-gl-houses",
+   "type": "scene",
+   "country": "GL",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-gl-houses.jpg",
+    "credit": "Adrian Boliston",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Narsaq_Houses.jpg"
+   },
+   "tip": "Look for wooden houses each painted one bright colour (blue, red, yellow), scattered over bare rock or tundra with no trees, joined by gravel tracks instead of streets.",
+   "confuse": "Iceland and the Faroes are treeless too, but their houses line paved roads and Iceland's are concrete; Svalbard's stand in tight rows under flat-topped mountains.",
+   "distractors": [
+    "IS",
+    "FO",
+    "SJ"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-gi-rock",
+   "type": "scene",
+   "country": "GI",
+   "difficulty": 1,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-gi-rock.jpg",
+    "credit": "Nathan Harig",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rock_of_Gibraltar_and_Gibraltar_Airport.jpg"
+   },
+   "tip": "Look for the Rock: a huge pale limestone cliff rising straight out of the town. Its sheer north face looms over the airport and most of Gibraltar's streets.",
+   "confuse": "The Rock is also visible from La Línea in Spain, just across the border, but there the plates and signs are Spanish.",
+   "distractors": [
+    "ES",
+    "GB",
+    "MT"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-si-kozolec",
+   "type": "scene",
+   "country": "SI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-si-kozolec.jpg",
+    "credit": "Matjaž Mirt",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kozolec_(48073062276).jpg"
+   },
+   "tip": "Look for a kozolec: a free-standing hayrack, a row of posts with horizontal bars under its own little roof, standing alone in a field. They are a Slovenian hallmark.",
+   "confuse": "A few stand just over the border in Austrian Carinthia and Italian Friuli, but nowhere are they as common as in Slovenia.",
+   "distractors": [
+    "AT",
+    "HR",
+    "IT"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-mg-baobabs",
+   "type": "scene",
+   "country": "MG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-mg-baobabs.jpg",
+    "credit": "Felana RASOARIMANANA",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Allée_des_Baobabs,_2026.jpg"
+   },
+   "tip": "Look for very tall, straight, smooth grey-pink baobab trunks with a small flat crown of branches only at the top: Grandidier's baobabs, found only in western Madagascar.",
+   "confuse": "Baobabs on the African mainland (Senegal, Tanzania) and Australia's boab are squat and bottle-shaped, branching low.",
+   "distractors": [
+    "TZ",
+    "SN",
+    "KE"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-sn-car-rapide",
+   "type": "scene",
+   "country": "SN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-sn-car-rapide.jpg",
+    "credit": "Ewien van Bergeijk - Kwant",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blessed_Journey.jpg"
+   },
+   "tip": "Look for a car rapide: an old blue-and-yellow minibus painted all over with patterns and slogans, luggage rack on the roof and a ladder at the back, as in Dakar.",
+   "confuse": "Mali's green sotrama minibuses are plain; Ghana's tro-tros are ordinary vans with slogans only on the back window.",
+   "distractors": [
+    "GH",
+    "ML",
+    "NG"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "scene-np-pagoda",
+   "type": "scene",
+   "country": "NP",
+   "difficulty": 2,
+   "visual": {
+    "kind": "photo",
+    "src": "photos/scene-np-pagoda.jpg",
+    "credit": "Safalphotos",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nyatapola_Temple_and_Bhairavnath_Temple,_Bhaktapur_Durbar_Square.jpg"
+   },
+   "tip": "Look for Newar pagoda temples: tiered roofs held up by carved wooden struts over a red brick stepped plinth, on squares of brick houses with carved windows, as in the Kathmandu Valley.",
+   "confuse": "Chinese and Japanese pagodas have upturned roof corners and no brick plinth; Bhutan's dzongs are whitewashed fortresses.",
+   "distractors": [
+    "BT",
+    "IN",
+    "CN"
+   ],
+   "prompt": "Which country has scenery like this?"
+  },
+  {
+   "id": "plate-om",
+   "type": "plate",
+   "country": "OM",
+   "difficulty": 1,
+   "visual": {
+    "kind": "plate",
+    "bg": "#f6c400",
+    "text": "91169 أ A عُمان"
+   },
+   "tip": "Omani private plates are yellow, split into three boxes: digits, one or two letters in Arabic and Latin, and the country name عُمان.",
+   "confuse": "UAE plates are white and name the emirate; Israel's yellow plates have no Arabic word.",
+   "distractors": [
+    "AE",
+    "QA",
+    "IL"
+   ],
+   "prompt": "Whose licence plate is this?"
   }
  ],
  "retired": [
