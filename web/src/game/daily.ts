@@ -66,6 +66,9 @@ export function revealOrder(code: string, n: number, clues: readonly Clue[] = CO
     const i = own.findIndex((c) => c.type !== out[out.length - 1]?.type);
     out.push(...own.splice(Math.max(0, i), 1));
   }
+  // a narrowing clue fits several countries, so it never opens the day
+  const lead = out.findIndex((c) => !c.narrow);
+  if (lead > 0) out.unshift(...out.splice(lead, 1));
   return out.slice(0, GAME.guesses);
 }
 

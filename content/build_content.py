@@ -3470,6 +3470,45 @@ CURRENCY = {
 }
 
 
+CURRENCY.update({
+    "VU": ("1 200 VT", "VT (vatu) is Vanuatu's currency."),
+    "JO": ("3.50 JD", "JD (Jordanian dinar) is Jordan's currency."),
+    "LB": ("150,000 L.L.", "L.L. (livre libanaise) is the Lebanese pound."),
+    "OM": ("1.500 R.O.", "R.O. (rial Omani) is Oman's currency."),
+    "BW": ("P 25.00", "P before the price is the pula, Botswana's currency."),
+    "EG": ("45 L.E.", "L.E. marks Egyptian pounds; Arabic price tags write ج.م."),
+    "ST": ("25 Db", "Db (dobra) is the currency of São Tomé and Príncipe."),
+    "IQ": ("5,000 IQD", "IQD marks Iraqi dinars."),
+})
+
+# Shared currencies: a price narrows the search to a group of countries without naming one.
+# Daily only (never first, never in practice); each country gets one if it has no currency clue.
+NARROW_CURRENCY = [
+    ("3,49 €", "Euro prices: one of the countries that pay in euros, the eurozone plus places such as "
+     "Montenegro, Andorra, Monaco, San Marino and France's overseas regions.",
+     ["EE", "LV", "LT", "SK", "SI", "LU", "CY", "MT", "MC", "SM", "AD", "ME", "MQ", "RE"]),
+    ("$3.99", "Dollar prices: the United States and its territories, plus places that use the US "
+     "dollar or a dollar of their own, such as Ecuador, Panama and Bermuda.",
+     ["PR", "VI", "GU", "AS", "MP", "EC", "PA", "BM"]),
+    ("£2.49", "Pound prices: the United Kingdom, its Crown Dependencies and Gibraltar.",
+     ["GI", "IM", "JE"]),
+    ("CHF 4.90", "Swiss francs: Switzerland and Liechtenstein.", ["LI"]),
+    ("29,90 kr", "kr is the Nordic krona or krone: Sweden, Norway (with Svalbard), Denmark (with the "
+     "Faroes and Greenland) and Iceland.", ["SE", "NO", "FO", "GL", "SJ"]),
+    ("2 500 FCFA", "FCFA is the West African CFA franc, shared by eight countries from Senegal to Niger.",
+     ["SN", "ML"]),
+    ("Rs 250", "Rs (rupees) appears in Pakistan, Nepal and Sri Lanka, and on older Indian signs.",
+     ["PK", "NP"]),
+    ("4,99 руб.", "руб. (roubles): Belarus and Russia both write prices this way.", ["BY"]),
+    ("$ 1.500", "A $ with a dot for thousands: one of the Latin American peso countries, such as "
+     "Argentina, Colombia, Chile or Mexico.", ["AR", "CO"]),
+    ("R 25.00", "Rand prices: South Africa, and Lesotho and Eswatini, where the rand also circulates.",
+     ["LS", "SZ"]),
+    ("12,50 NAf", "NAf (Antillean guilder) was the money of Curaçao and Sint Maarten until 2025, so "
+     "most coverage shows it.", ["CW"]),
+]
+
+
 def data_clues() -> list:
     out = []
     in_game = set(COUNTRIES)
@@ -3518,6 +3557,16 @@ def data_clues() -> list:
                         tip=f"{note} Look for prices on market stalls, menus and fuel boards.",
                         confuse="Euro, dollar and pound prices fit many countries; local signs like this one fit one.",
                         distractors=[]))
+    has_currency = {c["country"] for c in out if c["type"] == "currency"} | {c["country"] for c in CLUES if c["type"] == "currency"}
+    for price, note, group in NARROW_CURRENCY:
+        for cc in group:
+            if cc not in in_game or cc in has_currency:
+                continue
+            out.append(dict(id=f"currency-{cc.lower()}", type="currency", country=cc, difficulty=2,
+                            narrow=True, visual={"kind": "currency", "price": price},
+                            tip=f"{note} Use it with the day's other clues.",
+                            confuse="On its own this fits several countries; the other clues decide.",
+                            distractors=[]))
     # wrong options: the nearest countries in the game by position
     import math
     def dist(a, b):
@@ -3940,6 +3989,82 @@ CLUES += [
 ]
 
 
+# Narrowing clues for the daily mystery: each fits a group of countries, never opens a day and
+# never appears in practice. The day's other clues decide between the group.
+def _narrow(c):
+    return {**c, "narrow": True}
+
+
+US_SPEED = {"shape": "rect", "bg": "#ffffff", "border": "#15191b",
+            "rows": [{"text": "SPEED", "size": 30}, {"text": "LIMIT", "size": 30}, {"text": "25", "size": 64}]}
+CLUES += [_narrow(c) for c in [
+    *[sign(f"sign-{cc.lower()}-speed", cc, 2, US_SPEED,
+           "A white SPEED LIMIT sign in miles per hour: the United States and its territories "
+           "(Puerto Rico, Guam, the Northern Marianas, American Samoa, the US Virgin Islands).",
+           ["US", "CA", "PR"],
+           "Canada shows km/h and most of the world a red circle.")
+      for cc in ["AS", "GU", "MP", "VI"]],
+    *[sign(f"sign-{cc.lower()}-rappel", cc, 3,
+           {"shape": "rect", "bg": "#ffffff", "border": "#15191b", "rows": [{"text": "RAPPEL", "size": 44}]},
+           "'RAPPEL' under a speed limit is French: France and its overseas regions, such as "
+           "Martinique and Réunion.",
+           ["FR", "BE", "LU"],
+           "Belgium and Luxembourg rarely add RAPPEL.")
+      for cc in ["MQ", "RE"]],
+    sign("sign-iq-qif", "IQ", 2,
+         {"shape": "octagon", "bg": "#c8102e", "border": "#ffffff", "text": "قف"},
+         "A red octagon reading قف (stop) in Arabic: one of the Arabic-speaking countries.",
+         ["JO", "LB", "EG"],
+         "Many Gulf states write STOP in English as well."),
+    sign("sign-me-yellow", "ME", 2,
+         {"shape": "triangle", "bg": "#ffd200", "border": "#c8102e", "symbol": "exclaim"},
+         "A warning triangle filled yellow: the Balkans (Serbia, Montenegro, Bosnia, North "
+         "Macedonia), Greece, Poland and the Nordic countries use it.",
+         ["RS", "HR", "AL"],
+         "Most of western Europe fills its warning triangles white."),
+    road("road-nz-left", "NZ", 2,
+         {"side": "left", "centre": "white-dashed", "edge": "white-solid"},
+         "Traffic on the left with white lines: the UK, Ireland, Australia, New Zealand and other "
+         "left-driving countries.",
+         ["AU", "GB", "IE"],
+         "South Africa and its neighbours paint yellow edge lines; Japan drives left too."),
+    sign("sign-nz-diamond", "NZ", 2,
+         {"shape": "diamond", "bg": "#ffd200", "border": "#111111", "symbol": "curve"},
+         "A yellow diamond warning sign: the Americas, Australia, New Zealand and much of East Asia.",
+         ["AU", "US", "GB"],
+         "European warning signs are triangles."),
+    road("road-sj-yellow", "SJ", 2,
+         {"side": "right", "centre": "yellow-dashed", "edge": "white-solid"},
+         "A yellow centre line with white edge lines: Norway (Svalbard included) or Finland.",
+         ["NO", "FI", "SE"],
+         "Sweden, Denmark and Iceland use white centre lines."),
+    road("road-ml-laterite", "ML", 2,
+         {"side": "right", "centre": "none", "edge": "none", "ground": "#c9773f"},
+         "Red earth beside a road with no markings: West and Central Africa, though parts of "
+         "Brazil and Australia look like this too.",
+         ["SN", "GH", "NG"],
+         "Southern Africa paints yellow edge lines; East Africa's soil is often browner."),
+    sign("sign-ad-sortida", "AD", 2, {"shape": "rect", "bg": "#ffffff", "border": "#15191b", "rows": [{"text": "SORTIDA", "size": 44}]},
+         "SORTIDA (exit) is Catalan: Andorra, or Catalonia, Valencia and the Balearic Islands in Spain.",
+         ["ES", "FR", "PT"],
+         "Spanish writes SALIDA, French SORTIE."),
+    sign("sign-sm-rallentare", "SM", 2, {"shape": "rect", "bg": "#ffffff", "border": "#15191b", "rows": [{"text": "RALLENTARE", "size": 44}]},
+         "RALLENTARE (slow down) is Italian: Italy, San Marino, or Ticino in Switzerland.",
+         ["IT", "CH", "MT"],
+         "Spanish writes DESPACIO, French RALENTIR."),
+    sign("sign-ml-ralentir", "ML", 2, {"shape": "rect", "bg": "#ffffff", "border": "#15191b", "rows": [{"text": "RALENTIR", "size": 44}]},
+         "RALENTIR (slow down) is French: France, Belgium, Switzerland, Quebec, or a French-speaking "
+         "country in West and Central Africa.",
+         ["SN", "FR", "BE"],
+         "Spanish writes DESPACIO, Portuguese DEVAGAR."),
+    sign("sign-st-devagar", "ST", 2,
+         {"shape": "rect", "bg": "#ffffff", "border": "#15191b", "rows": [{"text": "DEVAGAR", "size": 44}]},
+         "DEVAGAR (slow) is Portuguese: Portugal, Brazil, or a Portuguese-speaking country in Africa "
+         "such as São Tomé and Príncipe.",
+         ["PT", "BR", "ES"],
+         "Spanish writes DESPACIO."),
+]]
+
 # Clues kept out of the game for now. Answers are typed (any country counts), so a clue must
 # point to one country by its picture alone.
 SAME_PICTURE = "the same picture is used for other countries, so it cannot be told apart without options"
@@ -4090,6 +4215,8 @@ def validate(countries: dict, clues: list) -> None:
     # typed answers: one picture must not stand for two countries
     seen: dict[str, dict] = {}
     for c in clues:
+        if c.get("narrow"):
+            continue  # a narrowing clue fits several countries by design; it never plays alone
         key = c["prompt"] + json.dumps(c["visual"], sort_keys=True)
         other = seen.setdefault(key, c)
         if other is not c and other["country"] != c["country"]:

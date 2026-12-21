@@ -104,7 +104,7 @@ export interface TypeProgress {
 
 export function practiceProgress(state: State): TypeProgress[] {
   const byType = new Map<Clue['type'], Clue[]>();
-  for (const c of CONTENT.clues) byType.set(c.type, [...(byType.get(c.type) ?? []), c]);
+  for (const c of CONTENT.clues) if (!c.narrow) byType.set(c.type, [...(byType.get(c.type) ?? []), c]);
   return [...byType].map(([type, clues]) => {
     const n = clues.filter((c) => learned(state, c.id)).length;
     const share = n / clues.length;

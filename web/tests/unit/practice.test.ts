@@ -5,6 +5,9 @@ import { frame } from '../../src/ui/minimap';
 import { pickPractice } from '../../src/ui/practice';
 
 describe('practice picker', () => {
+  it('never picks a narrowing clue, which fits several countries', () => {
+    for (let i = 0; i < 200; i++) expect(pickPractice(emptyState(), 'currency', `n${i}`).narrow).toBeFalsy();
+  });
   it('only picks the chosen type', () => {
     for (let i = 0; i < 40; i++) expect(pickPractice(emptyState(), 'plate', `s${i}`).type).toBe('plate');
   });

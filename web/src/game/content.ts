@@ -153,6 +153,11 @@ export interface Clue {
   tip: string;
   confuse: string;
   distractors: string[];
+  /**
+   * Narrows the search (a region, a currency union) without naming one country. Daily only:
+   * never the first clue of a day, never in practice, where a clue must stand alone.
+   */
+  narrow?: boolean;
 }
 
 export interface Country {

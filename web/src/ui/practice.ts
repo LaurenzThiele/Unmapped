@@ -10,7 +10,8 @@ const recent: string[] = [];
 
 /** Missed clues weigh most, then unseen ones, then the rest; the last few shown are skipped. */
 export function pickPractice(state: State, type: ClueType | 'all', seed: string, avoid: readonly string[] = []): Clue {
-  const pool = CONTENT.clues.filter((c) => type === 'all' || c.type === type);
+  // narrowing clues fit several countries, so they stay out of practice
+  const pool = CONTENT.clues.filter((c) => !c.narrow && (type === 'all' || c.type === type));
   const fresh = pool.filter((c) => !avoid.includes(c.id));
   const from = fresh.length ? fresh : pool;
   const weight = (c: Clue): number => {
@@ -30,7 +31,7 @@ export function pickPractice(state: State, type: ClueType | 'all', seed: string,
 
 export function renderPractice(root: HTMLElement, ctx: Ctx, type: ClueType | 'all'): () => void {
   let streak = 0;
-  const types = ['all', ...new Set(CONTENT.clues.map((c) => c.type))] as (ClueType | 'all')[];
+  const types = ['all', ...new Set(CONTENT.clues.filter((c) => !c.narrow).map((c) => c.type))] as (ClueType | 'all')[];
   const draw = (): void => {
     clear(root);
     const st = ctx.store.state;

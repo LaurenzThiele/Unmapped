@@ -4,6 +4,11 @@ import { CONTENT } from '../../src/game/content';
 import { bearing, candidates, distanceKm, formatKm, GEO, judge, mysteryOf, octant, points, revealOrder } from '../../src/game/daily';
 
 describe('daily mystery schedule', () => {
+  it('never opens a day with a narrowing clue', () => {
+    const narrowed = [...new Set(CONTENT.clues.filter((c) => c.narrow).map((c) => c.country))];
+    expect(narrowed.length).toBeGreaterThan(0);
+    for (const cc of narrowed) for (let n = 1; n <= 30; n++) expect(revealOrder(cc, n)[0].narrow).toBeFalsy();
+  });
   it('needs a clue for every guess', () => {
     expect(GAME.min_clues).toBeGreaterThanOrEqual(GAME.guesses);
   });
