@@ -18,7 +18,7 @@ export function showHelp(ctx: Ctx, firstTime = false): void {
     h(
       'ol',
       {},
-      h('li', {}, h('b', {}, 'Look. '), 'You start with one clue, the hardest one.'),
+      h('li', {}, h('b', {}, 'Look. '), 'You start with one clue, the one that gives least away.'),
       h('li', {}, h('b', {}, 'Guess. '), 'Type a country and pick it from the list.'),
       h('li', {}, h('b', {}, 'Get closer. '), `A wrong guess shows how far away and in which direction the mystery country is, and opens the next clue. You have ${GAME.guesses} guesses. Stuck? Show next clue (or Enter in the empty box) uses up a guess.`),
     ),

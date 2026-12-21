@@ -26,7 +26,9 @@ a payoff:
   any repeats, and never twice within 30 days.
 - Five guesses. Type a country and pick it from the list (all 232 inhabited countries and
   territories on the map, with aliases such as USA, UK, Holland, each with its flag).
-- The clues come hardest first and avoid the same type twice in a row. A miss shows:
+- The clues come in order of how much they give away: roadside metas (bollards, poles,
+  the camera car, scenery, road lines) first, then signs, plates and language, and a phone
+  code, price or web ending last. A narrowing clue never comes first. A miss shows:
   the distance (great-circle, between country centres), an arrow towards the answer
   (8 directions), a warmth bar, and the next clue. There are no text hints: the clues and
   the distance are the whole game.
