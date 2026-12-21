@@ -13445,26 +13445,6 @@
    "prompt": "Where would you see this sign?"
   },
   {
-   "id": "car-gh-tape",
-   "type": "car",
-   "country": "GH",
-   "difficulty": 2,
-   "visual": {
-    "kind": "car",
-    "body": "#f4f4f2",
-    "tape": "#111",
-    "land": "#8fa86a"
-   },
-   "tip": "Black tape across the camera car is the Ghana meta; look down at the edge of the car.",
-   "confuse": "Nigeria's car is followed by an escort car; Kenya's has a snorkel.",
-   "distractors": [
-    "NG",
-    "KE",
-    "UG"
-   ],
-   "prompt": "Whose Street View camera car is this?"
-  },
-  {
    "id": "car-mn-rack",
    "type": "car",
    "country": "MN",
@@ -13473,15 +13453,37 @@
     "kind": "car",
     "body": "#f4f4f2",
     "rack": true,
+    "snorkel": true,
     "road": "dirt",
     "land": "#b8b27a"
    },
-   "tip": "Roof rack bars over the camera car on open steppe tracks: Mongolia.",
-   "confuse": "Kazakhstan and Russia have plenty of steppe, but no roof rack in view.",
+   "tip": "A snorkel and roof rack bars on the camera car, out on open steppe tracks: Mongolia.",
+   "confuse": "Kenya's car has a snorkel too, but drives through red earth and green bush, not steppe.",
    "distractors": [
     "KZ",
-    "RU",
-    "BT"
+    "KG",
+    "RU"
+   ],
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-tn-follow",
+   "type": "car",
+   "country": "TN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "view": "back",
+    "follow": "#e8e8e4",
+    "land": "#c9b98a"
+   },
+   "tip": "Look back: in much of Tunisia another car follows the Street View car through dry country.",
+   "confuse": "Nigeria has a follow car too, but in green country; Kenya's car also shows a snorkel.",
+   "distractors": [
+    "EG",
+    "JO",
+    "OM"
    ],
    "prompt": "Whose Street View camera car is this?"
   }

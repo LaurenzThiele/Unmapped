@@ -4122,18 +4122,20 @@ RETIRED.update({
 })
 
 # Camera cars are drawn: Commons has no openly licensed photo of these cars, and the
-# drawing shows exactly the part of the car a player sees from its own camera.
+# drawing shows exactly the part of the car a player sees from its own camera. Only metas that
+# geohints.com tags (snorkel, follow car) are drawn; a roof rack alone fits 25+ countries.
 CLUES += [
-    car("car-gh-tape", "GH", 2,
-        {"body": "#f4f4f2", "tape": "#111", "land": "#8fa86a"},
-        "Black tape across the camera car is the Ghana meta; look down at the edge of the car.",
-        ["NG", "KE", "UG"],
-        "Nigeria's car is followed by an escort car; Kenya's has a snorkel."),
     car("car-mn-rack", "MN", 2,
-        {"body": "#f4f4f2", "rack": True, "road": "dirt", "land": "#b8b27a"},
-        "Roof rack bars over the camera car on open steppe tracks: Mongolia.",
-        ["KZ", "RU", "BT"],
-        "Kazakhstan and Russia have plenty of steppe, but no roof rack in view."),
+        {"body": "#f4f4f2", "rack": True, "snorkel": True, "road": "dirt", "land": "#b8b27a"},
+        "A snorkel and roof rack bars on the camera car, out on open steppe tracks: Mongolia.",
+        ["KZ", "KG", "RU"],
+        "Kenya's car has a snorkel too, but drives through red earth and green bush, not steppe."),
+    car("car-tn-follow", "TN", 2,
+        {"body": "#f4f4f2", "view": "back", "follow": "#e8e8e4", "land": "#c9b98a"},
+        "Look back: in much of Tunisia another car follows the Street View car "
+        "through dry country.",
+        ["EG", "JO", "OM"],
+        "Nigeria has a follow car too, but in green country; Kenya's car also shows a snorkel."),
 ]
 
 
