@@ -5138,6 +5138,46 @@
    "prompt": "Which country's street sign is this?"
   },
   {
+   "id": "car-ke-snorkel",
+   "type": "car",
+   "country": "KE",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "snorkel": true,
+    "land": "#b98a5e"
+   },
+   "tip": "A black snorkel (raised air intake) rising at the front right corner of the camera car is the famous Kenya meta; it shows in much of Kenya's Gen 3 coverage.",
+   "confuse": "Mongolia's car can have a snorkel too, but it drives on steppe tracks with a loaded roof rack; Uganda and Tanzania have no snorkel.",
+   "distractors": [
+    "UG",
+    "TZ",
+    "RW"
+   ],
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-ng-follow",
+   "type": "car",
+   "country": "NG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "view": "back",
+    "follow": "#e8e8e4"
+   },
+   "tip": "In much of Nigeria a police escort car follows the camera car; look back down the road and it is often right there.",
+   "confuse": "Kenya sometimes has a grey SUV following too, but its own car shows a snorkel.",
+   "distractors": [
+    "GH",
+    "SN",
+    "UG"
+   ],
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
    "id": "plate-us-tx",
    "type": "plate",
    "country": "US",
@@ -10262,6 +10302,24 @@
    "prompt": "Which country's prices are these?"
   },
   {
+   "id": "currency-bw",
+   "type": "currency",
+   "country": "BW",
+   "difficulty": 2,
+   "visual": {
+    "kind": "currency",
+    "price": "P 25.00"
+   },
+   "tip": "P before the price is the pula, Botswana's currency. Look for prices on market stalls, menus and fuel boards.",
+   "confuse": "Euro, dollar and pound prices fit many countries; local signs like this one fit one.",
+   "distractors": [
+    "NA",
+    "ZA",
+    "SZ"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
    "id": "currency-cn",
    "type": "currency",
    "country": "CN",
@@ -10330,6 +10388,24 @@
     "PR",
     "VI",
     "CW"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-eg",
+   "type": "currency",
+   "country": "EG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "currency",
+    "price": "45 L.E."
+   },
+   "tip": "L.E. marks Egyptian pounds; Arabic price tags write ج.م. Look for prices on market stalls, menus and fuel boards.",
+   "confuse": "Euro, dollar and pound prices fit many countries; local signs like this one fit one.",
+   "distractors": [
+    "IL",
+    "JO",
+    "CY"
    ],
    "prompt": "Which country's prices are these?"
   },
@@ -10460,6 +10536,42 @@
    "prompt": "Which country's prices are these?"
   },
   {
+   "id": "currency-iq",
+   "type": "currency",
+   "country": "IQ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "currency",
+    "price": "5,000 IQD"
+   },
+   "tip": "IQD marks Iraqi dinars. Look for prices on market stalls, menus and fuel boards.",
+   "confuse": "Euro, dollar and pound prices fit many countries; local signs like this one fit one.",
+   "distractors": [
+    "LB",
+    "JO",
+    "IL"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-jo",
+   "type": "currency",
+   "country": "JO",
+   "difficulty": 2,
+   "visual": {
+    "kind": "currency",
+    "price": "3.50 JD"
+   },
+   "tip": "JD (Jordanian dinar) is Jordan's currency. Look for prices on market stalls, menus and fuel boards.",
+   "confuse": "Euro, dollar and pound prices fit many countries; local signs like this one fit one.",
+   "distractors": [
+    "IL",
+    "LB",
+    "CY"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
    "id": "currency-jp",
    "type": "currency",
    "country": "JP",
@@ -10586,6 +10698,24 @@
    "prompt": "Which country's prices are these?"
   },
   {
+   "id": "currency-lb",
+   "type": "currency",
+   "country": "LB",
+   "difficulty": 2,
+   "visual": {
+    "kind": "currency",
+    "price": "150,000 L.L."
+   },
+   "tip": "L.L. (livre libanaise) is the Lebanese pound. Look for prices on market stalls, menus and fuel boards.",
+   "confuse": "Euro, dollar and pound prices fit many countries; local signs like this one fit one.",
+   "distractors": [
+    "IL",
+    "CY",
+    "JO"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
    "id": "currency-mg",
    "type": "currency",
    "country": "MG",
@@ -10708,6 +10838,24 @@
     "ST",
     "GH",
     "ML"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-om",
+   "type": "currency",
+   "country": "OM",
+   "difficulty": 2,
+   "visual": {
+    "kind": "currency",
+    "price": "1.500 R.O."
+   },
+   "tip": "R.O. (rial Omani) is Oman's currency. Look for prices on market stalls, menus and fuel boards.",
+   "confuse": "Euro, dollar and pound prices fit many countries; local signs like this one fit one.",
+   "distractors": [
+    "AE",
+    "QA",
+    "PK"
    ],
    "prompt": "Which country's prices are these?"
   },
@@ -10874,6 +11022,24 @@
    "prompt": "Which country's prices are these?"
   },
   {
+   "id": "currency-st",
+   "type": "currency",
+   "country": "ST",
+   "difficulty": 2,
+   "visual": {
+    "kind": "currency",
+    "price": "25 Db"
+   },
+   "tip": "Db (dobra) is the currency of São Tomé and Príncipe. Look for prices on market stalls, menus and fuel boards.",
+   "confuse": "Euro, dollar and pound prices fit many countries; local signs like this one fit one.",
+   "distractors": [
+    "NG",
+    "GH",
+    "ML"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
    "id": "currency-th",
    "type": "currency",
    "country": "TH",
@@ -11036,6 +11202,24 @@
    "prompt": "Which country's prices are these?"
   },
   {
+   "id": "currency-vu",
+   "type": "currency",
+   "country": "VU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "currency",
+    "price": "1 200 VT"
+   },
+   "tip": "VT (vatu) is Vanuatu's currency. Look for prices on market stalls, menus and fuel boards.",
+   "confuse": "Euro, dollar and pound prices fit many countries; local signs like this one fit one.",
+   "distractors": [
+    "AS",
+    "NZ",
+    "AU"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
    "id": "currency-za",
    "type": "currency",
    "country": "ZA",
@@ -11050,6 +11234,785 @@
     "LS",
     "BW",
     "SZ"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-ee",
+   "type": "currency",
+   "country": "EE",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "LV",
+    "LT",
+    "FI"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-lv",
+   "type": "currency",
+   "country": "LV",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "LT",
+    "EE",
+    "BY"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-lt",
+   "type": "currency",
+   "country": "LT",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "LV",
+    "EE",
+    "BY"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-sk",
+   "type": "currency",
+   "country": "SK",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "HU",
+    "CZ",
+    "PL"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-si",
+   "type": "currency",
+   "country": "SI",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "HR",
+    "AT",
+    "SM"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-lu",
+   "type": "currency",
+   "country": "LU",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "BE",
+    "DE",
+    "NL"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-cy",
+   "type": "currency",
+   "country": "CY",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "LB",
+    "IL",
+    "TR"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-mt",
+   "type": "currency",
+   "country": "MT",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "TN",
+    "AL",
+    "GR"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-mc",
+   "type": "currency",
+   "country": "MC",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "CH",
+    "SM",
+    "LI"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-sm",
+   "type": "currency",
+   "country": "SM",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "IT",
+    "HR",
+    "SI"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-ad",
+   "type": "currency",
+   "country": "AD",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "FR",
+    "MC",
+    "ES"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-me",
+   "type": "currency",
+   "country": "ME",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "AL",
+    "RS",
+    "MK"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-mq",
+   "type": "currency",
+   "country": "MQ",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "VI",
+    "PR",
+    "CW"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-re",
+   "type": "currency",
+   "country": "RE",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "3,49 €"
+   },
+   "tip": "Euro prices: one of the countries that pay in euros, the eurozone plus places such as Montenegro, Andorra, Monaco, San Marino and France's overseas regions. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "MG",
+    "SZ",
+    "TZ"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-pr",
+   "type": "currency",
+   "country": "PR",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "$3.99"
+   },
+   "tip": "Dollar prices: the United States and its territories, plus places that use the US dollar or a dollar of their own, such as Ecuador, Panama and Bermuda. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "VI",
+    "DO",
+    "MQ"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-vi",
+   "type": "currency",
+   "country": "VI",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "$3.99"
+   },
+   "tip": "Dollar prices: the United States and its territories, plus places that use the US dollar or a dollar of their own, such as Ecuador, Panama and Bermuda. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "PR",
+    "MQ",
+    "DO"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-gu",
+   "type": "currency",
+   "country": "GU",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "$3.99"
+   },
+   "tip": "Dollar prices: the United States and its territories, plus places that use the US dollar or a dollar of their own, such as Ecuador, Panama and Bermuda. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "MP",
+    "PH",
+    "JP"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-as",
+   "type": "currency",
+   "country": "AS",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "$3.99"
+   },
+   "tip": "Dollar prices: the United States and its territories, plus places that use the US dollar or a dollar of their own, such as Ecuador, Panama and Bermuda. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "VU",
+    "NZ",
+    "GU"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-mp",
+   "type": "currency",
+   "country": "MP",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "$3.99"
+   },
+   "tip": "Dollar prices: the United States and its territories, plus places that use the US dollar or a dollar of their own, such as Ecuador, Panama and Bermuda. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "GU",
+    "JP",
+    "PH"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-ec",
+   "type": "currency",
+   "country": "EC",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "$3.99"
+   },
+   "tip": "Dollar prices: the United States and its territories, plus places that use the US dollar or a dollar of their own, such as Ecuador, Panama and Bermuda. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "CO",
+    "PE",
+    "PA"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-pa",
+   "type": "currency",
+   "country": "PA",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "$3.99"
+   },
+   "tip": "Dollar prices: the United States and its territories, plus places that use the US dollar or a dollar of their own, such as Ecuador, Panama and Bermuda. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "CR",
+    "CO",
+    "EC"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-bm",
+   "type": "currency",
+   "country": "BM",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "$3.99"
+   },
+   "tip": "Dollar prices: the United States and its territories, plus places that use the US dollar or a dollar of their own, such as Ecuador, Panama and Bermuda. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "VI",
+    "PR",
+    "DO"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-gi",
+   "type": "currency",
+   "country": "GI",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "£2.49"
+   },
+   "tip": "Pound prices: the United Kingdom, its Crown Dependencies and Gibraltar. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "PT",
+    "ES",
+    "AD"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-im",
+   "type": "currency",
+   "country": "IM",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "£2.49"
+   },
+   "tip": "Pound prices: the United Kingdom, its Crown Dependencies and Gibraltar. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "GB",
+    "IE",
+    "JE"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-je",
+   "type": "currency",
+   "country": "JE",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "£2.49"
+   },
+   "tip": "Pound prices: the United Kingdom, its Crown Dependencies and Gibraltar. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "BE",
+    "FR",
+    "GB"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-li",
+   "type": "currency",
+   "country": "LI",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "CHF 4.90"
+   },
+   "tip": "Swiss francs: Switzerland and Liechtenstein. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "CH",
+    "AT",
+    "LU"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-se",
+   "type": "currency",
+   "country": "SE",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "29,90 kr"
+   },
+   "tip": "kr is the Nordic krona or krone: Sweden, Norway (with Svalbard), Denmark (with the Faroes and Greenland) and Iceland. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "NO",
+    "FI",
+    "EE"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-no",
+   "type": "currency",
+   "country": "NO",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "29,90 kr"
+   },
+   "tip": "kr is the Nordic krona or krone: Sweden, Norway (with Svalbard), Denmark (with the Faroes and Greenland) and Iceland. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "SE",
+    "DK",
+    "FI"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-fo",
+   "type": "currency",
+   "country": "FO",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "29,90 kr"
+   },
+   "tip": "kr is the Nordic krona or krone: Sweden, Norway (with Svalbard), Denmark (with the Faroes and Greenland) and Iceland. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "IS",
+    "IM",
+    "NO"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-gl",
+   "type": "currency",
+   "country": "GL",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "29,90 kr"
+   },
+   "tip": "kr is the Nordic krona or krone: Sweden, Norway (with Svalbard), Denmark (with the Faroes and Greenland) and Iceland. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "IS",
+    "SJ",
+    "FO"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-sj",
+   "type": "currency",
+   "country": "SJ",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "29,90 kr"
+   },
+   "tip": "kr is the Nordic krona or krone: Sweden, Norway (with Svalbard), Denmark (with the Faroes and Greenland) and Iceland. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "FI",
+    "GL",
+    "SE"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-sn",
+   "type": "currency",
+   "country": "SN",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "2 500 FCFA"
+   },
+   "tip": "FCFA is the West African CFA franc, shared by eight countries from Senegal to Niger. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "ML",
+    "GH",
+    "NG"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-ml",
+   "type": "currency",
+   "country": "ML",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "2 500 FCFA"
+   },
+   "tip": "FCFA is the West African CFA franc, shared by eight countries from Senegal to Niger. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "GH",
+    "SN",
+    "NG"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-pk",
+   "type": "currency",
+   "country": "PK",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "Rs 250"
+   },
+   "tip": "Rs (rupees) appears in Pakistan, Nepal and Sri Lanka, and on older Indian signs. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "KG",
+    "IN",
+    "NP"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-np",
+   "type": "currency",
+   "country": "NP",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "Rs 250"
+   },
+   "tip": "Rs (rupees) appears in Pakistan, Nepal and Sri Lanka, and on older Indian signs. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "BT",
+    "BD",
+    "IN"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-by",
+   "type": "currency",
+   "country": "BY",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "4,99 руб."
+   },
+   "tip": "руб. (roubles): Belarus and Russia both write prices this way. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "LT",
+    "LV",
+    "UA"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-ar",
+   "type": "currency",
+   "country": "AR",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "$ 1.500"
+   },
+   "tip": "A $ with a dot for thousands: one of the Latin American peso countries, such as Argentina, Colombia, Chile or Mexico. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "UY",
+    "CL",
+    "BO"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-co",
+   "type": "currency",
+   "country": "CO",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "$ 1.500"
+   },
+   "tip": "A $ with a dot for thousands: one of the Latin American peso countries, such as Argentina, Colombia, Chile or Mexico. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "EC",
+    "CW",
+    "PA"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-ls",
+   "type": "currency",
+   "country": "LS",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "R 25.00"
+   },
+   "tip": "Rand prices: South Africa, and Lesotho and Eswatini, where the rand also circulates. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "ZA",
+    "SZ",
+    "BW"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-sz",
+   "type": "currency",
+   "country": "SZ",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "R 25.00"
+   },
+   "tip": "Rand prices: South Africa, and Lesotho and Eswatini, where the rand also circulates. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "LS",
+    "ZA",
+    "BW"
+   ],
+   "prompt": "Which country's prices are these?"
+  },
+  {
+   "id": "currency-cw",
+   "type": "currency",
+   "country": "CW",
+   "difficulty": 2,
+   "narrow": true,
+   "visual": {
+    "kind": "currency",
+    "price": "12,50 NAf"
+   },
+   "tip": "NAf (Antillean guilder) was the money of Curaçao and Sint Maarten until 2025, so most coverage shows it. Use it with the day's other clues.",
+   "confuse": "On its own this fits several countries; the other clues decide.",
+   "distractors": [
+    "PR",
+    "DO",
+    "VI"
    ],
    "prompt": "Which country's prices are these?"
   },
@@ -12045,6 +13008,610 @@
     "IL"
    ],
    "prompt": "Whose licence plate is this?"
+  },
+  {
+   "id": "sign-as-speed",
+   "type": "sign",
+   "country": "AS",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "SPEED",
+      "size": 30
+     },
+     {
+      "text": "LIMIT",
+      "size": 30
+     },
+     {
+      "text": "25",
+      "size": 64
+     }
+    ]
+   },
+   "tip": "A white SPEED LIMIT sign in miles per hour: the United States and its territories (Puerto Rico, Guam, the Northern Marianas, American Samoa, the US Virgin Islands).",
+   "confuse": "Canada shows km/h and most of the world a red circle.",
+   "distractors": [
+    "US",
+    "CA",
+    "PR"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-gu-speed",
+   "type": "sign",
+   "country": "GU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "SPEED",
+      "size": 30
+     },
+     {
+      "text": "LIMIT",
+      "size": 30
+     },
+     {
+      "text": "25",
+      "size": 64
+     }
+    ]
+   },
+   "tip": "A white SPEED LIMIT sign in miles per hour: the United States and its territories (Puerto Rico, Guam, the Northern Marianas, American Samoa, the US Virgin Islands).",
+   "confuse": "Canada shows km/h and most of the world a red circle.",
+   "distractors": [
+    "US",
+    "CA",
+    "PR"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-mp-speed",
+   "type": "sign",
+   "country": "MP",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "SPEED",
+      "size": 30
+     },
+     {
+      "text": "LIMIT",
+      "size": 30
+     },
+     {
+      "text": "25",
+      "size": 64
+     }
+    ]
+   },
+   "tip": "A white SPEED LIMIT sign in miles per hour: the United States and its territories (Puerto Rico, Guam, the Northern Marianas, American Samoa, the US Virgin Islands).",
+   "confuse": "Canada shows km/h and most of the world a red circle.",
+   "distractors": [
+    "US",
+    "CA",
+    "PR"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-vi-speed",
+   "type": "sign",
+   "country": "VI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "SPEED",
+      "size": 30
+     },
+     {
+      "text": "LIMIT",
+      "size": 30
+     },
+     {
+      "text": "25",
+      "size": 64
+     }
+    ]
+   },
+   "tip": "A white SPEED LIMIT sign in miles per hour: the United States and its territories (Puerto Rico, Guam, the Northern Marianas, American Samoa, the US Virgin Islands).",
+   "confuse": "Canada shows km/h and most of the world a red circle.",
+   "distractors": [
+    "US",
+    "CA",
+    "PR"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-mq-rappel",
+   "type": "sign",
+   "country": "MQ",
+   "difficulty": 3,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "RAPPEL",
+      "size": 44
+     }
+    ]
+   },
+   "tip": "'RAPPEL' under a speed limit is French: France and its overseas regions, such as Martinique and Réunion.",
+   "confuse": "Belgium and Luxembourg rarely add RAPPEL.",
+   "distractors": [
+    "FR",
+    "BE",
+    "LU"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-re-rappel",
+   "type": "sign",
+   "country": "RE",
+   "difficulty": 3,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "RAPPEL",
+      "size": 44
+     }
+    ]
+   },
+   "tip": "'RAPPEL' under a speed limit is French: France and its overseas regions, such as Martinique and Réunion.",
+   "confuse": "Belgium and Luxembourg rarely add RAPPEL.",
+   "distractors": [
+    "FR",
+    "BE",
+    "LU"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-iq-qif",
+   "type": "sign",
+   "country": "IQ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "octagon",
+    "bg": "#c8102e",
+    "border": "#ffffff",
+    "text": "قف"
+   },
+   "tip": "A red octagon reading قف (stop) in Arabic: one of the Arabic-speaking countries.",
+   "confuse": "Many Gulf states write STOP in English as well.",
+   "distractors": [
+    "JO",
+    "LB",
+    "EG"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-me-yellow",
+   "type": "sign",
+   "country": "ME",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "triangle",
+    "bg": "#ffd200",
+    "border": "#c8102e",
+    "symbol": "exclaim"
+   },
+   "tip": "A warning triangle filled yellow: the Balkans (Serbia, Montenegro, Bosnia, North Macedonia), Greece, Poland and the Nordic countries use it.",
+   "confuse": "Most of western Europe fills its warning triangles white.",
+   "distractors": [
+    "RS",
+    "HR",
+    "AL"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "road-nz-left",
+   "type": "road",
+   "country": "NZ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "left",
+    "centre": "white-dashed",
+    "edge": "white-solid"
+   },
+   "tip": "Traffic on the left with white lines: the UK, Ireland, Australia, New Zealand and other left-driving countries.",
+   "confuse": "South Africa and its neighbours paint yellow edge lines; Japan drives left too.",
+   "distractors": [
+    "AU",
+    "GB",
+    "IE"
+   ],
+   "narrow": true,
+   "prompt": "Which country has road lines like these?"
+  },
+  {
+   "id": "sign-nz-diamond",
+   "type": "sign",
+   "country": "NZ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "diamond",
+    "bg": "#ffd200",
+    "border": "#111111",
+    "symbol": "curve"
+   },
+   "tip": "A yellow diamond warning sign: the Americas, Australia, New Zealand and much of East Asia.",
+   "confuse": "European warning signs are triangles.",
+   "distractors": [
+    "AU",
+    "US",
+    "GB"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "road-sj-yellow",
+   "type": "road",
+   "country": "SJ",
+   "difficulty": 2,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "right",
+    "centre": "yellow-dashed",
+    "edge": "white-solid"
+   },
+   "tip": "A yellow centre line with white edge lines: Norway (Svalbard included) or Finland.",
+   "confuse": "Sweden, Denmark and Iceland use white centre lines.",
+   "distractors": [
+    "NO",
+    "FI",
+    "SE"
+   ],
+   "narrow": true,
+   "prompt": "Which country has road lines like these?"
+  },
+  {
+   "id": "road-ml-laterite",
+   "type": "road",
+   "country": "ML",
+   "difficulty": 2,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "right",
+    "centre": "none",
+    "edge": "none",
+    "ground": "#c9773f"
+   },
+   "tip": "Red earth beside a road with no markings: West and Central Africa, though parts of Brazil and Australia look like this too.",
+   "confuse": "Southern Africa paints yellow edge lines; East Africa's soil is often browner.",
+   "distractors": [
+    "SN",
+    "GH",
+    "NG"
+   ],
+   "narrow": true,
+   "prompt": "Which country has road lines like these?"
+  },
+  {
+   "id": "sign-ad-sortida",
+   "type": "sign",
+   "country": "AD",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "SORTIDA",
+      "size": 44
+     }
+    ]
+   },
+   "tip": "SORTIDA (exit) is Catalan: Andorra, or Catalonia, Valencia and the Balearic Islands in Spain.",
+   "confuse": "Spanish writes SALIDA, French SORTIE.",
+   "distractors": [
+    "ES",
+    "FR",
+    "PT"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-sm-rallentare",
+   "type": "sign",
+   "country": "SM",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "RALLENTARE",
+      "size": 44
+     }
+    ]
+   },
+   "tip": "RALLENTARE (slow down) is Italian: Italy, San Marino, or Ticino in Switzerland.",
+   "confuse": "Spanish writes DESPACIO, French RALENTIR.",
+   "distractors": [
+    "IT",
+    "CH",
+    "MT"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-ml-ralentir",
+   "type": "sign",
+   "country": "ML",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "RALENTIR",
+      "size": 44
+     }
+    ]
+   },
+   "tip": "RALENTIR (slow down) is French: France, Belgium, Switzerland, Quebec, or a French-speaking country in West and Central Africa.",
+   "confuse": "Spanish writes DESPACIO, Portuguese DEVAGAR.",
+   "distractors": [
+    "SN",
+    "FR",
+    "BE"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "sign-st-devagar",
+   "type": "sign",
+   "country": "ST",
+   "difficulty": 2,
+   "visual": {
+    "kind": "sign",
+    "shape": "rect",
+    "bg": "#ffffff",
+    "border": "#15191b",
+    "rows": [
+     {
+      "text": "DEVAGAR",
+      "size": 44
+     }
+    ]
+   },
+   "tip": "DEVAGAR (slow) is Portuguese: Portugal, Brazil, or a Portuguese-speaking country in Africa such as São Tomé and Príncipe.",
+   "confuse": "Spanish writes DESPACIO.",
+   "distractors": [
+    "PT",
+    "BR",
+    "ES"
+   ],
+   "narrow": true,
+   "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "car-mn-rack",
+   "type": "car",
+   "country": "MN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "snorkel": true,
+    "road": "dirt",
+    "land": "#b8b27a"
+   },
+   "tip": "A snorkel and roof rack bars on the camera car, out on open steppe tracks: Mongolia.",
+   "confuse": "Kenya's car has a snorkel too, but drives through red earth and green bush, not steppe.",
+   "distractors": [
+    "KZ",
+    "KG",
+    "RU"
+   ],
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-tn-follow",
+   "type": "car",
+   "country": "TN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "view": "back",
+    "follow": "#e8e8e4",
+    "land": "#c9b98a"
+   },
+   "tip": "Look back: in much of Tunisia another car follows the Street View car through dry country.",
+   "confuse": "Nigeria has a follow car too, but in green country; Kenya's car also shows a snorkel.",
+   "distractors": [
+    "EG",
+    "JO",
+    "OM"
+   ],
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-gt-rack",
+   "type": "car",
+   "country": "GT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "land": "#8fa86a"
+   },
+   "tip": "Roof rack bars across the camera car: Guatemala's coverage often shows them, though racks turn up in 25+ countries. Use it with the day's other clues.",
+   "confuse": "A snorkel with the rack means Kenya or Mongolia.",
+   "distractors": [
+    "MX",
+    "CR",
+    "PA"
+   ],
+   "narrow": true,
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-vi-rack",
+   "type": "car",
+   "country": "VI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "land": "#8fae78"
+   },
+   "tip": "Roof rack bars across the camera car: the US Virgin Islands's coverage often shows them, though racks turn up in 25+ countries. Use it with the day's other clues.",
+   "confuse": "A snorkel with the rack means Kenya or Mongolia.",
+   "distractors": [
+    "PR",
+    "DO",
+    "BM"
+   ],
+   "narrow": true,
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-mg-rack",
+   "type": "car",
+   "country": "MG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "land": "#b98a5e"
+   },
+   "tip": "Roof rack bars across the camera car: Madagascar's coverage often shows them, though racks turn up in 25+ countries. Use it with the day's other clues.",
+   "confuse": "A snorkel with the rack means Kenya or Mongolia.",
+   "distractors": [
+    "TZ",
+    "KE",
+    "ZA"
+   ],
+   "narrow": true,
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-bd-rack",
+   "type": "car",
+   "country": "BD",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "land": "#8fae6a"
+   },
+   "tip": "Roof rack bars across the camera car: Bangladesh's coverage often shows them, though racks turn up in 25+ countries. Use it with the day's other clues.",
+   "confuse": "A snorkel with the rack means Kenya or Mongolia.",
+   "distractors": [
+    "IN",
+    "NP",
+    "LK"
+   ],
+   "narrow": true,
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-gh-rack",
+   "type": "car",
+   "country": "GH",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "land": "#8fa86a"
+   },
+   "tip": "Roof rack bars across the camera car: Ghana's coverage often shows them, though racks turn up in 25+ countries. Use it with the day's other clues.",
+   "confuse": "A snorkel with the rack means Kenya or Mongolia.",
+   "distractors": [
+    "NG",
+    "SN",
+    "UG"
+   ],
+   "narrow": true,
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-sn-rack",
+   "type": "car",
+   "country": "SN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "land": "#c8b27c"
+   },
+   "tip": "Roof rack bars across the camera car: Senegal's coverage often shows them, though racks turn up in 25+ countries. Use it with the day's other clues.",
+   "confuse": "A snorkel with the rack means Kenya or Mongolia.",
+   "distractors": [
+    "ML",
+    "GH",
+    "NG"
+   ],
+   "narrow": true,
+   "prompt": "Whose Street View camera car is this?"
   }
  ],
  "retired": [
@@ -19219,48 +20786,6 @@
    ],
    "prompt": "Which country's street sign is this?",
    "retired": "one clue per type per country; script-do-faro is this country's script clue"
-  },
-  {
-   "id": "car-ke-snorkel",
-   "type": "car",
-   "country": "KE",
-   "difficulty": 2,
-   "visual": {
-    "kind": "car",
-    "body": "#f4f4f2",
-    "snorkel": true,
-    "land": "#b98a5e"
-   },
-   "tip": "A black snorkel (raised air intake) rising at the front right corner of the camera car is the famous Kenya meta; it shows in much of Kenya's Gen 3 coverage.",
-   "confuse": "Mongolia's car can have a snorkel too, but it drives on steppe tracks with a loaded roof rack; Uganda and Tanzania have no snorkel.",
-   "distractors": [
-    "UG",
-    "TZ",
-    "RW"
-   ],
-   "prompt": "Whose Street View camera car is this?",
-   "retired": "car is a photo type; Commons has no open photo of Kenya's snorkel camera car"
-  },
-  {
-   "id": "car-ng-follow",
-   "type": "car",
-   "country": "NG",
-   "difficulty": 2,
-   "visual": {
-    "kind": "car",
-    "body": "#f4f4f2",
-    "view": "back",
-    "follow": "#e8e8e4"
-   },
-   "tip": "In much of Nigeria a police escort car follows the camera car; look back down the road and it is often right there.",
-   "confuse": "Kenya sometimes has a grey SUV following too, but its own car shows a snorkel.",
-   "distractors": [
-    "GH",
-    "SN",
-    "UG"
-   ],
-   "prompt": "Whose Street View camera car is this?",
-   "retired": "car is a photo type; Commons has no open photo of Nigeria's escort car"
   },
   {
    "id": "pole-ro-holes",

@@ -150,7 +150,7 @@ export function renderSummary(root: HTMLElement, ctx: Ctx, rec: DayRecord, resul
       h('p', { class: 'fineprint' }, 'Next mystery in ', countdownEl()),
       devBar(ctx),
       h('h2', { class: 'tips-title' }, `${c.name}’s clues${seen < clues.length ? ` (you needed ${seen} of ${clues.length})` : ''}`),
-      ...clues.map((cl, i) => h('div', { class: 'tip-pair' }, clueArt(cl, `Clue ${i + 1} for ${c.name}`), tipCard(cl, null))),
+      ...clues.map((cl, i) => h('div', { class: 'tip-pair' }, clueArt(cl, `Clue ${i + 1} for ${c.name}`), tipCard(cl))),
       h('div', { class: 'home-links' }, h('a', { class: 'btn btn-ghost', href: '#/practice' }, 'Practise clues'), h('a', { class: 'btn btn-ghost', href: '#/passport' }, 'Your passport')),
     ),
   );
