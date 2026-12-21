@@ -4138,6 +4138,24 @@ CLUES += [
         "Nigeria has a follow car too, but in green country; Kenya's car also shows a snorkel."),
 ]
 
+# A roof rack fits 25+ countries, so it only narrows the search: daily only, never first.
+# Countries where geohints shows a rack in at least two screenshots and a third of them.
+RACKS = [
+    ("GT", "Guatemala", "#8fa86a", ["MX", "CR", "PA"]),
+    ("VI", "the US Virgin Islands", "#8fae78", ["PR", "DO", "BM"]),
+    ("MG", "Madagascar", "#b98a5e", ["TZ", "KE", "ZA"]),
+    ("BD", "Bangladesh", "#8fae6a", ["IN", "NP", "LK"]),
+    ("GH", "Ghana", "#8fa86a", ["NG", "SN", "UG"]),
+    ("SN", "Senegal", "#c8b27c", ["ML", "GH", "NG"]),
+]
+CLUES += [_narrow(car(
+    f"car-{code.lower()}-rack", code, 2,
+    {"body": "#f4f4f2", "rack": True, "land": land},
+    f"Roof rack bars across the camera car: {name}'s coverage often shows them, though racks "
+    "turn up in 25+ countries. Use it with the day's other clues.",
+    [d for d in dist],
+    "A snorkel with the rack means Kenya or Mongolia.")) for code, name, land, dist in RACKS]
+
 
 
 

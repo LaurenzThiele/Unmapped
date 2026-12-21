@@ -13486,6 +13486,132 @@
     "OM"
    ],
    "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-gt-rack",
+   "type": "car",
+   "country": "GT",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "land": "#8fa86a"
+   },
+   "tip": "Roof rack bars across the camera car: Guatemala's coverage often shows them, though racks turn up in 25+ countries. Use it with the day's other clues.",
+   "confuse": "A snorkel with the rack means Kenya or Mongolia.",
+   "distractors": [
+    "MX",
+    "CR",
+    "PA"
+   ],
+   "narrow": true,
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-vi-rack",
+   "type": "car",
+   "country": "VI",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "land": "#8fae78"
+   },
+   "tip": "Roof rack bars across the camera car: the US Virgin Islands's coverage often shows them, though racks turn up in 25+ countries. Use it with the day's other clues.",
+   "confuse": "A snorkel with the rack means Kenya or Mongolia.",
+   "distractors": [
+    "PR",
+    "DO",
+    "BM"
+   ],
+   "narrow": true,
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-mg-rack",
+   "type": "car",
+   "country": "MG",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "land": "#b98a5e"
+   },
+   "tip": "Roof rack bars across the camera car: Madagascar's coverage often shows them, though racks turn up in 25+ countries. Use it with the day's other clues.",
+   "confuse": "A snorkel with the rack means Kenya or Mongolia.",
+   "distractors": [
+    "TZ",
+    "KE",
+    "ZA"
+   ],
+   "narrow": true,
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-bd-rack",
+   "type": "car",
+   "country": "BD",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "land": "#8fae6a"
+   },
+   "tip": "Roof rack bars across the camera car: Bangladesh's coverage often shows them, though racks turn up in 25+ countries. Use it with the day's other clues.",
+   "confuse": "A snorkel with the rack means Kenya or Mongolia.",
+   "distractors": [
+    "IN",
+    "NP",
+    "LK"
+   ],
+   "narrow": true,
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-gh-rack",
+   "type": "car",
+   "country": "GH",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "land": "#8fa86a"
+   },
+   "tip": "Roof rack bars across the camera car: Ghana's coverage often shows them, though racks turn up in 25+ countries. Use it with the day's other clues.",
+   "confuse": "A snorkel with the rack means Kenya or Mongolia.",
+   "distractors": [
+    "NG",
+    "SN",
+    "UG"
+   ],
+   "narrow": true,
+   "prompt": "Whose Street View camera car is this?"
+  },
+  {
+   "id": "car-sn-rack",
+   "type": "car",
+   "country": "SN",
+   "difficulty": 2,
+   "visual": {
+    "kind": "car",
+    "body": "#f4f4f2",
+    "rack": true,
+    "land": "#c8b27c"
+   },
+   "tip": "Roof rack bars across the camera car: Senegal's coverage often shows them, though racks turn up in 25+ countries. Use it with the day's other clues.",
+   "confuse": "A snorkel with the rack means Kenya or Mongolia.",
+   "distractors": [
+    "ML",
+    "GH",
+    "NG"
+   ],
+   "narrow": true,
+   "prompt": "Whose Street View camera car is this?"
   }
  ],
  "retired": [
