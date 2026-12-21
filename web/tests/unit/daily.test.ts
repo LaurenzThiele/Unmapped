@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { GAME } from '../../src/game/config';
 import { CONTENT } from '../../src/game/content';
-import { bearing, candidates, distanceKm, formatKm, GEO, judge, mysteryOf, octant, points, revealOrder } from '../../src/game/daily';
+import { bearing, candidates, distanceKm, formatKm, GEO, judge, mysteryOf, octant, points, REVEAL_RANK, revealOrder } from '../../src/game/daily';
 
 describe('daily mystery schedule', () => {
   it('never opens a day with a narrowing clue', () => {
     const narrowed = [...new Set(CONTENT.clues.filter((c) => c.narrow).map((c) => c.country))];
     expect(narrowed.length).toBeGreaterThan(0);
     for (const cc of narrowed) for (let n = 1; n <= 30; n++) expect(revealOrder(cc, n)[0].narrow).toBeFalsy();
+  });
+
+  it('opens Iceland with its bollards and ends with the giveaways', () => {
+    const types = revealOrder('IS', 1).map((c) => c.type);
+    expect(types[0]).toBe('bollard');
+    expect(types.slice(-2)).toEqual(['phone', 'domain']);
   });
   it('needs a clue for every guess', () => {
     expect(GAME.min_clues).toBeGreaterThanOrEqual(GAME.guesses);
@@ -37,7 +43,7 @@ describe('daily mystery schedule', () => {
 });
 
 describe('reveal order', () => {
-  it('shows the hardest clue first, at most one per guess, and mixes types', () => {
+  it('opens with what gives least away, at most one per guess, and mixes types', () => {
     for (let n = 1; n <= 200; n++) {
       const cc = mysteryOf(n);
       const order = revealOrder(cc, n);
@@ -45,7 +51,10 @@ describe('reveal order', () => {
       expect(order.length).toBeLessThanOrEqual(GAME.guesses);
       expect(order.every((c) => c.country === cc)).toBe(true);
       const own = CONTENT.clues.filter((c) => c.country === cc);
-      expect(order[0].difficulty).toBe(Math.max(...own.map((c) => c.difficulty)));
+      const plain = own.filter((c) => !c.narrow);
+      expect(REVEAL_RANK[order[0].type]).toBe(Math.min(...plain.map((c) => REVEAL_RANK[c.type])));
+      // a phone code, web ending or price never comes before a roadside meta
+      for (let i = 1; i < order.length; i++) if (!order[i].narrow && !order[i - 1].narrow && i > 1) expect(REVEAL_RANK[order[i].type]).toBeGreaterThanOrEqual(REVEAL_RANK[order[i - 1].type]);
       const types = new Set(own.map((c) => c.type));
       if (types.size > 1) expect(order[1].type).not.toBe(order[0].type);
     }

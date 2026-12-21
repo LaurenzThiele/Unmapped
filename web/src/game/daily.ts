@@ -53,14 +53,25 @@ export function mysteryOf(n: number, clues: readonly Clue[] = CONTENT.clues): st
 }
 
 /**
- * The clues of a country in the order they are shown: hardest first, never the same type
- * twice in a row when it can be helped, at most GAME.guesses of them. Fixed per day.
+ * How much a clue type gives away, least first. Roadside metas (bollards, poles, the camera
+ * car, scenery, road lines) take a trained eye; signs and plates carry some text; a language
+ * can be read; a phone code, a web ending or a price names the country outright.
+ */
+export const REVEAL_RANK: Record<Clue['type'], number> = {
+  bollard: 0, pole: 0, car: 0, scene: 0, road: 0, drive: 0,
+  sign: 1, plate: 2, script: 3, currency: 4, phone: 5, domain: 6,
+};
+
+/**
+ * The clues of a country in the order they are shown: what gives least away first (by type,
+ * then the clue's own difficulty), never the same type twice in a row when it can be helped,
+ * at most GAME.guesses of them. Fixed per day.
  */
 export function revealOrder(code: string, n: number, clues: readonly Clue[] = CONTENT.clues): Clue[] {
   const own = shuffle(
     clues.filter((c) => c.country === code),
     rng(`${SEED}:clues:${n}`),
-  ).sort((a, b) => b.difficulty - a.difficulty);
+  ).sort((a, b) => REVEAL_RANK[a.type] - REVEAL_RANK[b.type] || b.difficulty - a.difficulty);
   const out: Clue[] = [];
   while (own.length) {
     const i = own.findIndex((c) => c.type !== out[out.length - 1]?.type);

@@ -145,3 +145,8 @@ The originals are listed under "Optional upgrades" in the README.
 - **Alternatives:** keeping five single clues with a better score screen; six guesses with text hints (region, driving side, first letter) once the clues ran out (built, then dropped at the owner's request).
 - **Reason:** the owner found the five-stop trip played like flashcards. One country with a narrowing search has a story, a near-miss and a result worth sharing, and the passport rewards finding rather than memorising. Five guesses means five clues per country, so countries with four clues need a fifth before they come back. Saves from the trip game keep their played days for the streak; old stamps are cleared because they meant something else.
 
+
+## 2026-12-21 · D29 · Clues are revealed by how much their type gives away
+- **Decision:** a day's clues come in a fixed order of type: roadside metas (bollards, poles, camera car, scenery, road lines), then signs, plates, language, currency, phone code and web domain; a clue's own difficulty only breaks ties. Narrowing clues (a shared currency, a roof rack) never come first.
+- **Alternatives:** hardest first by each clue's hand-set difficulty (the earlier rule).
+- **Reason:** hand-set difficulty was inconsistent across types: Iceland opened with its phone code (+354 names the country) and ended with its yellow bollards. A trainer should open with the meta a player has to recognise and end with text that gives the answer.

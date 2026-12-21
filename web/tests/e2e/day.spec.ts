@@ -50,7 +50,7 @@ test('find the mystery country: a miss shows distance and the next clue, a hit s
   await page.getByRole('link', { name: 'Start today’s mystery' }).click();
   const input = page.getByRole('combobox', { name: 'Your guess: a country' });
   await expect(page.locator('.clue-meta')).toContainText('Clue 1 of');
-  await expect(page.locator('.clue-svg')).toBeVisible();
+  await expect(page.locator('.clue-svg, .clue-photo').first()).toBeVisible();
 
   // a wrong guess, typed and picked from the list
   await input.fill(miss.slice(0, 4));
