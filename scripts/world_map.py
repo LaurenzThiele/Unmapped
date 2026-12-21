@@ -42,5 +42,10 @@ for code, geom in zip(g["ISO_A2_EH"], g.geometry):
     entry = countries.setdefault(code, {"d": "", "c": None})
     entry["d"] += path(geom)
     entry["c"] = [round((c.x - minx) * s, 1), round((maxy - c.y) * s, 1)]
+# Places that Natural Earth folds into another country: a centroid only, so the maps can ring them.
+EXTRA = {"GI": (-5.35, 36.14), "MQ": (-61.02, 14.64), "RE": (55.53, -21.12), "SJ": (15.65, 78.22)}
+pts = gpd.GeoSeries(gpd.points_from_xy([v[0] for v in EXTRA.values()], [v[1] for v in EXTRA.values()]), crs="EPSG:4326").to_crs(g.crs)
+for code, pt in zip(EXTRA, pts):
+    countries.setdefault(code, {"d": "", "c": [round((pt.x - minx) * s, 1), round((maxy - pt.y) * s, 1)]})
 out.write_text(json.dumps({"w": W, "h": H, "countries": countries}, separators=(",", ":")))
 print(out, f"{out.stat().st_size / 1024:.0f} KB", len(countries), "countries")

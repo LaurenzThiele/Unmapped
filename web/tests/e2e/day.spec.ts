@@ -123,7 +123,7 @@ test('five misses end the day without a stamp', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('practice: two tries, skip or show the answer, filter by clue type', async ({ page }) => {
+test('practice: one guess, skip with the button or Enter, filter by clue type', async ({ page }) => {
   const errors = watchErrors(page);
   await page.clock.setFixedTime(DAY_TWO);
   await page.addInitScript(seenTutorial);
@@ -135,18 +135,14 @@ test('practice: two tries, skip or show the answer, filter by clue type', async 
     await expect(page.locator('.tip-type')).toHaveText('Licence plates');
     await page.locator('.next-btn').click();
   }
-  // a wrong answer: "Try again", and Skip turns into Show answer
+  // one guess: a wrong answer ends the round, no points shown
   const box = page.getByRole('combobox');
-  const plateOf = (await page.locator('.clue-art').innerHTML()).includes('NL') ? 'Japan' : 'Netherlands';
-  await box.fill(plateOf);
+  const wrong = (await page.locator('.clue-art').innerHTML()).includes('NL') ? 'Japan' : 'Netherlands';
+  await box.fill(wrong);
   await box.press('Enter');
-  if (await page.locator('.verdict').count()) await page.locator('.next-btn').click();
-  else {
-    await expect(page.locator('.guess-status')).toHaveText('Try again');
-    await page.getByRole('button', { name: 'Show answer' }).click();
-    await expect(page.locator('.verdict')).toBeVisible();
-    await page.locator('.next-btn').click();
-  }
+  await expect(page.locator('.verdict')).toContainText('It was');
+  await expect(page.locator('.verdict .num')).toHaveCount(0);
+  await page.locator('.next-btn').click();
   await page.getByRole('link', { name: 'Road signs' }).click();
   await page.getByRole('button', { name: 'Skip' }).click();
   await expect(page.locator('.tip-type')).toHaveText('Road signs');

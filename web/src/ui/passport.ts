@@ -117,7 +117,7 @@ function showCountry(state: State, code: string): void {
       `Stamped on ${stampDate(state.stamps[code].date)}, rank ${rankOf(state.stamps[code].guesses).name}. `,
       found.length ? `Found ${found.map((d) => `on ${formatDate(puzzleDate(d.n))} in ${d.guesses.length}`).join(', ')}.` : '',
     ),
-    ...cluesOf(code).map((c) => h('div', { class: 'tip-pair' }, h('div', { class: 'clue-art', html: renderVisual(c.visual, `Clue for ${country(code).name}`) }), tipCard(c, null))),
+    ...cluesOf(code).map((c) => h('div', { class: 'tip-pair' }, h('div', { class: 'clue-art', html: renderVisual(c.visual, `Clue for ${country(code).name}`) }), tipCard(c))),
   );
   openModal(country(code).name, body);
 }

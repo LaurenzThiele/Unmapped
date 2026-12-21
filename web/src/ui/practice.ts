@@ -54,7 +54,7 @@ export function renderPractice(root: HTMLElement, ctx: Ctx, type: ClueType | 'al
       onAnswer: (a) => {
         st.practice.played++;
         if (a.correct) st.practice.correct++;
-        streak = a.correct && a.guesses.length === 1 ? streak + 1 : 0;
+        streak = a.correct ? streak + 1 : 0;
         streakEl.textContent = streak ? `${streak} in a row` : '';
         recordInBook(st, a, `p${st.practice.played}`);
         ctx.store.save();

@@ -1,9 +1,9 @@
 /**
- * One practice round: the clue drawing and a box to type the country, two tries. After the
+ * One practice round: the clue drawing and a box to type the country, one guess. After the
  * answer, the tip card that teaches the clue.
  */
 import { CLUE_TYPE_LABEL, country, plonkitUrl, type Clue } from '../game/content';
-import { exactPlace, placeName, suggest, type Place } from '../game/countries';
+import { exactPlace, suggest, type Place } from '../game/countries';
 import { points } from '../game/daily';
 import { h } from '../lib/dom';
 import type { Answer } from '../state/storage';
@@ -23,15 +23,14 @@ export interface RoundOpts {
   answered?: Answer;
 }
 
-export function tipCard(clue: Clue, wrongGuess: string | null): HTMLElement {
+export function tipCard(clue: Clue): HTMLElement {
   const c = country(clue.country);
   const url = plonkitUrl(clue.country);
-  const wrong = wrongGuess && wrongGuess !== clue.country ? wrongGuess : null;
   return h(
     'section',
     { class: 'tip', 'aria-label': 'What to remember' },
     h('div', { class: 'tip-head' }, flagImg(clue.country, 'flag flag-md'), h('h3', {}, c.name), h('span', { class: 'tip-type' }, CLUE_TYPE_LABEL[clue.type])),
-    miniMap(clue.country, wrong, wrong ? `${c.name} highlighted on a world map, with your guess ${placeName(wrong)}` : `${c.name} highlighted on a world map`),
+    miniMap(clue.country, null, `${c.name} highlighted on a world map`),
     h('h4', {}, 'How to spot it'),
     h('p', {}, clue.tip),
     h('h4', {}, 'Don’t confuse it with'),
@@ -79,7 +78,6 @@ export function renderRound(root: HTMLElement, o: RoundOpts): void {
   const after = h('div', { class: 'after' });
   root.append(h('div', { class: 'round' }, card, prompt, form, after));
 
-  let first: string | null = null;
   let items: Place[] = [];
   let active = -1;
 
@@ -96,7 +94,7 @@ export function renderRound(root: HTMLElement, o: RoundOpts): void {
     else input.removeAttribute('aria-activedescendant');
   };
   const refresh = (): void => {
-    items = suggest(input.value).filter((p) => p.code !== first);
+    items = suggest(input.value);
     list.replaceChildren(
       ...items.map((p, i) => {
         const li = h('li', { id: `${id}-o${i}`, role: 'option', 'aria-selected': 'false', class: 'sugg-item' }, flagImg(p.code), h('span', {}, p.name));
@@ -116,23 +114,21 @@ export function renderRound(root: HTMLElement, o: RoundOpts): void {
   const settle = (a: Answer, animate: boolean): void => {
     form.remove();
     const right = a.correct;
-    const verdict = right ? (a.guesses.length > 1 ? 'Right, on the second try' : 'Right') : `It was ${country(clue.country).name}`;
+    const verdict = right ? 'Correct' : `It was ${country(clue.country).name}`;
     const nextBtn = h('button', { class: 'btn btn-primary btn-block next-btn' }, o.next.label);
     nextBtn.addEventListener('click', () => o.next.go());
-    const wrong = [...a.guesses].reverse().find((g) => g && g !== clue.country) ?? null;
     after.append(
       h(
         'div',
-        { class: `verdict ${right ? (a.guesses.length > 1 ? 'v-second' : 'v-good') : 'v-bad'}`, role: 'status' },
+        { class: `verdict ${right ? 'v-good' : 'v-bad'}`, role: 'status' },
         flagImg(clue.country, 'flag flag-md'),
         h('b', {}, verdict),
-        a.points ? h('span', { class: 'num' }, `+${a.points}`) : null,
       ),
-      tipCard(clue, wrong),
+      tipCard(clue),
       nextBtn,
     );
     if (animate) {
-      play(right ? (a.guesses.length > 1 ? 'ok' : 'good') : 'bad');
+      play(right ? 'good' : 'bad');
       after.scrollIntoView({ behavior: 'smooth', block: 'start' });
       nextBtn.focus({ preventScroll: true });
     }
@@ -147,17 +143,8 @@ export function renderRound(root: HTMLElement, o: RoundOpts): void {
   function guess(code: string): void {
     close();
     input.value = '';
-    if (code === clue.country) return finish(first ? [first, code] : [code], true);
-    if (!first) {
-      // a first miss: just "Try again", and Skip becomes Show answer
-      first = code;
-      play('bad');
-      status.textContent = 'Try again';
-      skip.textContent = 'Show answer';
-      input.focus();
-      return;
-    }
-    finish([first, code], false);
+    // one guess: right or wrong, the round ends
+    finish([code], code === clue.country);
   }
 
   if (o.answered) {
@@ -182,12 +169,12 @@ export function renderRound(root: HTMLElement, o: RoundOpts): void {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const pick = active >= 0 && !list.hidden ? items[active] : exactPlace(input.value);
-    if (pick && pick.code !== first) guess(pick.code);
+    if (pick) guess(pick.code);
     else if (input.value.trim()) status.textContent = 'Pick a country from the list.';
-    // Enter in the empty box does what the button does: skip, or show the answer
-    else finish(first ? [first] : [], false);
+    // Enter in the empty box skips, like the button
+    else finish([], false);
   });
-  skip.addEventListener('click', () => finish(first ? [first] : [], false));
+  skip.addEventListener('click', () => finish([], false));
   // on touch screens the keyboard would cover the clue, so focus only with a mouse
   if (window.matchMedia?.('(pointer: fine)').matches) window.setTimeout(() => input.focus({ preventScroll: true }), 0);
 }
