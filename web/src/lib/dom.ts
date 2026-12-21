@@ -30,22 +30,3 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 export function clear(el: Element): void {
   while (el.firstChild) el.firstChild.remove();
 }
-
-export const prefersReducedMotion = (): boolean =>
-  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-
-/** Animate a number from 0 to ``to`` inside ``el``. */
-export function countUp(el: HTMLElement, to: number, ms = 900, format: (n: number) => string = String): void {
-  if (prefersReducedMotion() || ms <= 0) {
-    el.textContent = format(to);
-    return;
-  }
-  const start = performance.now();
-  const step = (t: number): void => {
-    const k = Math.min(1, (t - start) / ms);
-    const eased = 1 - (1 - k) ** 3;
-    el.textContent = format(Math.round(to * eased));
-    if (k < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}

@@ -26,13 +26,13 @@ laurenzthiele.github.io/Unmapped
 
 | | |
 |---|---|
-| **Daily** | One mystery country a day, the same for everyone; a new one at local midnight. Every country with five clues comes up once before any repeats. |
+| **Daily** | One mystery country a day, the same for everyone; a new one at local midnight. Every country with five clue types comes up once before any repeats, and its clues change on the next round. |
 | **Guess** | Type a country and pick it from the list (any country on the map, with aliases like USA or Holland). Five guesses. |
-| **Feedback** | A wrong guess shows the distance, an arrow towards the answer and how warm you are, then the next clue (hardest first). No text hints: only clues. |
+| **Feedback** | A wrong guess shows the distance, an arrow towards the answer and how warm you are, then the next clue: roadside metas first, clues that spell out the answer last. No text hints: only clues. |
 | **Share** | A spoiler-free result: one row per guess with its direction and distance. |
 | **Learn** | After the day, every clue for the country with its tip card and a link to the country's guide on [Plonk It](https://www.plonkit.net/). |
 | **Passport** | Each country you find gets a stamp. Its rank depends on the guesses you needed: Local (1), Insider (2), Explorer (3), Traveller (4), Tourist (5). Find it again in fewer and the stamp goes up. |
-| **Practice** | Endless single clues with two tries, filtered by clue type. Clues you missed come back first. |
+| **Practice** | Endless single clues, one guess each and no points, filtered by clue type. Practice earns badges, not stamps. Clues you missed come back first. |
 
 The rules and content guidelines are in [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md).
 

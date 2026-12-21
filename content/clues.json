@@ -883,7 +883,8 @@
     "UA",
     "RS"
    ],
-   "prompt": "Which country's street sign is this?"
+   "prompt": "Which country's street sign is this?",
+   "names": true
   },
   {
    "id": "script-rs",
@@ -1412,7 +1413,8 @@
     "CL",
     "CO"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "plate-ar",
@@ -1435,7 +1437,8 @@
     "MX",
     "CO"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "plate-id",
@@ -2636,7 +2639,8 @@
     "CO",
     "MX"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "plate-th",
@@ -3199,7 +3203,8 @@
     "AE",
     "IL"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "script-tn-bourguiba",
@@ -3537,7 +3542,8 @@
     "BW",
     "NA"
    ],
-   "prompt": "Which country's street sign is this?"
+   "prompt": "Which country's street sign is this?",
+   "names": true
   },
   {
    "id": "plate-za-wc",
@@ -5879,7 +5885,8 @@
     "UY",
     "PE"
    ],
-   "prompt": "Which country's street sign is this?"
+   "prompt": "Which country's street sign is this?",
+   "names": true
   },
   {
    "id": "plate-ar-old",
@@ -6390,7 +6397,8 @@
     "BR",
     "CL"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "script-pl-witamy",
@@ -10210,7 +10218,8 @@
     "JO",
     "TN"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "sign-qa-address",
@@ -10329,7 +10338,8 @@
     "DO",
     "MX"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "script-pr-52",
@@ -10431,7 +10441,8 @@
     "CO",
     "BO"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "script-ec-gad",
@@ -10532,7 +10543,8 @@
     "FR",
     "PT"
    ],
-   "prompt": "Which country's street sign is this?"
+   "prompt": "Which country's street sign is this?",
+   "names": true
   },
   {
    "id": "script-ad-comu",
@@ -10796,7 +10808,8 @@
     "CR",
     "PA"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "script-gt-xela",
@@ -11279,7 +11292,8 @@
     "DO",
     "CO"
    ],
-   "prompt": "Which country's street sign is this?"
+   "prompt": "Which country's street sign is this?",
+   "names": true
   },
   {
    "id": "script-vi-amalie",
@@ -12358,7 +12372,8 @@
     "IT",
     "SM"
    ],
-   "prompt": "Which country's street sign is this?"
+   "prompt": "Which country's street sign is this?",
+   "names": true
   },
   {
    "id": "script-mc-larvotto",
@@ -12418,7 +12433,8 @@
     "MC",
     "CH"
    ],
-   "prompt": "Which country's street sign is this?"
+   "prompt": "Which country's street sign is this?",
+   "names": true
   },
   {
    "id": "script-sm-borgo",
@@ -12529,7 +12545,8 @@
     "IS",
     "GL"
    ],
-   "prompt": "Where would you see this sign?"
+   "prompt": "Where would you see this sign?",
+   "names": true
   },
   {
    "id": "script-sj-longyearbyen",
@@ -12991,7 +13008,8 @@
     "BR",
     "GH"
    ],
-   "prompt": "Which country's street sign is this?"
+   "prompt": "Which country's street sign is this?",
+   "names": true
   },
   {
    "id": "script-st-mezochi",
@@ -13202,7 +13220,8 @@
     "AE",
     "TN"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "script-eg-cairo",
@@ -15364,6 +15383,24 @@
     "ML",
     "GH",
     "NG"
+   ],
+   "prompt": "Which country's web address is on this shop sign?"
+  },
+  {
+   "id": "domain-st",
+   "type": "domain",
+   "country": "ST",
+   "difficulty": 1,
+   "visual": {
+    "kind": "domain",
+    "url": "www.roadstop.st"
+   },
+   "tip": "Web addresses ending .st are São Tomé and Príncipe's: read shop signs, vans and billboards.",
+   "confuse": "Start-ups abroad buy .st addresses too; it only counts on a local shop, van or billboard.",
+   "distractors": [
+    "NG",
+    "GH",
+    "ML"
    ],
    "prompt": "Which country's web address is on this shop sign?"
   },
@@ -19953,7 +19990,8 @@
     "GT",
     "MX"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "plate-pa",
@@ -19974,7 +20012,8 @@
     "CO",
     "GT"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "plate-vi",
@@ -19995,7 +20034,8 @@
     "US",
     "GU"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "plate-gu",
@@ -20016,7 +20056,8 @@
     "AS",
     "US"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "plate-as",
@@ -20037,7 +20078,8 @@
     "MP",
     "US"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "plate-ph",
@@ -20058,7 +20100,8 @@
     "MY",
     "TH"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "plate-kg",
@@ -20100,7 +20143,8 @@
     "TR",
     "IL"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "plate-sz",
@@ -20420,7 +20464,8 @@
     "DO",
     "PR"
    ],
-   "prompt": "Whose licence plate is this?"
+   "prompt": "Whose licence plate is this?",
+   "names": true
   },
   {
    "id": "plate-mp",
@@ -20868,6 +20913,29 @@
    ],
    "narrow": true,
    "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "road-vu-right",
+   "type": "road",
+   "country": "VU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "right",
+    "centre": "none",
+    "edge": "none",
+    "ground": "#5f9a4a"
+   },
+   "tip": "Traffic on the right in the South Pacific: Vanuatu, a French territory such as New Caledonia, or a US one such as Guam. Fiji, Samoa, Tonga and the Solomon Islands drive on the left.",
+   "confuse": "Guam and the other US territories have US-style signs and yellow centre lines.",
+   "distractors": [
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "narrow": true,
+   "prompt": "Which country has road lines like these?"
   },
   {
    "id": "road-nz-left",

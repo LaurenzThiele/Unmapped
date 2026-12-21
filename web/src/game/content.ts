@@ -158,6 +158,8 @@ export interface Clue {
    * never the first clue of a day, never in practice, where a clue must stand alone.
    */
   narrow?: boolean;
+  /** The picture prints the country's name (a plate saying COSTA RICA): shown last in a day. */
+  names?: boolean;
 }
 
 export interface Country {

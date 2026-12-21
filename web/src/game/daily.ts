@@ -70,6 +70,11 @@ export const REVEAL_RANK: Record<Clue['type'], number> = {
   sign: 1, plate: 2, script: 3, currency: 4, phone: 5, domain: 6,
 };
 
+/** A clue that prints the country's name gives the most away of all: it comes last. */
+export function revealRank(c: Clue): number {
+  return c.names ? 99 : REVEAL_RANK[c.type];
+}
+
 /** How many times ``code`` was the mystery before day ``n``. */
 function visitsBefore(code: string, n: number, clues: readonly Clue[]): number {
   if (n <= 1) return 0;
@@ -105,9 +110,11 @@ export function revealOrder(code: string, n: number, clues: readonly Clue[] = CO
     const plain = picks.find((c) => !c.narrow);
     if (plain) shown = [plain, ...shown.slice(0, GAME.guesses - 1)];
   }
-  const out = shown.sort((a, b) => REVEAL_RANK[a.type] - REVEAL_RANK[b.type] || b.difficulty - a.difficulty);
-  // a narrowing clue fits several countries, so it never opens the day
-  const lead = out.findIndex((c) => !c.narrow);
+  const out = shown.sort((a, b) => revealRank(a) - revealRank(b) || b.difficulty - a.difficulty);
+  // a narrowing clue fits several countries, so it never opens the day; nor does one that
+  // prints the name, unless nothing else is left
+  let lead = out.findIndex((c) => !c.narrow && !c.names);
+  if (lead < 0) lead = out.findIndex((c) => !c.narrow);
   if (lead > 0) out.unshift(...out.splice(lead, 1));
   return out;
 }
@@ -160,10 +167,4 @@ export function formatKm(km: number): string {
   if (!Number.isFinite(km)) return '?';
   const r = km < 1000 ? Math.round(km / 10) * 10 : Math.round(km / 100) * 100;
   return `${r.toLocaleString('en-GB')} km`;
-}
-
-/** Practice: points for an answer, 2 on the first guess, 1 on the second, 0 for a miss. */
-export function points(correct: boolean, guesses: number): number {
-  if (!correct) return GAME.points.wrong;
-  return guesses > 1 ? GAME.points.second : GAME.points.first;
 }

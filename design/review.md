@@ -1,105 +1,49 @@
-# Review: "Legend" redesign
+# UI and UX review, 21 Dec 2026
 
-Screenshots:
-- **Before:** `design/shots/before-*`
-- **After:** `design/shots/after-{home,homedone,play,result,summary}-{390,1440}-{light,dark}.png`, taken from a full five-round game on the production build.
+Every screen was captured at 390 px and 1440 px, in light and dark: home, how to play, play
+(start, autocomplete, after a miss, result), statistics, settings, passport, a passport
+country, practice and its answer. There were no console errors before or after.
 
-## What changed
+## Bugs found and fixed
 
-**Tokens and type**
-- New colour roles for light and dark, with dark designed on its own (`#141819` base, surfaces lighten as they rise).
-- The primary action colour is ink, not a hue.
-- The seven clue colours come from the pipeline's land-cover and night-light palettes.
-- Bricolage Grotesque and Public Sans are self-hosted with preload. No serif, no spaced caps.
+1. **The day opened with its own name.** Costa Rica's first clue was a plate saying
+   COSTA RICA, because the order by type (D29) put plates before language clues. The content
+   build now marks the 27 clues whose picture prints the country's name, in English or the
+   local language. A day shows them last and never opens with one (D31).
+2. **Five identical maps.** The result page and a passport country listed every clue with
+   the same world map under its tip, which made the result page about 5,000 px tall on a
+   phone. These lists now leave the map out; practice keeps it, where it is the only map.
+3. **Practice filters cut off on desktop.** The type chips scrolled sideways with no
+   scrollbar, so Poles, Bollards and Scenery were hidden past the edge. From 720 px the chips
+   wrap onto a second line.
+4. **The same practice run for everyone.** The practice pick was seeded only by the number
+   of clues played, so every new player got the same clues in the same order. The seed now
+   includes a random salt per visit.
+5. **Old wording.** Settings still said "Trips" (the five-stop format); the README and game
+   design still said practice gives two tries.
 
-**Home**
-- Big three-beat headline: "Five places. Seven clues. No map."
-- A plain "today" block: day number, date, multipliers, Play, countdown. Once you've played, it shows your real 5×7 grid of clues opened.
-- The seven-clue key: a horizontal strip on phones, and a tall map-style legend with real costs (free, −5 … −14 pts) on wide screens.
-- Gone: the case-file tab and the rainbow difficulty bars.
+## Cleanup
 
-**Play**
-- The clue thumbnails became the legend strip. Revealed clues are coloured cells (name on wide screens, number on phones). Locked cells show their cost.
-- Revealing fills the new cell (220 ms), then the clue fades up. This is the one choreographed moment.
-- The clue title carries its colour chip.
-- Pips, map pin and confirm button are ink. The district answer is red, as in the shape clue.
+- Practice points and two tries: `points()`, `GAME.points`, `GAME.tries`, the stored
+  `points` field on an answer, and the round's unused `label` and `answered` options.
+- `countUp` and `prefersReducedMotion`, which nothing used.
+- 39 CSS rules for screens that no longer exist (clue book, trip summary, scores, notices),
+  about 210 lines.
+- The v1 and v2 design explorations (`fun.html`, `modes.html`, `palettes.html`), their
+  screenshots and the v1 direction and section notes. They are in git history;
+  `moodboards.html` stays because the decisions log refers to it.
 
-**Result**
-- Square score tile, not rotated.
-- Plain-words direction ("it lies north-west of your guess") replaces the emoji arrow.
-- A mini strip of the clues used.
-- Facts in a hairline grid with sentence-case labels; the district level moved to its own muted line.
+## Kept on purpose
 
-**Summary**
-- Bigger total number.
-- Rows divided by hairlines, each with a score-colour bar and a mini clue strip.
-- The share text is unchanged.
+- Storage migrations from v1 to v5 and the `legacy` flag on old days: saved games from
+  earlier formats still load.
+- The `drive` clue type: its clues are retired, but saved practice history can still point
+  at them.
+- Dev tools (skip to the next mystery) on the live site, until launch (`GAME.dev_tools`).
 
-**Assets**
-- New favicon (the seven-colour legend on ink).
-- New OG image (headline and the seven clue cells).
-- Globe palettes retuned to the new neutrals.
-- `theme-color` updated.
+## Still open
 
-## Critique
-
-1. **Logo swap.** Put a competitor's name on it and the seven-colour clue legend still only makes sense for this game. It shows the real clue order and costs, and its colours are the clue data's own. It passes.
-2. **Defaults (slop check)**
-   - Interpunct meta lines: removed from the UI copy. They stay in the share text, which must not change.
-   - Spaced caps: none left.
-   - Emoji arrows: removed. Emoji squares remain only where they are the literal share text, in the rules and the share preview.
-   - Cream-serif-terracotta: gone.
-   - Three equal outline buttons: now secondary fills, laid out 2 + 1 on phones and 3 across on wide screens.
-3. **Hierarchy.**
-   - Home: the headline first, then Play (the only ink-filled block), then the key.
-   - Play: the clue image is the largest thing. The strip ranks second and doesn't compete with the image, which uses its own colours.
-   - Accent count on each screen: the primary button, plus the clue colours in exactly one component.
-4. **Rhythm.**
-   - Home alternates big type, a plain block, a coloured strip, then buttons. No structure repeats back to back.
-   - Wide home uses an asymmetric two-column layout.
-5. **Copy.**
-   - Cut: "Map · guess" became "Map"; "(−5 pts)" became "−5 pts".
-   - "Continue · round 2 of 5" became "Continue with round 2 of 5".
-   - "Opening today's case file…" became "Loading the puzzle…".
-6. **Basics**
-   - No console errors in any screenshot run.
-   - Text contrast checked against direction.md.
-   - Focus ring is 3 px water blue.
-   - Tap targets are at least 44 px; strip cells are 44 px tall.
-   - Reduced motion turns off every animation and delay.
-
-## Fixed during review
-
-- **Round 1:**
-  - "Your discovered world" wrapped inside a 140 px cell.
-  - The clue key was cramped at 390 px.
-  - "Reveal night lights −8 pts" wrapped awkwardly; " pts" is now dropped under 420 px.
-- **Round 2:**
-  - The wide-screen home had no subject, just a lonely column. It now uses two columns with the tall clue legend.
-- **Performance:**
-  - Lighthouse performance dropped to 99 because the fonts were discovered late.
-  - Self-hosting them from `public/` with preload brought FCP from 1.7 s to 1.0 s.
-  - Back to 100/100/100/100 on home and game.
-
-## Checks
-
-| Check | Result |
-|---|---|
-| `npm run lint` | clean |
-| Vitest | 41/41 passed |
-| Playwright e2e | 10/10 passed (phone and desktop) |
-| Lighthouse mobile | 100 / 100 / 100 / 100 on home and game |
-
-**How e2e was run.** The suite pins the clock to day 2, and the local data is the one-day demo export. For this run a temporary day-2 file (day 1 re-encoded under its own label) was added. It was removed afterwards; the data in `web/public/puzzles` is gitignored.
-
-**Test changes.** Three e2e assertions now follow the new markup and copy:
-- `.day-no` = "#2" instead of `.folder-tab` = "Case #2"
-- the headline text
-- "Continue with round 2 of 5"
-
-## Known gaps and follow-ups
-
-- **Clue paper.** The vector clues (climate, roads, place names, shape) bake in the old paper `#f3efe6` and ink `#1f2a2e`. They sit on a matching "clue tile", which looks deliberate in light mode but bright in dark mode.
-  - **Follow-up:** once the running clue build finishes, set `style.PAPER` and `INK` in the pipeline to new values and re-render the vector clues only.
-- **README media.** `docs/media/demo.gif` and the phone screenshots show the old design. Re-record them with `web/scripts/record-demo.cjs` when the real export lands.
-- **Headless pin glitch.** One full-page headless screenshot in dark mode didn't paint the answer pin, though the DOM, its computed styles and a second capture show it rendered. Worth a glance on a real phone.
+- Vanuatu's day opens with a place-name clue, which is easy. A licence plate would be
+  harder, but its design is not confirmed yet.
+- The passport lists every alternate clue for a country, which is long for countries with
+  several language clues. Grouping alternates by type would shorten it.

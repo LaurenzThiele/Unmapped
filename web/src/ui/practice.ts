@@ -7,6 +7,8 @@ import type { Ctx } from './context';
 import { renderRound } from './round';
 
 const recent: string[] = [];
+/** so two players (or two visits) do not get the same run of practice clues */
+const SALT = Math.random().toString(36).slice(2);
 
 /** Missed clues weigh most, then unseen ones, then the rest; the last few shown are skipped. */
 export function pickPractice(state: State, type: ClueType | 'all', seed: string, avoid: readonly string[] = []): Clue {
@@ -35,7 +37,7 @@ export function renderPractice(root: HTMLElement, ctx: Ctx, type: ClueType | 'al
   const draw = (): void => {
     clear(root);
     const st = ctx.store.state;
-    const seed = `practice:${st.practice.played}`;
+    const seed = `practice:${SALT}:${st.practice.played}`;
     const clue = pickPractice(st, type, seed, recent);
     recent.push(clue.id);
     if (recent.length > 6) recent.shift();
@@ -51,7 +53,6 @@ export function renderPractice(root: HTMLElement, ctx: Ctx, type: ClueType | 'al
     root.append(page);
     renderRound(page, {
       clue,
-      label: '',
       onAnswer: (a) => {
         st.practice.played++;
         if (a.correct) st.practice.correct++;

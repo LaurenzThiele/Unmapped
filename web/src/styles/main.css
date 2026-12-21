@@ -1,4 +1,4 @@
-/* Unmapped: the daily road trip. Ink & stamp direction (design/direction.md). */
+/* Unmapped: the daily mystery country. Ink & stamp direction (docs/DECISIONS.md, design/review.md). */
 /* Self-hosted fonts (OFL-1.1, licences in public/fonts/web). Latin files are preloaded in index.html. */
 @font-face {
   font-family: 'Bricolage Grotesque Variable';
@@ -319,10 +319,6 @@ button {
   flex-direction: column;
   gap: 24px;
 }
-.hero {
-  display: grid;
-  gap: 14px;
-}
 .hero-title {
   font-size: clamp(2.9rem, 13vw, 4.6rem);
   font-weight: 800;
@@ -355,13 +351,9 @@ button {
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
-.day-date,
-.today-note {
+.day-date {
   color: var(--muted);
   font-size: 0.95rem;
-}
-.today-note {
-  margin: 0;
 }
 .home-links {
   display: grid;
@@ -376,21 +368,6 @@ button {
 .fineprint {
   font-size: 0.82rem;
   color: var(--muted);
-  margin: 0;
-}
-.notice {
-  display: grid;
-  gap: 12px;
-  padding: 20px;
-  border-radius: var(--r-card);
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
-.notice h2 {
-  font-size: 1.3rem;
-  margin: 0;
-}
-.notice p {
   margin: 0;
 }
 
@@ -560,13 +537,6 @@ dialog.modal[open] {
   padding: 40px;
   text-align: center;
 }
-.error-box {
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--bad);
-  border-radius: var(--r-card);
-  padding: 20px;
-  background: var(--surface);
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -616,9 +586,6 @@ dialog.modal[open] {
   font-size: 0.9rem;
   color: var(--muted);
 }
-.today-squares {
-  letter-spacing: 2px;
-}
 @media (max-width: 480px) {
   .home-cards {
     grid-template-columns: 1fr;
@@ -659,6 +626,15 @@ dialog.modal[open] {
   scrollbar-width: none;
   margin: 0 -16px;
   padding: 0 16px 2px;
+}
+/* wide screens have room for every type: wrap instead of hiding the last ones off the edge */
+@media (min-width: 720px) {
+  .filters {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
 }
 .filter {
   flex: none;
@@ -853,23 +829,9 @@ dialog.modal[open] {
   flex-direction: column;
   gap: 16px;
 }
-.eyebrow {
-  margin: 0;
-  color: var(--muted);
-  font-weight: 600;
-}
 .total {
   margin: 0;
   line-height: 0.9;
-}
-.total-num {
-  font-size: clamp(4.5rem, 22vw, 6.5rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-}
-.total-max {
-  font-size: 2rem;
-  color: var(--muted);
 }
 .summary-verdict {
   margin: 0;
@@ -896,17 +858,6 @@ dialog.modal[open] {
   padding: 12px 2px;
   border-bottom: 1px solid var(--line);
 }
-.row-main {
-  display: grid;
-}
-.row-main small {
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-.row-pts {
-  font-weight: 800;
-  font-size: 1.15rem;
-}
 
 /* ---------- clue book ---------- */
 .book-sub {
@@ -915,81 +866,6 @@ dialog.modal[open] {
 }
 .book-sub b {
   color: var(--text);
-}
-.book-type {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin: 28px 0 10px;
-  font-size: 1.3rem;
-}
-.book-type .num {
-  font-size: 0.95rem;
-  color: var(--muted);
-  font-family: var(--sans);
-  font-weight: 600;
-}
-.book-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 8px;
-  margin: 0;
-  align-items: stretch;
-  padding: 0;
-  list-style: none;
-}
-.book-item {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  gap: 2px;
-  align-content: start;
-  padding: 6px 6px 10px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  text-align: left;
-  cursor: pointer;
-}
-.book-item:hover {
-  border-color: var(--muted);
-}
-.book-item.due {
-  border-color: var(--bad);
-}
-.book-item.locked {
-  cursor: default;
-  border-style: dashed;
-}
-.book-art.book-lock {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 400 / 260;
-  background: var(--raised);
-  font-family: var(--display);
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--muted);
-}
-.book-art {
-  border-radius: 9px;
-  overflow: hidden;
-  background: #e9ece4;
-  margin-bottom: 4px;
-}
-.book-name {
-  font-weight: 650;
-  font-size: 0.92rem;
-  padding: 0 4px;
-}
-.book-score {
-  font-size: 0.8rem;
-  color: var(--muted);
-  padding: 0 4px;
-}
-.book-detail {
-  display: grid;
-  gap: 12px;
 }
 
 /* ---------- stats extras ---------- */
@@ -1152,9 +1028,6 @@ html {
   overflow: visible;
   padding: 0;
 }
-.stop.done.s-second {
-  border-color: var(--ok);
-}
 .stop.done.s-bad {
   border-color: var(--bad);
 }
@@ -1291,19 +1164,6 @@ html {
   margin: 10px 0 0;
   font-weight: 600;
 }
-.miss-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--bad-bg);
-  color: var(--bad);
-  border-radius: 6px;
-  padding: 2px 8px 2px 4px;
-  margin-right: 4px;
-}
-.miss-chip s {
-  font-weight: 700;
-}
 .guess-foot {
   display: flex;
   align-items: center;
@@ -1329,10 +1189,6 @@ html {
   background: var(--good-bg);
   color: var(--good);
 }
-.verdict.v-second {
-  background: var(--ok-bg);
-  color: var(--ok);
-}
 .verdict.v-bad {
   background: var(--bad-bg);
   color: var(--bad);
@@ -1346,9 +1202,6 @@ html {
 .row {
   align-items: center;
   gap: 10px;
-}
-.row-pts {
-  font-size: 18px;
 }
 
 /* passport */
@@ -1369,9 +1222,6 @@ html {
 }
 .pm-open {
   fill: var(--open);
-}
-.pm-started {
-  fill: var(--started);
 }
 .pm-stamped.ink-red { fill: var(--ink-red); }
 .pm-stamped.ink-blue { fill: var(--ink-blue); }
@@ -1531,53 +1381,6 @@ html {
 }
 .empty {
   color: var(--muted);
-}
-.c-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.c-row {
-  display: grid;
-  grid-template-columns: auto 1fr 72px auto;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 48px;
-  padding: 6px 4px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: none;
-  color: var(--text);
-  font: inherit;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-}
-.c-row:hover {
-  background: var(--raised);
-}
-.c-bar {
-  height: 6px;
-  border-radius: 3px;
-  background: var(--raised-2);
-  overflow: hidden;
-}
-.c-bar i {
-  display: block;
-  height: 100%;
-  background: var(--good);
-}
-.c-count {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 600;
-  min-width: 56px;
-  text-align: right;
-}
-.c-row.is-stamped .c-count {
-  color: var(--good);
-  font-weight: 800;
 }
 .today {
   border-top: 0;
@@ -1959,10 +1762,6 @@ html {
   background: var(--raised);
   font: 600 14px/1.5 ui-monospace, monospace;
   white-space: pre-wrap;
-}
-.g-actions {
-  display: flex;
-  gap: 10px;
 }
 .tips-title {
   margin: 8px 0 0;

@@ -18,7 +18,6 @@ export interface Answer {
   /** country codes typed, in order: one, or two when the first was wrong */
   guesses: string[];
   correct: boolean;
-  points: number;
 }
 
 export interface DayRecord {

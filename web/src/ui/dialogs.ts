@@ -118,7 +118,7 @@ export function showSettings(ctx: Ctx): void {
 /** Erase everything this browser has saved and start again, after a second tap to confirm. */
 function resetRow(): HTMLElement {
   const btn = h('button', { class: 'btn btn-ghost reset-btn', type: 'button' }, 'Reset all progress');
-  const note = h('small', { 'aria-live': 'polite' }, 'Trips, stats, passport stamps and settings. This cannot be undone.');
+  const note = h('small', { 'aria-live': 'polite' }, 'Played days, statistics, passport stamps, practice and settings. This cannot be undone.');
   let armed = false;
   btn.addEventListener('click', () => {
     if (!armed) {
