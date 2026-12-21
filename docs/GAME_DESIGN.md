@@ -60,7 +60,7 @@ a payoff:
 
 ## 3. Practice
 
-Endless single clues, two tries each, optionally filtered by clue type. Clues you got wrong
+Endless single clues, one guess each and no points, optionally filtered by clue type. Clues you got wrong
 come back sooner (simple spaced repetition). Practice does not stamp the passport.
 
 ## 4. Clue types (first release)

@@ -155,3 +155,10 @@ The originals are listed under "Optional upgrades" in the README.
 - **Decision:** a country may have several clues of one type. A day shows one clue per type; alternates take turns on each visit, and a country with more types than guesses moves on to a different set of types. The 370 clues that the one-per-type rule had retired are back as alternates (1,018 active clues).
 - **Alternatives:** one clue per type per country (the earlier rule): with 121 playable countries, every repeat after 121 days showed exactly the same five clues.
 - **Reason:** the owner asked what happens after a full cycle. Countries come round again in a new order and never within 30 days; now their clues change too. Practice gets the alternates as well, so the practice badges count more clues.
+
+## 2026-12-21 · D31 · A clue that prints the country's name comes last
+- **Decision:** the content build marks a clue whose picture prints the answer's name, in English or the local language (a plate saying COSTA RICA, a Bulgarian sign saying България); a day shows it last and never opens with it.
+- **Reason:** after D29 ordered clues by type, Costa Rica's day opened with its own name on a plate.
+
+## 2026-12-21 · D32 · Cleanup after the format changes
+- **Decision:** removed what the earlier formats left behind: practice points and two tries, the clue book, trip and scoring CSS (39 rules), unused helpers, and the v1/v2 design explorations and screenshots in `design/` (still in git history). `design/brief.md` and `design/review.md` now describe the current game.

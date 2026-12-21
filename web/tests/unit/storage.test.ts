@@ -95,9 +95,9 @@ describe('storage', () => {
 describe('clue book', () => {
   it('counts answers and marks misses for review', () => {
     const st = emptyState();
-    recordInBook(st, { clue: 'script-kr', guesses: ['JP', 'CN'], correct: false, points: 0 }, 'd1');
+    recordInBook(st, { clue: 'script-kr', guesses: ['JP', 'CN'], correct: false }, 'd1');
     expect(st.book['script-kr']).toEqual({ seen: 1, correct: 0, last: 'd1', due: true });
-    recordInBook(st, { clue: 'script-kr', guesses: ['KR'], correct: true, points: 2 }, 'p4');
+    recordInBook(st, { clue: 'script-kr', guesses: ['KR'], correct: true }, 'p4');
     expect(st.book['script-kr']).toEqual({ seen: 2, correct: 1, last: 'p4', due: false });
   });
 });
@@ -115,8 +115,8 @@ describe('stats', () => {
     st.daily[3] = { n: 3, country: 'JP', guesses: ['CN', 'KR', 'TW', 'VN', 'TH', 'PH'], done: true, found: false };
     st.daily[4] = { n: 4, country: 'FR', guesses: ['FR'], done: true, found: true };
     st.daily[5] = { n: 5, country: 'DE', guesses: [], done: false, found: false };
-    recordInBook(st, { clue: 'script-kr', guesses: ['KR'], correct: true, points: 2 }, 'p1');
-    recordInBook(st, { clue: 'plate-nl', guesses: ['BE', 'LU'], correct: false, points: 0 }, 'p2');
+    recordInBook(st, { clue: 'script-kr', guesses: ['KR'], correct: true }, 'p1');
+    recordInBook(st, { clue: 'plate-nl', guesses: ['BE', 'LU'], correct: false }, 'p2');
     const s = computeStats(st, 5);
     expect(s.played).toBe(3);
     expect(s.found).toBe(2);

@@ -8,6 +8,8 @@ with the answer, and none of them may also fit the clue.
 from __future__ import annotations
 
 import json
+import re
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -4171,6 +4173,57 @@ CLUES += [_narrow(car(
 
 
 
+# Country names as a clue's picture can print them, beyond the English name: a plate that says
+# COSTA RICA or a sign in Bulgarian names the answer, so the day shows it last.
+LOCAL_NAMES = {
+    "DE": ["deutschland"], "AT": ["osterreich"], "PL": ["polska"], "HR": ["hrvatska"],
+    "FI": ["suomi"], "EE": ["eesti"], "LV": ["latvija"], "LT": ["lietuva"],
+    "HU": ["magyarorszag"], "BG": ["българия"], "RS": ["srbija", "србија"], "SK": ["slovensko"],
+    "SI": ["slovenija"], "CZ": ["cesko", "ceska republika"], "ES": ["espana"], "IT": ["italia"],
+    "SE": ["sverige"], "NO": ["norge", "noreg"], "DK": ["danmark"], "IS": ["island"],
+    "IE": ["eire"], "NL": ["nederland"], "BE": ["belgique", "belgie"],
+    "CH": ["schweiz", "suisse", "svizzera", "helvetica"], "GR": ["ελλαδα", "hellas"],
+    "TR": ["turkiye"], "UA": ["україна", "ukraina"], "RU": ["россия", "rossiya"],
+    "AL": ["shqiperia", "shqiperise"], "ME": ["crna gora"], "MK": ["македонија"],
+    "BR": ["brasil"], "MX": ["mexico"], "PE": ["peru"], "PA": ["panama"], "JP": ["日本", "nippon"],
+    "KR": ["대한민국", "한국"], "VN": ["viet nam"], "TH": ["ประเทศไทย"], "PH": ["pilipinas"],
+    "MN": ["монгол"], "KZ": ["казахстан", "қазақстан"], "KG": ["кыргызстан"],
+    "LU": ["letzebuerg"], "FO": ["foroyar"], "GL": ["kalaallit nunaat"], "BY": ["беларусь"],
+    "IN": ["bharat", "भारत"], "KH": ["kampuchea"], "TW": ["臺灣", "台灣"], "HK": ["香港"],
+    "MO": ["澳門"], "CN": ["中国"], "IL": ["ישראל"], "EG": ["مصر"], "JO": ["الأردن"],
+    "AE": ["الإمارات"], "QA": ["قطر"], "OM": ["عمان"], "TN": ["تونس", "tunisie"],
+    "LB": ["لبنان", "liban"], "IQ": ["العراق"], "SN": ["senegal"], "ML": ["mali"],
+    "MG": ["madagasikara"], "ST": ["sao tome"], "CW": ["korsou"],
+}
+_NOT_TEXT = {"kind", "src", "credit", "license", "source", "shape", "bg", "fg", "border", "color",
+             "body", "land", "ground", "frame", "bars", "tape", "follow"}
+
+
+def _texts(v):
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, dict):
+        for k, x in v.items():
+            if k not in _NOT_TEXT:
+                yield from _texts(x)
+    elif isinstance(v, list):
+        for x in v:
+            yield from _texts(x)
+
+
+def _ascii(s: str) -> str:
+    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+
+
+def names_country(c: dict, name: str) -> bool:
+    """True when the clue's picture prints the answer's name (English or local)."""
+    texts = [t.lower() for t in _texts(c["visual"])] + [_ascii(t) for t in _texts(c["visual"])]
+    if any(_ascii(name) in t for t in texts):
+        return True
+    return any(re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", t)
+               for n in LOCAL_NAMES.get(c["country"], []) for t in texts)
+
+
 def build() -> dict:
     slugs = json.loads((HERE / "plonkit_slugs.json").read_text())
     countries = {
@@ -4188,6 +4241,8 @@ def build() -> dict:
             # kept so answers saved before a clue was retired can still be shown
             retired.append({**c, "retired": RETIRED[c["id"]]})
         else:
+            if names_country(c, COUNTRIES[c["country"]][0]):
+                c["names"] = True
             # a country can have alternates of one type (two plates, several language clues);
             # a day shows one of them, and they take turns when the country comes round again
             clues.append(c)

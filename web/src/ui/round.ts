@@ -4,7 +4,6 @@
  */
 import { CLUE_TYPE_LABEL, country, plonkitUrl, type Clue } from '../game/content';
 import { exactPlace, suggest, type Place } from '../game/countries';
-import { points } from '../game/daily';
 import { h } from '../lib/dom';
 import type { Answer } from '../state/storage';
 import { flagImg } from './flag';
@@ -14,23 +13,20 @@ import { renderVisual } from './visuals';
 
 export interface RoundOpts {
   clue: Clue;
-  /** caption under the clue, e.g. "Stop 2 of 5"; none when empty */
-  label: string;
   onAnswer(a: Answer): void;
   /** Label of the button under the tip card, and what it does. */
   next: { label: string; go(): void };
-  /** Shown instead of the input when the round was already answered (reload mid-day). */
-  answered?: Answer;
 }
 
-export function tipCard(clue: Clue): HTMLElement {
+/** The lesson for a clue. ``map`` adds a minimap of the country; lists of one country's clues leave it out. */
+export function tipCard(clue: Clue, map = true): HTMLElement {
   const c = country(clue.country);
   const url = plonkitUrl(clue.country);
   return h(
     'section',
     { class: 'tip', 'aria-label': 'What to remember' },
     h('div', { class: 'tip-head' }, flagImg(clue.country, 'flag flag-md'), h('h3', {}, c.name), h('span', { class: 'tip-type' }, CLUE_TYPE_LABEL[clue.type])),
-    miniMap(clue.country, null, `${c.name} highlighted on a world map`),
+    map ? miniMap(clue.country, null, `${c.name} highlighted on a world map`) : null,
     h('h4', {}, 'How to spot it'),
     h('p', {}, clue.tip),
     h('h4', {}, 'Don’t confuse it with'),
@@ -48,7 +44,6 @@ export function renderRound(root: HTMLElement, o: RoundOpts): void {
     'div',
     { class: 'clue-card' },
     h('div', { class: 'clue-art', html: renderVisual(clue.visual, `Clue: ${CLUE_TYPE_LABEL[clue.type].toLowerCase()}`) }),
-    o.label ? h('p', { class: 'clue-meta' }, `${o.label}, ${CLUE_TYPE_LABEL[clue.type].toLowerCase()}`) : null,
   );
   const prompt = h('h1', { class: 'clue-prompt' }, clue.prompt);
   const input = h('input', {
@@ -111,7 +106,7 @@ export function renderRound(root: HTMLElement, o: RoundOpts): void {
     highlight(items.length ? 0 : -1);
   };
 
-  const settle = (a: Answer, animate: boolean): void => {
+  const settle = (a: Answer): void => {
     form.remove();
     const right = a.correct;
     const verdict = right ? 'Correct' : `It was ${country(clue.country).name}`;
@@ -127,17 +122,15 @@ export function renderRound(root: HTMLElement, o: RoundOpts): void {
       tipCard(clue),
       nextBtn,
     );
-    if (animate) {
-      play(right ? 'good' : 'bad');
-      after.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      nextBtn.focus({ preventScroll: true });
-    }
+    play(right ? 'good' : 'bad');
+    after.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    nextBtn.focus({ preventScroll: true });
   };
 
   const finish = (guesses: string[], correct: boolean): void => {
-    const a: Answer = { clue: clue.id, guesses, correct, points: points(correct, guesses.length) };
+    const a: Answer = { clue: clue.id, guesses, correct };
     o.onAnswer(a);
-    settle(a, true);
+    settle(a);
   };
 
   function guess(code: string): void {
@@ -145,11 +138,6 @@ export function renderRound(root: HTMLElement, o: RoundOpts): void {
     input.value = '';
     // one guess: right or wrong, the round ends
     finish([code], code === clue.country);
-  }
-
-  if (o.answered) {
-    settle(o.answered, false);
-    return;
   }
 
   input.addEventListener('input', refresh);

@@ -1,13 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { GAME } from '../../src/game/config';
 import { CONTENT } from '../../src/game/content';
-import { bearing, candidates, distanceKm, formatKm, GEO, judge, mysteryOf, octant, points, REVEAL_RANK, revealOrder } from '../../src/game/daily';
+import { bearing, candidates, distanceKm, formatKm, GEO, judge, mysteryOf, octant, revealRank, revealOrder } from '../../src/game/daily';
 
 describe('daily mystery schedule', () => {
   it('never opens a day with a narrowing clue', () => {
     const narrowed = [...new Set(CONTENT.clues.filter((c) => c.narrow).map((c) => c.country))];
     expect(narrowed.length).toBeGreaterThan(0);
     for (const cc of narrowed) for (let n = 1; n <= 30; n++) expect(revealOrder(cc, n)[0].narrow).toBeFalsy();
+  });
+
+  it('never opens Costa Rica with the plate that says COSTA RICA', () => {
+    for (let n = 1; n <= 400; n++) if (mysteryOf(n) === 'CR') {
+      const order = revealOrder('CR', n);
+      expect(order[0].id).not.toBe('plate-cr');
+      if (order.some((c) => c.id === 'plate-cr')) expect(order[order.length - 1].id).toBe('plate-cr');
+    }
   });
 
   it('opens Iceland with its bollards and ends with the giveaways', () => {
@@ -52,9 +60,12 @@ describe('reveal order', () => {
       expect(new Set(order.map((c) => c.type)).size, `${cc} day ${n}`).toBe(order.length);
       const plain = order.filter((c) => !c.narrow);
       expect(order[0].narrow).toBeFalsy();
-      expect(REVEAL_RANK[order[0].type]).toBe(Math.min(...plain.map((c) => REVEAL_RANK[c.type])));
-      // after the opener, a phone code, web ending or price never comes before a roadside meta
-      const rest = order.slice(1).map((c) => REVEAL_RANK[c.type]);
+      expect(order[0].names, `${cc} day ${n} opens with its own name`).toBeFalsy();
+      const unnamed = plain.filter((c) => !c.names);
+      if (unnamed.length) expect(revealRank(order[0])).toBe(Math.min(...unnamed.map(revealRank)));
+      // after the opener, a phone code, web ending or price never comes before a roadside meta,
+      // and a clue that prints the name comes last
+      const rest = order.slice(1).map(revealRank);
       expect(rest).toEqual([...rest].sort((a, b) => a - b));
     }
   });
@@ -104,10 +115,3 @@ describe('distance and direction', () => {
   });
 });
 
-describe('practice points', () => {
-  it('scores 2 first time, 1 on the second try, 0 for a miss', () => {
-    expect(points(true, 1)).toBe(2);
-    expect(points(true, 2)).toBe(1);
-    expect(points(false, 2)).toBe(0);
-  });
-});
