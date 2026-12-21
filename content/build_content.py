@@ -4170,19 +4170,14 @@ def build() -> dict:
     if unknown:
         raise SystemExit(f"RETIRED names unknown clues: {sorted(unknown)}")
     retired = []
-    kept: dict[tuple[str, str], str] = {}
     for c in CLUES:
         c = {**c, "prompt": PROMPTS[c["type"]]}
         if c["id"] in RETIRED:
             # kept so answers saved before a clue was retired can still be shown
             retired.append({**c, "retired": RETIRED[c["id"]]})
-        elif (c["country"], c["type"]) in kept:
-            # one clue per type per country: a day never teaches the same thing twice.
-            # The first one written (usually the general lesson) stays.
-            first = kept[(c["country"], c["type"])]
-            retired.append({**c, "retired": f"one clue per type per country; {first} is this country's {c['type']} clue"})
         else:
-            kept[(c["country"], c["type"])] = c["id"]
+            # a country can have alternates of one type (two plates, several language clues);
+            # a day shows one of them, and they take turns when the country comes round again
             clues.append(c)
     validate(countries, clues)
     return {"version": 1, "countries": countries, "clues": clues, "retired": retired}

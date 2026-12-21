@@ -20,13 +20,21 @@ const REST = 30;
 // ------------------------------------------------------------------ schedule
 
 /** Countries that can be the mystery: enough clues and a known position. */
+const pools = new WeakMap<readonly Clue[], string[]>();
+
 export function candidates(clues: readonly Clue[] = CONTENT.clues): string[] {
-  const count = new Map<string, number>();
-  for (const c of clues) count.set(c.country, (count.get(c.country) ?? 0) + 1);
-  return [...count.entries()]
-    .filter(([cc, k]) => k >= GAME.min_clues && GEO[cc])
+  const hit = pools.get(clues);
+  if (hit) return hit;
+  // a day shows one clue per type, so a country needs enough different types, not just clues
+  const types = new Map<string, Set<Clue['type']>>();
+  for (const c of clues) types.set(c.country, (types.get(c.country) ?? new Set()).add(c.type));
+  const plain = new Set(clues.filter((c) => !c.narrow).map((c) => c.country));
+  const pool = [...types.entries()]
+    .filter(([cc, t]) => t.size >= GAME.min_clues && GEO[cc] && plain.has(cc))
     .map(([cc]) => cc)
     .sort();
+  pools.set(clues, pool);
+  return pool;
 }
 
 const schedules = new WeakMap<readonly Clue[], string[]>();
@@ -62,25 +70,46 @@ export const REVEAL_RANK: Record<Clue['type'], number> = {
   sign: 1, plate: 2, script: 3, currency: 4, phone: 5, domain: 6,
 };
 
+/** How many times ``code`` was the mystery before day ``n``. */
+function visitsBefore(code: string, n: number, clues: readonly Clue[]): number {
+  if (n <= 1) return 0;
+  mysteryOf(n - 1, clues); // fills the schedule up to the day before
+  let k = 0;
+  const days = schedules.get(clues)!;
+  for (let d = 0; d < n - 1; d++) if (days[d] === code) k++;
+  return k;
+}
+
 /**
- * The clues of a country in the order they are shown: what gives least away first (by type,
- * then the clue's own difficulty), never the same type twice in a row when it can be helped,
- * at most GAME.guesses of them. Fixed per day.
+ * The clues of a country on day ``n``, in the order they are shown.
+ * - One clue per type. A type with alternates (two plates, several language clues) takes
+ *   them in turn, so a country that comes round again shows a different one.
+ * - A country with more types than guesses shows a different set of types each visit.
+ * - What gives least away comes first (by type, then the clue's own difficulty).
+ * - A narrowing clue never opens the day.
  */
 export function revealOrder(code: string, n: number, clues: readonly Clue[] = CONTENT.clues): Clue[] {
-  const own = shuffle(
-    clues.filter((c) => c.country === code),
-    rng(`${SEED}:clues:${n}`),
-  ).sort((a, b) => REVEAL_RANK[a.type] - REVEAL_RANK[b.type] || b.difficulty - a.difficulty);
-  const out: Clue[] = [];
-  while (own.length) {
-    const i = own.findIndex((c) => c.type !== out[out.length - 1]?.type);
-    out.push(...own.splice(Math.max(0, i), 1));
+  const byType = new Map<Clue['type'], Clue[]>();
+  for (const c of clues) if (c.country === code) byType.set(c.type, [...(byType.get(c.type) ?? []), c]);
+  const visit = visitsBefore(code, n, clues);
+  // alternates in a fixed shuffled order per country, one step further on each visit
+  const picks = [...byType.values()].map((alts) => {
+    const order = shuffle(alts, rng(`${SEED}:alts:${code}:${alts[0].type}`));
+    return order[visit % order.length];
+  });
+  // with more types than guesses, the window of types moves on by a full day's worth each visit
+  const types = shuffle(picks, rng(`${SEED}:types:${code}`));
+  const from = (visit * GAME.guesses) % types.length;
+  let shown = [...types.slice(from), ...types.slice(0, from)].slice(0, GAME.guesses);
+  if (!shown.some((c) => !c.narrow)) {
+    const plain = picks.find((c) => !c.narrow);
+    if (plain) shown = [plain, ...shown.slice(0, GAME.guesses - 1)];
   }
+  const out = shown.sort((a, b) => REVEAL_RANK[a.type] - REVEAL_RANK[b.type] || b.difficulty - a.difficulty);
   // a narrowing clue fits several countries, so it never opens the day
   const lead = out.findIndex((c) => !c.narrow);
   if (lead > 0) out.unshift(...out.splice(lead, 1));
-  return out.slice(0, GAME.guesses);
+  return out;
 }
 
 // ------------------------------------------------------------------ distance and direction

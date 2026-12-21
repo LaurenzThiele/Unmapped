@@ -3,14 +3,6 @@ import { CONTENT, clueById, plonkitUrl } from '../../src/game/content';
 import { renderVisual } from '../../src/ui/visuals';
 
 describe('clue content', () => {
-  it('has at most one clue of each type per country', () => {
-    const seen = new Set<string>();
-    for (const c of CONTENT.clues) {
-      const key = `${c.country}:${c.type}`;
-      expect(seen.has(key), key).toBe(false);
-      seen.add(key);
-    }
-  });
   it('has unique ids and known countries', () => {
     const ids = CONTENT.clues.map((c) => c.id);
     expect(new Set(ids).size).toBe(ids.length);

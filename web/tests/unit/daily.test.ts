@@ -22,7 +22,7 @@ describe('daily mystery schedule', () => {
   it('only picks countries with enough clues and a known position', () => {
     expect(pool.length).toBeGreaterThan(50);
     for (const cc of pool) {
-      expect(CONTENT.clues.filter((c) => c.country === cc).length).toBeGreaterThanOrEqual(GAME.min_clues);
+      expect(new Set(CONTENT.clues.filter((c) => c.country === cc).map((c) => c.type)).size).toBeGreaterThanOrEqual(GAME.min_clues);
       expect(GEO[cc]).toBeDefined();
     }
   });
@@ -43,21 +43,40 @@ describe('daily mystery schedule', () => {
 });
 
 describe('reveal order', () => {
-  it('opens with what gives least away, at most one per guess, and mixes types', () => {
+  it('shows one clue per type, opening with what gives least away', () => {
     for (let n = 1; n <= 200; n++) {
       const cc = mysteryOf(n);
       const order = revealOrder(cc, n);
-      expect(order.length).toBeGreaterThanOrEqual(GAME.min_clues);
-      expect(order.length).toBeLessThanOrEqual(GAME.guesses);
+      expect(order.length).toBe(GAME.guesses);
       expect(order.every((c) => c.country === cc)).toBe(true);
-      const own = CONTENT.clues.filter((c) => c.country === cc);
-      const plain = own.filter((c) => !c.narrow);
+      expect(new Set(order.map((c) => c.type)).size, `${cc} day ${n}`).toBe(order.length);
+      const plain = order.filter((c) => !c.narrow);
+      expect(order[0].narrow).toBeFalsy();
       expect(REVEAL_RANK[order[0].type]).toBe(Math.min(...plain.map((c) => REVEAL_RANK[c.type])));
-      // a phone code, web ending or price never comes before a roadside meta
-      for (let i = 1; i < order.length; i++) if (!order[i].narrow && !order[i - 1].narrow && i > 1) expect(REVEAL_RANK[order[i].type]).toBeGreaterThanOrEqual(REVEAL_RANK[order[i - 1].type]);
-      const types = new Set(own.map((c) => c.type));
-      if (types.size > 1) expect(order[1].type).not.toBe(order[0].type);
+      // after the opener, a phone code, web ending or price never comes before a roadside meta
+      const rest = order.slice(1).map((c) => REVEAL_RANK[c.type]);
+      expect(rest).toEqual([...rest].sort((a, b) => a - b));
     }
+  });
+
+  it('shows something new when a country comes round again', () => {
+    const pool = candidates();
+    const last = new Map<string, string>();
+    let varied = 0, checked = 0;
+    for (let n = 1; n <= pool.length * 3; n++) {
+      const cc = mysteryOf(n);
+      const ids = revealOrder(cc, n).map((c) => c.id).sort().join();
+      const own = CONTENT.clues.filter((c) => c.country === cc);
+      const spare = own.length > GAME.guesses;
+      if (last.has(cc) && spare) {
+        checked++;
+        if (last.get(cc) !== ids) varied++;
+      }
+      last.set(cc, ids);
+    }
+    expect(checked).toBeGreaterThan(0);
+    // alternates take turns, so a country with spare clues never shows the same set twice running
+    expect(varied).toBe(checked);
   });
 });
 
