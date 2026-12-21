@@ -28,7 +28,11 @@ a payoff:
   territories on the map, with aliases such as USA, UK, Holland, each with its flag).
 - The clues come in order of how much they give away: roadside metas (bollards, poles,
   the camera car, scenery, road lines) first, then signs, plates and language, and a phone
-  code, price or web ending last. A narrowing clue never comes first. A miss shows:
+  code, price or web ending last. A narrowing clue never comes first.
+- A day shows one clue per type. A country can have alternates of a type (two plates,
+  several language clues); they take turns, and a country with more types than guesses
+  shows a different set of types each time it comes round, so a repeat is never the same day
+  twice running. A miss shows:
   the distance (great-circle, between country centres), an arrow towards the answer
   (8 directions), a warmth bar, and the next clue. There are no text hints: the clues and
   the distance are the whole game.
