@@ -4114,9 +4114,6 @@ RETIRED.update({
                      "yellow plate are not a confirmed Romanian meta",
 })
 
-# Camera cars are now a photo type, but Commons has no openly licensed photo of Kenya's
-# snorkel car or Nigeria's escort car (no "Google Street View camera cars in Kenya/Nigeria"
-# category); the countries Commons does cover only show generic cars, which are no clue.
 RETIRED.update({
     **{i: "the place names give the answer away; the sign design alone fits several countries"
        for i in ["sign-se-blue", "sign-ee-blue", "sign-lv-blue", "sign-lu-blue",
@@ -4124,10 +4121,22 @@ RETIRED.update({
     "road-no-buss": "not confirmed that Norwegian bus lanes have BUSS painted in them",
 })
 
-RETIRED.update({
-    "car-ke-snorkel": "car is a photo type; Commons has no open photo of Kenya's snorkel camera car",
-    "car-ng-follow": "car is a photo type; Commons has no open photo of Nigeria's escort car",
-})
+# Camera cars are drawn: Commons has no openly licensed photo of these cars, and the
+# drawing shows exactly the part of the car a player sees from its own camera.
+CLUES += [
+    car("car-gh-tape", "GH", 2,
+        {"body": "#f4f4f2", "tape": "#111", "land": "#8fa86a"},
+        "Black tape across the camera car is the Ghana meta; look down at the edge of the car.",
+        ["NG", "KE", "UG"],
+        "Nigeria's car is followed by an escort car; Kenya's has a snorkel."),
+    car("car-mn-rack", "MN", 2,
+        {"body": "#f4f4f2", "rack": True, "road": "dirt", "land": "#b8b27a"},
+        "Roof rack bars over the camera car on open steppe tracks: Mongolia.",
+        ["KZ", "RU", "BT"],
+        "Kazakhstan and Russia have plenty of steppe, but no roof rack in view."),
+]
+
+
 
 
 def build() -> dict:
