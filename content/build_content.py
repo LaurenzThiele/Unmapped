@@ -3394,7 +3394,12 @@ DOMAIN = {
 # country domains rarely seen on local signs (.com or the parent country's domain is used),
 # or sold worldwide as vanity endings
 NO_DOMAIN = {"US", "SJ", "PM", "MQ", "RE", "GU", "MP", "AS", "VI", "PR", "CW", "ME", "ML",
-             "ST", "FK", "CX", "CC", "CO"} - {"CO"}
+             "FK", "CX", "CC", "CO"} - {"CO"}
+
+# endings that also sell abroad as vanity addresses, so only a local business counts
+DOMAIN_CONFUSE = {
+    "ST": "Start-ups abroad buy .st addresses too; it only counts on a local shop, van or billboard.",
+}
 
 # calling code, with the area code where countries share one
 PHONE = {
@@ -3528,7 +3533,7 @@ def data_clues() -> list:
         out.append(dict(id=f"domain-{cc.lower()}", type="domain", country=cc, difficulty=1,
                         visual={"kind": "domain", "url": f"www.roadstop{e}"},
                         tip=f"Web addresses ending {e} are {name}'s: read shop signs, vans and billboards.",
-                        confuse="Big brands use .com everywhere; only local businesses show the country ending.",
+                        confuse=DOMAIN_CONFUSE.get(cc, "Big brands use .com everywhere; only local businesses show the country ending."),
                         distractors=[]))
     # phone numbers
     codes = {}
@@ -4022,6 +4027,13 @@ CLUES += [_narrow(c) for c in [
          "Macedonia), Greece, Poland and the Nordic countries use it.",
          ["RS", "HR", "AL"],
          "Most of western Europe fills its warning triangles white."),
+    road("road-vu-right", "VU", 2,
+         {"side": "right", "centre": "none", "edge": "none", "ground": "#5f9a4a"},
+         "Traffic on the right in the South Pacific: Vanuatu, a French territory such as New "
+         "Caledonia, or a US one such as Guam. Fiji, Samoa, Tonga and the Solomon Islands drive "
+         "on the left.",
+         ["GU", "AS", "MP"],
+         "Guam and the other US territories have US-style signs and yellow centre lines."),
     road("road-nz-left", "NZ", 2,
          {"side": "left", "centre": "white-dashed", "edge": "white-solid"},
          "Traffic on the left with white lines: the UK, Ireland, Australia, New Zealand and other "

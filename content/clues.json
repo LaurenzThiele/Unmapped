@@ -15368,6 +15368,24 @@
    "prompt": "Which country's web address is on this shop sign?"
   },
   {
+   "id": "domain-st",
+   "type": "domain",
+   "country": "ST",
+   "difficulty": 1,
+   "visual": {
+    "kind": "domain",
+    "url": "www.roadstop.st"
+   },
+   "tip": "Web addresses ending .st are São Tomé and Príncipe's: read shop signs, vans and billboards.",
+   "confuse": "Start-ups abroad buy .st addresses too; it only counts on a local shop, van or billboard.",
+   "distractors": [
+    "NG",
+    "GH",
+    "ML"
+   ],
+   "prompt": "Which country's web address is on this shop sign?"
+  },
+  {
    "id": "domain-sz",
    "type": "domain",
    "country": "SZ",
@@ -20868,6 +20886,29 @@
    ],
    "narrow": true,
    "prompt": "Where would you see this sign?"
+  },
+  {
+   "id": "road-vu-right",
+   "type": "road",
+   "country": "VU",
+   "difficulty": 2,
+   "visual": {
+    "kind": "road",
+    "cars": true,
+    "side": "right",
+    "centre": "none",
+    "edge": "none",
+    "ground": "#5f9a4a"
+   },
+   "tip": "Traffic on the right in the South Pacific: Vanuatu, a French territory such as New Caledonia, or a US one such as Guam. Fiji, Samoa, Tonga and the Solomon Islands drive on the left.",
+   "confuse": "Guam and the other US territories have US-style signs and yellow centre lines.",
+   "distractors": [
+    "GU",
+    "AS",
+    "MP"
+   ],
+   "narrow": true,
+   "prompt": "Which country has road lines like these?"
   },
   {
    "id": "road-nz-left",
